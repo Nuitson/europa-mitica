@@ -4,7 +4,7 @@
    - Penetración de una criatura: Poder − 5 × puntos de Poder gastados + bono. De un personaje: tirada de efecto − dificultad + bono.
      Un magus: Total de Lanzamiento − nivel del hechizo + bono (el aura ya está en el Lanzamiento: no se aplica dos veces).
    Se guarda en la ficha: pj.fe (Puntos de Fe), pj.reliquia, pj.poder = { reino, puntos }, pj.penBono. */
-import { AURA_TIPOS, artLvl, auraNow, auraTxt, calc, canWrite, entriesOf, habLevel, manaArt, numv, realmMod, sgn } from './rules.js';
+import { AURA_TIPOS, artLvl, auraNow, auraOculta, auraTxt, calc, canWrite, entriesOf, habLevel, manaArt, numv, realmMod, sgn } from './rules.js';
 import { ABBR, artVar, h, fmt } from '../base.js';
 import { S } from './state.js';
 import { efectosDe } from './virtudesjuego.js';
@@ -90,7 +90,7 @@ function cuadroFormas(pj, c, herm, otras) {
 function filasFicha(pj, c, pjId) {
   const aura = auraNow(), rs = resistencias(pj, c, aura), rows = [];
   const herm = rs.find(r => r.k === 'hermetica');
-  const auraN = r => (r.mod ? ' · aura ' + auraTxt(aura.tipo, aura.nivel).toLowerCase() + ' ' + sgn(r.mod) : '');
+  const auraN = r => (auraOculta() ? ' · con el aura' : r.mod ? ' · aura ' + auraTxt(aura.tipo, aura.nivel).toLowerCase() + ' ' + sgn(r.mod) : '');
   if (herm) rows.push({ l: cuadroFormas(pj, c, herm, rs.find(r => r.k === 'hermetica2')) });
   rs.filter(r => !/^hermetica/.test(r.k)).forEach(r => rows.push({ l: 'Resistencia Mágica', n: r.n + auraN(r), v: String(r.total) }));
   // de visita en otra alianza sin acceso a su Aegis: sus hechizos tienen que penetrarlo (visitas.js)
@@ -103,7 +103,8 @@ function openResistencia(pjId, re) {
   if (!pj) return;
   const can = canWrite(), c = calc(pj, entriesOf(pjId));
   const d = { protege: 0, pliegue: Object.assign({ k: 'normal', forma: '' }, pj.pliegue || {}), fe: numv(pj.fe), reliquia: numv(pj.reliquia), poder: Object.assign({ reino: 'magica', puntos: '' }, pj.poder || {}), penBono: numv(pj.penBono) };
-  const aura = { tipo: auraNow().tipo, nivel: auraNow().nivel };
+  // (the players, without the aura until they try one: which it is, the master knows)
+  const sinSaber = auraOculta(), aura = sinSaber ? { tipo: '', nivel: 0 } : { tipo: auraNow().tipo, nivel: auraNow().nivel };
   const tabla = h('div', { class: 'res-tab' });
   let fm;
   const tmp = () => Object.assign({}, pj, { fe: d.fe, reliquia: d.reliquia, poder: d.poder, penBono: d.penBono, pliegue: d.pliegue });
@@ -116,9 +117,9 @@ function openResistencia(pjId, re) {
     if (fb.length) tabla.appendChild(h('p', { class: 'fh', text: 'Bono por Forma (un quinto de la puntuación, no se acumulan) contra el daño y los venenos de cada Forma, y Vim contra el Crepúsculo: ' + fb.join(', ') + '.' }));
     tabla.appendChild(h('p', { class: 'fh', text: 'Penetración: bono de Penetración ' + sgn(penBase(tmp(), c)) + ' (Habilidad ' + habLevel(c, 'Penetración') + (d.penBono ? ', otras fuentes ' + sgn(d.penBono) : '') + ').' }));
   };
-  const auraTipo = sel(AURA_TIPOS, aura.tipo, v => { aura.tipo = v; dibuja(); });
-  const auraNiv = inp(String(aura.nivel), v => { aura.nivel = numv(v); dibuja(); }, { type: 'number', inputmode: 'numeric', min: '0', max: '10', style: 'width:5em', 'aria-label': 'Nivel del aura' });
-  const body = [h('p', { class: 'fh', text: 'La Resistencia que depende de un reino cambia con el aura del lugar (tabla de interacción de reinos). Aquí se parte del aura de la escena; puedes probar otra.' }),
+  const auraTipo = sel((sinSaber ? [['', 'Sin saber']] : []).concat(AURA_TIPOS), aura.tipo, v => { aura.tipo = v; dibuja(); });
+  const auraNiv = inp(sinSaber ? '' : String(aura.nivel), v => { aura.nivel = numv(v); dibuja(); }, { type: 'number', inputmode: 'numeric', min: '0', max: '10', placeholder: sinSaber ? '?' : null, style: 'width:5em', 'aria-label': 'Nivel del aura' });
+  const body = [h('p', { class: 'fh', text: 'La Resistencia que depende de un reino cambia con el aura del lugar (tabla de interacción de reinos). ' + (sinSaber ? 'Cuál es ahora lo sabe el máster: aquí sale sin contarla, y puedes probar una.' : 'Aquí se parte del aura de la escena; puedes probar otra.') }),
     h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Aura ', auraTipo]), h('label', { class: 'fh' }, ['nivel ', auraNiv])]), tabla];
   body.push(field('Parma Mágica: personas a las que protege además de a sí mismo (hasta su puntuación)', inp('', v => { d.protege = numv(v); dibuja(); }, { type: 'number', inputmode: 'numeric', min: '0', placeholder: '0' }), 'Mientras protege a otros, su Parma efectiva baja 3 puntos, para él y para ellos; con 3 o menos, Resistencia 0 (más la de la Forma).'));
   if (can && habLevel(c, 'Parma Mágica') > 0) {

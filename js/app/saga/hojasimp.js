@@ -7,7 +7,8 @@ import { ARTS } from '../base.js';
 import { magnitudDe, permanentes } from './aegis.js';
 import { CAT_OF, S, SEASONS, tkey } from './state.js';
 import { toast } from './core.js';
-import { ARM_MAGICOS, calendarioAlianza, curSeason, labDe, numv, quedaArm, sagaAura, sgn, sname, visAnual, visEstTxt } from './rules.js';
+import { regioTxt } from './alianzactx.js';
+import { ARM_MAGICOS, auraOculta, calendarioAlianza, curSeason, labDe, numv, quedaArm, sagaAura, sgn, sname, visAnual, visEstTxt } from './rules.js';
 
 /* ---------- the page */
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -110,8 +111,8 @@ async function hojasFicha() {
   const usados = new Set();
   const pcRows = PC_CATS.map(([n, re]) => { const L = pcDe(re); L.forEach(x => usados.add(x)); return [n, L.length ? String(L.reduce((t, x) => t + x.pts, 0)) : '', '', L.map(x => x.L.join(', ')).join('; ')]; })
     .concat(pc.filter(x => !usados.has(x)).map(x => [x.cat, String(x.pts), '', x.L.join(', ')]));
-  const p1 = '<div class="kvs">' + kv('Nombre de la alianza', c.n) + kv('Tipo de Aura (nivel)', 'Mágica (' + sagaAura() + ')')
-    + kv('Narrador', '') + kv('Niveles de la Regio', f.aura.regio || '')
+  const p1 = '<div class="kvs">' + kv('Nombre de la alianza', c.n) + kv('Tipo de Aura (nivel)', auraOculta(true) ? '' : 'Mágica (' + sagaAura() + ')')
+    + kv('Narrador', '') + kv('Niveles de la Regio', regioTxt(f.aura.regio))
     + kv('Saga', sagaN()) + kv('Modificador de las Condiciones de Vida de los Magi', sg(vida.magi.mod))
     + kv('Tipo de Saga', '') + kv('Mundanos', 'compañeros ' + sg(vida.comp.mod) + ', grogs ' + sg(vida.grogs.mod))
     + kv('Año de Fundación (año actual)', (f.fundada || '') + ' (' + sname(ca, ce) + ')') + kv('Aegis de la Alianza', f.aegis || '') + kv('Hechizos permanentes', permanentes(f).map(x => x.n + ' (nivel ' + x.nivel + ', ' + magnitudDe(x.nivel) + ' ' + (magnitudDe(x.nivel) === 1 ? 'peón' : 'peones') + ' al año)').join('; '))

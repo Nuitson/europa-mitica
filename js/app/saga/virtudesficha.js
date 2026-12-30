@@ -12,7 +12,7 @@
    marca como útiles en partida (j) salen también, en su grupo. El resumen se carga una sola vez; mientras no llega el panel sale como siempre. */
 import { h, load, store } from '../base.js';
 import { S, tkey } from './state.js';
-import { auraNow, canWrite, habLevel, magiaAura, numv, pjCar, sgn } from './rules.js';
+import { auraNow, auraOculta, canWrite, habLevel, magiaAura, numv, pjCar, sgn } from './rules.js';
 import { dbWrite, localPut, stamp, toast } from './core.js';
 import { shHead } from './characters.js';
 import { dadoEstres } from './envejecimiento.js';
@@ -104,11 +104,11 @@ function sumadoExtra(pj, c) {
   const m = magiaFx(pj);
   if (m.por.length) {
     (pj.virtudes || []).forEach(x => { if (x && typeof x === 'object' && m.por.includes(vdLabel(x, g))) propias.add(x); });
-    if (c) { const a = magiaAura(pj, c); lin.push('Aura en sus lanzamientos ' + sgn(a.mod) + ' (' + m.por.join(', ') + ')'); }
+    if (c) { const a = magiaAura(pj, c); lin.push('Aura en sus lanzamientos ' + (auraOculta() ? '' : sgn(a.mod) + ' ') + '(' + m.por.join(', ') + ')'); }
   }
   if (c) {
     const parma = habLevel(c, 'Parma Mágica');
-    resistencias(pj, c, auraNow()).filter(r => r.k !== 'hermetica2').forEach(r => lin.push('Resistencia Mágica ' + r.total + ' (' + (r.k === 'hermetica' ? 'Parma Mágica ' + parma + (r.base === 5 * parma ? ' × 5' : ' ajustada') : r.k === 'fe' ? r.n : r.n) + (r.mod ? ', aura ' + sgn(r.mod) : '') + ')'));
+    resistencias(pj, c, auraNow()).filter(r => r.k !== 'hermetica2').forEach(r => lin.push('Resistencia Mágica ' + r.total + ' (' + (r.k === 'hermetica' ? 'Parma Mágica ' + parma + (r.base === 5 * parma ? ' × 5' : ' ajustada') : r.k === 'fe' ? r.n : r.n) + (auraOculta() ? ', más el aura' : r.mod ? ', aura ' + sgn(r.mod) : '') + ')'));
   }
   return [lin, propias];
 }

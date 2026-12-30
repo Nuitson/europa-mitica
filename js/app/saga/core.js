@@ -3,7 +3,7 @@ import { artOf, artVar, DATA, DOCS, h, IMG, inertOthers, R, signed } from '../ba
 import { resetIndex } from '../search.js';
 import { page } from '../views.js';
 import { CON_DUENO, S, SEASONS, SUBS, TIPOS, tkey } from './state.js';
-import { auraNow, currentRaw, numv, porElegir } from './rules.js';
+import { auraNow, auraOculta, currentRaw, numv, porElegir } from './rules.js';
 import { glanceNode, homeSaga, renderSagaSide } from './home.js';
 import { route } from '../main.js';
 import { ponAura } from '../efectos.js';
@@ -87,7 +87,7 @@ function hasLive(blocks) {
 }
 function applySagaChange() {
   // the light effects follow the aura where the saga is (once its state has come; without a connection, the saga's own)
-  if (S.seen.estado || !S.db) ponAura(auraNow());
+  if (S.seen.estado || !S.db) ponAura(auraOculta() ? null : auraNow());   // (none while the players do not know which aura it is)
   renderSagaSide();
   if (modalOpen()) { pendingRerender = true; return; }
   const raw = currentRaw();

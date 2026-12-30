@@ -8,7 +8,7 @@ import { ARTS_F, ARTS_T, artOf, h, norm } from '../base.js';
 import { S, SEASONS, tkey } from './state.js';
 import { canWrite, clone, entriesOf, focoVd, habLevel, labTotal, labTxt, numv, pjCar, lectoresTexto, skey, sname } from './rules.js';
 import { datalist, field, inp, localPut, pjsSorted, sel, stamp } from './core.js';
-import { auraLab, curSeason, reservaVis } from './rules.js';
+import { auraLab, auraOculta, curSeason, reservaVis } from './rules.js';
 import { auraCalculada, extraccionesDe } from './aura.js';
 import { sagaCov } from './covenant.js';
 import { cifrasDe, first, hasUsed, ownNotes, tefo, textosDesc, txLabel, txList, txProblems } from './library.js';
@@ -482,6 +482,7 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
 
   /* Extracción de vis (ArM5 p. 100): Total de Laboratorio de Creo Vim; un peón de vis Vim por cada diez puntos o fracción, del aura del
      laboratorio donde trabaja (auraLab). El vis va a la reserva de su alianza o a la de la que sirve (servicio.js), y el aura lo nota al calcular el año (aura.js) */
+  const tapa = au => (au.al ? S.owner !== true : auraOculta(true));   // (the aura only the master knows)
   const extrae = () => { const LT = labTotal(pj, base, 'Creo', 'Vim', { mod: w.mod, rut: rx.bono, horas: rx.horas, pjId: pjId, act: ['Extracción de vis'] }); return { LT: LT, pe: Math.max(0, Math.ceil(Math.max(0, LT.total) / 10)), au: auraLab(base, pjId) }; };
   function drawExtraer() {
     box.appendChild(modIn());
@@ -490,7 +491,7 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
     upd = () => {
       sum.innerHTML = '';
       const { LT, pe, au } = extrae(), av = [], k = base.estSel ? base.estSel() : hasta, anio = Math.floor(k / 10), suya = sagaCov().n;
-      if (au.v <= 0) av.push('Hace falta un aura mágica: la vis se extrae del ambiente mágico, y el aura de ' + (au.n || suya) + ' es ' + au.v + '.');
+      if (au.v <= 0) av.push('Hace falta un aura mágica: la vis se extrae del ambiente mágico, y el aura de ' + (au.n || suya) + (tapa(au) ? ' no basta.' : ' es ' + au.v + '.'));
       if (!pe) av.push('Con un Total de Laboratorio de ' + LT.total + ' no extrae ningún peón.');
       const avisos = aviso(av), al = base.servAl || '', futura = k >= skey(...curSeason());
       // (what the entry had already put in the reserve is not counted twice)
@@ -501,7 +502,7 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
         h('p', { text: 'Total de Laboratorio de Creo Vim: ' + labTxt(LT) + '.' }), avisos,
         avisos ? null : h('ul', { class: 'ts-c' }, [
           h('li', null, [h('span', null, ['Va a la reserva de vis de ' + (base.serv || suya), h('small', { text: (futura ? 'Entra al pasar de estación.' : 'Entra al guardar: la estación ya ha pasado.') + (base.serv ? ' Es para la alianza a la que sirve.' : ' Para que sea de otra, elígela en «Servicio a una alianza».') })]), h('b', { text: 'Vim ' + hay + ' → ' + (hay + pe) })]),
-          h('li', null, [h('span', null, ['Sale del aura de ' + (au.n || suya) + ' (' + au.v + ')', h('small', { text: 'Cada extracción resta 1 al modificador anual del aura. ' + (n === 1 ? 'Es la única de ' + anio : 'Con las otras de ' + anio + ' (' + otras.map(x => x.pj + ', ' + SEASONS[x.est - 1].toLowerCase()).join('; ') + '), −' + n) + '. '
+          h('li', null, [h('span', null, ['Sale del aura de ' + (au.n || suya) + (tapa(au) ? '' : ' (' + au.v + ')'), h('small', { text: 'Cada extracción resta 1 al modificador anual del aura. ' + (n === 1 ? 'Es la única de ' + anio : 'Con las otras de ' + anio + ' (' + otras.map(x => x.pj + ', ' + SEASONS[x.est - 1].toLowerCase()).join('; ') + '), −' + n) + '. '
             + (auraCalculada(au.al, anio) ? 'El aura de ' + anio + ' ya está calculada: habría que calcularla otra vez.' : 'El nivel no baja ahora: se decide al calcular el aura del año.') })]), h('b', { text: '−1' })])])].filter(Boolean)));
     };
   }

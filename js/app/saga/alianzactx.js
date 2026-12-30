@@ -3,7 +3,7 @@
    son manuales, así que no leen los personajes, la tesorería, el vis ni las estaciones de la saga (DS() da colecciones vacías)
    y su aura es la suya. Cada vista de la saga empieza con la alianza de la saga (usaAjena(null)). */
 import { S } from './state.js';
-import { sagaAura } from './rules.js';
+import { auraOculta, sagaAura } from './rules.js';
 import { auraDe } from './visitas.js';
 
 let AJ = null;
@@ -27,5 +27,9 @@ const fichaCruda = () => (AJ ? (S.al[AJ] || {}).ficha : S.estado && S.estado.fic
 function auraCtx() {
   return AJ ? auraDe(AJ) : sagaAura();
 }
+// is its aura hidden from who looks? (another covenant's, only the master sees)
+const auraTapada = () => (AJ ? S.owner !== true : auraOculta(true));
+// the regio as it is written, without the aura of each level
+const regioTxt = t => (auraTapada() ? String(t || '').replace(/:?\s*\(?aura\s+(m[aá]gica|fe[eé]rica|divina|infernal)?\s*\d+\)?/gi, '') : t || '');
 
-export { auraCtx, ctxId, docAjena, DS, enCtx, esAjena, fichaCruda, usaAjena };
+export { auraTapada, regioTxt, auraCtx, ctxId, docAjena, DS, enCtx, esAjena, fichaCruda, usaAjena };

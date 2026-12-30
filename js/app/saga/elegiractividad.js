@@ -11,7 +11,7 @@ import { actoAlcance, actoDe, actoSigue } from './actosregla.js';
 import { libroDeRegla } from './reglasoficiales.js';
 import { ayudaTxt, textosDesc } from './library.js';
 import { copiaTxt } from './copialibro.js';
-import { abLvl, artLvl, clone, entriesOf, labDe, numv, reservaVis, sagaAura, skey, sname, traitLevel } from './rules.js';
+import { abLvl, artLvl, auraOculta, clone, entriesOf, labDe, numv, reservaVis, sagaAura, skey, sname, traitLevel } from './rules.js';
 
 const esLab = t => /^Laboratorio|^Traducir textos de laboratorio/.test(t || '');
 /* the work whose experience is exposure: 2 px in one trait, that the player chooses */
@@ -68,7 +68,7 @@ function situacion(x) {
   const inv = invitadoEn(x.pjId), nInv = inv && inv.lab ? labsDe(inv.id).length : 0;   // (a guest can improve one of that covenant)
   return Object.assign({}, A.reglas, {
     'Estudio: textos': nLib ? { hay: nLib + ' que le sirven' } : { no: L.ocupados && L.ocupados.length ? 'Los libros que le sirven los usan otros personajes esta estación.' : 'La biblioteca no tiene ningún libro que le sirva.' },
-    'Estudio: vis': { hay: 'Aura ' + sagaAura() + '. ' + (vis.length ? 'Hay vis bastante de ' + (vis.length > 4 ? vis.length + ' Artes' : vis.join(', ')) : 'No hay vis bastante en la reserva: solo con un significato') },
+    'Estudio: vis': { hay: (auraOculta(true) ? '' : 'Aura ' + sagaAura() + '. ') + (vis.length ? 'Hay vis bastante de ' + (vis.length > 4 ? vis.length + ' Artes' : vis.join(', ')) : 'No hay vis bastante en la reserva: solo con un significato') },
     'Aprender': A.maestros.length ? { hay: A.maestros.slice(0, 3).join(' · ') + (A.maestros.length > 3 ? ' y ' + (A.maestros.length - 3) + ' más' : '') } : { no: 'Nadie enseña esta estación. El maestro tiene que elegir antes «Enseñar».' },
     'Enseñar': A.ensena ? { hay: 'Puede enseñar ' + A.ensena } : { no: 'No sabe nada lo bastante bien: hace falta 5 en un Arte o 2 en una Habilidad.' },
     'Entrenamiento': A.entrenadores.length ? { hay: A.entrenadores.slice(0, 3).join(' · ') } : { no: 'Nadie entrena esta estación. El entrenador tiene que elegir antes «Entrenar a alguien».' },

@@ -7,7 +7,7 @@ import { campoImagen, dibujoArte, guardaImagen } from './imagenlibro.js';
 import { ARTS, ARTS_F, ARTS_T, artOf, h } from '../base.js';
 import { ABIL_STD, S, SEASONS, tkey } from './state.js';
 import { confirmButton, datalist, dbWrite, field, inp, localDel, localPut, openModal, pjsSorted, seasonPicker, sel, stamp, toast } from './core.js';
-import { puede, SIN_PERMISO, calc, canWrite, curSeason, entriesOf, habLevel, numv, pjCar, sagaAura, sgn } from './rules.js';
+import { puede, SIN_PERMISO, auraOculta, calc, canWrite, curSeason, entriesOf, habLevel, numv, pjCar, sagaAura, sgn } from './rules.js';
 import { autoGuardado, restaura } from './autoguardado.js';
 import { estres } from './combate.js';
 import { ALTERNATIVAS_TXT, CALIDAD_INTRO, COMPONENTES, EDICIONES_TXT, OBRAS_TXT, INVESTIGACION_TXT, OPUS_INTRO, OPUS_TXT, PRECIOS_TXT, REALIA_TXT, RESONANCIAS, TABLETAS, RESUMEN_BASICAS, RESUMEN_EXTENDIDAS } from './bibliotecalibro.js';
@@ -191,7 +191,8 @@ function libroCampos(d, onChange) {
   const esclBox = h('p', { class: 'note' });
   const drawEscl = () => {
     const e = esclarecer(d), [ca] = curSeason();
-    esclBox.textContent = !e ? 'Para esclarecerlo hace falta un aura Mágica: la alianza no tiene aura.' : 'Con el aura de la alianza (' + e.aura + '), tarda ' + e.anios + (e.anios === 1 ? ' año' : ' años') + ' (12 / ' + e.aura + ')'
+    esclBox.textContent = auraOculta(true) ? 'Cuánto se tarda en esclarecerlo depende del aura de la alianza, que sabe el máster' + (d.escl === 'curso' && e && e.fin && e.fin <= ca ? '; ya se puede marcar «Esclarecido»' : '') + '. Hace falta un magus con 15 o más en el Arte del libro, o con el hechizo pertinente Dominado. Si se saca del aura se convierte en polvo y arena.'
+      : !e ? 'Para esclarecerlo hace falta un aura Mágica: la alianza no tiene aura.' : 'Con el aura de la alianza (' + e.aura + '), tarda ' + e.anios + (e.anios === 1 ? ' año' : ' años') + ' (12 / ' + e.aura + ')'
       + (d.escl === 'curso' && e.fin ? ': termina en ' + e.fin + (e.fin <= ca ? '; ya se puede marcar «Esclarecido».' : '.') : '.') + ' Hace falta un magus con 15 o más en el Arte del libro, o con el hechizo pertinente Dominado. Si se saca del aura se convierte en polvo y arena.';
   };
   const drawExt = () => {

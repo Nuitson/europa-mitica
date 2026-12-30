@@ -4,7 +4,7 @@ import { magAvance } from './saga/avances.js';
 import { artChip, artOf, h, LIBROS, norm, toNum } from './base.js';
 import { S, tkey } from './saga/state.js';
 import { dbWrite, field, localPut, openModal, stamp, toast } from './saga/core.js';
-import { auraNow, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, entriesOf, estadoFisico, isRitual, magiaAura, spellTotal, domLvl, domXp } from './saga/rules.js';
+import { auraNow, auraOculta, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, entriesOf, estadoFisico, isRitual, magiaAura, spellTotal, domLvl, domXp } from './saga/rules.js';
 import { etqChips, vdEntry, vdLabel } from './creation/rules.js';
 import { imgSer, imgVd } from './imagenvd.js';
 import { hbGroup, hbSpells, hbSpellSig } from './saga/homebrew.js';
@@ -194,7 +194,7 @@ function castBox(pj, pjId, s) {
   };
   return h('section', { class: 'roll' }, [
     h('div', { class: 'info-lab', text: 'Lanzarlo' }),
-    h('p', { class: 'roll-tot' }, [h('b', { text: 'Lanzamiento ' + tot }), isFinite(lv) ? ' contra nivel ' + lv : '', ' · ' + castAuraTxt(pj, c) + (cer ? ' · ceremonial' : '') + ' · ' + (bd ? bd + (bd === 1 ? ' dado' : ' dados') + ' de pifia' : 'sin dados de pifia')]),
+    h('p', { class: 'roll-tot' }, [h('b', { text: 'Lanzamiento ' + tot }), isFinite(lv) ? ' contra nivel ' + lv : '', ' · ' + (auraOculta() ? 'el aura la sabe el máster' : castAuraTxt(pj, c)) + (cer ? ' · ceremonial' : '') + ' · ' + (auraOculta() ? 'los dados de pifia dependen del aura' : bd ? bd + (bd === 1 ? ' dado' : ' dados') + ' de pifia' : 'sin dados de pifia')]),
     h('div', { class: 'roll-act' }, [h('button', { type: 'button', class: 'btn', onclick: roll }, 'Tirar dado de estrés')]),
     log]);
 }

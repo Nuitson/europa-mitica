@@ -8,7 +8,7 @@
 import { ARTS_F, avisaEmbed, fmt, h } from '../base.js';
 import { ABIL_CATS, CAT_OF, catOficio, CHARS, S, tkey } from './state.js';
 import { dbWrite, falta, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
-import { auraNow, auraTxt, canWrite, estadoFisico, newId, numv, realmMod, saveHurt, sgn } from './rules.js';
+import { auraNow, auraOculta, auraTxt, canWrite, estadoFisico, newId, numv, realmMod, saveHurt, sgn } from './rules.js';
 import { resistencias } from './resistencia.js';
 import { domaDeCria } from './doma.js';
 import { magiaCriatura, rasgosEf } from './virtudesjuego.js';
@@ -147,7 +147,7 @@ function pjCriatura(content, pj, id, ayuda) {
     return h('div', { title: m ? sgn(numv(car[n])) + ' de su ficha y ' + sgn(m) + ' de los hechizos' : null }, [h('div', { class: 'l', text: n === 'Inteligencia' && c.animal ? 'Astucia' : n }), h('div', { class: 'v' + (v < 0 ? ' neg' : ''), text: sgn(v) }), h('div', { class: 'd', text: '' })]);
   }))]));
   // the state: Power, Magic Resistance, the Reserve of Power and its rest, Size, age and Confidence
-  const rec = recuperacionDe(c, poder, aura), completa = rec ? rec.horas : 24, noRecupera = 'Aquí no recupera Poder descansando' + (rec && rec.porque ? ' (' + rec.porque + ')' : '') + '.';
+  const rec = recuperacionDe(c, poder, aura), completa = rec ? rec.horas : 24, noRecupera = 'Aquí no recupera Poder descansando' + (rec && rec.porque && !auraOculta() ? ' (' + rec.porque + ')' : '') + '.';
   const reservaTxt = h('span', { text: '' }), dibujaReserva = () => { const r = reservaDe(S.pj[id] || pj); reservaTxt.textContent = r + ' de ' + poder; };
   const res_ = [];
   if (poder > 0) {
@@ -158,13 +158,13 @@ function pjCriatura(content, pj, id, ayuda) {
       res_.push(h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Pasan ', horas, ' horas']),
         h('button', { type: 'button', class: 'btn ghost', onclick: () => { const g = completa ? recupera(poder, horas.value, completa) : 0; ponla(reservaDe(S.pj[id] || pj) + g); toast(completa ? 'Recupera ' + g + (g === 1 ? ' punto' : ' puntos') + ' de Poder.' : noRecupera); } }, 'Descansar'),
         h('button', { type: 'button', class: 'btn ghost', onclick: () => { const r0 = reservaDe(S.pj[id] || pj), g = completa ? recupera(poder, 24, completa) : 0; ponla(r0 + g); toast(r0 + g >= poder ? 'Reserva de Poder al máximo (un día entero).' : completa ? 'En un día recupera ' + g + (g === 1 ? ' punto' : ' puntos') + ' de Poder.' : noRecupera); } }, 'Pasa un día')]));
-      res_.push(h('p', { class: 'fh', text: rec ? rec.txt : 'La mayoría de las veces, la Reserva de Poder se recupera (hasta alcanzar la Puntuación de Poder) en el transcurso de un día. A menos que se indique lo contrario, la Reserva se va recuperando a un ritmo constante, de forma que una criatura que tenga una Puntuación de Poder de 25 ganará un punto cuando pase algo menos de una hora. Si la reserva de la criatura se recupera de distinta forma, se indicará en su descripción.' }));
+      res_.push(h('p', { class: 'fh', text: rec ? (auraOculta() ? 'Cuánto tarda en recuperar la Reserva de Poder depende del aura del lugar, que sabe el máster.' : rec.txt) : 'La mayoría de las veces, la Reserva de Poder se recupera (hasta alcanzar la Puntuación de Poder) en el transcurso de un día. A menos que se indique lo contrario, la Reserva se va recuperando a un ritmo constante, de forma que una criatura que tenga una Puntuación de Poder de 25 ganará un punto cuando pase algo menos de una hora. Si la reserva de la criatura se recupera de distinta forma, se indicará en su descripción.' }));
     }
   }
   const filas = [];
   if (c.reino) filas.push({ l: 'Poder ' + REINO_NOM[c.reino], n: [c.forma, perdido ? 'de ' + total + ', ha perdido ' + perdido : ''].filter(Boolean).join(' · '), v: String(poder), neg: perdido > 0 });
   else filas.push({ l: 'Criatura mundana', s: 'sin Poder' });
-  if (res) filas.push({ l: 'Resistencia Mágica', n: res.mod ? poder + ' ' + sgn(res.mod) + ' por el aura ' + auraTxt(aura.tipo, aura.nivel).toLowerCase() : '', v: String(res.total) });
+  if (res) filas.push({ l: 'Resistencia Mágica', n: auraOculta() ? 'con el aura' : res.mod ? poder + ' ' + sgn(res.mod) + ' por el aura ' + auraTxt(aura.tipo, aura.nivel).toLowerCase() : '', v: String(res.total) });
   if (poder > 0) filas.push({ l: 'Reserva de Poder', v: reservaTxt });
   filas.push({ l: 'Tamaño', v: sgn(tam) });
   if (c.edad && !/^n\/?a$/i.test(String(c.edad).trim())) filas.push({ l: 'Edad', v: String(c.edad) });

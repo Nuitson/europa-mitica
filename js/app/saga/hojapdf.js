@@ -10,7 +10,7 @@ import { ARTS, fmt, h, norm } from '../base.js';
 import { ABIL_CATS, CHARS, S } from './state.js';
 import { toast } from './core.js';
 import { conConfianza, puntuacion } from './confianza.js';
-import { abLvl, artLvl, calc, curSeason, entriesOf, habLevel, HER, malusOf, humano, manaArt, manaHab, numv, pjCar, quedaArm, sagaAura, sgn, spellTotal, domLvl } from './rules.js';
+import { abLvl, artLvl, auraOculta, calc, curSeason, entriesOf, habLevel, HER, malusOf, humano, manaArt, manaHab, numv, pjCar, quedaArm, sagaAura, sgn, spellTotal, domLvl } from './rules.js';
 import { GENERO_TXT, vdLabel, vdNest } from '../creation/rules.js';
 import { combate, equipoDe, ropaTxt } from './equipo.js';
 import { spellCat } from '../info.js';
@@ -251,11 +251,11 @@ function valores(J, pj, id) {
     put(F.casaM, pj.casa); put(F.alianzaM, saga.alianza);
     ARTS.forEach(a => { const r = J.artes[a]; if (!r) return; put(r[0], fmt(c.arts[a])); put(r[1], artLvl(c.arts[a]) + manaArt(c, a)); });
     const int = ch('Inteligencia'), per = ch('Percepción'), vit = ch('Vitalidad'), rap = ch('Rapidez');
-    const tm = hl('Teoría Mágica'), prec = hl('Precisión'), aten = hl('Atención'), conc = hl('Concentración'), parma = hl('Parma Mágica'), aura = sagaAura();
-    [[F.labInt, int], [F.labTeo, tm], [F.labAura, aura], [F.labTot, int + tm + aura], [F.visLim, tm * 2],
+    const tm = hl('Teoría Mágica'), prec = hl('Precisión'), aten = hl('Atención'), conc = hl('Concentración'), parma = hl('Parma Mágica'), aura = sagaAura(), tapada = auraOculta(true);   // (hidden: its boxes stay blank)
+    [[F.labInt, int], [F.labTeo, tm], [F.labAura, tapada ? null : aura], [F.labTot, tapada ? null : int + tm + aura], [F.visLim, tm * 2],
       [F.rapRap, rap], [F.rapPrec, prec], [F.rapTot, rap + prec], [F.efPer, per], [F.efAten, aten], [F.efTot, per + aten],
       [F.apPer, per], [F.apPrec, prec], [F.apTot, per + prec], [F.coVit, vit], [F.coConc, conc], [F.coTot, vit + conc],
-      [F.parma, parma], [F.resTot, parma * 5], [F.muInt, int], [F.muPrec, prec], [F.muTot, int + prec]].forEach(([n, v]) => put(n, num(v)));
+      [F.parma, parma], [F.resTot, parma * 5], [F.muInt, int], [F.muPrec, prec], [F.muTot, int + prec]].forEach(([n, v]) => { if (v != null) put(n, num(v)); });
     const vis = Object.entries(pj.vis || {}).map(([a, n]) => [a, Math.max(0, Math.round(numv(n)))]).filter(([a, n]) => ARTS.includes(a) && n);
     filas(J.vis, vis, (r, [a, n]) => { put(r[0], a); put(r[1], n); });
     // spells: the Bonus is the Casting Total without aura, wounds or fatigue; the Notes box, the sheet's note and then

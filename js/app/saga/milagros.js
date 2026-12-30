@@ -6,7 +6,7 @@
 import { h } from '../base.js';
 import { S } from './state.js';
 import { dbWrite, localPut, stamp, toast } from './core.js';
-import { auraNow, canWrite, estadoFisico, habAura, habLevel, numv, pjCar, saveHurt, sgn } from './rules.js';
+import { auraNow, veloAura, canWrite, estadoFisico, habAura, habLevel, numv, pjCar, saveHurt, sgn } from './rules.js';
 import { estres } from './combate.js';
 import { feDisponible } from './reinosregla.js';
 import { chk, fila, mas, num, plegable, sel } from './sobreui.js';
@@ -35,6 +35,7 @@ export function sheetMilagros(pj, c, id) {
   const sec = h('section', { class: 'sh-sec s-milagros sob', 'aria-labelledby': 'sh-milagros' }, [h('h3', { class: 'sh-h', id: 'sh-milagros', text: 'Milagros' })]);
   import('./rdcalc_c.js').then(({ OPORTUNIDAD, NECESIDAD }) => {
     const an = auraNow(), car = pjCar(pj), est = estadoFisico(pj);
+    const velo = veloAura();
     let gastados = Math.max(0, numv(pj.feGastada));
     const v = { modo: 'rezar', met: (mets[0] || [])[0], pod: '', niv: 15, tie: 10, nec: -5, pfx: 0, pc: 0, aura: habAura(pj, an.tipo, an.nivel, 'divina'), dp: 1, con: habLevel(c, 'Concentración'),
       estres: false, cerN: 0, cerSuma: 0, lid: false, cerLid: 0, aporte: 0 };
@@ -50,7 +51,7 @@ export function sheetMilagros(pj, c, id) {
       const nuc = modo() ? (m && p ? numv(car[m[2]]) + lvl(c, m) + lvl(c, p) : 0) + v.aura : (fe > 0 ? fe + v.con : 0) + v.aura;
       return nuc + 3 * v.pfx + 3 * v.pc + cerMod() + (modo() && v.met === 'Pureza' ? 0 : est.total * 0);
     };
-    const pinta = () => { info.textContent = 'Total sin dado: ' + base() + ' (aura ' + sgn(v.aura) + ') · nivel ' + nivel(); };
+    const pinta = () => { info.textContent = 'Total sin dado: ' + base() + ' (aura ' + (velo.oculta ? '?' : sgn(v.aura)) + ') · nivel ' + nivel(); };
     const dado = () => modo() && !v.estres ? { v: simple(), pifia: false, txt: String(0), dados: [], simple: true } : estres(Math.max(1, v.dp));
     const lanza = () => {
       const b0 = base(), niv = nivel(), d = dado(), total = d.pifia ? 0 : b0 + d.v, ceros = d.pifia ? (d.dados || []).filter(n => n === 0).length : 0;
@@ -93,7 +94,7 @@ export function sheetMilagros(pj, c, id) {
       const principal = modo() ? [sel('Método', mets.map(m => [m[0], m[0] + ' ' + lvl(c, m)]), () => v.met, x => { v.met = x; dibuja(); }),
         sel('Poder', podsDe().map(p => [p[0], p[0] + ' ' + lvl(c, p)]), () => v.pod, x => { v.pod = x; pinta(); }), num('Nivel', v.niv, x => { v.niv = Math.max(1, x); pinta(); }, 1)]
         : [num('Nivel que se pide', v.niv, x => { v.niv = Math.max(1, x); pinta(); }, 1), sel('Oportunidad', OPORTUNIDAD, () => v.tie, x => { v.tie = x; pinta(); }), sel('Necesidad', NECESIDAD, () => v.nec, x => { v.nec = x; pinta(); })];
-      const ops = [num('Aura (bonificación)', v.aura, x => { v.aura = x; pinta(); })];
+      const ops = [velo.campo(num('Aura (bonificación)', v.aura, x => { v.aura = x; pinta(); }))];
       if (!modo()) ops.push(num('Concentración', v.con, x => { v.con = x; pinta(); }));
       if (modo() && v.met === 'Invocación') ops.push(chk('Dado de estrés: mandar en vez de pedir', () => v.estres, x => { v.estres = x; pinta(); }));
       ops.push(num('Dados de pifia', v.dp, x => { v.dp = Math.max(0, x); pinta(); }, 0), num('Puntos de Fe de más (+3)', v.pfx, x => { v.pfx = Math.max(0, x); pinta(); }, 0), num('Puntos de Confianza (+3)', v.pc, x => { v.pc = Math.max(0, x); pinta(); }, 0),

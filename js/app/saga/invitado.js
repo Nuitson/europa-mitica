@@ -46,7 +46,7 @@ function invitadoBox(d, pjId, ex, base, alCambiar) {
     const op = L.map(l => [l._id, 'En ' + al.n + ': «' + (l.n || 'Laboratorio') + '» (' + (l.dueno ? 'de ' + ((S.pj[l.dueno] || {}).nombre || 'otro magus') : 'libre') + ', Calidad ' + calidad(l) + ')'])
       .concat([['al', 'En ' + al.n + ', sin laboratorio de la lista (solo su aura)'], ['', suyo ? 'En su laboratorio: «' + (suyo.n || 'Laboratorio') + '» (Calidad ' + calidad(suyo) + ')' : 'Fuera de ' + al.n + ', sin laboratorio propio']]);
     box.replaceChildren(field('En qué laboratorio trabaja', sel(op, v, x => { v = x; elegido = true; draw(); alCambiar(); }, { 'aria-label': 'En qué laboratorio trabaja' }),
-      (v ? 'Cuenta el aura de ' + al.n + ' (' + auraDe(al.id) + ').' : 'Cuenta el aura de vuestra alianza.') + (L.length ? '' : ' ' + al.n + ' no tiene laboratorios en su hoja: se añaden en su ficha o montando uno allí.')));
+      (v ? 'Cuenta el aura de ' + al.n + (S.owner === true ? ' (' + auraDe(al.id) + ')' : '') + '.' : 'Cuenta el aura de vuestra alianza.') + (L.length ? '' : ' ' + al.n + ' no tiene laboratorios en su hoja: se añaden en su ficha o montando uno allí.')));
   }
   /* al servicio de la alianza que lo invita: se propone uno de allí */
   const sirveA = id => { if (al && al.id === id && !prev && !elegido) { const l = L.find(x => !x.dueno); v = l ? l._id : 'al'; } };

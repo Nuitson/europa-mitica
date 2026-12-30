@@ -7,7 +7,7 @@ import { h, fmt } from '../base.js';
 import { ARTS_F, ARTS_T } from '../base.js';
 import { S } from './state.js';
 import { dbWrite, falta, inp, localPut, openModal, pjsSorted, sel, stamp, toast } from './core.js';
-import { abLvl, artLvl, calc, canWrite, curSeason, entriesOf, habLevel, labTotal, labTxt, manaArt, numv, pjCar, sagaAura, sgn } from './rules.js';
+import { abLvl, artLvl, veloAura, calc, canWrite, curSeason, entriesOf, habLevel, labTotal, labTxt, manaArt, numv, pjCar, sagaAura, sgn } from './rules.js';
 import { estres } from './combate.js';
 import { edadEn, envDe } from './envejecimiento.js';
 import { anotaInformidad } from './informidad.js';
@@ -158,7 +158,7 @@ function pExp(ctx) {
   const clr = h('button', { type: 'button', class: 'btn ghost' }, 'Empezar de nuevo');
   clr.addEventListener('click', () => log.replaceChildren());
   root.append(...notas('En el comienzo de cada estación, podrás plantearte el proyecto en el que quieres trabajar y decidir si quieres experimentar con él. Si experimentas, suma un dado simple a tu Total del Laboratorio. Este bono representa el fruto de los riesgos que has asumido. Sin embargo, también tendrás que tirar un dado de estrés en la tabla de Resultados Extraordinarios durante cada estación que dure el proyecto. Si experimentas en varias estaciones inventando el mismo hechizo o imbuyendo el mismo poder en un objeto, el resultado de la tabla en cada una de las estaciones se acumulará y se aplicará a todo el proyecto.', 'Puedes elegir forzar aún más tus límites, sumando a la tirada de dado desde un +1 hasta un +3 (a tu elección); este bono se denomina tu “modificador de riesgo”. Cuando hagas esto, sumarás el modificador de riesgo a todas las tiradas que hagas en la tabla de Resultados Extraordinarios, y obtendrás en tus tiradas un número de dados de pifia extra igual al valor del bono.', 'Cuando te remitas a la tabla de Resultado Extraordinarios, tira un dado de estrés y súmale tu modificador de riesgo (si lo hubiera). Si sacas un 0, tira un dado de pifia más el número de dados de pifia igual a tu modificador de riesgo. Además, tirarás otro dado de pifia más por cada punto de tu aura mágica.'),
-    h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Modificador de riesgo ', sel([[0, '0'], [1, '+1'], [2, '+2'], [3, '+3']], 0, v => { st.riesgo = numv(v); }, { 'aria-label': 'Modificador de riesgo' })]), num('Aura mágica', st.aura, v => { st.aura = Math.max(0, numv(v)); }).el, num('Nivel del hechizo o efecto', 0, v => { st.nivel = numv(v); }).el]),
+    h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Modificador de riesgo ', sel([[0, '0'], [1, '+1'], [2, '+2'], [3, '+3']], 0, v => { st.riesgo = numv(v); }, { 'aria-label': 'Modificador de riesgo' })]), veloAura(true).campo(num('Aura mágica', st.aura, v => { st.aura = Math.max(0, numv(v)); }).el), num('Nivel del hechizo o efecto', 0, v => { st.nivel = numv(v); }).el]),
     botones(b, clr), log,
     ...notas(L.TEXTO_FILA.sinben, L.TEXTO_FILA.fracaso, L.REINVENTAR),
     h('details', { class: 'vdr' }, [h('summary', { text: 'Según la actividad' }), h('ul', null, [
@@ -345,6 +345,7 @@ function pErr(ctx) {
   const intl = numv(pjCar(pj).Inteligencia), tm = habLevel(c, 'Teoría Mágica'), per = numv(pjCar(pj)['Percepción']);
   const web = txList().filter(t => t.src === 'web').sort((a, b) => (b.errores ? 1 : 0) - (a.errores ? 1 : 0) || String(a.n).localeCompare(String(b.n), 'es'));
   const st = { tx: (web.find(t => t.errores) || {}).doc || '', aura: Math.max(0, numv(sagaAura())), mod: 0 };
+  const velo = veloAura(true);
   const linea = (t, z) => {
     const li = h('li', { text: t });
     if (z && ctx.can && id) { const a = h('button', { type: 'button', class: 'btn ghost' }, 'Anotar ' + z + (z === 1 ? ' punto' : ' puntos') + ' de Informidad'); a.addEventListener('click', async () => { a.disabled = true; if (!(await anotaInformidad(id, z, 'Texto de laboratorio con errores'))) a.disabled = false; }); li.appendChild(a); }
@@ -355,7 +356,7 @@ function pErr(ctx) {
     const v = simple() - per;
     let z = 0;
     if (v >= 9 && v <= 10) { const n = 1 + st.aura; for (let i = 0; i < n; i++) if (simple() === 10) z++; }
-    linea('Desastre (dado simple ' + (v + per) + ' − Percepción ' + per + ' = ' + v + '): ' + L.desastre(v) + (v >= 9 && v <= 10 ? ' Dados de pifia (1 + aura ' + st.aura + '): ' + z + (z === 1 ? ' cero.' : ' ceros.') : ''), v >= 9 && v <= 10 ? z : 0);
+    linea('Desastre (dado simple ' + (v + per) + ' − Percepción ' + per + ' = ' + v + '): ' + L.desastre(v) + (v >= 9 && v <= 10 ? ' Dados de pifia (1 + aura ' + velo.n(st.aura) + '): ' + z + (z === 1 ? ' cero.' : ' ceros.') : ''), v >= 9 && v <= 10 ? z : 0);
     if (v >= 11 && prof < 3) { desastre(prof + 1); desastre(prof + 1); }
   }
   const tot = h('p', { class: 'note' });
@@ -378,7 +379,7 @@ function pErr(ctx) {
   });
   const txSel = web.length ? h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Texto' }), selectorTextos(web, st.tx || '', v => { st.tx = v; }, { id: t => t.doc, rotulo: 'Elegir un texto', vacio: 'Otro texto: elige uno de la biblioteca para ver su tarjeta.', titulo: 'Elige el texto de laboratorio' })]) : nota('La biblioteca no tiene textos de laboratorio de la web; la tirada se puede hacer igual.');
   root.append(...notas(...ERRORES_TXT), txSel,
-    h('div', { class: 'fld-row' }, [num('Aura mágica (dados de pifia)', st.aura, v => { st.aura = Math.max(0, numv(v)); }).el, num('Otros modificadores', 0, v => { st.mod = numv(v); pinta(); }).el]),
+    h('div', { class: 'fld-row' }, [velo.campo(num('Aura mágica (dados de pifia)', st.aura, v => { st.aura = Math.max(0, numv(v)); }).el), num('Otros modificadores', 0, v => { st.mod = numv(v); pinta(); }).el]),
     tot, botones(b, ctx.can && web.length ? corr : null), log);
   pinta();
   return root;

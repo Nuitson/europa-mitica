@@ -10,7 +10,7 @@ import { estandarte } from '../estandarte.js';
 import { ARTS_F, ARTS_T } from '../base.js';
 import { S } from './state.js';
 import { dbWrite, inp, localPut, openModal, pjsSorted, sel, stamp, toast } from './core.js';
-import { abLvl, artLvl, auraNow, calc, canWrite, castAura, entriesOf, estadoFisico, habLevel, magiaAura, manaArt, numv, pjCar, saveHurt, sgn, spellTotal, domLvl } from './rules.js';
+import { abLvl, artLvl, auraNow, veloAura, calc, canWrite, castAura, entriesOf, estadoFisico, habLevel, magiaAura, manaArt, numv, pjCar, saveHurt, sgn, spellTotal, domLvl } from './rules.js';
 import { estres } from './combate.js';
 import { dadoEstres } from './envejecimiento.js';
 import { anotaInformidad } from './informidad.js';
@@ -114,7 +114,7 @@ function openMagia(pjId, panel, op) {
 function pCrep(ctx) {
   const { pj, c, id } = ctx, car = cars(pj), op = ctx.op || {};
   const st = { inf: abLvl(c.inf), pts: op.pts || 2, aura: numv(auraNow().nivel), sab: habLevel(c, 'Sabiduría Enigmática'), vit: numv(car.Vitalidad), conc: habLevel(c, 'Concentración'), vim: M.bonoForma(arteDe(c, 'Vim')), int: numv(car.Inteligencia), entra: false, res: null };
-  const root = h('div', { class: 'mg-crep' }), tiradas = h('div'), efectos = h('div'), F = { evi: '', evi2: '', com: '', riv: '', sim: '' };
+  const velo = veloAura(), root = h('div', { class: 'mg-crep' }), tiradas = h('div'), efectos = h('div'), F = { evi: '', evi2: '', com: '', riv: '', sim: '' };
   // only the formulas: when (2+ points of Warping at once), avoiding it and understanding it
   root.appendChild(h('ul', { class: 'crep-f' }, [
     h('li', null, [h('b', { text: 'Cuándo: ' }), '2 o más Puntos de Informidad de golpe (se suman antes de tirar).']),
@@ -122,7 +122,7 @@ function pCrep(ctx) {
     h('li', null, [h('b', { text: 'Comprenderlo: ' }), 'dado de estrés (1 + puntos ganados dados de pifia) + Inteligencia + Sabiduría Enigmática ≥ Informidad + dado de estrés.']),
     h('li', null, [h('b', { text: 'Después: ' }), '+ dado simple Puntos de Informidad; tiempo según la Informidad (−1 escalón por cada punto de sobra al comprenderlo, +1 por cada cero de pifia al no comprenderlo).'])]));
   const campos = [['Puntuación de Informidad', 'inf'], ['Puntos ganados ahora', 'pts'], ['Aura local', 'aura'], ['Sabiduría Enigmática', 'sab'], ['Vitalidad', 'vit'], ['Concentración', 'conc'], ['Bono de Vim', 'vim'], ['Inteligencia', 'int']];
-  root.appendChild(h('div', { class: 'fld-row' }, campos.map(([l, k]) => num(l, st[k], v => { st[k] = numv(v); }).el)));
+  root.appendChild(h('div', { class: 'fld-row' }, campos.map(([l, k]) => { const el = num(l, st[k], v => { st[k] = numv(v); }).el; return k === 'aura' ? velo.campo(el) : el; })));
   const caja = (l, k, ph) => cajaDado(F, k, l, ph);
   root.appendChild(dadosVerdad([caja('Evitarlo: tu dado', 'evi', 'p. ej. 1 6'), caja('Evitarlo: el del Crepúsculo', 'evi2', 'p. ej. 4'), caja('Comprenderlo: tu dado', 'com', 'p. ej. 0 3 5'), caja('Comprenderlo: el del Crepúsculo', 'riv', 'p. ej. 7'), caja('Dado simple (Informidad)', 'sim', '1 a 10')]));
   const b1 = estandarte({ k: 'crepusculo', t: 'Tirar para evitarlo', d: 'Resistir el Crepúsculo' }), b2 = h('button', { type: 'button', class: 'btn ghost' }, 'No resistir: entra en Crepúsculo'), b3 = estandarte({ k: 'crepusculo', t: 'Comprender el Crepúsculo', d: 'Ya está dentro: lo que saque decide cómo vuelve' });
@@ -135,7 +135,7 @@ function pCrep(ctx) {
     const mio = mia.pifia ? 0 : mia.v + st.vit + st.conc + st.vim, df = st.inf + st.pts + st.sab + st.aura + d2.v;
     const ok = !mia.pifia && mio >= df;
     anotaTirada({ n: 'Crepúsculo: evitarlo', pj: id, d: mia, total: mio, fd: df, exito: ok });
-    o1.textContent = 'Evitarlo: ' + mio + ' (dado ' + mia.txt + ', Vit ' + st.vit + ', Conc ' + st.conc + ', Vim ' + st.vim + ') contra ' + df + ' (Inf ' + st.inf + ', ganados ' + st.pts + ', SE ' + st.sab + ', aura ' + st.aura + ', dado ' + d2.caras.join('→') + ') → '
+    o1.textContent = 'Evitarlo: ' + mio + ' (dado ' + mia.txt + ', Vit ' + st.vit + ', Conc ' + st.conc + ', Vim ' + st.vim + ') contra ' + df + ' (Inf ' + st.inf + ', ganados ' + st.pts + ', SE ' + st.sab + ', aura ' + velo.n(st.aura) + ', dado ' + d2.caras.join('→') + ') → '
       + (ok ? 'lo evita (2 minutos).' : mia.pifia ? 'pifia: entra y no podrá comprenderlo.' : 'entra en Crepúsculo.');
     st.entra = !ok; st.noComp = mia.pifia; b3.hidden = ok; efectos.replaceChildren(); o2.textContent = '';
   });
@@ -393,9 +393,9 @@ function pTableta(ctx) {
   const { pj, c, id } = ctx, car = cars(pj), root = h('div', { class: 'mg-tab' }), out = h('div', { 'aria-live': 'polite' });
   const tabletas = Object.keys(S.li || {}).filter(k => S.li[k].tipo === 'Tableta').map(k => Object.assign({ _id: k }, S.li[k]));
   const st = { tec: (tabletas[0] || {}).tec || 'Creo', forma: (tabletas[0] || {}).forma || 'Animal', nivel: numv((tabletas[0] || {}).nivel) || 5, n: (tabletas[0] || {}).n || '', mod: 0, aura: numv(auraNow().nivel) };
-  const totalTxt = h('p', { class: 'note', 'aria-live': 'polite' });
+  const velo = veloAura(), totalTxt = h('p', { class: 'note', 'aria-live': 'polite' });
   const base = () => numv(car.Vitalidad) + arteDe(c, st.tec) + arteDe(c, st.forma) + st.aura + st.mod;
-  const pinta = () => { totalTxt.textoArtes = 'Total de Lanzamiento: Vitalidad ' + sgn(numv(car.Vitalidad)) + ' + ' + st.tec + ' ' + arteDe(c, st.tec) + ' + ' + st.forma + ' ' + arteDe(c, st.forma) + ' + Aura ' + sgn(st.aura) + (st.mod ? ' + otros ' + sgn(st.mod) : '') + ' = ' + base() + ' + dado de estrés, contra nivel ' + st.nivel + '.'; };
+  const pinta = () => { totalTxt.textoArtes = 'Total de Lanzamiento: Vitalidad ' + sgn(numv(car.Vitalidad)) + ' + ' + st.tec + ' ' + arteDe(c, st.tec) + ' + ' + st.forma + ' ' + arteDe(c, st.forma) + ' + Aura ' + (velo.oculta ? '?' : sgn(st.aura)) + (st.mod ? ' + otros ' + sgn(st.mod) : '') + ' = ' + base() + ' + dado de estrés, contra nivel ' + st.nivel + '.'; };
   const tecS = sel(ARTS_T, st.tec, v => { st.tec = v; pinta(); }, { 'aria-label': 'Técnica' }), forS = sel(ARTS_F, st.forma, v => { st.forma = v; pinta(); }, { 'aria-label': 'Forma' });
   const nivI = num('Nivel del hechizo', st.nivel, v => { st.nivel = numv(v); pinta(); }, { min: '1' });
   const elige = tabletas.length ? h('label', { class: 'fh' }, ['Tableta de la biblioteca ', sel([['', '— otra —']].concat(tabletas.map(t => [t._id, t.n + ' (' + String(t.tec || '').slice(0, 2) + String(t.forma || '').slice(0, 2) + ' ' + (t.nivel || '?') + ')'])), tabletas[0]._id, v => {
@@ -405,7 +405,7 @@ function pTableta(ctx) {
   }, { 'aria-label': 'Tableta de la biblioteca' })]) : nota('La biblioteca no tiene tabletas de lanzamiento: se añaden en «Biblioteca» (tipo «Tableta de lanzamiento»). Aquí se puede lanzar una escribiendo su Técnica, su Forma y su nivel.');
   root.append(nota('Quien lanza con una tableta no entiende el hechizo: no puede cambiar lo que decidió su autor (Alcance, Duración, Objetivo, vis, Conexión Arcana ni Penetración). El Total de Lanzamiento menos el nivel del hechizo se mira en la tabla del libro.'),
     elige, h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Técnica ', tecS]), h('label', { class: 'fh' }, ['Forma ', forS]), nivI.el]),
-    h('div', { class: 'fld-row' }, [num('Aura', st.aura, v => { st.aura = numv(v); pinta(); }).el, num('Virtudes, Defectos y requisitos', 0, v => { st.mod = numv(v); pinta(); }).el]), totalTxt);
+    h('div', { class: 'fld-row' }, [velo.campo(num('Aura', st.aura, v => { st.aura = numv(v); pinta(); }).el), num('Virtudes, Defectos y requisitos', 0, v => { st.mod = numv(v); pinta(); }).el]), totalTxt);
   const b = h('button', { type: 'button', class: 'btn' }, 'Lanzar con la tableta');
   b.addEventListener('click', () => {
     const d = estresN(1 + botchAura(pj, c)), total = d.pifia ? 0 : base() + d.v, margen = total - st.nivel, r = resultadoTableta(margen, st.nivel), z = ceros(d);

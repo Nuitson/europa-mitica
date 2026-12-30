@@ -12,7 +12,7 @@
    de la saga, las Ventajas y Trabas elegidas y los Puntos de Construcción. */
 import { ABBR, ARTS, ARTS_F, ARTS_T, artVar, esc, fmt, h, norm, R, tipOn } from '../base.js';
 import { CASAS, S, SEASONS } from './state.js';
-import { auraCtx as sagaAura, ctxId, DS, esAjena, fichaCruda } from './alianzactx.js';
+import { auraCtx as sagaAura, auraTapada, regioTxt, ctxId, DS, esAjena, fichaCruda } from './alianzactx.js';
 import { autoGuardado, restaura } from './autoguardado.js';
 import { dbWrite, falta, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
 import { calc, canWrite, curSeason, entriesOf, esMagico, guessCat, habLevel, newId, numv, pjCar, puede, skey, sname, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt } from './rules.js';
@@ -22,7 +22,7 @@ import { auraPendiente, openCalculoAura } from './aura.js';
 import { limpiaGob, normalizaGob, viewGobierno } from './gobierno.js';
 import { viewConcilio } from './concilio.js';
 import { retratoDe } from './imagenes.js';
-import { auraVis } from './auravis.js';
+import { auraVis, DESCONOCIDA } from './auravis.js';
 import { EMERGENCIA_TXT, ENUMERUS_TXT, FUENTES_INTRO, MAGIA_AHORRO_TXT, NIVEL_BAJO_TXT, FUENTES_LIBRO, IDEAS_RIQUEZA, INFLACION_TXT, PLATA_TXT, MEJORAS_MAGICAS_TXT, MEJORAS_TXT, modPorDado, MOD_INGRESOS } from './finanzaslibro.js';
 import { calcDisciplina, TXT_DISCIPLINA, calcSucesos, editSucesos, filasSucesos, limpiaSucesos, productividad, ptsSuceso, vistaPuntuacion, vistaSucesos } from './lealtad.js';
 import { anotaTirada } from './registrotiradas.js';
@@ -696,6 +696,12 @@ function viewHabitantes(content, f, can, guarda, alianza) {
 }
 function viewAura(content, f) {
   const a = f.aura;
+  // (which aura it is, and its history, only the master sees until he reveals it)
+  if (auraTapada()) {
+    content.appendChild(R.stats({ items: [{ l: 'Nivel', v: '?', s: 'la sabe el máster' }, { l: 'Área', v: a.area || '—' }, { l: 'Regio', v: regioTxt(a.regio) || '—' }] }));
+    content.appendChild(h('div', { class: 'hoja-aura hoja-aura-sola' }, h('div', { class: 'av', html: DESCONOCIDA })));
+    return;
+  }
   content.appendChild(R.stats({ items: [{ l: 'Nivel', v: String(sagaAura()), s: esAjena() ? 'el aura de la alianza' : 'el aura de la saga' }, { l: 'Área', v: a.area || '—' }, { l: 'Regio', v: a.regio || '—' }] }));
   { const g = auraVis(); g.update({ nivel: sagaAura(), tipo: a.tipo || 'magica', enRegio: !!a.enRegio, regiones: a.regiones || [] }); content.appendChild(h('div', { class: 'hoja-aura hoja-aura-sola' }, g.el)); }
   { const p = auraPendiente(f); if (p) content.appendChild(p); }
@@ -1347,7 +1353,7 @@ function viewResumen(content, f, vt) {
 function viewHoja(tab, content, f, can, vt, guarda, alianza) {
   const acts = [];
   if (tab === 'habitantes') { if (can) { acts.push(['Editar habitantes', () => editHabitantes(f, guarda)]); acts.push(['Sucesos de la lealtad', () => editSucesos(f, guarda)]); } }
-  if (tab === 'aura') { if (can) { acts.push(['Calcular el año', () => openCalculoAura(f, guarda, sagaAura)]); acts.push(['Editar el aura', () => editAura(f, guarda)]); } }
+  if (tab === 'aura') { if (can && !auraTapada()) { acts.push(['Calcular el año', () => openCalculoAura(f, guarda, sagaAura)]); acts.push(['Editar el aura', () => editAura(f, guarda)]); } }
   if (can && !esAjena() && tab !== 'resumen' && tab !== 'gobierno' && tab !== 'concilio' && tab !== 'vis') acts.push(['Generar desde la creación', () => openGenerar(f, vt, guarda)]);
   if (acts.length) content.appendChild(h('div', { class: 'actions' }, acts.map(([t, fn], i) => h('button', { type: 'button', class: i ? 'btn ghost' : 'btn', onclick: fn }, t))));
   if (tab === 'habitantes') viewHabitantes(content, f, can, guarda, alianza);

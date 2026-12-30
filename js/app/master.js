@@ -7,7 +7,7 @@ import { KEYP, S, TIPOS, TIPOS_PL, tkey } from './saga/state.js';
 import { retratoPj } from './saga/imagenes.js';
 import { confirmButton, falta, field, monogram, openModal, pjsSorted, sagaCrumbs, statusNote, toast } from './saga/core.js';
 import { delAnimal, formaTxt } from './saga/virtudesjuego.js';
-import { edadTxt, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, ceremonialOn, ceremonyToggle, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaButtons, formasOf, isRitual, malusOf, numv, REALM_POW, realmMod, refocusCer, sagaAura, sgn, spellTotal, vdCards, vdTreeCards, impioToggle, magiaAura, magiaAuraTxt } from './saga/rules.js';
+import { edadTxt, AURA_TIPOS, AURA_X, auraNow, auraRevelada, auraVistaCon, auraTxt, botchDice, calc, canCeremony, canWrite, ceremonialOn, ceremonyToggle, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaButtons, formasOf, isRitual, malusOf, numv, REALM_POW, realmMod, refocusCer, sagaAura, sgn, spellTotal, vdCards, vdTreeCards, impioToggle, magiaAura, magiaAuraTxt } from './saga/rules.js';
 import { iconoReino } from './saga/reinos.js';
 import { writeEstado } from './saga/seasons.js';
 import { spellInfo } from './info.js';
@@ -539,6 +539,15 @@ function masterAura() {
   nowP.appendChild(h('span', { class: 'fl', text: 'Ahora en la saga' }));
   nowP.appendChild(h('span', { text: (now.escena ? (now.lugar || 'Escena') : 'Alianza') + ': aura ' + auraTxt(now.tipo, now.nivel) + (now.doble ? ' (prevalece sobre la ' + auraTxt(now.otra.tipo, now.otra.nivel) + ')' : '') + ' → magia hermética ' + sgn(modNow) }));
   sec.appendChild(nowP);
+  // the players do not know which aura it is until it is revealed (rules.js, auraOculta)
+  const vista = auraRevelada();
+  const revela = h('button', { type: 'button', class: 'btn' + (vista ? ' ghost' : ''), id: 'm-revela' }, vista ? 'Ocultar el aura a los jugadores' : 'Revelar el aura a los jugadores');
+  revela.addEventListener('click', async () => {
+    revela.disabled = true;
+    await writeEstado(() => ({ auraVista: auraVistaCon(!vista) }), vista ? 'Los jugadores ya no ven el aura' : 'Aura revelada a los jugadores: ' + auraTxt(now.tipo, now.nivel));
+    revela.disabled = false;
+  });
+  sec.appendChild(h('div', { class: 'actions' }, [h('span', { class: 'fh', text: vista ? 'Los jugadores ven esta aura en sus fichas.' : 'Los jugadores no saben qué aura es: en sus fichas sale «?».' }), canWrite() ? revela : null]));
 
   const segs = h('div', { class: 'cg-tools', role: 'group', 'aria-label': 'Tipo de aura' });
   AURA_TIPOS.forEach(([k, t]) => segs.appendChild(h('button', { type: 'button', class: 'seg', 'data-t': k, onclick: () => { MST.tipo = k; draw(); } }, [iconoReino(k), t])));

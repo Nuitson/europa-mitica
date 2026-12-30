@@ -2417,7 +2417,7 @@ select.rn-oculto { display: none !important; }
 .fx .au-ctl input.aura-in { width: 62px; text-align: center; }
 .au-paso { width: 38px; height: 38px; font: 500 20px/1 var(--f-body); color: var(--ink); background: var(--card); border: 1px solid var(--rule-2); border-radius: 6px; cursor: pointer; }
 .au-paso:hover { border-color: var(--blood); }
-.au-datos .lnk[hidden] { display: none; }
+.au-datos > [hidden] { display: none; }
 .sheet-lab { margin: 18px 0; }
 @container sheet (max-width: 599.98px) { .lz-row { grid-template-columns: minmax(0, 1fr); padding: 10px 12px; } .lz-tab { font-size: 11.5px; letter-spacing: .02em; } }
 

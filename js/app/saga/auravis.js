@@ -83,6 +83,10 @@ function dibuja(C) {
   return svg;
 }
 
+// the star of an aura that is not known: no number, and neither the colour nor the shape of a realm
+const DESCONOCIDA = '<svg viewBox="0 0 104 104" class="av-svg" role="img" aria-label="Aura desconocida"><g fill="none" stroke="var(--ink-3)" stroke-width="1.6" stroke-linecap="round">'
+  + Array.from({ length: 12 }, (_, i) => '<path d="M52 27V' + (i % 2 ? 17 : 10) + '" transform="rotate(' + i * 30 + ' 52 52)"/>').join('')
+  + '<circle cx="52" cy="52" r="19" stroke-dasharray="3 4"/></g><text x="52" y="52" text-anchor="middle" dominant-baseline="central" style="font:600 26px var(--f-body);fill:var(--ink-2)">?</text></svg>';
 function auraVis() {
   const el = tipOn(h('div', { class: 'av' }));
   const update = d => { el.querySelectorAll('svg').forEach(x => x.remove()); el.prepend(dibuja(capas(d))); };   // (the tooltip stays)
@@ -90,4 +94,4 @@ function auraVis() {
   return { el: el, update: update };
 }
 
-export { auraVis };
+export { auraVis, DESCONOCIDA };

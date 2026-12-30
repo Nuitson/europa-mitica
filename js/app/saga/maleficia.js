@@ -7,7 +7,7 @@
 import { h } from '../base.js';
 import { S, tkey } from './state.js';
 import { toast } from './core.js';
-import { auraNow, canWrite, estadoFisico, habAura, habLevel, numv, pjCar, saveHurt, sgn } from './rules.js';
+import { auraNow, veloAura, canWrite, estadoFisico, habAura, habLevel, numv, pjCar, saveHurt, sgn } from './rules.js';
 import { estres } from './combate.js';
 import { anotaInformidad } from './informidad.js';
 import { chk, fila, mas, num, plegable, sel } from './sobreui.js';
@@ -34,12 +34,13 @@ export function sheetMaleficia(pj, c, id) {
     m: mets[0][0], p: pods[0][0], niv: 20, aura: habAura(pj, an.tipo, an.nivel, 'infernal'), dp: 1 + (an.tipo === 'infernal' ? numv(an.nivel) : 0), conf: 0, vis: 0, cer: 0, sac: 0, est: false,
     lore: Math.max(habLevel(c, 'Con. infernal'), habLevel(c, 'Conocimiento del Poder Infernal')), jer: 0
   };
+  const velo = veloAura(), veloP = veloAura();   // (the botch dice also tell the aura)
   const out = h('div', { class: 'mg-res', 'aria-live': 'polite' }), info = h('p', { class: 'fh sob-total' });
   const total = () => {
     const met = METODOS.find(m => m[0] === v.m), pod = PODERES.find(p => p[0] === v.p), enc = v.m === 'Encantamiento', estacion = v.est && !enc;
     return { met, pod, estacion, t: numv(car[met[2]]) + lvl(c, met) + lvl(c, pod) + v.aura + 3 * v.conf + 2 * (enc ? v.vis : 0) + v.cer + v.sac + (estacion ? v.lore : 0) + e.total };
   };
-  const pinta = () => { info.textContent = 'Total sin dado: ' + total().t + ' (aura ' + sgn(v.aura) + ')'; };
+  const pinta = () => { info.textContent = 'Total sin dado: ' + total().t + ' (aura ' + (velo.oculta ? '?' : sgn(v.aura)) + ')'; };
   const lanzar = async () => {
     const { fallo, textoFallo } = await import('./ricalc_e.js');
     const T = total(), estacion = T.estacion;
@@ -68,7 +69,7 @@ export function sheetMaleficia(pj, c, id) {
   };
   const estCk = chk('Ritual de una estación (solo Libertinaje, sin dado)', () => v.est, x => { v.est = x; pinta(); });
   const masOps = mas('Más opciones', [
-    num('Aura (bonificación)', v.aura, x => { v.aura = x; pinta(); }), num('Dados de pifia', v.dp, x => { v.dp = Math.max(0, x); pinta(); }, 0),
+    velo.campo(num('Aura (bonificación)', v.aura, x => { v.aura = x; pinta(); })), veloP.campo(num('Dados de pifia', v.dp, x => { v.dp = Math.max(0, x); pinta(); }, 0)),
     num('Puntos de Confianza gastados', v.conf, x => { v.conf = Math.max(0, x); pinta(); }, 0), num('Peones de vis (Encantamiento)', v.vis, x => { v.vis = Math.max(0, x); pinta(); }, 0),
     num('Ceremonia (Método de los demás)', v.cer, x => { v.cer = Math.max(0, x); pinta(); }, 0), num('Sacrificio', v.sac, x => { v.sac = Math.max(0, x); pinta(); }, 0),
     num('Jerarquía', v.jer, x => { v.jer = Math.max(0, x); pinta(); }, 0), estCk,

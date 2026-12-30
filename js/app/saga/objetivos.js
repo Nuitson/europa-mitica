@@ -14,7 +14,7 @@ import { ARTS, artOf, fmt, h } from '../base.js';
 import { avanceEnsenado, avanceLibro, efectosDe, peonesVis } from './virtudesjuego.js';
 import { ABIL_STD, CAT_OF, claveHab, filaHab, S, tkey } from './state.js';
 import { confirmButton, datalist, dbWrite, falta, field, inp, localPut, openModal, pjLink, pjsSorted, sel, stamp, toast } from './core.js';
-import { abCost, abLvl, artCost, artLvl, calc, canWrite, curSeason, docLevel, entriesOf, habLevel, labTotal, newId, numv, pjCar, sagaAura, skey, sname, traitLevel } from './rules.js';
+import { abCost, abLvl, auraOculta, artCost, artLvl, calc, canWrite, curSeason, docLevel, entriesOf, habLevel, labTotal, newId, numv, pjCar, sagaAura, skey, sname, traitLevel } from './rules.js';
 import { hechizoTxt } from './proyectos.js';
 import { openXpEditor } from './seasons.js';
 import { destello } from '../efectos.js';
@@ -80,7 +80,7 @@ function tiraVis(peones) {
   }
   while (r === 1) { x *= 2; r = d10(); caras.push(r); if (r === 0) r = 10; }
   const v = x * r;
-  return { px: v + sagaAura(), caras: caras, pifia: 0, texto: 'Dado ' + caras.join(' → ') + ' = ' + v + ' + aura ' + sagaAura() + ' = ' + (v + sagaAura()) + ' px' };
+  return { px: v + sagaAura(), caras: caras, pifia: 0, texto: 'Dado ' + caras.join(' → ') + ' = ' + v + ' + aura ' + (auraOculta(true) ? '?' : sagaAura()) + ' = ' + (v + sagaAura()) + ' px' };
 }
 
 /* has this character already studied that tractatus? (a season of «Estudio: tractatus» whose activity names the book) */
@@ -131,7 +131,7 @@ function opciones(pjId, o, a, e) {
     });
     if (arte) {
       const stock = visDe(r), pe = peonesVis(pj, pr.lv);
-      if (stock >= pe) add({ tipo: 'Estudio: vis', actividad: 'Estudiar vis de ' + r, reparto: [{ r: r, px: 0 }], px: 5.5 + sagaAura() + efectosDe(pj).visDado, dado: true, vis: { arte: r, peones: pe }, porque: 'Dado de estrés + aura ' + sagaAura() + '; gasta ' + pe + (pe === 1 ? ' peón' : ' peones') + ' (1 por cada 5 niveles; la reserva tiene ' + stock + ' de ' + r + '). Con un 0 en el dado hay pifia: ' + pe + (pe === 1 ? ' dado' : ' dados') + '. Se tira al usarla.' });
+      if (stock >= pe) add({ tipo: 'Estudio: vis', actividad: 'Estudiar vis de ' + r, reparto: [{ r: r, px: 0 }], px: 5.5 + sagaAura() + efectosDe(pj).visDado, dado: true, vis: { arte: r, peones: pe }, porque: 'Dado de estrés + aura' + (auraOculta(true) ? '' : ' ' + sagaAura()) + '; gasta ' + pe + (pe === 1 ? ' peón' : ' peones') + ' (1 por cada 5 niveles; la reserva tiene ' + stock + ' de ' + r + '). Con un 0 en el dado hay pifia: ' + pe + (pe === 1 ? ' dado' : ' dados') + '. Se tira al usarla.' });
     }
     // teachers: another character with a higher score
     pjsSorted(false).filter(p => p._id !== pjId).forEach(p => {

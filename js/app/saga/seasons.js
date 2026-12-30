@@ -15,7 +15,7 @@ import { ACT_OCULTOS, ACT_TIPOS, conFuera, otraXp, otrasTxt, S, SEASONS, tkey } 
 import { retratoPj } from './imagenes.js';
 import { allSeen, confirmButton, confirmar, datalist, dbWrite, falta, field, inp, localDel, localPut, monogram, openModal, pjLink, pjsSorted, repChips, sagaChanged, sagaCrumbs, seasonPicker, sel, stamp, statusNote, sumRep, toast } from './core.js';
 import { libroAliado, librosAliados } from './bibaliada.js';
-import { puede, SIN_PERMISO, abCost, abLvl, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, lectoresDe, lectoresTexto, textosEst, librosUsados, esGrog, esMio, numv, porElegir, sagaAura, skey, sname, snext, sprev, tiempoTxt, multNum, multPx, multTxt, traitLevel, calendarioAlianza, reservaVis, visDeEstacion } from './rules.js';
+import { puede, SIN_PERMISO, auraOculta, abCost, abLvl, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, lectoresDe, lectoresTexto, textosEst, librosUsados, esGrog, esMio, numv, porElegir, sagaAura, skey, sname, snext, sprev, tiempoTxt, multNum, multPx, multTxt, traitLevel, calendarioAlianza, reservaVis, visDeEstacion } from './rules.js';
 import { applyLocal, LAB_KIND, labOps, labPanel } from './labwork.js';
 import { aplicaRutinas, rutDibujo, rutGuarda, rutinaBox, rutLinea, rutTxt } from './rutinas.js';
 import { mejOps, mejoraBox, mejTxt } from './mejoralab.js';
@@ -81,7 +81,7 @@ function viewSeasons(slug) {
   const [pa, pe] = sprev(a, e), [na, ne] = snext(a, e);
   // the season large, between the previous and the next one; under it, how many characters have their activity and the button to pass
   const meta = h('div', { class: 'est-meta' }, [isCur ? h('span', { class: 'badge-cur', text: 'Estación actual' }) : h('a', { class: 'chip', href: '#estaciones', text: 'Ir a la actual: ' + sname(ca, ce) }),
-    h('span', { text: 'Aura de la alianza ' + sagaAura() })]);
+    auraOculta(true) ? null : h('span', { text: 'Aura de la alianza ' + sagaAura() })]);
   // the saga's season and the covenant aura are the master's to change
   if (master) meta.appendChild(h('button', { type: 'button', class: 'lnk', onclick: () => { const H = S.estado && S.estado.ficha && S.estado.ficha.aura && S.estado.ficha.aura.hist; if (H && H.length) location.hash = '#alianza--propia--aura'; else editAura(); } }, 'Cambiar aura'));
   const hechos = pjs.length - pending;
@@ -686,14 +686,14 @@ function openXpEditor(pjId, anio, est, pre) {
         visTxt.textoArtes = a + ' ' + traitLevel(base, a).lv + ': gasta ' + pe + (pe === 1 ? ' peón' : ' peones') + ' de vis de ' + a + ' (1 por cada 5 puntos del Arte, o fracción' + mas + ').' +
           (d.signif ? ' Con el significato no se gasta vis de la reserva.' : ' La reserva tiene ' + hay + (hay >= pe ? '.' : ': no basta.'));
         const vir = e.visDado, bo = presente() ? e.visCond : 0, dado = String(w.dado).trim() === '' ? null : Math.max(0, Math.round(numv(w.dado)));
-        const partes = ['dado de estrés' + (dado != null ? ' (' + dado + ')' : ''), 'aura ' + aura].concat(vir ? [signed(vir).replace(/^\+/, '') + ' (' + virN + ')'] : [], bo ? [bo + ' (Bono de Estudio)'] : []);
+        const partes = ['dado de estrés' + (dado != null ? ' (' + dado + ')' : ''), 'aura ' + (auraOculta(true) ? '?' : aura)].concat(vir ? [signed(vir).replace(/^\+/, '') + ' (' + virN + ')'] : [], bo ? [bo + ' (Bono de Estudio)'] : []);
         const px = dado == null ? null : Math.max(0, dado + aura + vir + bo);
         const pifia = dado === 0 ? 'Has sacado 0: tira ' + pe + (pe === 1 ? ' dado' : ' dados') + ' de pifia (uno por peón); una pifia da Distorsión y puede provocar un Crepúsculo.' : '';
         // (with the die, the card of the px says where they come from)
         formula.textContent = [px != null && !ajena() ? '' : 'PX = ' + partes.join(' + ').replace(/\+ [−-]/g, '− ') + (px != null ? ' = ' + px + ' px en ' + a : '') + '.', pifia].filter(Boolean).join(' ');
         formula.hidden = !formula.textContent;
         visCupo.replaceChildren(...(d.signif ? [] : [tarjetaCupo({ titulo: 'Vis de ' + a + ' que gasta', uni: ['peón', 'peones'], usa: pe, cabe: hay, tope: ['En la reserva', '1 por cada 5 puntos de ' + a + ' ' + traitLevel(base, a).lv + ', o fracción' + mas], res: hay >= pe ? '✓ Basta: en la reserva queda' + (hay - pe === 1 ? ' 1.' : 'n ' + (hay - pe) + '.') : '⚠ No basta: falta' + (pe - hay === 1 ? ' 1 peón.' : 'n ' + (pe - hay) + ' peones.') })]));
-        ponFuentePx(px == null ? null : { r: a, px: px, filas: [['Dado de estrés', dado], ['Aura', signed(aura)]].concat(vir ? [[virN, signed(vir)]] : [], bo ? [['Bono de Estudio', signed(bo)]] : [], dado + aura + vir + bo < 0 ? [['Mínimo', '0']] : []) });
+        ponFuentePx(px == null ? null : { r: a, px: px, filas: [['Dado de estrés', dado], ['Aura', auraOculta(true) ? '?' : signed(aura)]].concat(vir ? [[virN, signed(vir)]] : [], bo ? [['Bono de Estudio', signed(bo)]] : [], dado + aura + vir + bo < 0 ? [['Mínimo', '0']] : []) });
         if (px != null) {
           let f = ajena() ? null : filaVis();
           if (f) { f.r = a; f.px = px; f._in = px; f._raw = true; f._vis = true; drawRows(); } else ponerFila(a, px)._vis = true;

@@ -5,7 +5,7 @@
    Los datos están en data/habilidades.json (nombres del libro; «web» es el nombre con que la web guarda la Habilidad en las fichas). */
 import { h } from '../base.js';
 import { CHARS, claveHab, claveOficio, tkey } from './state.js';
-import { auraNow, habLevel, numv, sgn } from './rules.js';
+import { auraNow, auraOculta, habLevel, numv, sgn } from './rules.js';
 import { estres } from './combate.js';
 import { openModal } from './core.js';
 import { S } from './state.js';
@@ -91,7 +91,7 @@ function abre(name, ctx) {
     body.push(h('h4', { text: 'Dificultades' }));
     const an = auraNow();
     body.push(h('ul', { class: 'ef-list' }, e.df.map(x => h('li', null, [x[0] + ': ', h('b', { text: String(x[1]) })]))));
-    if (tkey(e.n) === 'sensibilidad-a-la-magia') body.push(h('p', { class: 'fh', text: 'Con el aura de la escena (nivel ' + an.nivel + '): aura mágica ' + (12 - an.nivel) + '.' }));
+    if (tkey(e.n) === 'sensibilidad-a-la-magia' && !auraOculta()) body.push(h('p', { class: 'fh', text: 'Con el aura de la escena (nivel ' + an.nivel + '): aura mágica ' + (12 - an.nivel) + '.' }));
   }
   if (e && e.tabla) {
     body.push(h('table', { class: 'tbl' }, [h('thead', null, h('tr', null, e.tabla.cab.map(t => h('th', { scope: 'col', text: t })))),

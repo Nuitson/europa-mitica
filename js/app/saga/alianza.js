@@ -12,7 +12,7 @@ import { confirmButton, datalist, dbWrite, field, fusiona, inp, localPut, openMo
 import { puede, SIN_PERMISO, calendarioAlianza, canWrite, curSeason, ID_TIEMPO, numv, reservaVis, sname, TXT_CALENDARIO, tiempoAlianza, visAnual } from './rules.js';
 import { writeEstado } from './seasons.js';
 import { fichaArchivo, sagaCov, sagaTrib, TRIBUNALES, tribName, tribTitle } from './covenant.js';
-import { auraCtx as sagaAura, ctxId, docAjena, enCtx, esAjena, usaAjena } from './alianzactx.js';
+import { auraCtx as sagaAura, auraTapada, regioTxt, ctxId, docAjena, enCtx, esAjena, usaAjena } from './alianzactx.js';
 import { basico, calcFin, calcHab, generar, graficoHabitantes, hojasDe, movimientos, nivelVida, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja } from './alianzahojas.js';
 import { detalleSituacion } from '../situacion.js';
 import { FONDOS, fondoDe, pcCapacidad, pcEditor, pcFila, pcFondos, pcProblemas, pcTotal } from './pcedit.js';
@@ -23,7 +23,7 @@ import { armeria, avisosNodos, biblioteca, fuentesIngresos, galeriaFiltrada, gra
 import { panelViabilidad } from './alianzaviabilidad.js';
 import { imgVt } from './imagenvt.js';
 import { AEGIS_NIVEL, creaTextoAegis, nivelAegis, textoDelAegis } from './aegis.js';
-import { auraVis } from './auravis.js';
+import { auraVis, DESCONOCIDA } from './auravis.js';
 import { autoGuardado, restaura } from './autoguardado.js';
 import { hayReglas, panelReglas } from './reglaspanel.js';
 
@@ -725,7 +725,7 @@ function viewFicha(tab, id, ext) {
     ['Etiquetas', AJ ? (dA.etiquetas || []).join(', ') : '']].concat(aj.filas).filter(x => Array.isArray(x[1]) || String(x[1]).trim());
   if (acts.length) content.appendChild(h('div', { class: 'hoja-strip' }, h('div', { class: 'actions' }, acts)));
   if (aj.porque) content.appendChild(h('p', { class: 'doc-blurb', text: aj.porque }));
-  content.appendChild(h('div', { class: 'hoja-head con-img aura-glow', style: '--aura:' + Math.max(0, Math.min(10, sagaAura())) }, [
+  content.appendChild(h('div', { class: 'hoja-head con-img aura-glow', style: '--aura:' + (auraTapada() ? 0 : 1) * Math.max(0, Math.min(10, sagaAura())) }, [
     h('div', { class: 'hoja-img' }, (() => {
       const nodo = ampliable(miniatura((f.imgs || {}).alianza || null, 'alianza', 'img-l', 'Imagen de la alianza')), cid = AJ ? id : null;
       return !can ? nodo : conFoto(nodo, c.n || 'la alianza', (f.imgs || {}).alianza || null, 'alianza', async img => {
@@ -735,9 +735,9 @@ function viewFicha(tab, id, ext) {
         return guarda(g, null, img ? 'Foto cambiada' : 'Foto quitada', cid);
       });
     })()),
-    h('div', { class: 'hoja-mods' }, [big('Aura', 'Mágica ' + sagaAura()), big('Regio', f.aura.regio || '—'), big('Aegis', f.aegis || '—')]),
+    h('div', { class: 'hoja-mods' }, [big('Aura', auraTapada() ? '?' : 'Mágica ' + sagaAura()), big('Regio', regioTxt(f.aura.regio) || '—'), big('Aegis', f.aegis || '—')]),
     h('div', { class: 'hoja-datos' }, [h('dl', { class: 'hoja-dl' }, [].concat(...dl.map(([x, v]) => [h('dt', { class: 'lab', text: x }), Array.isArray(v) ? h('dd', null, v.filter(Boolean)) : h('dd', { text: v })]))),
-      h('div', { class: 'hoja-aura' }, (() => { const g = auraVis(); g.update({ nivel: sagaAura(), tipo: f.aura.tipo || 'magica', enRegio: !!f.aura.enRegio, regiones: f.aura.regiones || [] }); return g.el; })())])]));
+      h('div', { class: 'hoja-aura' }, (() => { if (auraTapada()) return h('div', { class: 'av', html: DESCONOCIDA }); const g = auraVis(); g.update({ nivel: sagaAura(), tipo: f.aura.tipo || 'magica', enRegio: !!f.aura.enRegio, regiones: f.aura.regiones || [] }); return g.el; })())])]));
   // the warnings, all in one style (the ones of the editor, with the button that mends them); to those, what the rules of the Boons and Hooks and of the
   // Build Points say that they do not (the balance and the points left are already there)
   { const r = revisa(fR), dup = /^(Las (Trabas|Ventajas) pasan de|Quedan .* sin repartir|Se reparten .* solo tiene)/;

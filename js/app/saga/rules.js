@@ -61,6 +61,30 @@ function auraNow() {
   }
   return { tipo: 'magica', nivel: sagaAura(), lugar: '', escena: false };
 }
+/* Which aura it is, only the master knows (finding out takes a spell) until he reveals it in his screen (master.js): saga/estado → auraVista
+   { escena: the signature of the scene aura revealed, alianza: true }. Another scene, or the same one with another aura, is hidden again.
+   auraOculta(true): the covenant's own, wherever the troupe is */
+const firmaAura = a => [a.tipo, numv(a.nivel), a.lugar || ''].join('|');
+function auraRevelada(deAlianza) {
+  const v = (S.estado && S.estado.auraVista) || {}, a = auraNow();
+  return !deAlianza && a.escena ? v.escena === firmaAura(a) : v.alianza === true;
+}
+const auraOculta = deAlianza => S.owner !== true && !auraRevelada(deAlianza);
+/* the aura in a panel of rolls while it is not known: its field starts empty with «?» (campo) and the texts say «?» (n), though the rolls count the
+   real one; what the player writes in the field is known and shows. deAlianza: the covenant's own aura */
+function veloAura(deAlianza) {
+  const o = { oculta: auraOculta(deAlianza), n: v => (o.oculta ? '?' : v),
+    campo: el => {
+      const i = el.querySelector('input');
+      if (o.oculta && i) { i.value = ''; i.placeholder = '?'; el.addEventListener('input', () => { o.oculta = false; }, true); }   // (before the field's own listener)
+      return el;
+    } };
+  return o;
+}
+/* the figure of a part of a Lab Total: the aura's, only for who knows it («aura de …»: another covenant's, only the master) */
+const cifraParte = (l, v) => ((l === 'aura' && auraOculta(true)) || (/^aura de /.test(l) && S.owner !== true) ? '?' : Math.abs(v));
+/* what saga/estado keeps to reveal, or hide again, the aura of now */
+const auraVistaCon = on => { const a = auraNow(), v = Object.assign({}, S.estado && S.estado.auraVista); if (a.escena) v.escena = on ? firmaAura(a) : ''; else v.alianza = !!on; return v; };
 /* the aura as a character's magic takes it: its realm (Magia Sagrada: Divine) and, with Verdadera Comprensión de los Reinos,
    an aura of another realm lowered by the Lore of that realm (creation/rules.js, magiaFx). a: {tipo, nivel}, the place's by default;
    without a sheet, Hermetic magic */
@@ -498,7 +522,7 @@ function labTotal(pj, c, tec, forma, o) {
   // menos horas al día: −10 % del Total por cada una («Alianzas», pág. 146)
   return { total: horas ? Math.floor(suma * (10 - horas) / 10) : suma, parts: parts, horas: horas };
 }
-const labTxt = L => (L.horas ? '(' : '') + L.parts.map(([l, v], i) => (i ? (v < 0 ? ' − ' : ' + ') : v < 0 ? '−' : '') + l + ' ' + Math.abs(v)).join('') + (L.horas ? ') × ' + (100 - 10 * L.horas) + ' %' : '') + ' = ' + L.total;
+const labTxt = L => (L.horas ? '(' : '') + L.parts.map(([l, v], i) => (i ? (v < 0 ? ' − ' : ' + ') : v < 0 ? '−' : '') + l + ' ' + cifraParte(l, v)).join('') + (L.horas ? ') × ' + (100 - 10 * L.horas) + ' %' : '') + ' = ' + L.total;
 function traitLevel(c, name) {
   const dn = domName(name);
   if (dn) { const x = (c.dom && c.dom[tkey(dn)]) || 0; return { lv: abLvl(x), xp: x, dom: true }; }
@@ -610,4 +634,4 @@ const ARM_CLASES = [['armas', 'Armas mágicas y encantadas', ['Arma mágica', 'E
 const quedaArm = x => !!x && (x.cant === '' || x.cant == null || numv(x.cant) > 0);
 const claseArm = x => ARM_CLASES.find(c => c[2] && c[2].includes(x.tipo)) || ARM_CLASES[ARM_CLASES.length - 1];
 
-export { afHab, nivelPermiso, PERMISOS_SERIE, puede, SIN_PERMISO, catHab, auraLab, librosUsados, ARM_CLASES, ARM_MAGICOS, ARM_TIPOS, claseArm, quedaArm, esGrog, esMagico, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, focoBonus, focoOn, focoToggle, focoVd, DOM_ROW, domName, domXp, domLvl, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habCanon, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, esperaSt, pasadaSt, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, lectoresDe, lectoresTexto, textosEst, estadoFisico, estadoTxt, formaActiva, formaButtons, formasOf, setForma, guessCat, HER, isRitual, magnitude, malusOf, humano, manaArt, manaHab, docLevel, manaDocTxt, multNum, multPx, multTxt, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellParts, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva, heridaEspontanea };
+export { afHab, nivelPermiso, PERMISOS_SERIE, puede, SIN_PERMISO, catHab, auraLab, librosUsados, ARM_CLASES, ARM_MAGICOS, ARM_TIPOS, claseArm, quedaArm, esGrog, esMagico, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, focoBonus, focoOn, focoToggle, focoVd, DOM_ROW, domName, domXp, domLvl, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habCanon, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraOculta, auraRevelada, auraVistaCon, cifraParte, veloAura, auraTxt, botchDice, calc, esperaSt, pasadaSt, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, lectoresDe, lectoresTexto, textosEst, estadoFisico, estadoTxt, formaActiva, formaButtons, formasOf, setForma, guessCat, HER, isRitual, magnitude, malusOf, humano, manaArt, manaHab, docLevel, manaDocTxt, multNum, multPx, multTxt, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellParts, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva, heridaEspontanea };

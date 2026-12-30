@@ -16,7 +16,7 @@ import { conFoto, guardaRetrato, retratoDe, tipoPj } from './imagenes.js';
 import { allSeen, confirmButton, dbWrite, falta, field, inp, localPut, monogram, openModal, portraitSrc, pjsSorted, sagaCrumbs, sel, stamp, statusNote, sumRep, toast } from './core.js';
 import { gridGrogs } from './grogselegir.js';
 import { openHistorial } from './historial.js';
-import { esGrog, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, labTotal, skey, esperaSt, pasadaSt, edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, focoOn, focoToggle, spellParts, spellTotal, vdCards, esReserva, TXT_RESERVA, domLvl, domXp, heridaEspontanea } from './rules.js';
+import { esGrog, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, labTotal, skey, esperaSt, pasadaSt, edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraOculta, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, focoOn, focoToggle, spellParts, spellTotal, vdCards, esReserva, TXT_RESERVA, domLvl, domXp, heridaEspontanea } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
 import { envDe, openRitual } from './envejecimiento.js';
 import { openPaquete, pintaSeguido } from './paquetes.js';
@@ -427,7 +427,7 @@ function viewPj(id, tab) {
       main.appendChild(guia.node);
       main.appendChild(h('p', { class: 'fh info-hint', text: 'Pulsa la fila de un hechizo para elegirlo para lanzar (o quitarlo); su nombre abre la descripción.' }));
       const notaLz = h('p', { class: 'note' });
-      const ponNota = () => { const bd = magiaAura(pj, c, ESP.aura).botch, cer = cast.cer(), imp = !!magiaFx(pj).ctonica; notaLz.textContent = 'Lanzamiento: Técnica + Forma (con sus Mañas) + ' + castCarTxt() + ' + aura (' + cast.au.txt() + ')' + ' + maestría' + (malusOf(pj) ? ' + malus por heridas y fatiga (' + sgn(malusOf(pj)) + ')' : '') + ' + voz y gestos + vis (en el hechizo elegido, de cada Arte no más peones que su puntuación)' + (cer ? ' + Artes Liberales + Filosofía (ceremonial)' : hz.some(isRitual) ? '; los rituales suman además Artes Liberales + Filosofía' : '') + (imp && impioOn() ? ' + el Arte más bajo otra vez (acto impío)' : '') + ', sin dado. Un hechizo formulaico se lanza sin fatiga si el total más el dado iguala su nivel.' + (bd ? ' En esta aura se tiran ' + bd + ' dados de pifia más.' : ''); };
+      const ponNota = () => { const bd = magiaAura(pj, c, ESP.aura).botch, cer = cast.cer(), imp = !!magiaFx(pj).ctonica; notaLz.textContent = 'Lanzamiento: Técnica + Forma (con sus Mañas) + ' + castCarTxt() + ' + aura (' + cast.au.txt() + ')' + ' + maestría' + (malusOf(pj) ? ' + malus por heridas y fatiga (' + sgn(malusOf(pj)) + ')' : '') + ' + voz y gestos + vis (en el hechizo elegido, de cada Arte no más peones que su puntuación)' + (cer ? ' + Artes Liberales + Filosofía (ceremonial)' : hz.some(isRitual) ? '; los rituales suman además Artes Liberales + Filosofía' : '') + (imp && impioOn() ? ' + el Arte más bajo otra vez (acto impío)' : '') + ', sin dado. Un hechizo formulaico se lanza sin fatiga si el total más el dado iguala su nivel.' + (bd && !cast.au.secreta() ? ' En esta aura se tiran ' + bd + ' dados de pifia más.' : ''); };
       ponNota();
       main.appendChild(notaLz);
       const notaCer = h('p', { class: 'note', text: 'Ceremonial y rituales: 15 minutos por magnitud. En ArM5 el lanzamiento ceremonial es para hechizos espontáneos; con un formulaico hace falta la maestría Lanzamiento ceremonial (Houses of Hermes: Societates p. 60). El botón se recuerda en este navegador.' });
@@ -854,7 +854,9 @@ function tarjetaLanzamiento(id, pj, c, onChange) {
     const p = hz[i] && spellParts(pj, c, hz[i], aura(), cer(), focoOn(pj));
     if (!p || estadoFisico(pj).muerto) return '';
     const todos = p.concat(sumandos(i));
-    return todos.filter((x, n) => n < 3 || x[1]).map(([l, v], n) => l + ' ' + (n < 2 ? v : sgn(v))).join('\n') + '\n= ' + todos.reduce((t, x) => t + x[1], 0);
+    // (which aura it is, only the master sees)
+    const oculta = l => l === 'Aura' && au.secreta();
+    return todos.filter((x, n) => n < 3 || x[1] || oculta(x[0])).map(([l, v], n) => (oculta(l) ? 'Aura: la sabe el máster' : l + ' ' + (n < 2 ? v : sgn(v)))).join('\n') + '\n= ' + todos.reduce((t, x) => t + x[1], 0);
   };
   const res = h('p', { class: 'sh-aside sp-cast-res', 'aria-live': 'polite' });
   // one field for each Art in the reserve: a combination of them can be spent at once
@@ -1138,6 +1140,8 @@ function sheetArts(pj, c, id, soloLab, card) {
     const aura = card ? card.au.mod() : 0;
     // wounded: the spontaneous totals that cannot be cast go as «—» (as all of them when dead)
     const herido = esp && !est.muerto ? heridaEspontanea(pj, ESP.fat) : '', sinTot = est.muerto ? 'Muerto' : herido;
+    // (which aura it is, only the master sees until he reveals it)
+    const auraP = v => ((lab ? auraOculta(true) : card && card.au.secreta()) ? 'aura' : 'aura ' + sgn(v));
     const cer = card && card.cer() ? ac.sum : 0;
     const roll = esp && ESP.fat ? numv(ESP.tirada) : 0;
     const mt = mtOf(), teo = teoOf();
@@ -1145,8 +1149,8 @@ function sheetArts(pj, c, id, soloLab, card) {
     const low = (t, f) => imp ? Math.min(lv(t), lv(f)) : 0;
     const foco = focoBox && focoOn(pj), lowF = (t, f) => foco ? Math.min(lv(t), lv(f)) : 0;
     const extra = lab ? int + mt + labAura : aura + cer + mal + efC.lanz;
-    const parts = (t, f) => [t + ' ' + lv(t), f + ' ' + lv(f)].concat(imp ? ['acto impío ' + low(t, f)] : []).concat(foco ? ['foco mágico ' + lowF(t, f)] : []).concat(lab ? ['Inteligencia ' + sgn(int), teo + ' ' + mt, 'aura ' + sgn(labAura)].concat(labBonos(labDe(id), t, f).map(([l, v]) => l + ' ' + sgn(v)))
-      : [castCar(t) + ' ' + sgn(carT(t)), 'aura ' + sgn(aura)].concat(cer ? ['ceremonial ' + sgn(cer)] : [], mal ? ['malus ' + sgn(mal)] : [], efC.lanz ? ['virtudes ' + sgn(efC.lanz)] : [], esp && ESP.fat ? ['tirada ' + roll] : [])).join(' + ');
+    const parts = (t, f) => [t + ' ' + lv(t), f + ' ' + lv(f)].concat(imp ? ['acto impío ' + low(t, f)] : []).concat(foco ? ['foco mágico ' + lowF(t, f)] : []).concat(lab ? ['Inteligencia ' + sgn(int), teo + ' ' + mt, auraP(labAura)].concat(labBonos(labDe(id), t, f).map(([l, v]) => l + ' ' + sgn(v)))
+      : [castCar(t) + ' ' + sgn(carT(t)), auraP(aura)].concat(cer ? ['ceremonial ' + sgn(cer)] : [], mal ? ['malus ' + sgn(mal)] : [], efC.lanz ? ['virtudes ' + sgn(efC.lanz)] : [], esp && ESP.fat ? ['tirada ' + roll] : [])).join(' + ');
     const labB = (t, f) => lab ? labBonos(labDe(id), t, f).reduce((s, x) => s + x[1], 0) : 0;
     // voice, gestures and vis: on casting totals only, after dividing a spontaneous one. The vis counts only where its Art
     // is the Technique or the Form, and no more than the magus has of it
@@ -1188,7 +1192,7 @@ function sheetArts(pj, c, id, soloLab, card) {
     table.setAttribute('aria-label', (lab ? 'Totales de laboratorio' : esp ? 'Totales de lanzamiento espontáneo' : 'Totales de lanzamiento') + ' por Técnica y Forma');
     // in the Ficha, nothing is written under the table: only why the spontaneous totals cannot be cast
     note.textContent = !lab ? (herido ? herido + (ESP.fat && !heridaEspontanea(pj, false) ? ' Sin fatiga sí puede.' : '') : '')
-      : 'Laboratorio: Técnica + Forma + Inteligencia (' + sgn(int) + ') + ' + teo + ' (' + mt + ') + aura de la alianza (' + (labA.reino !== 'magica' || labA.lore ? magiaAuraTxt(labA) : sagaAura()) + ')'
+      : 'Laboratorio: Técnica + Forma + Inteligencia (' + sgn(int) + ') + ' + teo + ' (' + mt + ') + aura de la alianza (' + (auraOculta(true) ? 'la sabe el máster' : labA.reino !== 'magica' || labA.lore ? magiaAuraTxt(labA) : sagaAura()) + ')'
         + (labDe(id) ? ' + su laboratorio (Calidad General y las Especializaciones de la Técnica y la Forma; las de actividades, en cada estación)' : '') + '. Incluye las Mañas; sin dado ni otras virtudes.'
         + (foco ? ' Foco mágico: cada casilla suma otra vez el Arte más bajo de los dos (vale solo para lo que entre en el foco).' : '')
         + (imp ? ' Acto impío (Magia Ctónica): cada casilla suma otra vez el Arte más bajo de los dos.' : '');
@@ -1423,8 +1427,8 @@ function abilBlock(c, mod, sob, ctl, info, muerto, mag) {
   return h('div', { class: 'abil' + (mod == null ? '' : ' abil-tira') }, order.map(g => h('section', null, [h('h4', null, [iconoCat(g), g])].concat(groups[g].sort((x, y) => x.n.localeCompare(y.n, 'es')).map(x => {
     const L = abLvl(x.xp), need = abCost(L + 1) - x.xp, b = manaHab(c, x.n), mg = mag ? mag(x.n) : { v: 0, de: [] }, lv = L + b + mg.v, so = sob ? sob(x.n) : null;
     const roll = mod == null ? null : lv + mod + (so ? so.aura : 0);
-    const tags = [b ? 'Maña ' + sgn(b) : '', mg.v ? 'Hechizo ' + sgn(mg.v) : '', x.af ? 'Afinidad' : '', x.mult === 1.25 || x.mult > 1.5 ? 'Lingüista' : '', so ? REINO_POW_TXT[so.reino] + (mod == null ? '' : ' · aura ' + sgn(so.aura)) : ''].filter(Boolean);
-    return h('div', { 'data-base': String(L), title: fmt(x.xp) + ' px · faltan ' + fmt(need) + ' para el nivel ' + (L + 1) + (b ? ' · ' + L + ' + ' + b + ' de Maña' : '') + (mg.v ? ' · ' + sgn(mg.v) + ' por ' + mg.de.join(', ') : '') + (so ? ' · reino ' + REINO_POW_TXT[so.reino] + ': el aura le da ' + sgn(so.aura) : '') }, [
+    const tags = [b ? 'Maña ' + sgn(b) : '', mg.v ? 'Hechizo ' + sgn(mg.v) : '', x.af ? 'Afinidad' : '', x.mult === 1.25 || x.mult > 1.5 ? 'Lingüista' : '', so ? REINO_POW_TXT[so.reino] + (mod == null ? '' : auraOculta() ? ' · con el aura' : ' · aura ' + sgn(so.aura)) : ''].filter(Boolean);
+    return h('div', { 'data-base': String(L), title: fmt(x.xp) + ' px · faltan ' + fmt(need) + ' para el nivel ' + (L + 1) + (b ? ' · ' + L + ' + ' + b + ' de Maña' : '') + (mg.v ? ' · ' + sgn(mg.v) + ' por ' + mg.de.join(', ') : '') + (so ? ' · reino ' + REINO_POW_TXT[so.reino] + (auraOculta() ? '' : ': el aura le da ' + sgn(so.aura)) : '') }, [
       h('span', null, [iconoHab(x.n, x.cat || g), h('span', { html: esc(x.n) + (x.esp ? ' <em>(' + esc(x.esp) + ')</em>' : '') + tags.map(t => ' <small class="vtag">' + esc(t) + '</small>').join('') }), ctl ? ctl(x) : null, info ? info(x) : null]),
       h('span', { class: 'ab-r' }, [h('small', { text: roll == null ? fmt(x.xp) + ' px' : 'nivel ' + lv }), h('b', { class: roll != null && roll < 0 && !muerto ? 'neg' : null, text: roll == null ? String(lv) : muerto ? '—' : sgn(roll) })])]);
   })))));

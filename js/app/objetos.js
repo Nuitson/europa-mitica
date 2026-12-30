@@ -29,7 +29,7 @@ import { FRECUENCIAS, FUENTE, MATERIALES, TAMANOS, TEMPORALES } from './formamat
 import { fymDe, fymTxt, selectorFym } from './fymselector.js';
 import { EJEMPLOS_ALIANZAS } from './objetosalianzas.js';
 import { S } from './saga/state.js';
-import { canWrite } from './saga/rules.js';
+import { canWrite, cifraParte } from './saga/rules.js';
 
 const TIPOS = [['imbuido', 'Objeto imbuido', 'Se prepara con vis Vim y admite varios efectos. Puede llevar varias estaciones.'],
   ['menor', 'Encantamiento menor', 'Un solo efecto, sin prepararlo, en una estación: el Total de Laboratorio tiene que doblar el nivel.'],
@@ -332,7 +332,7 @@ function openObjeto(o) {
     if (b == null) { res.appendChild(h('p', { class: 'gn-calc', text: 'Elige un efecto de la guía (o escribe su base) para ver el nivel.' })); ok(); return; }
     res.appendChild(h('p', { class: 'gn-calc', text: 'Base ' + g.base + (magsTot() ? ' + ' + plural(magsTot(), 'magnitud', 'magnitudes') : '') + ' = ' + b + (M.length ? ' · ' + M.map(([t, v]) => t + ' +' + v).join(', ') + ' = ' + L : '') }));
     const T = lt();
-    if (T.hay) res.appendChild(h('p', { class: 'fh', text: 'Total de Laboratorio: ' + T.parts.map(([t, v], i) => (i ? (v < 0 ? ' − ' : ' + ') : '') + t + ' ' + Math.abs(v)).join('') + ' = ' + T.total + '.' }));
+    if (T.hay) res.appendChild(h('p', { class: 'fh', text: 'Total de Laboratorio: ' + T.parts.map(([t, v], i) => (i ? (v < 0 ? ' − ' : ' + ') : '') + t + ' ' + cifraParte(t, v)).join('') + ' = ' + T.total + '.' }));
     else res.appendChild(h('p', { class: 'fh', text: ctx ? '' : 'Escribe el Total de Laboratorio (paso «Laboratorio») para ver lo que cuesta.' }));
     const c = coste();
     c.lineas.forEach(t => res.appendChild(h('p', { class: 'lab-ok', text: t })));

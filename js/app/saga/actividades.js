@@ -25,7 +25,7 @@ import { vdEntry } from '../creation/rules.js';
 import { ARTS, ARTS_F, ARTS_T, artOf, h } from '../base.js';
 import { conFuera, otraXp, S, tkey } from './state.js';
 import { dbWrite, field, inp, localPut, openModal, sel, stamp } from './core.js';
-import { esMagico, abCost, artCost, artLvl, docLevel, habLevel, manaArt, manaDocTxt, calc, clone, curSeason, entriesOf, labTotal, multPx, numv, pjCar, skey, sname, traitLevel } from './rules.js';
+import { esMagico, cifraParte, abCost, artCost, artLvl, docLevel, habLevel, manaArt, manaDocTxt, calc, clone, curSeason, entriesOf, labTotal, multPx, numv, pjCar, skey, sname, traitLevel } from './rules.js';
 import { avanceEnsenado, efectosDe } from './virtudesjuego.js';
 import { llegaSobre, malusSobre } from './sobrenatural.js';
 import * as P from './pasoregla.js';
@@ -569,7 +569,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
           warn(r.av) || okLine('El objeto queda preparado para ser encantado.'));
         return;
       }
-      const fLT = ['Total de Laboratorio de ' + tefo(r.x), r.LT, r.partes.map(([t, v], i) => (i ? (v < 0 ? ' − ' : ' + ') : v < 0 ? '−' : '') + t + ' ' + Math.abs(v)).join('')];
+      const fLT = ['Total de Laboratorio de ' + tefo(r.x), r.LT, r.partes.map(([t, v], i) => (i ? (v < 0 ? ' − ' : ' + ') : v < 0 ? '−' : '') + t + ' ' + cifraParte(t, v)).join('')];
       const visT = sigue ? ' El vis se gastó en la primera estación.' : ' Vis: ' + peones + ' de ' + r.x.tec + ' o ' + r.x.forma + '.';
       const entra = d.serv ? 'el objeto es para' + deServ().slice(3) + '.' : 'el objeto entra en la armería. Al guardar se pregunta si es de uso común o secreto.';
       if (enc === 'cargas') { res.replaceChildren(tarjetaCuenta({ titulo: 'Cargas del objeto', dato: 'Una por cada 5 puntos o fracción. Sin vis', mal: r.LT < r.nivel, filas: [fLT, ['Nivel del efecto', conSigno(-r.nivel)], ['Lo que lo supera', r.LT - r.nivel, meses3() ? 'Con los meses perdidos cuenta menos' : '']], total: ['Cargas', r.cargas] }), mx, warn(r.av) || h('div', null, [okLine(r.cargas + (r.cargas === 1 ? ' carga' : ' cargas') + ', esta estación: ' + cuando + ', ' + entra), piezas(r)])); return; }

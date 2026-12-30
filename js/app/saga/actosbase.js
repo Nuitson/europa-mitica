@@ -1,13 +1,13 @@
 /* Las piezas comunes de las actividades de las nuevas reglas oficiales (actosregla.js): sumas con su texto, casillas, Reputaciones, dados y oficios.
    Sin pantalla. x es el contexto que prepara actosregla.js. */
 import { catOficio, claveOficio, tkey } from './state.js';
-import { abCost, abLvl, entriesOf, numv, skey, sprev } from './rules.js';
+import { abCost, abLvl, cifraParte, entriesOf, numv, skey, sprev } from './rules.js';
 import { reglaOf } from './reglasoficiales.js';
 
 /* los sumandos [[rótulo, valor]] como texto, y su total */
 export const suma = L => {
   const l = L.filter(p => p && p[1]), n = l.reduce((s, p) => s + p[1], 0);
-  return { n, t: (l.length ? l.map(([t, v], i) => (i ? (v < 0 ? ' − ' : ' + ') : v < 0 ? '−' : '') + t + ' ' + Math.abs(v)).join('') + ' = ' : '') + String(n).replace('-', '−') };
+  return { n, t: (l.length ? l.map(([t, v], i) => (i ? (v < 0 ? ' − ' : ' + ') : v < 0 ? '−' : '') + t + ' ' + cifraParte(t, v)).join('') + ' = ' : '') + String(n).replace('-', '−') };
 };
 export const sg = n => (n < 0 ? '−' : '+') + Math.abs(n);
 export const pl = (n, uno, varios) => n + ' ' + (n === 1 ? uno : varios);

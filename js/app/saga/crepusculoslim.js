@@ -5,11 +5,11 @@
 import { h } from '../base.js';
 import { tkey } from './state.js';
 import { inp, sel } from './core.js';
-import { abLvl, artLvl, auraNow, habLevel, numv } from './rules.js';
+import { abLvl, artLvl, auraNow, auraOculta, habLevel, numv } from './rules.js';
 import { estres } from './combate.js';
 import { dadoEstres } from './envejecimiento.js';
 import { cajaDado, dadosDe, dadosVerdad, lee, nota, num, salida, simple, simpleDe } from './crepcomun.js';
-import { anota, base, campos, casillaYa, dado, decidir, formula, tieneVd, veces } from './crepusculos.js';
+import { anota, auraDicha, base, campos, casillaYa, dado, decidir, formula, tieneVd, veces } from './crepusculos.js';
 import { elReino, gleipnirTxt, magicas, REINOS, SABER, sagradaDe } from './crepefectoslim.js';
 import { anotaTirada } from './registrotiradas.js';
 
@@ -46,10 +46,10 @@ export function botonesLim(pj, c) {
 /* ------------------------------------------------------------------ piezas */
 const boton = (txt, fn, clase) => h('button', { type: 'button', class: clase || 'btn', onclick: fn }, txt);
 const acciones = bs => h('div', { class: 'actions' }, bs);
-/* una tirada de estrés contra algo: d1 y d2 son los dados (d2 null: no hay dado del otro lado); suma y contra, [[rótulo, valor]]. { ok, pifia, z, txt } */
+/* una tirada de estrés contra algo: d1 y d2 son los dados (d2 null: no hay dado del otro lado); suma y contra, [[rótulo, valor, lo que se dice de él si no es el valor]]. { ok, pifia, z, txt } */
 let QUIEN = '';   // whose panel is open (for the shared record of rolls)
 function enfrenta(que, d1, suma, contra, d2) {
-  const t = L => L.map(([l, v]) => l + ' ' + v).join(', '), mio = d1.pifia ? 0 : d1.v + suma.reduce((s, x) => s + x[1], 0), df = contra.reduce((s, x) => s + x[1], 0) + (d2 ? d2.v : 0), ok = !d1.pifia && mio >= df;
+  const t = L => L.map(([l, v, dicho]) => l + ' ' + (dicho == null ? v : dicho)).join(', '), mio = d1.pifia ? 0 : d1.v + suma.reduce((s, x) => s + x[1], 0), df = contra.reduce((s, x) => s + x[1], 0) + (d2 ? d2.v : 0), ok = !d1.pifia && mio >= df;
   anotaTirada({ n: 'Informidad: ' + que, pj: QUIEN, d: d1, total: mio, fd: df, exito: ok });
   return { ok: ok, pifia: d1.pifia, z: d1.pifia ? (d1.dados || []).filter(n => n === 0).length || 1 : 0,
     txt: que + ': ' + mio + ' (dado ' + d1.txt + ', ' + t(suma) + ') contra ' + df + ' (' + t(contra) + (d2 ? ', dado ' + dado(d2) : '') + ') → ' };
@@ -64,7 +64,8 @@ function reinoDe(st, c, k, alCambiar) {
   const s = sel(REINOS, st.reino, v => { st.reino = v; if (n) { st[k] = habLevel(c, SABER[v]); n.i.value = st[k]; } if (alCambiar) alCambiar(); });
   return h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Reino del aura o de la magia ', s]), n ? n.el : null]);
 }
-const reinoAura = () => { const t = auraNow().tipo; return SABER[t] ? t : 'magica'; };
+// (while the players do not know the realm, they choose it)
+const reinoAura = () => { if (auraOculta()) return 'magica'; const t = auraNow().tipo; return SABER[t] ? t : 'magica'; };
 const total = (st, extra) => st.pts + (extra || 0);
 
 /* ================================================================== Luna de Bruja (HMRE pp. 42-43) */
@@ -104,7 +105,7 @@ function pGru(ctx) {
   const tirar = () => {
     const f = lee(() => [dadosDe(F.a), dadosDe(F.b, true), dadosDe(F.c), dadosDe(F.d, true), simpleDe(F.s)]);
     if (!f) return;
-    const r = enfrenta('Evitarla', f[0] || estres(1), [['Vit', st.vit], ['Conc', st.conc], ['Visión', quinto(st.vis)]], [['Inf', st.inf], ['ganados', st.pts], ['aura', st.aura]], f[1] || dadoEstres());
+    const r = enfrenta('Evitarla', f[0] || estres(1), [['Vit', st.vit], ['Conc', st.conc], ['Visión', quinto(st.vis)]], [['Inf', st.inf], ['ganados', st.pts], ['aura', st.aura, auraDicha(st)]], f[1] || dadoEstres());
     o1.textContent = r.txt + (r.ok ? 'la evita: solo se concentra un momento en su cuerpo.' : 'sufre la Transmutación.'); o2.textContent = '';
     if (r.ok) { pos.replaceChildren(anota(st, id, 0, 'Transmutación evitada') || ''); return; }
     const q = enfrenta('Comprenderla', f[2] || estres(1), [['Int', st.int]], [['Inf', st.inf]], f[3] || dadoEstres()), n = st.inf + (f[4] || simple());
@@ -128,7 +129,7 @@ function pInt(ctx) {
   const tirar = () => {
     const f = lee(() => [dadosDe(F.a), dadosDe(F.b, true), dadosDe(F.c), dadosDe(F.d, true), dadosDe(F.e, true)]);
     if (!f) return;
-    const r = enfrenta('Evitarla', f[0] || estres(1), [['Int', st.int], ['Conc', st.conc], ['Magicam', quinto(st.mag)]], [['Inf', st.inf], ['ganados', st.pts], ['aura', st.aura]], f[1] || dadoEstres());
+    const r = enfrenta('Evitarla', f[0] || estres(1), [['Int', st.int], ['Conc', st.conc], ['Magicam', quinto(st.mag)]], [['Inf', st.inf], ['ganados', st.pts], ['aura', st.aura, auraDicha(st)]], f[1] || dadoEstres());
     o1.textContent = r.txt + (r.ok ? 'controla su magia: nadie interviene.' : 'una entidad del reino ' + elReino(st.reino) + ' se le enfrenta.'); o2.textContent = '';
     if (r.ok) { pos.replaceChildren(anota(st, id, 0, 'Intervención evitada') || ''); return; }
     const q = enfrenta('Aplacarla', f[2] || estres(1), [['Com', st.com]], [['Inf', st.inf]], f[3] || dadoEstres()), dat = { reino: st.reino, inf: b.infMod, koldun: k };
@@ -210,7 +211,7 @@ function pAug(ctx) {
   const tirar = () => {
     const f = lee(() => [dadosDe(F.a), dadosDe(F.b, true), dadosDe(F.c), dadosDe(F.d, true)]);
     if (!f) return;
-    const r = enfrenta('Evitar su atención', f[0] || estres(1), [['Int', st.int], [SABER[st.reino], st.saber]], [['Inf', st.inf], ['ganados', st.pts], ['aura', st.aura]], f[1] || dadoEstres());
+    const r = enfrenta('Evitar su atención', f[0] || estres(1), [['Int', st.int], [SABER[st.reino], st.saber]], [['Inf', st.inf], ['ganados', st.pts], ['aura', st.aura, auraDicha(st)]], f[1] || dadoEstres());
     o1.textContent = r.txt + (r.ok ? 'la entidad lo deja tranquilo.' : 'la entidad se mete en su vida.'); o2.textContent = '';
     if (r.ok) { pos.replaceChildren(anota(st, id, 0, 'Destino fatal evitado') || ''); return; }
     const q = enfrenta('Suplicar al Destino', f[2] || estres(1), [['Com', st.com]], [['Inf', st.inf]], f[3] || dadoEstres());
@@ -236,7 +237,7 @@ function pMus(ctx) {
   const tirar = () => {
     const f = lee(() => [dadosDe(F.a), dadosDe(F.b, true)]);
     if (!f) return;
-    const r = enfrenta('Evitarlo', f[0] || estres(1), [['Vit', st.vit], [SABER[st.reino], st.saber]], [['Inf', st.inf], ['ganados', st.pts], ['aura', st.aura]], f[1] || dadoEstres());
+    const r = enfrenta('Evitarlo', f[0] || estres(1), [['Vit', st.vit], [SABER[st.reino], st.saber]], [['Inf', st.inf], ['ganados', st.pts], ['aura', st.aura, auraDicha(st)]], f[1] || dadoEstres());
     o1.textContent = r.txt + (r.ok ? 'no viene nadie.' : 'llega un enviado.'); fin.replaceChildren();
     if (r.ok) { pos.replaceChildren(anota(st, id, 0, 'Heipt evitado') || ''); return; }
     const quien = st.reino === 'divina' ? 'Un ángel le ofrece arrepentirse y dejar a su patrón; si se niega, lucha con él. ' : st.reino === 'infernal' ? 'En un aura infernal acude otra clase de espíritu. ' : 'Suele ser una valquiria montada en un lobo enorme. ';
@@ -261,7 +262,7 @@ function pSoc(ctx) {
   const tirar = () => {
     const f = lee(() => [dadosDe(F.a), dadosDe(F.b, true)]);
     if (!f) return;
-    const r = enfrenta('Evitarla', f[0] || estres(1), [['Vit', st.vit], [st.n || 'Habilidad mágica', st.hab]], [['Inf', st.inf], ['ganados', st.pts], ['aura', st.aura]], f[1] || dadoEstres());
+    const r = enfrenta('Evitarla', f[0] || estres(1), [['Vit', st.vit], [st.n || 'Habilidad mágica', st.hab]], [['Inf', st.inf], ['ganados', st.pts], ['aura', st.aura, auraDicha(st)]], f[1] || dadoEstres());
     o1.textContent = r.txt + (r.ok ? 'conserva su forma.' : 'se convierte en el árbol de su tribu.');
     pos.replaceChildren(r.ok ? '' : decidir(id, { tipo: 'soc', comprende: true, pts: st.pts, dat: { hab: st.n }, txt: 'convertido en árbol; al volver gana ' + st.pts + ' px' }), anota(st, id, 0, r.ok ? 'Transformación evitada' : 'Transformación en árbol') || '');
   };

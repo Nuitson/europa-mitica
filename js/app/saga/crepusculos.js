@@ -13,7 +13,7 @@ import { h } from '../base.js';
 import { estandarte } from '../estandarte.js';
 import { S, tkey } from './state.js';
 import { inp, openModal, toast } from './core.js';
-import { abLvl, auraNow, calc, canWrite, entriesOf, habLevel, numv, pjCar } from './rules.js';
+import { abLvl, auraNow, veloAura, calc, canWrite, entriesOf, habLevel, numv, pjCar } from './rules.js';
 import { estres } from './combate.js';
 import { dadoEstres } from './envejecimiento.js';
 import { conConfianza, gastaUno, guarda, puntosDe, puntuacion } from './confianza.js';
@@ -74,7 +74,12 @@ export function base(ctx) {
   return { car: pjCar(pj), pts: pts, ya: ya, aura: numv(auraNow().nivel),
     infAntes: abLvl(Math.max(0, numv(c.inf) - (ya ? pts : 0))), infMod: abLvl(numv(c.inf) + (ya ? 0 : pts)) };
 }
-export const campos = (st, lista) => h('div', { class: 'fld-row' }, lista.map(([l, k]) => num(l, st[k], v => { st[k] = numv(v); }).el));
+export const campos = (st, lista) => h('div', { class: 'fld-row' }, lista.map(([l, k]) => {
+  const el = num(l, st[k], v => { st[k] = numv(v); }).el;
+  return k === 'aura' ? (st.velo = veloAura()).campo(el) : el;
+}));
+/* the aura for the text of a roll: «?» while the player does not know it (rules.js, veloAura) */
+export const auraDicha = st => (st.velo ? st.velo.n(st.aura) : st.aura);
 export const formula = lista => h('ul', { class: 'crep-f' }, lista.map(([a, b]) => h('li', null, [h('b', { text: a + ': ' }), b])));
 export const dado = d => d.txt || (d.caras || [d.v]).join(' → ');
 export const veces = (n, uno, varios) => n + ' ' + (n === 1 ? uno : varios);
@@ -125,7 +130,7 @@ function pVit(ctx) {
     const mia = fis[0] || estres(1), riv = fis[1] || dadoEstres();
     const mio = mia.pifia ? 0 : mia.v + st.vit + st.conc + st.conf, df = st.inf + st.pts + st.jer + st.aura + riv.v, ok = !mia.pifia && mio >= df;
     anotaTirada({ n: 'Informidad: evitarla', pj: id, d: mia, total: mio, fd: df, exito: ok });
-    o1.textContent = 'Evitarla: ' + mio + ' (dado ' + mia.txt + ', Vit ' + st.vit + ', Conc ' + st.conc + ', Confianza ' + st.conf + ') contra ' + df + ' (Inf ' + st.inf + ', ganados ' + st.pts + ', Jerarquía ' + st.jer + ', aura ' + st.aura + ', dado ' + dado(riv) + ') → '
+    o1.textContent = 'Evitarla: ' + mio + ' (dado ' + mia.txt + ', Vit ' + st.vit + ', Conc ' + st.conc + ', Confianza ' + st.conf + ') contra ' + df + ' (Inf ' + st.inf + ', ganados ' + st.pts + ', Jerarquía ' + st.jer + ', aura ' + auraDicha(st) + ', dado ' + dado(riv) + ') → '
       + (ok ? 'la evita.' : mia.pifia ? 'pifia: la sufre y no gana Puntos de Confianza.' : 'la sufre.');
     resuelve(ok, mia.pifia);
   });
@@ -167,7 +172,7 @@ function pAsc(ctx) {
     const mio = mia.pifia ? 0 : mia.v + st.pre + st.conc, rival = st.inf + st.pts + st.fe + st.aura + riv.v, ok = mio >= rival;
     anotaTirada({ n: 'Informidad: Ascensión', pj: id, d: mia, total: mio, fd: rival, exito: ok });
     const extra = ok ? 0 : rival - mio, total = st.pts + extra, dias = Math.max(1, st.inf + total - st.fe), dura = dias + (st.inf >= 6 ? (dias === 1 ? ' mes' : ' meses') : (dias === 1 ? ' día' : ' días'));
-    o1.textContent = 'Ascensión: ' + mio + ' (dado ' + (mia.pifia ? mia.txt + ', pifia: 0' : mia.txt) + ', Presencia ' + st.pre + ', Conc/Med ' + st.conc + ') contra ' + rival + ' (Inf ' + st.inf + ', ganados ' + st.pts + ', Fe ' + st.fe + ', aura ' + st.aura + ', dado ' + dado(riv) + ') → '
+    o1.textContent = 'Ascensión: ' + mio + ' (dado ' + (mia.pifia ? mia.txt + ', pifia: 0' : mia.txt) + ', Presencia ' + st.pre + ', Conc/Med ' + st.conc + ') contra ' + rival + ' (Inf ' + st.inf + ', ganados ' + st.pts + ', Fe ' + st.fe + ', aura ' + auraDicha(st) + ', dado ' + dado(riv) + ') → '
       + (ok ? 'no asciende: está demasiado atado al mundo.' : 'asciende. Gana ' + veces(extra, 'Punto', 'Puntos') + ' de Informidad más (' + total + ' en total) y la Ascensión dura ' + dura + '.');
     pintaForma();
     pos.replaceChildren(ok ? '' : decidir(id, { tipo: 'asc', comprende: false, pts: total, dat: { inf: st.inf }, txt: 'asciende ' + dura + '; ' + total + ' puntos de Informidad en total' }), anota(st, id, extra, 'Ascensión divina') || '');
@@ -286,7 +291,7 @@ function pCat(ctx) {
     if (fis === false) return;
     const d = fis || estres(1), mio = d.pifia ? 0 : d.v + st.vit + st.conc + st.premo, df = st.inf + st.pts + st.ext + st.aura, ok = !d.pifia && mio >= df;
     anotaTirada({ n: 'Informidad: evitarla', pj: id, d: d, total: mio, fd: df, exito: ok });
-    o1.textContent = 'Evitarla: ' + mio + ' (dado ' + d.txt + ', Vit ' + st.vit + ', Conc ' + st.conc + ', Premoniciones ' + st.premo + ') contra ' + df + ' (Inf ' + st.inf + ', ganados ' + st.pts + ', Magia Extática ' + st.ext + ', aura ' + st.aura + ') → ';
+    o1.textContent = 'Evitarla: ' + mio + ' (dado ' + d.txt + ', Vit ' + st.vit + ', Conc ' + st.conc + ', Premoniciones ' + st.premo + ') contra ' + df + ' (Inf ' + st.inf + ', ganados ' + st.pts + ', Magia Extática ' + st.ext + ', aura ' + auraDicha(st) + ') → ';
     if (ok) {
       const asaltos = Math.max(0, 40 - (mio - df + st.clari));
       o1.textContent += 'la evita: controla el éxtasis ' + veces(asaltos, 'asalto', 'asaltos') + ' (40 − ' + (mio - df) + ' − Clarividencia ' + st.clari + ').';
