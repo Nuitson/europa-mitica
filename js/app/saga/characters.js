@@ -45,7 +45,7 @@ import { pjHistoria } from './historia.js';
 import { icoFatiga, icono, pintaMalus } from './saludicono.js';
 import { conDescripcion, descripcionDe, ocultaDescripcion } from './hechizotip.js';
 import { nivelHerida, openDano, openFatiga, openRecuperacion } from './combate.js';
-import { criaturasSorted, pjCriatura, pjCriaturaPoderes, poderDe, viewCriatura } from './criaturas.js';
+import { criasPorDueno, criaturasSorted, pjCriatura, pjCriaturaPoderes, poderDe, viewCriatura } from './criaturas.js';
 import { equipoFicha, pjCriaturaVirtudes, tieneVD } from './criaturavd.js';
 import { dejaEfecto, efNota, openLanzar, pjEfectos } from './efectosmagicos.js';
 import { openNuevo } from './nuevo.js';
@@ -100,19 +100,26 @@ function viewCharacters() {
   const note = statusNote();
   if (note) content.appendChild(note);
   // the grogs and the non-player characters have their own sections (viewGrogs, viewPnjs)
-  const all = pjsSorted(true).filter(p => !p.pnj && !esGrog(p) && !p.enterrado), crias = criaturasSorted().filter(p => !p.pnj && !p.enterrado);
+  const suyas = criasPorDueno(), conDueno = new Set([].concat(...suyas.values()).map(p => p._id));
+  const all = pjsSorted(true).filter(p => !p.pnj && !esGrog(p) && !p.enterrado), crias = criaturasSorted().filter(p => !p.pnj && !p.enterrado && !conDueno.has(p._id));
   if (!all.length && !crias.length && !enterrados().length && (S.status === 'ready' || allSeen())) content.appendChild(h('div', { class: 'empty' }, [h('p', { text: 'Todavía no hay personajes en la saga.' }), canWrite() ? h('button', { type: 'button', class: 'btn', onclick: () => openNuevo() }, 'Crear el primero') : null]));
   const [ca] = curSeason();
   TIPOS.forEach(t => {
     const list = all.filter(p => (TIPOS.includes(p.tipo) ? p.tipo : 'Otro') === t);
     if (!list.length) return;
     content.appendChild(h('h3', { text: TIPOS_PL[t] }));
-    content.appendChild(h('div', { class: 'docs saga-cards' }, list.map(p => tarjetaPj(p, ca))));
+    content.appendChild(h('div', { class: 'docs saga-cards' }, list.map(p => conCrias(tarjetaPj(p, ca), suyas.get(p._id)))));
   });
   if (crias.length) content.append(...gridCriaturas(crias));
   content.append(...cementerio());
   page.appendChild(content);
   document.title = 'Personajes — Europa Mítica';
+}
+/* a character's card with its tamed animals below (links apart: the card is one already) */
+function conCrias(card, crias) {
+  if (!crias) return card;
+  return h('div', { class: 'pj-con-crias' }, [card, h('ul', { class: 'pj-crias', 'aria-label': 'Sus animales' }, crias.map(p => h('li', null,
+    h('a', { class: p.activo === false ? 'inactive' : null, href: '#pj--' + p._id }, [retrato(p, 'mono'), h('span', { text: p.nombre })]))))]);
 }
 /* a character's card, in «Personajes» and in «Grogs» (a grog says its trade) */
 function tarjetaPj(p, ca) {
@@ -134,12 +141,12 @@ function viewGrogs() {
   if (canWrite()) page.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => openNuevo({ papel: 'grog' }) }, 'Nuevo grog'), ...importButton()]));
   const content = h('div', { class: 'content', style: 'margin-top:22px' }), note = statusNote(), [ca] = curSeason();
   if (note) content.appendChild(note);
-  const all = pjsSorted(true).filter(p => esGrog(p) && !p.enterrado && !porElegir(p)), elegir = gridGrogs(retrato);
+  const all = pjsSorted(true).filter(p => esGrog(p) && !p.enterrado && !porElegir(p)), elegir = gridGrogs(retrato), suyas = criasPorDueno();
   if (!all.length && !elegir.length && (S.status === 'ready' || allSeen())) content.appendChild(h('div', { class: 'empty' }, h('p', { text: 'Todavía no hay grogs en la saga.' })));
   const grupos = pnjPorLugar(all, true);
   grupos.forEach(g => {
     if (g.k || grupos.length > 1) content.appendChild(h('h2', { class: 'pnj-lugar' }, [g.al ? h('a', { href: g.al.href, text: g.n }) : g.n, ' (' + g.lista.length + ')']));
-    g.estatus.forEach(t => content.append(h('h3', { text: t.n }), h('div', { class: 'docs saga-cards' }, t.lista.map(p => tarjetaPj(p, ca)))));
+    g.estatus.forEach(t => content.append(h('h3', { text: t.n }), h('div', { class: 'docs saga-cards' }, t.lista.map(p => conCrias(tarjetaPj(p, ca), suyas.get(p._id))))));
   });
   content.append(...elegir);
   page.appendChild(content);
@@ -182,7 +189,8 @@ function viewPnjs() {
   const content = h('div', { class: 'content', style: 'margin-top:22px' });
   const note = statusNote();
   if (note) content.appendChild(note);
-  const all = pjsSorted(true).filter(p => p.pnj && !p.enterrado), crias = criaturasSorted().filter(p => p.pnj && !p.enterrado);
+  const suyas = criasPorDueno(), conDueno = new Set([].concat(...suyas.values()).map(p => p._id));
+  const all = pjsSorted(true).filter(p => p.pnj && !p.enterrado), crias = criaturasSorted().filter(p => p.pnj && !p.enterrado && !conDueno.has(p._id));
   if (!all.length && !crias.length && (S.status === 'ready' || allSeen())) content.appendChild(h('div', { class: 'empty' }, [h('p', { text: 'Todavía no hay PNJ en la saga.' }), master ? h('button', { type: 'button', class: 'btn', onclick: () => openNuevo({ pnj: true }) }, 'Crear el primero') : null]));
   const [ca] = curSeason();
   // by place or covenant and, inside, by standing (pnjlugar.js); those without a place go last under «Sin lugar»
@@ -195,11 +203,11 @@ function viewPnjs() {
     const grid = h('div', { class: 'docs saga-cards' });
     list.forEach(p => {
       const ob = objetivoTxt(p);
-      grid.appendChild(h('a', { class: 'dcard pj-card' + (p.activo === false ? ' inactive' : ''), href: '#pj--' + p._id }, [retrato(p, 'mono big'), h('div', { class: 'in' }, [
+      grid.appendChild(conCrias(h('a', { class: 'dcard pj-card' + (p.activo === false ? ' inactive' : ''), href: '#pj--' + p._id }, [retrato(p, 'mono big'), h('div', { class: 'in' }, [
         h('div', { class: 'dp', text: [p.tipo, p.casa].filter(Boolean).join(' · ') }),
         h('div', { class: 'dt1', text: p.nombre }),
         p.sub || p.nacimiento ? h('div', { class: 'db', text: [p.sub, edadTxt(ca, p.nacimiento)].filter(Boolean).join(' · ') }) : null,
-        h('div', { class: 'dm', text: [ob ? 'Objetivo: ' + ob : 'Sin objetivo', p.activo === false ? 'fuera de juego' : '', p.publicado === false ? 'sin publicar' : ''].filter(Boolean).join(' · ') })])]));
+        h('div', { class: 'dm', text: [ob ? 'Objetivo: ' + ob : 'Sin objetivo', p.activo === false ? 'fuera de juego' : '', p.publicado === false ? 'sin publicar' : ''].filter(Boolean).join(' · ') })])]), suyas.get(p._id)));
     });
     content.appendChild(grid);
   });

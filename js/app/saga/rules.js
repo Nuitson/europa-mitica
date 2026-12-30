@@ -24,6 +24,26 @@ function curSeason() {
   if (e && Number(e.anio) && Number(e.est) >= 1 && Number(e.est) <= 4) return [Number(e.anio), Number(e.est)];
   return [DATA.saga.anio, DATA.saga.est];
 }
+/* what has been tamed before the season k (skey), without the entry «sin»: Map key → { k, cria, n, cant, domador, por (who it is loyal to), leal, anio, est } */
+function domasHasta(k, sin) {
+  const out = new Map();
+  Object.keys(S.av).map(id => [id, S.av[id]]).filter(([id, x]) => id !== sin && x && x.dom && x.dom.fin && S.pj[x.pj] && skey(x.anio, x.est) < k)
+    .sort((a, b) => skey(a[1].anio, a[1].est) - skey(b[1].anio, b[1].est)).forEach(([, x]) => {
+      const o = x.dom;
+      if (o.que === 'domar') { const c = o.cria ? 'c-' + o.cria : 'p-' + o.proyecto; out.set(c, { k: c, cria: o.cria || '', n: (S.pj[o.cria] && S.pj[o.cria].nombre) || o.n, cant: numv(o.cant) || 1, domador: x.pj, por: x.pj, leal: numv(o.leal), anio: Number(x.anio), est: Number(x.est) }); return; }
+      const y = out.get(o.doma);
+      if (!y) return;
+      if (o.que === 'ganar') { if (S.pj[o.para]) y.por = o.para; } else if (y.por === x.pj && y.leal < 3) y.leal++;
+    });
+  return out;
+}
+const domasAhora = () => domasHasta(skey(...curSeason()));
+const domaDeCria = id => domasAhora().get('c-' + id) || null;
+/* the character an animal hangs under in the index: the one it is loyal to; '' without one (domas: domasAhora(), if already worked out) */
+function duenoDe(cria, domas) {
+  const c = S.pj[cria], y = c && c.tipo === 'Criatura' && !c.enterrado && (domas || domasAhora()).get('c-' + cria), p = y && S.pj[y.por];
+  return p && p.tipo !== 'Criatura' && !p.enterrado && !porElegir(p) ? y.por : '';
+}
 /* the covenant's aura ({ tipo, nivel, lugar, v }, auraFicha in visitas.js): the last year of the history on the covenant's sheet (saga/aura.js), and,
    before there is one, the number the master set. sagaAura: what it gives to Hermetic magic */
 function sagaSede() { const e = S.estado; return auraFicha(e && e.ficha, e && e.aura != null && isFinite(Number(e.aura)) ? Number(e.aura) : DATA.saga.aura); }
@@ -287,8 +307,15 @@ const esReserva = pj => !!pj && pj.tipo === 'Grog' && !!pj.reserva;
 const esGrog = pj => !!pj && pj.tipo === 'Grog' && !pj.pnj;
 const seccionPj = pj => (pj && pj.pnj ? ['PNJ', '#pnj'] : esGrog(pj) ? ['Grogs', '#grogs'] : ['Personajes', '#personajes']);
 const porElegir = pj => !!pj && pj.porElegir === true && pj.publicado === false;
-/* does this account run the character? (a master: all of them; a player: the ones they made or the master gave them, and the reserve grogs). S.mios comes from the server (api «mios»); until it comes, yes: the server decides what is written */
-const esMio = id => S.owner === true || !S.mios || S.mios.has(id) || esReserva(S.pj[id]);
+/* does this account run the character? (a master: all of them; a player: the ones they made or the master gave them, the reserve grogs and the published
+   animals loyal to any of those: lib.php, domadaPor). S.mios comes from the server (api «mios»); until it comes, yes: the server decides what is written */
+const esMio = id => S.owner === true || !S.mios || S.mios.has(id) || esReserva(S.pj[id]) || criaMia(id);
+function criaMia(id) {
+  const c = S.pj[id];
+  if (!c || c.tipo !== 'Criatura' || c.publicado === false) return false;
+  const y = domaDeCria(id);
+  return !!y && (S.mios.has(y.por) || esReserva(S.pj[y.por]));
+}
 /* the base sheet is closed once the character is finished (published): what changes comes from the seasons. Only a master reopens it (cerrada: false). A PNJ and a creature are the master's */
 const fichaCerrada = pj => !!pj && pj.publicado !== false && pj.cerrada !== false && !pj.pnj && pj.tipo !== 'Criatura';
 function canWrite() { return !!S.db && S.canWrite !== false; }
@@ -676,4 +703,4 @@ const ARM_CLASES = [['armas', 'Armas mágicas y encantadas', ['Arma mágica', 'E
 const quedaArm = x => !!x && (x.cant === '' || x.cant == null || numv(x.cant) > 0);
 const claseArm = x => ARM_CLASES.find(c => c[2] && c[2].includes(x.tipo)) || ARM_CLASES[ARM_CLASES.length - 1];
 
-export { claveTrad, acelerada, costeHab, nivelHab, visPropia, visSuma, tipoVis, VIS_TIPOS, afHab, nivelPermiso, PERMISOS_SERIE, puede, SIN_PERMISO, catHab, auraLab, labUsado, librosUsados, ARM_CLASES, ARM_MAGICOS, ARM_TIPOS, claseArm, quedaArm, esGrog, esMagico, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, focoBonus, focoOn, focoToggle, focoVd, DOM_ROW, domName, domXp, domLvl, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, faltaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habCanon, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, esperaSt, pasadaSt, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, lectoresDe, lectoresTexto, textosEst, estadoFisico, estadoTxt, formaActiva, formaButtons, formasOf, setForma, guessCat, HER, isRitual, magnitude, malusOf, humano, manaArt, manaHab, docLevel, manaDocTxt, multNum, multPx, multTxt, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, sagaSede, saveHurt, sgn, skey, sname, snext, spellParts, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva, heridaEspontanea, auraOculta, auraRevelada, auraVistaCon, cifraParte, veloAura };
+export { claveTrad, acelerada, costeHab, nivelHab, visPropia, visSuma, tipoVis, VIS_TIPOS, afHab, nivelPermiso, PERMISOS_SERIE, puede, SIN_PERMISO, catHab, auraLab, labUsado, librosUsados, ARM_CLASES, ARM_MAGICOS, ARM_TIPOS, claseArm, quedaArm, esGrog, esMagico, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, focoBonus, focoOn, focoToggle, focoVd, DOM_ROW, domName, domXp, domLvl, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, faltaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habCanon, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, esperaSt, pasadaSt, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, lectoresDe, lectoresTexto, textosEst, estadoFisico, estadoTxt, formaActiva, formaButtons, formasOf, setForma, guessCat, HER, isRitual, magnitude, malusOf, humano, manaArt, manaHab, docLevel, manaDocTxt, multNum, multPx, multTxt, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, sagaSede, saveHurt, sgn, skey, sname, snext, spellParts, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva, heridaEspontanea, auraOculta, auraRevelada, auraVistaCon, cifraParte, veloAura, domasHasta, domasAhora, domaDeCria, duenoDe };

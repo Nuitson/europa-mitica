@@ -9,9 +9,8 @@ import { ARTS_F, avisaEmbed, cancelaEmbed, fmt, h } from '../base.js';
 import { page } from '../views.js';
 import { ABIL_CATS, CAT_OF, catOficio, CHARS, S, tkey } from './state.js';
 import { allSeen, cell, dbWrite, falta, field, inp, localPut, openModal, sagaCrumbs, sel, stamp, statusNote, toast } from './core.js';
-import { auraNow, auraTxt, canWrite, esMio, newId, numv, realmMod, saveHurt, seccionPj, sgn, auraOculta } from './rules.js';
+import { auraNow, auraTxt, canWrite, domaDeCria, domasAhora, duenoDe, esMio, newId, numv, realmMod, saveHurt, seccionPj, sgn, auraOculta } from './rules.js';
 import { resistencias } from './resistencia.js';
-import { domaDeCria } from './doma.js';
 import { magiaCriatura, rasgosEf } from './virtudesjuego.js';
 import { equipoFicha, partesFicha } from './criaturavd.js';
 import { autoGuardado } from './autoguardado.js';
@@ -27,6 +26,13 @@ const REINO_NOM = { magica: 'Mágico', divina: 'Divino', feerica: 'Feérico', in
 const ABR = { Inteligencia: 'Int', Percepción: 'Per', Fuerza: 'Fue', Vitalidad: 'Vit', Presencia: 'Pre', Comunicación: 'Com', Destreza: 'Des', Rapidez: 'Rap' };
 const esCriatura = pj => !!pj && pj.tipo === 'Criatura';
 const criaturasSorted = () => Object.keys(S.pj).filter(id => esCriatura(S.pj[id])).map(id => Object.assign({ _id: id }, S.pj[id])).sort((a, b) => String(a.nombre).localeCompare(String(b.nombre), 'es'));
+
+/* the animals that hang under each character in the index (rules.js, duenoDe): Map owner id → its animals */
+function criasPorDueno() {
+  const m = new Map(), domas = domasAhora();
+  criaturasSorted().forEach(p => { const d = duenoDe(p._id, domas); if (d) { if (!m.has(d)) m.set(d, []); m.get(d).push(p); } });
+  return m;
+}
 
 /* what the sheet holds, with defaults */
 function datosDe(pj) {
@@ -99,7 +105,7 @@ function confianzaBloque(pj, id, c, can) {
    and the rest. Its powers have their tab, and its combat (attacks, Soak, Fatigue, notes) is in «Combate y equipo» (equipo.js) */
 const shH = (k, t) => h('h3', { class: 'sh-h', id: k, text: t });
 const ledger = (cls, rows) => h('ul', { class: 'sh-ledger ' + (cls || '') }, rows.map(r => h('li', { title: r.title || null }, [
-  h('span', null, [r.l].concat(r.n ? [' ', h('small', { text: r.n })] : [])), ' ',
+  h('span', null, [r.l].concat(r.n ? [' ', h('small', null, [].concat(r.n))] : [])), ' ',
   r.v != null ? h('b', { class: r.neg ? 'neg' : null }, [r.v]) : h('i', { class: 'sh-val', text: r.s || '' })])));
 /* a power as the creation pages save it: the design (MuIm 10 (Base 3, +1 Toque…)), Range, Duration and Target, what it does and
    its type (pj.criatura.poderes: dis, alc, dur, obj, que, tipo); the older sheets only have the whole text (desc), so they are
@@ -172,7 +178,7 @@ function pjCriatura(content, pj, id, ayuda) {
   if (c.edad && !/^n\/?a$/i.test(String(c.edad).trim())) filas.push({ l: 'Edad', v: String(c.edad) });
   if (c.confianza !== '' && c.confianza != null) filas.push({ l: 'Confianza', v: String(c.confianza) });
   const dom = id ? domaDeCria(id) : null;   // (tamed in a season: doma.js)
-  if (dom) filas.push({ l: 'Domada', n: 'Leal a ' + ((S.pj[dom.por] || {}).nombre || 'alguien'), v: dom.leal ? sgn(dom.leal) : '+0' });
+  if (dom) filas.push({ l: 'Domada', n: S.pj[dom.por] ? ['Leal a ', h('a', { href: '#pj--' + dom.por, text: S.pj[dom.por].nombre })] : 'Leal a alguien', v: dom.leal ? sgn(dom.leal) : '+0' });
   rail.appendChild(h('section', { class: 'sh-sec s-est', 'aria-label': 'Poder, Resistencia Mágica y Reserva' }, [ledger('sh-est', filas)].concat(res_, confianzaBloque(pj, id, c, can),
     c.poderes.length && id ? [h('a', { class: 'vd-more', href: '#pj--' + id + '--poderes', text: (c.poderes.length === 1 ? 'Su poder' : 'Sus ' + c.poderes.length + ' poderes') + ', en la pestaña Poderes' })] : [])));
   if (ayuda && ayuda.hurt && S.pj[id]) rail.appendChild(ayuda.hurt(S.pj[id], id));
@@ -463,4 +469,4 @@ async function guardaCriatura(id, d, c, opts, callado) {
 const TRAS = {};
 const trasCrear = pid => TRAS[pid] || '#pj--' + pid;
 
-export { criaturasSorted, datosDe, esCriatura, guardaCriatura, heridasTxt, openCriatura, pjCriatura, trasCrear, pjCriaturaPoderes, poderDe, recupera, reservaDe, viewCriatura };
+export { criasPorDueno, criaturasSorted, datosDe, esCriatura, guardaCriatura, heridasTxt, openCriatura, pjCriatura, trasCrear, pjCriaturaPoderes, poderDe, recupera, reservaDe, viewCriatura };
