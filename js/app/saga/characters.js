@@ -25,6 +25,7 @@ import { pjEstudiar } from './tarjetalibro.js';
 import { openInformidad } from './informidad.js';
 import { filasFicha } from './resistencia.js';
 import { domadasDe } from './doma.js';
+import { botonLazos, ponLazos } from './lazos.js';
 import { MAGIA_SECC, openMagia, openReglaMagia, tiraLanzamiento, usaMagia } from './magiaasist.js';
 import { sheetMaleficia, tieneMaleficia } from './maleficia.js';
 import { sheetMagiaPropia } from './magiapropia.js';
@@ -95,7 +96,7 @@ function viewCharacters() {
   page.appendChild(h('h1', { class: 'doc-title', text: 'Personajes' }));
   page.appendChild(h('p', { class: 'doc-blurb' }, ['Las fichas vivas de la saga. Cada estación se reparte la experiencia y los niveles se recalculan solos. Los grogs, que se juegan de vez en cuando, están en ', h('a', { href: '#grogs', text: 'Grogs' }), ', y los personajes que lleva el máster, en ', h('a', { href: '#pnj', text: 'PNJ' }), '.']));
   // «Nuevo personaje» asks what to create: a magus, a companion or a grog, and a human or another being (saga/nuevo.js); the PNJ button is the same
-  if (canWrite()) page.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => openNuevo() }, 'Nuevo personaje'), ...importButton()]));
+  if (canWrite()) page.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => openNuevo() }, 'Nuevo personaje'), ...importButton(), botonLazos()]));
   const content = h('div', { class: 'content', style: 'margin-top:22px' });
   const note = statusNote();
   if (note) content.appendChild(note);
@@ -113,6 +114,7 @@ function viewCharacters() {
   if (crias.length) content.append(...gridCriaturas(crias));
   content.append(...cementerio());
   page.appendChild(content);
+  ponLazos(content);
   document.title = 'Personajes — Europa Mítica';
 }
 /* a character's card with its tamed animals below (links apart: the card is one already) */
@@ -138,7 +140,7 @@ function viewGrogs() {
   page.appendChild(sagaCrumbs([['Grogs', null]]));
   page.appendChild(h('h1', { class: 'doc-title', text: 'Grogs' }));
   page.appendChild(h('p', { class: 'doc-blurb', text: 'Los grogs son personajes ocasionales: se juegan de vez en cuando. Están ordenados por alianza y por la labor que hacen en ella, según su hoja de Habitantes.' }));
-  if (canWrite()) page.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => openNuevo({ papel: 'grog' }) }, 'Nuevo grog'), ...importButton()]));
+  if (canWrite()) page.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => openNuevo({ papel: 'grog' }) }, 'Nuevo grog'), ...importButton(), botonLazos()]));
   const content = h('div', { class: 'content', style: 'margin-top:22px' }), note = statusNote(), [ca] = curSeason();
   if (note) content.appendChild(note);
   const all = pjsSorted(true).filter(p => esGrog(p) && !p.enterrado && !porElegir(p)), elegir = gridGrogs(retrato), suyas = criasPorDueno();
@@ -150,6 +152,7 @@ function viewGrogs() {
   });
   content.append(...elegir);
   page.appendChild(content);
+  ponLazos(content);
   document.title = 'Grogs — Europa Mítica';
 }
 /* does this account change this character? (a player: their own and the reserve grogs; the master: all) */
@@ -185,7 +188,7 @@ function viewPnjs() {
   page.appendChild(h('h1', { class: 'doc-title', text: 'PNJ' }));
   page.appendChild(h('p', { class: 'doc-blurb', text: 'Los personajes no jugadores, que lleva el máster. Se crean aquí y, si tienen un objetivo (en su pestaña Avance), al pasar de estación la web propone su avance. Nacen sin publicar: solo los ve el máster hasta que los publique en su ficha.' }));
   const master = S.owner === true && canWrite();
-  if (master) page.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => openNuevo({ pnj: true }) }, 'Nuevo PNJ'), ...importButton({ pnj: true })]));
+  if (master) page.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => openNuevo({ pnj: true }) }, 'Nuevo PNJ'), ...importButton({ pnj: true }), botonLazos()]));
   const content = h('div', { class: 'content', style: 'margin-top:22px' });
   const note = statusNote();
   if (note) content.appendChild(note);
@@ -214,6 +217,7 @@ function viewPnjs() {
   });
   if (crias.length) content.append(...gridCriaturas(crias));
   page.appendChild(content);
+  ponLazos(content);
   document.title = 'PNJ — Europa Mítica';
 }
 

@@ -24,11 +24,22 @@ function curSeason() {
   if (e && Number(e.anio) && Number(e.est) >= 1 && Number(e.est) <= 4) return [Number(e.anio), Number(e.est)];
   return [DATA.saga.anio, DATA.saga.est];
 }
-/* what has been tamed before the season k (skey), without the entry «sin»: Map key → { k, cria, n, cant, domador, por (who it is loyal to), leal, anio, est } */
+/* what has been tamed before the season k (skey), without the entry «sin»: Map key → { k, cria, n, cant, domador, por (who it is loyal to), leal, anio, est }.
+   To the seasons' entries it adds what the master set directly (saga/estado.lazos.domas: { [cria]: { por, leal, anio, est } }, lazos.js), by date: it counts
+   from its own season on and, on the same date, goes before the season's entry; por '' releases it (directo: true) */
 function domasHasta(k, sin) {
   const out = new Map();
-  Object.keys(S.av).map(id => [id, S.av[id]]).filter(([id, x]) => id !== sin && x && x.dom && x.dom.fin && S.pj[x.pj] && skey(x.anio, x.est) < k)
-    .sort((a, b) => skey(a[1].anio, a[1].est) - skey(b[1].anio, b[1].est)).forEach(([, x]) => {
+  const directas = Object.entries((((S.estado || {}).lazos) || {}).domas || {}).filter(([, d]) => d && skey(d.anio, d.est) <= k).map(([cria, d]) => ({ k: skey(d.anio, d.est), cria, d }));
+  const estaciones = Object.keys(S.av).map(id => [id, S.av[id]]).filter(([id, x]) => id !== sin && x && x.dom && x.dom.fin && S.pj[x.pj] && skey(x.anio, x.est) < k)
+    .map(([, x]) => ({ k: skey(x.anio, x.est), x }));
+  // (the sort is stable: the direct ones go first on a tie)
+  directas.concat(estaciones).sort((a, b) => a.k - b.k).forEach(({ cria, d, x }) => {
+      if (d) {
+        const c = 'c-' + cria, y = out.get(c);
+        if (d.por === '') out.delete(c);
+        else if (S.pj[cria] && S.pj[d.por]) out.set(c, { k: c, cria, n: S.pj[cria].nombre, cant: 1, domador: y ? y.domador : d.por, por: d.por, leal: numv(d.leal), anio: Number(d.anio), est: Number(d.est), directo: true });
+        return;
+      }
       const o = x.dom;
       if (o.que === 'domar') { const c = o.cria ? 'c-' + o.cria : 'p-' + o.proyecto; out.set(c, { k: c, cria: o.cria || '', n: (S.pj[o.cria] && S.pj[o.cria].nombre) || o.n, cant: numv(o.cant) || 1, domador: x.pj, por: x.pj, leal: numv(o.leal), anio: Number(x.anio), est: Number(x.est) }); return; }
       const y = out.get(o.doma);

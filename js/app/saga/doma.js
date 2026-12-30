@@ -7,7 +7,7 @@
    avance.dom: { que: 'domar', proyecto, cria (su ficha, o ''), n, mund, conf, poder, forma, modo: 'mundano' | 'mago' | 'maestro', texto, textoNv, otros, propio, misma,
    cant, puntos, acumulado, total, leal, fin } o { que: 'lealtad' | 'ganar', doma (cuál: su clave en domasHasta), n, para, fin }.
    Lo domado no se escribe en ningún otro sitio: sale de las estaciones (domasHasta, en rules.js; el servidor, en lib.php, criasDomadas),
-   así que cambiar o borrar una lo rehace. */
+   así que cambiar o borrar una lo rehace. Aparte, lo que el máster pone a mano desde las tarjetas (lazos.js). */
 import { h } from '../base.js';
 import { S, tkey } from './state.js';
 import { field, inp, sel } from './core.js';
@@ -42,7 +42,7 @@ const nCant = y => y.n + (y.cant > 1 ? ' (' + y.cant + ')' : '');
 function domadasDe(pjId) {
   const L = [...domasAhora().values()].filter(y => y.por === pjId);
   return L.length ? h('section', { class: 'sh-sec av-domas', 'aria-labelledby': 'av-domas' }, [h('h3', { class: 'reglas-h', id: 'av-domas', text: 'Animales domados' }),
-    h('ul', { class: 'ef-list' }, L.map(y => h('li', null, [y.cria && S.pj[y.cria] ? h('a', { href: '#pj--' + y.cria, text: nCant(y) }) : h('b', { text: nCant(y) }), ': Leal ' + (sL(y.leal)) + '. ' + (y.domador === pjId ? 'Domado en ' : 'Lo domó ' + nombre(y.domador) + ' en ') + sname(y.anio, y.est).toLowerCase() + '.'])))]) : null;
+    h('ul', { class: 'ef-list' }, L.map(y => h('li', null, [y.cria && S.pj[y.cria] ? h('a', { href: '#pj--' + y.cria, text: nCant(y) }) : h('b', { text: nCant(y) }), ': Leal ' + (sL(y.leal)) + '.' + (y.directo ? '' : ' ' + (y.domador === pjId ? 'Domado en ' : 'Lo domó ' + nombre(y.domador) + ' en ') + sname(y.anio, y.est).toLowerCase() + '.')])))]) : null;
 }
 
 /* the panel of the season's window: { draw(box), collect(), hay() } */
@@ -202,4 +202,4 @@ function domaPanel(d, pj, pjId, base, origId, hooks) {
 const domaTxt = (o, corto) => (o.que === 'domar' ? (corto ? 'Domar a ' + o.n : o.fin ? 'termina de domar a ' + o.n + (o.cant > 1 ? ' (' + o.cant + ')' : '') : o.n + ': lleva ' + o.acumulado + ', tiene que superar ' + o.total)
   : o.que === 'lealtad' ? (corto ? 'Hacer más leal a ' + o.n : o.n + ' sube a Leal ' + sL(o.leal)) : corto ? 'Pasar la lealtad de ' + o.n + ' a ' + nombre(o.para) : o.n + ' pasa a ser leal a ' + nombre(o.para));
 
-export { domadasDe, domaDeCria, domaPanel, domasHasta, domaTxt, penDon, TIPO_DOMA };
+export { domadasDe, domaDeCria, domaPanel, domasHasta, domaTxt, lealDe, penDon, TIPO_DOMA };

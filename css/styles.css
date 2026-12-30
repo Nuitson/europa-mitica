@@ -973,6 +973,23 @@ h3.est-h small { font: 500 13px/1 var(--f-ui); letter-spacing: .06em; color: var
 .pj-crias a.inactive { opacity: .62; }
 .pj-crias a > .mono { width: 26px; height: 26px; }
 .pj-crias a > .mono.ini { font-size: 12px; }
+/* the master's combine mode (lazos.js): a faint button, the marked cards and the bar at the foot */
+.lz-btn { display: inline-flex; align-items: center; justify-content: center; margin-left: auto; width: 34px; height: 34px; padding: 0; border: 1px solid transparent; border-radius: 50%; background: none; color: var(--ink-3); opacity: .45; cursor: pointer; }
+.lz-btn svg { width: 19px; height: 19px; }
+.lz-btn:hover, .lz-btn:focus-visible, .lz-btn[aria-pressed="true"] { opacity: 1; color: var(--blood-ink); border-color: var(--rule-2); }
+.lz-on { padding-bottom: 150px; }
+.lz-on a[aria-pressed] { user-select: none; }
+.lz-on a.lz-sel { border-color: var(--blood); outline: 2px solid var(--blood); outline-offset: 1px; background: var(--blood-soft); }
+.lz-barra { position: fixed; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 50; box-sizing: border-box; width: max-content; max-width: min(640px, calc(100vw - 16px)); display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--rule-2); border-radius: 12px; background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
+/* (the notice and «Deshacer» stay clear of the bar) */
+body:has(.lz-barra) .toast { bottom: calc(190px + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 1000px) { body:has(.lz-barra) .desh-flota { bottom: calc(190px + env(safe-area-inset-bottom, 0px)); } }
+.lz-cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; font: 500 13px/1.3 var(--f-ui); color: var(--ink-3); }
+.lz-x { width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
+.lz-nombres { display: flex; flex-wrap: wrap; gap: 5px; max-height: 84px; overflow-y: auto; }
+.lz-nombres button { max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 4px 10px; border: 1px solid var(--rule); border-radius: 999px; background: var(--paper); color: var(--ink); font: 400 14px/1.2 var(--f-body); cursor: pointer; }
+.lz-acc { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lz-acc p { margin: 0; font: 400 14px/1.3 var(--f-body); color: var(--ink-3); }
 .t-crias .t-pj { font-size: 14px; }
 .season-card { background: var(--blood-soft); border-color: color-mix(in srgb, var(--blood) 35%, var(--rule)); }
 .season-card .dp { color: var(--blood-ink); }

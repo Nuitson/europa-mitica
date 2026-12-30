@@ -1134,7 +1134,8 @@ function esReservaDoc(?string $json): bool {
     return $d instanceof stdClass && ($d->tipo ?? '') === 'Grog' && !empty($d->reserva);
 }
 /* a quién es leal cada animal domado, como en la web (js/app/saga/rules.js, domasHasta): {animal: personaje}, con las estaciones
-   terminadas anteriores a la de la saga. No se guarda en ningún otro sitio */
+   terminadas anteriores a la de la saga y, por fecha, lo que el máster pone a mano (saga/estado.lazos.domas): esto cuenta ya en la
+   estación en curso, en empate va antes que la estación y con por '' suelta al animal */
 function criasDomadas(string $saga): array {
     $e = estadoSaga($saga);
     $anio = (int) ($e->anio ?? 0); $est = (int) ($e->est ?? 0);
@@ -1150,12 +1151,25 @@ function criasDomadas(string $saga): array {
         if ($i === false || !($o instanceof stdClass) || empty($o->fin) || !is_numeric($d->anio ?? null) || !is_numeric($d->est ?? null)) continue;
         $pj = substr($f['ruta'], 7, $i - 7);
         $k = $d->anio * 10 + $d->est;
-        if (($d->pj ?? null) === $pj && $k < $hoy && $existe($pj)) $L[] = [$k, $pj, $o];
+        if (($d->pj ?? null) === $pj && $k < $hoy && $existe($pj)) $L[] = [$k, 1, $pj, $o];
     }
-    usort($L, fn($a, $b) => $a[0] <=> $b[0]);
+    // (un objeto vacío de la web puede llegar como lista vacía)
+    $lazos = $e->lazos ?? null;
+    $directas = $lazos instanceof stdClass ? ($lazos->domas ?? null) : null;
+    foreach ($directas instanceof stdClass ? get_object_vars($directas) : [] as $cria => $d) {
+        if (!($d instanceof stdClass) || !is_string($d->por ?? null) || !is_numeric($d->anio ?? null) || !is_numeric($d->est ?? null)) continue;
+        $k = $d->anio * 10 + $d->est;
+        if ($k <= $hoy) $L[] = [$k, 0, (string) $cria, $d];
+    }
+    usort($L, fn($a, $b) => [$a[0], $a[1]] <=> [$b[0], $b[1]]);
     $domas = [];
     $txt = fn($v) => is_string($v) || is_int($v) ? (string) $v : '';
-    foreach ($L as [, $pj, $o]) {
+    foreach ($L as [, $deEstacion, $pj, $o]) {
+        if (!$deEstacion) {   // (aquí $pj es el animal)
+            if ($o->por === '') unset($domas['c-' . $pj]);
+            elseif ($existe($pj) && $existe($o->por)) $domas['c-' . $pj] = ['cria' => $pj, 'por' => $o->por];
+            continue;
+        }
         $que = $o->que ?? '';
         if ($que === 'domar') {
             $cria = $txt($o->cria ?? '');

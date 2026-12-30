@@ -5,7 +5,7 @@
      o con otra (práctica, entrenador…). A quienes lleva el mismo jugador y no tienen estación se la apunta al guardar (grupoOps).
    - En «Combate y equipo», el cuadro del grupo: quiénes luchan, la vanguardia, el líder y el bono, y las reglas. También con los animales domados
      (doma.js), que manda con Manejo de animales («Reinos de Poder: La Magia», pág. 101). Lo elegido se recuerda en esta pestaña del navegador.
-   Los grupos no se escriben en ningún otro sitio: salen de las estaciones (eventos). */
+   Los grupos salen de las estaciones y de los que el máster forma a mano (saga/estado.lazos.grupos, lazos.js): eventos(). */
 import { h } from '../base.js';
 import { S, tkey } from './state.js';
 import { field, inp, sel, stamp } from './core.js';
@@ -47,7 +47,18 @@ function eventos() {
     const L = [...ap].filter(id => S.pj[id]), k = skey(a, e), k0 = skey(...curSeason()), r = g.rapido;
     out.push({ id: g.id, n: g.n, org: x.pj, lider: g.lider, anio: a, est: e, apuntados: L, m: L.filter(id => mejora(S.av[clave(id, a, e)])), hecho: r && r.pifia ? false : k < k0 || !!(r && r.ok && k === k0) });
   });
+  // the ones the master formed by hand (no one organizes them: no one can join)
+  ((((S.estado || {}).lazos) || {}).grupos || []).forEach(g => {
+    const L = (g.m || []).filter(id => S.pj[id]), a = Number(g.anio), e = Number(g.est);
+    out.push({ id: g.id, n: g.n, org: '', lider: g.lider, anio: a, est: e, apuntados: L, m: L, hecho: skey(a, e) <= skey(...curSeason()), directo: true });
+  });
   return out.sort((p, q) => skey(p.anio, p.est) - skey(q.anio, q.est));
+}
+/* a group of tamed animals: all but at most one are creatures loyal to the same character, and that one, if any, is them. Its id, or '' */
+function amoDe(m, domas) {
+  const crias = m.filter(id => S.pj[id] && S.pj[id].tipo === 'Criatura'), otros = m.filter(id => !crias.includes(id));
+  const amo = crias.length ? (domas.get('c-' + crias[0]) || {}).por : '';
+  return amo && S.pj[amo] && otros.length <= 1 && (!otros.length || otros[0] === amo) && crias.every(id => (domas.get('c-' + id) || {}).por === amo) ? amo : '';
 }
 /* the trained groups of a character: those whole inside another are left out (the last one stays) */
 function gruposDe(id) {
@@ -61,7 +72,7 @@ const entrenadosJuntos = ids => ids.length > 1 && ids.every(Boolean) && eventos(
 /* ------------------------------------------------------------------ the panel of the season's window: { draw(box), collect(), hay() } */
 function grupoPanel(d, pj, pjId, origId) {
   const a = () => Number(d.anio), e = () => Number(d.est), estacion = id => S.av[clave(id, a(), e())];
-  const deAhora = () => eventos().filter(v => v.anio === a() && v.est === e() && v.org !== pjId);
+  const deAhora = () => eventos().filter(v => !v.directo && v.anio === a() && v.est === e() && v.org !== pjId);
   const deAntes = () => { const m = new Map(); eventos().filter(v => skey(v.anio, v.est) < skey(a(), e()) && v.m.includes(pjId)).forEach(v => m.set(v.id, v)); return [...m.values()].reverse(); };
   const gente = () => Object.keys(S.pj).filter(id => id !== pjId && S.pj[id].tipo !== 'Criatura' && S.pj[id].activo !== false && !S.pj[id].enterrado).sort((p, q) => nombre(p).localeCompare(nombre(q), 'es'));
   const F = { d: '' };
@@ -154,9 +165,16 @@ function cifras(id) {
 }
 /* the groups it can fight in: the trained ones and its tamed animals that have a sheet */
 function opciones(id) {
-  const L = gruposDe(id).map(v => ({ k: v.id + '-' + v.anio + '-' + v.est, n: v.n, m: v.m.filter(x => S.pj[x].activo !== false && !S.pj[x].enterrado), lider: v.lider, txt: 'Entrenó unido en ' + sname(v.anio, v.est).toLowerCase() + '.' })).filter(v => v.m.length > 1);
-  const an = S.pj[id].tipo === 'Criatura' ? [] : [...domasHasta(skey(...curSeason())).values()].filter(y => (y.por === id || y.domador === id) && y.cria && S.pj[y.cria]).map(y => y.cria);
-  if (an.length) L.push({ k: 'animales', n: 'Sus animales domados', m: [id].concat(an), lider: id, animales: true, txt: 'Los manda como a un grupo entrenado, con Manejo de animales en lugar de Liderazgo («Reinos de Poder: La Magia», pág. 101).' });
+  const domas = domasHasta(skey(...curSeason()));
+  const L = gruposDe(id).map(v => {
+    const o = { k: v.id + '-' + v.anio + '-' + v.est, n: v.n, m: v.m.filter(x => S.pj[x].activo !== false && !S.pj[x].enterrado), lider: v.lider, directo: v.directo, txt: (v.directo ? 'Lo formó el máster en ' : 'Entrenó unido en ') + sname(v.anio, v.est).toLowerCase() + '.' };
+    const amo = v.directo ? amoDe(o.m, domas) : '';
+    return amo ? Object.assign(o, { animales: true, amo, lider: amo, txt: o.txt + ' Lo manda ' + nombre(amo) + ', con Manejo de animales.' }) : o;
+  }).filter(v => v.m.length > 1);
+  const an = S.pj[id].tipo === 'Criatura' ? [] : [...domas.values()].filter(y => (y.por === id || y.domador === id) && y.cria && S.pj[y.cria]).map(y => y.cria);
+  const todos = [id].concat(an), igual = o => o.directo && o.m.length === todos.length && todos.every(x => o.m.includes(x));
+  // (the same ones already formed by hand: only that one is shown)
+  if (an.length && !L.some(igual)) L.push({ k: 'animales', n: 'Sus animales domados', m: todos, lider: id, amo: id, animales: true, txt: 'Los manda como a un grupo entrenado, con Manejo de animales en lugar de Liderazgo («Reinos de Poder: La Magia», pág. 101).' });
   return L;
 }
 function cuenta(id) {
@@ -164,12 +182,12 @@ function cuenta(id) {
   if (!g) return null;
   const C = g.m.map(cifras), no = st.g === g.k ? st.no || [] : [], van = C.filter(c => !c.fuera && !no.includes(c.id));
   const elige = (x, def) => (van.some(c => c.id === x) ? x : van.some(c => c.id === def) ? def : (van[0] || {}).id);
-  const lider = g.animales ? id : elige(st.lider, g.lider), vang = elige(st.vang, g.animales ? (van.find(c => c.id !== id) || {}).id : id);
-  const L = g.animales ? habLevel(base(id), 'Manejo de animales') : lider ? lid(lider) : 0, v = van.find(c => c.id === vang);
+  const lider = g.animales ? g.amo : elige(st.lider, g.lider), vang = elige(st.vang, g.animales ? (van.find(c => c.id !== g.amo) || {}).id : id);
+  const L = g.animales ? habLevel(base(g.amo), 'Manejo de animales') : lider ? lid(lider) : 0, v = van.find(c => c.id === vang);
   const TOT = ['ini', 'ata', 'def', 'dan', 'agu'], dif = X => (X.length > 1 ? Math.max(...TOT.map(k => Math.max(...X.map(c => c[k])) - Math.min(...X.map(c => c[k])))) : 0);
   // (whoever leads animals may differ by more than five points: then it does not count as one of the group)
-  const amo = g.animales && van.some(c => c.id === id), fuera = amo && vang !== id && dif(van) > 5 && dif(van.filter(c => c.id !== id)) <= 5;
-  const dentro = fuera ? van.filter(c => c.id !== id) : van, n = g.animales ? dentro.filter(c => c.id !== id).length : dentro.length, cabe = n <= L;
+  const conAmo = g.animales && van.some(c => c.id === g.amo), fuera = conAmo && vang !== g.amo && dif(van) > 5 && dif(van.filter(c => c.id !== g.amo)) <= 5;
+  const dentro = fuera ? van.filter(c => c.id !== g.amo) : van, n = g.animales ? dentro.filter(c => c.id !== g.amo).length : dentro.length, cabe = n <= L;
   const suma = dentro.filter(c => c.id !== vang).reduce((s, c) => s + c.hab, 0), bono = van.length > 1 && cabe ? Math.min(suma, 3 * L) : 0;
   return { st, ops, g, C, van, dentro, no, lider, vang, v, L, n, cabe, suma, bono, dif: dif(dentro), fuera, a: st.g === g.k || !st.g ? st.a || '' : '' };
 }
@@ -189,7 +207,7 @@ function grupoCombate(id, alCambiar) {
     const x = cuenta(id), cab = h('h3', { id: 'gr-h', class: 'sh-h', text: x ? x.g.n : 'Grupo entrenado' });
     if (!x) { box.replaceChildren(cab, h('p', { class: 'note', text: S.pj[id].tipo === 'Criatura' ? 'Sin grupo.' : 'Sin grupo. Se forma en una estación, con «Entrenar en grupo».' })); return; }
     const pon = o => { guardaEst(id, Object.assign({ g: x.g.k, no: x.no, lider: x.st.g === x.g.k ? x.st.lider : '', vang: x.vang, a: x.a }, o)); pinta(true); if (alCambiar) alCambiar(); };
-    const mando = x.g.animales ? 'Manejo de animales' : 'Liderazgo', dentro = c => x.van.includes(c), otro = z => (x.van.find(c => c.id !== z) || {}).id;
+    const mando = x.g.animales ? 'Manejo de animales' + (x.g.amo === id ? '' : ' de ' + nombre(x.g.amo)) : 'Liderazgo', dentro = c => x.van.includes(c), otro = z => (x.van.find(c => c.id !== z) || {}).id;
     // where someone goes: van (the front), fila (the line) or res (the reserve)
     const mueve = (z, a) => {
       const c = x.C.find(y => y.id === z);
@@ -246,4 +264,4 @@ function grupoCombate(id, alCambiar) {
   return box;
 }
 
-export { bonoDeGrupo, entrenadosJuntos, grupoCombate, grupoOps, grupoPanel, gruposDe, mejorHab, PX as PX_GRUPO, TIPO_GRUPO };
+export { amoDe, bonoDeGrupo, entrenadosJuntos, eventos, grupoCombate, grupoOps, grupoPanel, gruposDe, mejorHab, PX as PX_GRUPO, TIPO_GRUPO };

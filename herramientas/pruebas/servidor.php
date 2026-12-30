@@ -429,6 +429,26 @@ grupo('doma', function () {
     comprueba(!$toca('ana', 'poculto'), 'una criatura sin publicar, tampoco');
     escribe('master', $doma('pgrog', 1250, 1, $domar('plobo')));
     comprueba($toca('ana') && $toca('beto'), 'leal a un grog de reserva: cualquiera');
+
+    // la doma directa del máster (saga/estado.lazos.domas): estación en curso, 1250-3
+    escribe('master', borrar('avance/pgrog--1250-1'), borrar('avance/pana--1250-1'));
+    $lazos = fn(string $por, int $est) => ['lazos' => (object) ['domas' => (object) ['plobo' => (object) ['por' => $por, 'leal' => 0, 'anio' => 1250, 'est' => $est]]]];
+    comprueba(!$toca('ana'), 'sin doma, no lo toca');
+    escribe('ana', cambiar('saga/estado', $lazos('pana', 3)));
+    comprueba(!isset(doc('saga/estado')['lazos']) && !$toca('ana'), 'un jugador no escribe la doma directa (saga/estado queda como estaba)');
+    escribe('master', cambiar('saga/estado', $lazos('pana', 3)));
+    comprueba($toca('ana') && !$toca('beto'), 'directa: cuenta en la misma estación');
+    escribe('ana', $doma('pana', 1250, 2, $domar('plobo')));
+    escribe('master', cambiar('saga/estado', $lazos('', 3)));
+    comprueba(!$toca('ana'), 'directa con «por» vacío: lo suelta aunque hubiera doma por estación');
+    escribe('master', cambiar('saga/estado', $lazos('pana', 3)));
+    escribe('ana', $doma('pana', 1250, 3, ['que' => 'ganar', 'doma' => 'c-plobo', 'para' => 'pbeto', 'fin' => true]));
+    comprueba($toca('ana') && !$toca('beto'), '«ganar» de la estación en curso todavía no la cambia');
+    escribe('master', cambiar('saga/estado', ['est' => 4]));
+    comprueba($toca('beto') && !$toca('ana'), 'una estación «ganar» posterior manda sobre la directa');
+    escribe('ana', borrar('avance/pana--1250-2'), borrar('avance/pana--1250-3'));
+    escribe('master', cambiar('saga/estado', ['est' => 3, 'lazos' => (object) ['domas' => [], 'grupos' => []]]));
+    comprueba(!$toca('ana') && !$toca('beto'), 'sin domas directas (lista vacía), nadie');
 });
 
 /* ---------- eliminar */
