@@ -1,4 +1,4 @@
-/* La pestaña «Personajes» de una partida (saga/partidas.js): quienes la juegan, cada uno con su Confianza, heridas, fatiga,
+/* La pestaña «Personajes» de una partida (saga/partidas.js): quienes la juegan, cada uno con su Confianza, Fe, Resistencia Mágica, milagros, heridas, fatiga,
    rasgos de personalidad y Defectos, solo para leer. Salen los marcados en «Jugadores de la partida» (en la pestaña «Partida»;
    galeria.pres) y los que los jugadores han elegido para esta partida (mesa/j-{cuenta}, saga/mesaquien.js); sin unos
    ni otros, los que tienen jugador en su ficha. */
@@ -10,7 +10,10 @@ import { pjsSorted, portraitSrc, retratoPos } from './core.js';
 import { conConfianza, puntosDe, puntuacion } from './confianza.js';
 import { galeria, jugadoresPres } from './galeria.js';
 import { defecto, tipoPj } from './imagenes.js';
-import { estadoFisico, HER, sgn } from './rules.js';
+import { feDe, fePuntos } from './fe.js';
+import { iconoDato } from './iconosdatos.js';
+import { resistencias } from './resistencia.js';
+import { calc, entriesOf, estadoFisico, habLevel, HER, sgn } from './rules.js';
 import { S } from './state.js';
 import { icoFatiga, icono } from './saludicono.js';
 import { rasgosEf } from './virtudesjuego.js';
@@ -29,6 +32,16 @@ function confianza(pj) {
   const v = puntuacion(pj).v, n = puntosDe(pj), txt = 'Confianza: puntuación ' + v + ', ' + n + (n === 1 ? ' punto' : ' puntos');
   return h('div', { class: 'ppj-conf', role: 'img', 'aria-label': txt, title: txt }, [h('span', { class: 'ppj-conf-v', text: 'Confianza ' + v }),
     n > 10 || !n ? h('span', { class: 'ppj-conf-n', text: n + ' puntos' }) : h('span', { class: 'ppj-pts' }, Array.from({ length: n }, () => h('i')))]);
+}
+// the same figures as under Confianza in the sheet: Faith, Magic Resistance (the Hermetic one, before the Form) and Miracles
+function fuerzas(pj) {
+  if (pj.tipo === 'Criatura') return null;
+  const c = calc(pj, entriesOf(pj._id)), fe = feDe(pj).v, n = fePuntos(pj);
+  const chip = (txt, mas, tit) => h('li', { class: 'ppj-rasgo', title: tit || null }, [h('span', { text: txt }), mas ? h('small', { text: ' ' + mas }) : null]);
+  const L = fe ? [chip('Fe ' + fe, 'quedan ' + n)] : [];
+  resistencias(pj, c).filter(r => r.k !== 'hermetica2').forEach(r => L.push(chip('Resistencia Mágica ' + r.total, r.k === 'hermetica' ? '+ Forma' : '', r.n)));
+  if (fe) L.push(h('li', { class: 'ppj-rasgo', title: 'Fe + Concentración' }, [h('span', null, iconoDato('milagros')), 'Milagros ' + sgn(fe + habLevel(c, 'Concentración'))]));
+  return L.length ? h('ul', { class: 'ppj-chips', 'aria-label': 'Fe, Resistencia Mágica y milagros' }, L) : null;
 }
 function salud(pj) {
   const e = estadoFisico(pj);
@@ -62,7 +75,7 @@ function tarjeta(pj, quien) {
     h('header', { class: 'ppj-cab' }, [retrato(pj),
       h('div', { class: 'ppj-nom' }, [h('h3', null, h('a', { href: '#pj--' + pj._id, text: pj.nombre || 'Sin nombre' })), jugador ? h('small', { text: jugador }) : null]),
       confianza(pj)]),
-    salud(pj), personalidad(pj), defectos(pj)]);
+    fuerzas(pj), salud(pj), personalidad(pj), defectos(pj)]);
 }
 // the last mesa documents received, and the one listener on them
 let DOCS = [], SUELTA = null;

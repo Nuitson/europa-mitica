@@ -6,6 +6,7 @@ import { dbWrite, inp, localPut, openModal, sel, stamp, toast } from './core.js'
 import { canWrite, numv } from './rules.js';
 import { dadoEstres } from './envejecimiento.js';
 import * as G from './reinosregla.js';
+import { feDe } from './fe.js';
 import { anotaTirada } from './registrotiradas.js';
 
 const nota = t => h('p', { class: 'fh', text: t });
@@ -64,16 +65,16 @@ function pReg() {
 function pFe(ctx) {
   const { pj } = ctx, root = h('div'), out = salida();
   if (!pj) { root.append(nota('Abre «Reinos» desde la ficha de un personaje para llevar sus Puntos de Fe.')); return root; }
-  const fe = Math.max(numv(pj.fe), numv(pj.reliquia));
+  const { v: fe, porReliquia } = feDe(pj);
   let gastados = Math.max(0, numv(pj.feGastada));
-  const dibuja = () => { out.textContent = fe ? 'Fe Verdadera ' + fe + (numv(pj.fe) < numv(pj.reliquia) ? ' (por una reliquia)' : '') + ': Resistencia Mágica ' + G.resistenciaFe(fe) + '. Puntos de Fe disponibles hoy: ' + G.feDisponible(fe, gastados) + ' de ' + fe + '. Cada uno suma +3 a una tirada, hasta ' + fe + ' a la vez, si se usa según la voluntad de Dios.' : 'Este personaje no tiene Puntos de Fe ni reliquia (se anotan en «Resistencia Mágica y Penetración»).'; };
+  const dibuja = () => { out.textContent = fe ? 'Fe Verdadera ' + fe + (porReliquia ? ' (por una reliquia)' : '') + ': Resistencia Mágica ' + G.resistenciaFe(fe) + '. Puntos de Fe disponibles hoy: ' + G.feDisponible(fe, gastados) + ' de ' + fe + '. Cada uno suma +3 a una tirada, hasta ' + fe + ' a la vez, si se usa según la voluntad de Dios.' : 'Este personaje no tiene Puntos de Fe ni reliquia (se anotan en «Resistencia Mágica y Penetración»).'; };
   async function guarda(n, msg) {
     const patch = { feGastada: n };
     const ok = await dbWrite(() => S.db.doc('personajes/' + ctx.id).update(stamp(patch)), msg);
     if (ok) { localPut('pj', ctx.id, Object.assign({}, S.pj[ctx.id], patch)); Object.assign(pj, patch); gastados = n; dibuja(); } else toast('No se pudo guardar.');
   }
   const gasta = h('button', { type: 'button', class: 'btn', disabled: !ctx.can || !fe ? true : null }, 'Gastar un Punto de Fe'), amanece = h('button', { type: 'button', class: 'btn ghost', disabled: !ctx.can || !fe ? true : null }, 'Amanece: recuperar todos');
-  gasta.addEventListener('click', () => { if (G.feDisponible(fe, gastados) < 1) { toast('No quedan Puntos de Fe hoy.'); return; } guarda(gastados + 1, 'Punto de Fe gastado'); });
+  gasta.addEventListener('click', () => { if (G.feDisponible(fe, gastados) < 1) { toast('No quedan Puntos de Fe hoy.'); return; } guarda(Math.min(gastados, fe) + 1, 'Punto de Fe gastado'); });
   amanece.addEventListener('click', () => guarda(0, 'Puntos de Fe recuperados'));
   root.append(nota('Solo aquellos que abandonen los objetivos mundanos por completo y se dediquen desinteresadamente a seguir una vida sagrada podrán beneficiarse de la Fe Verdadera. La Fe Verdadera se mide en Puntos de Fe, que representan la unión de las personas con Dios. Los que tienen Fe Verdadera pueden ser judíos, cristianos o musulmanes, y, al parecer, no tienen por qué ser fanáticos ni seguir a rajatabla todos los preceptos.'),
     nota('Los personajes con la Virtud Fe Verdadera empiezan la saga con un Punto de Fe. Los demás pueden conseguir un punto empleando al menos un año de servicio desinteresado a Dios, siempre que sus motivaciones sean puras. Aquellos únicamente preocupados por el reconocimiento, la reputación y el poder no ganan el Punto de Fe. Un personaje solo podrá ganar más Puntos de Fe a través de la completa devoción a Dios, y los perderá incluso si se desvía ligeramente del camino. Incluso las personas con un solo Punto de Fe son raras; alguien con cinco puntos o más es un santo y con toda probabilidad será canonizado tras su muerte. Pueden ser clérigos, aunque muchos son laicos extremadamente reverentes. La mayoría de los que tienen muchos Puntos de Fe los consiguen al final de sus vidas.'),

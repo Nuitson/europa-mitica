@@ -5,8 +5,9 @@
    generadormagia.js y, con «Usar este nivel», pone en la ficha el Método, el Poder y el Nivel); el resto va en «Más opciones». */
 import { h } from '../base.js';
 import { S } from './state.js';
-import { dbWrite, localPut, stamp, toast } from './core.js';
-import { auraNow, veloAura, canWrite, estadoFisico, habAura, habLevel, numv, pjCar, saveHurt, sgn } from './rules.js';
+import { dbWrite, localPut, openModal, stamp, toast } from './core.js';
+import { feDe } from './fe.js';
+import { auraNow, veloAura, calc, canWrite, entriesOf, estadoFisico, habAura, habLevel, numv, pjCar, saveHurt, sgn } from './rules.js';
 import { estres } from './combate.js';
 import { feDisponible } from './reinosregla.js';
 import { chk, cifras, fichas, fila, mas, num, plegable } from './sobreui.js';
@@ -35,14 +36,14 @@ const cortas = L => L.map(o => Object.assign([o[0], o[1].replace(/\s*\(.*$|:.*$/
 const simple = () => { const r = new Uint32Array(1); crypto.getRandomValues(r); return r[0] % 10 + 1; };
 
 /* ¿tiene Fe o una Habilidad divina? (sale en la pestaña «Magia») */
-export const tieneMilagros = (pj, c) => Math.max(numv(pj.fe), numv(pj.reliquia)) > 0 || METODOS.some(m => lvl(c, m) >= 1) || DIVINAS.some(n => n !== 'Ars Notoria' && habLevel(c, n) >= 1);
+export const tieneMilagros = (pj, c) => feDe(pj).v > 0 || METODOS.some(m => lvl(c, m) >= 1) || DIVINAS.some(n => n !== 'Ars Notoria' && habLevel(c, n) >= 1);
 
-/* the section of the sheet, or null when the character has neither Faith nor a divine Ability */
-export function sheetMilagros(pj, c, id) {
-  const fe = Math.max(numv(pj.fe), numv(pj.reliquia));
+/* the section of the sheet, or null when the character has neither Faith nor a divine Ability; ventana: for openMilagros (another title id, not folded) */
+export function sheetMilagros(pj, c, id, ventana) {
+  const fe = feDe(pj).v, tit = ventana ? 'sh-milagros-v' : 'sh-milagros';
   if (!tieneMilagros(pj, c)) return null;
   const mets = METODOS.filter(m => lvl(c, m) >= 1);
-  const sec = h('section', { class: 'sh-sec s-milagros sob', 'aria-labelledby': 'sh-milagros' }, [h('h3', { class: 'sh-h', id: 'sh-milagros', text: 'Milagros' })]);
+  const sec = h('section', { class: 'sh-sec s-milagros sob', 'aria-labelledby': tit }, [h('h3', { class: 'sh-h', id: tit, text: 'Milagros' })]);
   import('./rdcalc_c.js').then(({ OPORTUNIDAD, NECESIDAD }) => {
     const an = auraNow(), car = pjCar(pj), est = estadoFisico(pj);
     const velo = veloAura();
@@ -86,11 +87,12 @@ export function sheetMilagros(pj, c, id) {
       if (fe > 0 && usa > 0 && canWrite() && id) {
         const b = h('button', { type: 'button', class: 'btn ghost' }, 'Gastar ' + usa + (usa === 1 ? ' Punto de Fe' : ' Puntos de Fe'));
         b.addEventListener('click', async () => {
+          gastados = Math.min(fe, Math.max(0, numv((S.pj[id] || pj).feGastada)));   // (also what was spent from the sheet)
           if (feDisponible(fe, gastados) < usa) { toast('No le quedan tantos Puntos de Fe hoy.'); return; }
           b.disabled = true;
           const patch = { feGastada: gastados + usa };
           const ok = await dbWrite(() => S.db.doc('personajes/' + id).update(stamp(patch)), 'Puntos de Fe gastados');
-          if (ok) { localPut('pj', id, Object.assign({}, S.pj[id], patch)); gastados += usa; toast('Quedan ' + feDisponible(fe, gastados) + ' de ' + fe + ' Puntos de Fe hoy.'); } else b.disabled = false;
+          if (ok) { localPut('pj', id, Object.assign({}, S.pj[id], patch)); gastados += usa; pinta(); toast('Quedan ' + feDisponible(fe, gastados) + ' de ' + fe + ' Puntos de Fe hoy.'); } else b.disabled = false;
         });
         acts.appendChild(b);
       }
@@ -128,5 +130,13 @@ export function sheetMilagros(pj, c, id) {
     sec.append(campos);
     dibuja();
   });
-  return plegable(sec, id, 'milagros');
+  return ventana ? sec : plegable(sec, id, 'milagros');
+}
+
+/* the same roll in a window of its own (the «Milagros» row of the sheet) */
+export function openMilagros(id) {
+  const pj = S.pj[id];
+  const sec = pj && sheetMilagros(pj, calc(pj, entriesOf(id)), id, true);
+  if (!sec) return;
+  const close = openModal('Milagros · ' + pj.nombre, [sec], [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
 }

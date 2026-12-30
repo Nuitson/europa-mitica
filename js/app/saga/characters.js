@@ -16,7 +16,7 @@ import { conFoto, guardaRetrato, retratoDe, tipoPj } from './imagenes.js';
 import { allSeen, confirmButton, dbWrite, falta, field, inp, localPut, monogram, openModal, portraitSrc, pjsSorted, sagaCrumbs, sel, stamp, statusNote, sumRep, toast } from './core.js';
 import { gridGrogs } from './grogselegir.js';
 import { openHistorial } from './historial.js';
-import { costeHab, nivelHab, esGrog, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, auraLab, labTotal, labUsado, skey, esperaSt, pasadaSt, edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, saveHurt, sgn, sname, focoOn, focoToggle, spellParts, spellTotal, vdCards, esReserva, TXT_RESERVA, domLvl, domXp, heridaEspontanea, auraOculta } from './rules.js';
+import { costeHab, habLevel, nivelHab, esGrog, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, auraLab, labTotal, labUsado, skey, esperaSt, pasadaSt, edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, saveHurt, sgn, sname, focoOn, focoToggle, spellParts, spellTotal, vdCards, esReserva, TXT_RESERVA, domLvl, domXp, heridaEspontanea, auraOculta } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
 import { envDe, openRitual } from './envejecimiento.js';
 import { openPaquete, pintaSeguido } from './paquetes.js';
@@ -35,7 +35,9 @@ import { esMovil, vmBotonVista, vmCabecera, vmOn, vmPestana, vmPlegables, vmTabl
 import { crepBotones } from './crepusculos.js';
 import { rangoFeerico, simpatiaDe } from './crepefectos.js';
 import { filasLim } from './crepefectoslim.js';
-import { sheetMilagros, tieneMilagros } from './milagros.js';
+import { openMilagros, sheetMilagros, tieneMilagros } from './milagros.js';
+import { botonMenosFe, feDe, fePuntos } from './fe.js';
+import { iconoDato } from './iconosdatos.js';
 import { openHechizoAsist } from './hechizoasist.js';
 import { danoDe } from './hechizoregla.js';
 import { ESPECIALES, vozGestosEsp } from './magiaregla.js';
@@ -565,10 +567,14 @@ function ledger(cls, rows) {
 }
 function sheetState(pj, c, id) {
   const sec = h('section', { class: 'sh-sec s-est', 'aria-label': 'Confianza, informidad y experiencia' });
+  const cria = pj.tipo === 'Criatura', fe = feDe(pj), hay = !cria && fe.v > 0, quedan = fePuntos(pj);
   sec.appendChild(ledger('sh-est', [
     // pressed, the window to spend them (confianza.js); the score counts Determinación, Personalidad Heroica and Poca Determinación
-    { l: 'Confianza', n: conConfianza(pj) ? puntosDe(pj) + (puntosDe(pj) === 1 ? ' Punto' : ' Puntos') : '', v: String(conConfianza(pj) ? puntuacion(pj).v : numv(pj.confianza)), info: conConfianza(pj) && id ? () => openConfianza(id) : null, ctl: conConfianza(pj) && id ? botonMenos(id) : null },
-    { l: 'Informidad', n: fmt(c.inf) + ' puntos', v: String(abLvl(c.inf)) }].concat(filasLim(pj), filasFicha(pj, c, id))));   // the experience written down is in Avance
+    { l: 'Confianza', n: conConfianza(pj) ? puntosDe(pj) + (puntosDe(pj) === 1 ? ' Punto' : ' Puntos') : '', v: String(conConfianza(pj) ? puntuacion(pj).v : numv(pj.confianza)), info: conConfianza(pj) && id ? () => openConfianza(id) : null, ctl: conConfianza(pj) && id ? botonMenos(id) : null }].concat(
+    hay ? [{ l: 'Fe', n: quedan + (quedan === 1 ? ' Punto' : ' Puntos') + (fe.porReliquia ? ' · reliquia' : ''), v: String(fe.v), info: id ? () => import('./reinosasist.js').then(m => m.openReinos(id, 'fe')) : null, ctl: id ? botonMenosFe(id) : null }] : [],
+    filasFicha(pj, c, id),
+    hay && id ? [{ l: [h('span', null, iconoDato('milagros')), 'Milagros'], n: 'Fe + Concentración', v: sgn(fe.v + habLevel(c, 'Concentración')), info: () => openMilagros(id) }] : [],
+    [{ l: 'Informidad', n: fmt(c.inf) + ' puntos', v: String(abLvl(c.inf)) }], filasLim(pj))));   // the experience written down is in Avance
   return sec;
 }
 /* the «Reglas varias» tab: the rules windows that work out of this character's sheet, in sections; Hermetic magic, rule by rule.

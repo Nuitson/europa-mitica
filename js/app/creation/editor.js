@@ -27,6 +27,7 @@ import { dejaEn, montaPestanas } from './pestanas.js';
 import { desplegables } from '../saga/desplegable.js';
 import { iconoCat, iconoHab } from '../saga/iconos.js';
 import { ESTATUS, nombresLugares, sitioDe } from '../saga/pnjlugar.js';
+import { feDe } from '../saga/fe.js';
 
 /* ---------- editor */
 let EDITOR = null; // {d, isNew} of the form on screen
@@ -1141,6 +1142,7 @@ function viewEditor(id, override, opts) {
     infCajas ? h('div', { class: 'w3' }, pxFicha('Informidad (puntos)', infCajas)) : field('Informidad (puntos iniciales)', inp(d.informidad || 0, v => { d.informidad = numv(v); }, { type: 'number', id: 'pj-inf', min: '0', inputmode: 'numeric' })),
     field('Puntuación de Confianza', inp(d.confianza != null ? d.confianza : 1, v => { d.confianza = numv(v); }, { type: 'number', min: '0', inputmode: 'numeric' }), 'Normalmente 1. Los grogs no tienen Confianza.'),
     field('Puntos de Confianza', inp(d.confPts != null ? d.confPts : 3, v => { d.confPts = numv(v); }, { type: 'number', min: '0', inputmode: 'numeric' }), 'Se empieza con 3; se gastan para +3 a una tirada.'),
+    field('Puntos de Fe', inp(feDe(d).propia, v => { d.fe = numv(v); }, { type: 'number', min: '0', inputmode: 'numeric' }), 'Con la Virtud Fe Verdadera se empieza con 1.'),
     /^(Magus|Maga)$/.test(d.tipo || '') || String(d.cicatrices || '').trim() ? field(/^(Magus|Maga)$/.test(d.tipo || '') ? 'Cicatrices del Crepúsculo' : 'Cicatrices', h('textarea', { rows: 3, oninput: ev => { d.cicatrices = ev.target.value; } }, d.cicatrices || ''), 'Efectos permanentes de un Crepúsculo del mago (como una Virtud o Defecto menor), si los hay.') : null,
     impFld,
     field('Notas: historia, familia, equipo…', h('textarea', { rows: 6, oninput: ev => { d.notas = ev.target.value; } }, d.notas || ''), null, 'w3')])], 'otros'));

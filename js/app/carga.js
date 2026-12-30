@@ -78,6 +78,7 @@ saga/efectosmagicos.js
 saga/nuevo.js
 saga/criaturaasist.js
 saga/confianza.js
+saga/fe.js
 saga/analisis.js
 saga/pjfile.js
 saga/hojapdf.js

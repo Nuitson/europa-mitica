@@ -13,6 +13,7 @@ import { dbWrite, field, inp, localPut, openModal, sel, stamp } from './core.js'
 import { autoGuardado, restaura } from './autoguardado.js';
 import { AFINES, CONEXION, bonoForma, bonoPenetracion, multiplicador } from './magiaregla.js';
 import { aegisAfecta } from './visitas.js';
+import { feDe } from './fe.js';
 
 const REINO_NOM = { magica: 'mágico', divina: 'divino', feerica: 'feérico', infernal: 'infernal' };
 /* the pleats of the Parma Magica of «Casas de Hermes: Castas» (pp. 33-35): the Parma Magica each one leaves for the Magic Resistance (always rounded
@@ -45,7 +46,7 @@ function resistencias(pj, c, aura, protege) {
       out.push({ k: 'hermetica', n: nom + ', ' + nombre, base: 5 * pn, mod: mod, total: 5 * pn + mod, nota: (NOTA_PLIEGUE[pl.k] || '') + (pl.k === 'custodia' ? ' Defensa: +' + 2 * ef + '.' : '') + ' Más el nivel de la Forma del hechizo que resiste.' + parmaNota(pj) });
     } else out.push({ k: 'hermetica', n: nom, base: 5 * ef, mod: mod, total: 5 * ef + mod, nota: '5 × Parma Mágica, más el nivel de la Forma del hechizo que resiste.' + parmaNota(pj) });
   }
-  const fe = Math.max(numv(pj.fe), numv(pj.reliquia));
+  const fe = feDe(pj).v;
   if (fe > 0) {
     const mod = realmMod(aura.tipo, aura.nivel, 'divina');
     out.push({ k: 'fe', n: 'Fe Verdadera (' + fe + (fe === 1 ? ' punto' : ' puntos') + ')', base: 10 * fe, mod: mod, total: 10 * fe + mod, nota: 'Los Puntos de Fe protegen de toda clase de poderes sobrenaturales. Un personaje con Fe Verdadera tiene una Resistencia Mágica igual a diez veces su número de Puntos de Fe. Solo te puedes proteger con una reliquia a la vez; los que intenten protegerse con muchas reliquias pierden la protección de todas ellas.' });
@@ -77,10 +78,10 @@ const penBase = (pj, c) => habLevel(c, 'Penetración') + numv(pj.penBono);
    figure: the ten Forms are all in sight with their total (5 × Parma Magica + Form + aura; with Parma Condensa, the doubled one against its Form), less
    what the two Flaws take off theirs, in another colour. Fe Verdadera and Poder go in rows of their own. The Penetration bonus is not shown (it is in «Reglas») */
 const FORMAS = ['Animal', 'Aquam', 'Auram', 'Corpus', 'Herbam', 'Ignem', 'Imaginem', 'Mentem', 'Terram', 'Vim'];
-function cuadroFormas(pj, c, herm, otras) {
+function cuadroFormas(pj, c, herm, otras, abre) {
   const pl = pliegueDe(pj), d = defectosForma(pj), falta = faltaNota(d).trim();
   const total = f => { const r = otras && f !== pl.forma ? otras : herm; return (d.mitad.has(f) ? Math.ceil(r.base / 2) : r.base) + r.mod + (d.sin.has(f) ? 0 : artLvl(c.arts[f]) + manaArt(c, f)); };
-  return h('div', { class: 'res-box' }, [h('span', { class: 'res-h', text: 'Resistencia Mágica' }),
+  return h('div', { class: 'res-box' }, [abre ? h('button', { type: 'button', class: 'info-btn res-h', onclick: abre }, 'Resistencia Mágica') : h('span', { class: 'res-h', text: 'Resistencia Mágica' }),
     h('div', { class: 'res-g', role: 'list', 'aria-label': 'Resistencia Mágica contra cada Forma' }, FORMAS.map(f => {
       const por = [d.mitad.has(f) ? 'Parma Magica Defectuosa' : '', d.sin.has(f) ? 'Resistencia Mágica Limitada' : ''].filter(Boolean).join(' y ');
       return h('div', { class: 'res-f' + (por ? ' menos' : ''), role: 'listitem', 'data-f': f, style: '--a:' + artVar(f), title: f + (por ? ': ' + por : '') }, [
@@ -91,8 +92,10 @@ function filasFicha(pj, c, pjId) {
   const aura = auraNow(), rs = resistencias(pj, c, aura), rows = [];
   const herm = rs.find(r => r.k === 'hermetica');
   const auraN = r => (auraOculta() ? ' · con el aura' : r.mod ? ' · aura ' + auraTxt(aura.tipo, aura.nivel).toLowerCase() + ' ' + sgn(r.mod) : '');
-  if (herm) rows.push({ l: cuadroFormas(pj, c, herm, rs.find(r => r.k === 'hermetica2')) });
-  rs.filter(r => !/^hermetica/.test(r.k)).forEach(r => rows.push({ l: 'Resistencia Mágica', n: r.n + auraN(r), v: String(r.total) }));
+  const abre = pjId ? () => openResistencia(pjId) : null;   // every row of the Resistance opens its window
+  if (herm) rows.push({ l: cuadroFormas(pj, c, herm, rs.find(r => r.k === 'hermetica2'), abre) });
+  rs.filter(r => !/^hermetica/.test(r.k)).forEach(r => rows.push({ l: 'Resistencia Mágica', n: (r.k === 'fe' ? 'Fe × 10' : 'Poder') + auraN(r), v: String(r.total), info: abre }));
+  if (!rs.length && pj.tipo !== 'Criatura') rows.push({ l: 'Resistencia Mágica', v: '0', info: abre });
   // de visita en otra alianza sin acceso a su Aegis: sus hechizos tienen que penetrarlo (visitas.js)
   aegisAfecta(pjId).forEach(a => rows.push({ l: 'Aegis de ' + a.n, n: 'de visita: sus hechizos deben penetrarlo (Total de Penetración mayor que ' + a.nivel + ')', v: String(a.nivel) }));
   return rows;
@@ -102,7 +105,8 @@ function openResistencia(pjId, re) {
   const pj = S.pj[pjId];
   if (!pj) return;
   const can = canWrite(), c = calc(pj, entriesOf(pjId));
-  const d = { protege: 0, pliegue: Object.assign({ k: 'normal', forma: '' }, pj.pliegue || {}), fe: numv(pj.fe), reliquia: numv(pj.reliquia), poder: Object.assign({ reino: 'magica', puntos: '' }, pj.poder || {}), penBono: numv(pj.penBono) };
+  const feIni = feDe(pj);   // (what the Virtues give is shown, and only kept if it is changed here)
+  const d = { protege: 0, pliegue: Object.assign({ k: 'normal', forma: '' }, pj.pliegue || {}), fe: feIni.propia, reliquia: feIni.reliquia, poder: Object.assign({ reino: 'magica', puntos: '' }, pj.poder || {}), penBono: numv(pj.penBono) };
   // (the players, without the aura until they try one: which it is, the master knows)
   const sinSaber = auraOculta(), aura = sinSaber ? { tipo: '', nivel: 0 } : { tipo: auraNow().tipo, nivel: auraNow().nivel };
   const tabla = h('div', { class: 'res-tab' });
@@ -171,7 +175,7 @@ function openResistencia(pjId, re) {
   body.push(h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Calculadora de Penetración' }), h('div', { class: 'fld-row' }, [modo, la, lb, h('label', { class: 'fh' }, ['contra Resistencia ', r])]), multBox, res]));
   pinta();
   // what is kept in the sheet: saved as it changes (autoguardado.js); the aura, the people protected and the calculator are only tried here
-  const patchDe = () => ({ fe: d.fe || 0, reliquia: d.reliquia || 0, poder: numv(d.poder.puntos) > 0 ? { reino: d.poder.reino || 'magica', puntos: numv(d.poder.puntos) } : null, penBono: d.penBono || 0, pliegue: d.pliegue.k && d.pliegue.k !== 'normal' ? { k: d.pliegue.k, forma: d.pliegue.k === 'condensa' ? d.pliegue.forma || 'Animal' : '' } : null });
+  const patchDe = () => ({ fe: (d.fe === feIni.propia ? numv(pj.fe) : d.fe) || 0, reliquia: (d.reliquia === feIni.reliquia ? numv(pj.reliquia) : d.reliquia) || 0, poder: numv(d.poder.puntos) > 0 ? { reino: d.poder.reino || 'magica', puntos: numv(d.poder.puntos) } : null, penBono: d.penBono || 0, pliegue: d.pliegue.k && d.pliegue.k !== 'normal' ? { k: d.pliegue.k, forma: d.pliegue.k === 'condensa' ? d.pliegue.forma || 'Animal' : '' } : null });
   let auto = null;
   if (re && re.antes) re.antes();   // (drawn again from what is saved: the old window goes away just now)
   const close = openModal('Resistencia y Penetración · ' + pj.nombre, body, [h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cerrar')], () => (auto ? auto.alCerrar() : ''));
