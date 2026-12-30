@@ -61,4 +61,4 @@ function porLabor(lista) {
 }
 const nombresLugares = () => alianzas().map(a => a.n).concat(Object.values(S.pj).filter(p => p.pnj && p.lugar).map(p => p.lugar));
 
-export { ESTATUS, nombresLugares, oficioDe, pnjPorLugar, porLabor, sitioDe };
+export { alianzas, ESTATUS, nombresLugares, oficioDe, personas, pnjPorLugar, porLabor, sitioDe };

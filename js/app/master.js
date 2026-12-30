@@ -32,6 +32,7 @@ import { openCombate, openPeligros } from './saga/combate.js';
 import { masterCorrespondencia } from './saga/correspondenciamaster.js';
 import { permisosSec } from './saga/permisos.js';
 import { copiasSec } from './saga/copias.js';
+import { abandonadosSec } from './saga/abandonados.js';
 import { borradasSec, refrescaBorradas } from './saga/historial.js';
 import { botonMenos, conConfianza, openSesionConfianza, puntosDe, puntuacion } from './saga/confianza.js';
 
@@ -91,6 +92,8 @@ function viewMaster(tab, sub) {
   if (cur === 'viaje') { content.appendChild(masterViaje()); return; }
   if (cur === 'reglas') { content.appendChild(h('p', { class: 'doc-blurb', text: 'Las reglas opcionales de otros libros que tienes encendidas en «Opciones», «Nuevas reglas oficiales», y que usa el máster.' })); content.appendChild(panelReglas('master')); return; }
   if (cur === 'pendiente') { content.appendChild(masterPendiente()); return; }
+  // the characters left without a covenant or a player, above everything else (saga/abandonados.js)
+  content.appendChild(foldable(abandonadosSec(), 'abandonados'));
   content.appendChild(h('p', { class: 'doc-blurb', text: 'La sesión de juego en una página: arriba, las partidas; después, el aura de la escena (al aplicarla cambian los totales de lanzamiento de todas las fichas) y la fecha con su cielo; y debajo, cualquier personaje con sus rasgos de personalidad, virtudes y defectos.' }));
   content.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => window.print() }, 'Imprimir la pantalla'),
     canWrite() ? h('button', { type: 'button', class: 'btn ghost', onclick: () => openSesionConfianza() }, 'Puntos de Confianza de la sesión') : null]));

@@ -145,6 +145,7 @@ saga/viaje.js
 saga/correspondenciamaster.js
 saga/permisos.js
 saga/copias.js
+saga/abandonados.js
 saga/afecta.js
 saga/crepcomun.js
 saga/tradiciones.js

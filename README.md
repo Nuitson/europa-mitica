@@ -155,6 +155,7 @@ js/app/               la aplicación, en módulos de JavaScript (ES modules):
   saga/crepcomun.js     las piezas comunes de los asistentes de Crepúsculo (dados con «Dados de verdad», casillas numéricas, botón «Anotar … puntos de Informidad»), sacadas de magiaasist.js
   saga/crepusculos.js   los Crepúsculos de la magia no hermética, en «Reglas varias»: Vituperación (infernalistas), Ascensión divina (Poder santo), Llamada feérica y Catarsis extática (sorginak); y el enlace al Crepúsculo hermético del Don del Zodiaco (astral)
   saga/crepusculoslim.js las tiradas de los Crepúsculos de «Magia de setos» y «Magia Rival»: Luna de Bruja, Transmutación, Intervención, Nátt-thel, Enfermedad sagrada, Destino fatal, Heipt y Transformación en árbol
+  saga/abandonados.js   los personajes abandonados, destacados en la «Pantalla del máster»: fuera de los Habitantes de toda alianza, sin lugar y sin jugador; el máster los borra o dice que están bien así (`saga/estado.sinSitio`)
   saga/crepusculopend.js los Crepúsculos que esperan al máster: la nota que deja el jugador al resolver su Crepúsculo (`crepPend` en su ficha) y los avisos al máster
   saga/labregla.js      reglas puras del cap. VIII «Laboratorio» (ayudantes, distracciones, vis, experimentación arcana, familiar, longevidad, aprendices)
   saga/labasist.js      «Asistentes de laboratorio» en la pestaña Laboratorio de un magus (diez paneles)
