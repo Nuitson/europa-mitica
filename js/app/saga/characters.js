@@ -327,7 +327,7 @@ function viewPj(id, tab) {
   // the objectives are in Avance (an old link to their tab lands there, on them)
   const aObjetivos = tab === 'objetivos';
   if (aObjetivos) tab = 'avance';
-  const TABS = [['ficha', 'Ficha'], ['historia', 'Historia'], ['poderes', 'Poderes'], ['hechizos', 'Magia'], ['equipo', 'Combate y equipo'], ['efectos', 'Efectos mágicos'], ['varias', 'Reglas varias'], ['avance', 'Avance'], ['laboratorio', 'Laboratorio'], ['virtudes', 'Virtudes y defectos'], ['notas', 'Notas']]
+  const TABS = [['ficha', 'Ficha'], ['poderes', 'Poderes'], ['hechizos', 'Magia'], ['equipo', 'Combate y equipo'], ['efectos', 'Efectos mágicos'], ['varias', 'Reglas varias'], ['avance', 'Avance'], ['laboratorio', 'Laboratorio'], ['virtudes', 'Virtudes y defectos'], ['historia', 'Historia'], ['notas', 'Notas']]
     .filter(t => t[0] !== 'hechizos' || (pj.hechizos || []).length || ARTS.some(a => c.arts[a] > 0) || /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '') || tab === 'hechizos' || (pj.tipo !== 'Criatura' && (tieneMagiaPropia(pj, c) || tieneMaleficia(c) || tieneMilagros(pj, c) || formasOf(pj).length > 0)))
     .filter(t => t[0] !== 'laboratorio' || /^(Magus|Maga)$/.test(pj.tipo || '') || labDe(id) || tab === 'laboratorio')
     // a creature: its sheet, its powers (with the Might it loses), its equipment and notes
