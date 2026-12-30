@@ -132,6 +132,16 @@ g('Aprender una Habilidad Sobrenatural (ArM5, su ejemplo)', () => {
   es([4, 5].map(px => SOB.llegaSobre({ don: true, pen: 7 }, px)), [false, true], 'la primera estación pide 5 PX');
 });
 
+const LV = await import('../../js/app/saga/labveta.js');
+g('Lo que el laboratorio no deja hacer en la estación (Alianzas)', () => {
+  const no = (vd, t, txt) => !!LV.vetaLab({ vd: vd }, LV.pideAct(t, txt));
+  const F = [{ n: 'Equipamiento Faltante', sel: ['Textos'] }], E_ = [{ n: 'Elemental', sel: ['Extracción de vis'] }], R_ = [{ n: 'Restricción', sel: ['Familiar'] }];
+  es(['Laboratorio: aprender de textos', 'Laboratorio: descifrar un texto', 'Traducir textos de laboratorio', 'Laboratorio: inventar un hechizo', 'Estudio: summa'].map(t => no(F, t)), [true, true, true, false, false], 'sin escritorio no se trabaja con textos; los libros sí se estudian');
+  es(['Laboratorio: extraer vis', 'Laboratorio: inventar un hechizo', 'Laboratorio: crear un objeto mágico', 'Laboratorio: mejorar el laboratorio'].map(t => no(E_, t)), [false, true, true, false], 'uno Elemental solo hace la suya, y se puede mejorar');
+  es([no(R_, 'Laboratorio', 'Vincular un familiar'), no(R_, 'Laboratorio', 'Ritual de Longevidad'), no(R_, 'Laboratorio', '')], [true, false, false], '«Otro trabajo», por lo que se escribe');
+  es([no([{ n: 'Angosto', sel: ['Textos'] }], 'Laboratorio: inventar un hechizo'), no([], 'Laboratorio: extraer vis'), no([{ n: 'Elemental' }], 'Laboratorio: extraer vis')], [false, false, false], 'Angosto no impide nada; ni un Elemental sin elegir');
+});
+
 let bien = 0, mal = 0;
 const res = document.getElementById('res');
 for (const [n, fn] of casos) {

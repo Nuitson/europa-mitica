@@ -22,6 +22,7 @@ import { mejOps, mejoraBox, mejTxt } from './mejoralab.js';
 import { MONTA_TIPO, montaBox, montaOps, monTxt } from './montalab.js';
 import { invitadoBox, invTxt, labEnTxt } from './invitado.js';
 import { invitadoEn } from './visitas.js';
+import { vetaElegir, vetaEstacion } from './labveta.js';
 import { faltaVisServ, servicioBox, servOps, servTxt, sirve } from './servicio.js';
 import { ayudaTxt, labSummary } from './library.js';
 import { matrizLab } from './matrizlab.js';
@@ -1085,11 +1086,17 @@ function openXpEditor(pjId, anio, est, pre) {
   let paso = existing || d.tipo || pr ? 2 : 1;
   const cuerpo = tarjeta_.querySelector('.modal-b'), titulo = tarjeta_.querySelector('.modal-h h2');
   titulo.after(h('button', { type: 'button', class: 'lnk act-otra', onclick: () => { cuando_.hidden = !cuando_.hidden; if (!cuando_.hidden) cuando_.querySelector('select').focus(); } }, 'Cambiar la estación'));
+  /* what the laboratory does not allow (labveta.js): of the main activity, or of another of the season (o). One already done in a season that has
+     passed stays as it was */
+  function vetado(o, lb, ac) {
+    const x = o || d, era = existing && skey(Number(existing.anio), Number(existing.est)) < skey(...curSeason()) && (o ? (existing.otras || []).some(y => y.tipo === o.tipo) : existing.tipo === d.tipo);
+    return era ? '' : o && !esLab(o.tipo) ? vetaElegir(pjId, o.tipo) : vetaEstacion(pjId, base, { tipo: x.tipo || '', actividad: x.actividad, anio: d.anio, est: d.est }, lb, ac);
+  }
   function ponPaso() {
     const mago = /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || ''), x = { pjId, base, mago, lab, act, serv: d.serv, libros: librosDe, actual: d.tipo, elige: t => { if (t !== d.tipo) elige(t); aPaso(2); } }, at = [];
     if (!existing) {
       const s = seguirCon(x, d.anio, d.est), p = d.serv ? null : propuestaDe(pjId, d.anio, d.est);
-      if (s && (!d.serv || sirve(s.pre.tipo))) at.push(tarjetaAct(Object.assign({ clase: 'act-atajo', img: 'seguir', clic: () => { close(); openXpEditor(pjId, d.anio, d.est, Object.assign({}, s.pre, d.serv ? { serv: d.serv } : {})); } }, s)));
+      if (s && (!d.serv || sirve(s.pre.tipo))) at.push(tarjetaAct(Object.assign({ clase: 'act-atajo', img: 'seguir', no: vetaElegir(pjId, s.pre.tipo, s.pre.actividad), clic: () => { close(); openXpEditor(pjId, d.anio, d.est, Object.assign({}, s.pre, d.serv ? { serv: d.serv } : {})); } }, s)));
       if (p) at.push(tarjetaAct({ clase: 'act-atajo', img: 'objetivo', n: p.n, da: 'Propuesta para su objetivo: ' + nombreTipo(p.op.tipo), hay: p.op.actividad + (p.op.dado ? ' (la web tira el dado al elegirla)' : p.op.reparto.length && p.op.px ? ' · ' + fmt(p.op.px) + ' px' : ''), clic: () => { close(); p.usa(); } }));
     }
     aventuras().forEach(v => at.push(tarjetaAct({ clase: 'act-atajo', img: 'aventura', n: 'La aventura «' + v.n + '»', da: 'La experiencia de la estación sale de ella', hay: numv(v.px) ? v.px + ' px para repartir' : '', puesta: !!pr && pr.partida === v.partida, clic: () => { if (!pr || pr.partida !== v.partida) fuente('av:' + v.partida); aPaso(2); } })));
@@ -1113,6 +1120,7 @@ function openXpEditor(pjId, anio, est, pre) {
     const filaI = i => { const f = rows.querySelectorAll('.rep-row')[i]; return f ? f.querySelector('.rep-px') : null; }, t = d.tipo || '', ctl = (b, q) => b.querySelector(q) || b;
     if (pjId + '--' + Number(d.anio) + '-' + Number(d.est) !== origId && S.av[pjId + '--' + Number(d.anio) + '-' + Number(d.est)]) return { m: pj.nombre + ' ya tiene una actividad en ' + sname(d.anio, d.est) + '.', c: cuando_ };
     if (d.serv && !sirve(t)) return { m: '«' + nombreTipo(t) + '» es en beneficio propio: no vale como servicio a ' + d.serv.n + '.', c: serv.box };
+    { const v = vetado(); if (v) return { m: v, c: t === 'Laboratorio' ? actI : invi.box.hidden ? cabBox : invi.box }; }
     if (t === 'Estudio: textos') return { m: 'Elige una summa o un tractatus de la biblioteca.', c: estudio };
     if (/^Estudio: (summa|tractatus)$/.test(t)) { const L = lectoresDe(d.libro, d.anio, d.est, pjId); if (L.length) return { m: ocupadoTxt(L), c: estudio }; }
     const b = d.libro && (conFuera('li')[d.libro] || libroAliado(d.libro));
@@ -1125,6 +1133,8 @@ function openXpEditor(pjId, anio, est, pre) {
     const e1 = act.collect(); if (e1.error) return { m: e1.error, c: act.box };
     const fv = faltaVisServ(d.serv, e1.out || {}, existing); if (fv) return { m: fv, c: serv.box };
     const e2 = lab.collect('', d.anio, d.est); if (e2.error) return { m: e2.error, c: lab.box };
+    { const v = vetado(null, e2.lab, e1.out); if (v) return { m: v, c: e2.lab ? lab.box : act.box }; }
+    for (const [i, y] of d.otras.entries()) { const v = y.tipo && vetado(y); if (v) return { m: v, c: otrasBox.querySelectorAll('.otra-row')[i].querySelector('select') }; }
     const e3 = mejora.collect(); if (e3.error) return { m: e3.error, c: mejora.box };
     const e4 = monta.collect(); if (e4.error) return { m: e4.error, c: monta.box };
     const con = d.reparto.map((r, i) => [r, i]).filter(([r]) => String(r.r || '').trim());

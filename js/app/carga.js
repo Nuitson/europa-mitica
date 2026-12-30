@@ -109,6 +109,7 @@ saga/labwork.js
 saga/mejoralab.js
 saga/montalab.js
 saga/invitado.js
+saga/labveta.js
 saga/servicio.js
 saga/matrizlab.js
 saga/estacion.js

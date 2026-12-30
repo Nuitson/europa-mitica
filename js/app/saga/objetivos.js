@@ -27,6 +27,7 @@ import { autoGuardado, restaura } from './autoguardado.js';
 import { anotaTirada } from './registrotiradas.js';
 import { conocidosAntes, selectorSimilar, simDe } from './similar.js';
 import { malusSobre, MIN_SOBRE } from './sobrenatural.js';
+import { vetaElegir } from './labveta.js';
 
 const TIPOS = [
   ['arte', 'Subir un Arte'], ['hab', 'Subir una Habilidad'], ['hechizo', 'Aprender o inventar un hechizo'], ['objeto', 'Crear un objeto encantado'],
@@ -205,6 +206,7 @@ function opciones(pjId, o, a, e) {
   // wounds limit what a season can be (Actuar cuando se está herido)
   const lim = limiteActividad(Object.assign({ _id: pjId }, pj));
   if (lim && lim.nivel >= 1) out.forEach(x => { if (lim.nivel === 2 || /^(Estudio|Laboratorio|Escribir|Copiar|Enseñanza|Entrenamiento|Práctica)/.test(x.tipo)) { x.porque += ' ' + lim.txt; if (lim.nivel === 2 || /^Laboratorio|^Escribir|^Copiar/.test(x.tipo)) x.ok = false; else x.px = Math.floor(x.px / 2); } });
+  out.forEach(x => { const v = vetaElegir(pjId, x.tipo, x.actividad); if (v) { x.ok = false; x.porque += ' ' + v; } });
   // best first: what is possible, then the most experience
   return out.sort((x, y) => (y.ok - x.ok) || (y.px - x.px));
 }

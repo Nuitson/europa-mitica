@@ -6,6 +6,7 @@ import { artOf, fmt, h, load, store } from '../base.js';
 import { invitadoEn, labsDe } from './visitas.js';
 import { domaTxt } from './doma.js';
 import { sirve } from './servicio.js';
+import { vetaElegir } from './labveta.js';
 import { ACT_OCULTOS, ACT_TIPOS, KEYP } from './state.js';
 import { actoAlcance, actoDe, actoSigue } from './actosregla.js';
 import { libroDeRegla } from './reglasoficiales.js';
@@ -109,7 +110,7 @@ function gruposActividad(x) {
     if (t !== act && (ACT_OCULTOS.includes(t) || !actoAlcance(t, x.pjId, x.base))) return;   // (only what this character can do: a Mystery, Faith, a craft…)
     if (x.serv && !sirve(t)) return;   // (at the service of a covenant: not what is only for himself)
     if (!x.mago && t !== act && (t === 'Estudio: vis' || esLab(t) || (actoDe(t) && actoDe(t).mago))) return;
-    const f = fichaDe(t), s = S_[t] || {};
+    const f = fichaDe(t), veta = vetaElegir(x.pjId, t), s = veta ? { no: veta } : S_[t] || {};   // (what his laboratory does not allow: labveta.js)
     if (!G.has(f[0])) G.set(f[0], []);
     G.get(f[0]).push(tarjeta({ v: t, n: f[1], da: f[2], hay: s.hay || (t === act && s.no) || '', no: t === act ? '' : s.no, libro: libroDe(t), puesta: t === act, clic: () => x.elige(t) }));
   });

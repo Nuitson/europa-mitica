@@ -8,7 +8,7 @@ import { ARTS_F, ARTS_T, artOf, h, norm } from '../base.js';
 import { S, SEASONS, tkey } from './state.js';
 import { canWrite, clone, entriesOf, focoVd, habLevel, labTotal, labTxt, numv, pjCar, lectoresTexto, skey, sname } from './rules.js';
 import { datalist, field, inp, localPut, pjsSorted, sel, stamp } from './core.js';
-import { auraLab, auraOculta, curSeason, reservaVis } from './rules.js';
+import { auraLab, labUsado, auraOculta, curSeason, reservaVis } from './rules.js';
 import { auraCalculada, extraccionesDe } from './aura.js';
 import { sagaCov } from './covenant.js';
 import { cifrasDe, first, hasUsed, ownNotes, tefo, textosDesc, txLabel, txList, txProblems } from './library.js';
@@ -23,6 +23,7 @@ import { conocidosAntes, magSim, selectorSimilar, simComun, simDe, similares } f
 import { MEZCLA_TXT, artesMenores, clave, matrizLab, mezclaArtes } from './matrizlab.js';
 import { conSigno, tarjetaCuenta, tarjetaCupo, tarjetaPuntos } from './tarjetaavance.js';
 import { anotaTirada } from './registrotiradas.js';
+import { vetaLab } from './labveta.js';
 
 const LAB_KIND = { 'Laboratorio: extraer vis': 'extraer', 'Laboratorio: aprender de textos': 'aprender', 'Laboratorio: inventar un hechizo': 'inventar', 'Laboratorio: ayudar a otro mago': 'ayudar', 'Laboratorio: descifrar un texto': 'descifrar', 'Traducir textos de laboratorio': 'traducir' };
 /* the works of the laboratory in which one magus can help another (seasons' types, state.js ACT_TIPOS). obra: the label of what it is
@@ -229,11 +230,13 @@ function labPanel(pjId, pj, base, origId, pre, hasta) {
   };
   function expBox() {
     const box2 = h('div', { class: 'lab-exp' });
-    const chk = h('input', { type: 'checkbox', class: 'exp-in', checked: w.exp ? true : null });
+    const veta = vetaLab(labUsado(base, pjId), ['Experimentación']);   // (his laboratory does not allow it: no die is rolled)
+    const chk = h('input', { type: 'checkbox', class: 'exp-in', checked: w.exp ? true : null, disabled: veta && !w.exp ? true : null });
     const dibuja = () => {
       box2.replaceChildren();
       const e = w.exp;
       box2.appendChild(h('label', { class: 'chk cer' }, [chk, h('span', { text: 'Experimentar' }), h('small', { class: 'fh', text: 'Experimentación arcana: suma un dado simple + el riesgo al Total de Laboratorio, y se tira en la tabla de Resultados Extraordinarios' })]));
+      if (veta) box2.appendChild(h('p', { class: 'fh', style: 'color:var(--gold)', text: veta }));
       const riesgo = sel([[0, '0'], [1, '+1'], [2, '+2'], [3, '+3']], e ? e.riesgo : numv(w.riesgoSel), v => { w.riesgoSel = numv(v); if (e) { expTira(numv(v)); dibuja(); upd(); alMod(); } }, { 'aria-label': 'Modificador de riesgo' });
       if (e && S.owner !== true) riesgo.disabled = true;
       box2.appendChild(h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Riesgo ', riesgo])]));
