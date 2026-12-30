@@ -190,6 +190,7 @@ saga/equipolom.js
 saga/laboratoriolibro.js
 saga/generadores.js
 objetos.js
+saga/formaobjeto.js
 saga/labasist.js
 saga/sanctum.js
 saga/labplano.js
@@ -216,9 +217,9 @@ saga/librosnombres.js
 saga/alianzaazar.js
 saga/hechizossaga.js
 objetosalianzas.js
-saga/sanctumlibro.js
-saga/labplanodibujos.js
 saga/labiconos.js
+saga/labplanodibujos.js
+saga/sanctumlibro.js
 saga/reglasalianza.js
 /* precarga:fin */
 `;

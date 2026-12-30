@@ -16,6 +16,7 @@ import { campoImagen, guardaImagen } from './imagenlibro.js';
 import { cuadricula, filas, tarjeta } from './tarjetalibro.js';
 import { cambiaImg, guardaFoto } from './imagenes.js';
 import { conVista } from './biblioteca.js';
+import { dibujoForma, guardaAspecto, selectorForma } from './formaobjeto.js';
 import { cambiaUso } from './actividades.js';
 import { stDe } from './equipo.js';
 import { chipsTefo } from './hechizotip.js';
@@ -56,6 +57,13 @@ function dibujoObjeto(color, tipo) {
     '<rect x="16" y="18" width="88" height="124" rx="5" fill="none" stroke="#f1dc9a" stroke-width="1.6" opacity=".8"/><rect x="20" y="22" width="80" height="116" rx="3" fill="none" stroke="#f1dc9a" stroke-width=".8" opacity=".55"/>' +
     '<g fill="none" stroke="#f6e7b4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">' + (DIBUJO[tipo] || DIBUJO.Otro) + '</g></svg>' });
 }
+/* a magic item: its own drawing, by its shape and its material, on the same plate */
+function dibujoMagico(x) {
+  const el = dibujoObjeto(colorDe(x), x.tipo), g = el.querySelector('g');
+  if (g) g.remove();
+  el.classList.add('bk-forma'); el.appendChild(dibujoForma(Object.assign({ clase: x.tipo }, x), true));
+  return el;
+}
 /* the Technique and the Form an enchanted object's note says («ReMe 20», «Creo Ignem 10») */
 const deAbbr = (L, t) => L.find(a => ABBR[a].toLowerCase() === t.toLowerCase() || a.toLowerCase() === t.toLowerCase()) || '';
 const RE_TF = new RegExp('(?:^|[^\\wáéíóúñ])(' + ARTS_T.map(a => ABBR[a] + '|' + a).join('|') + ')\\s?(' + ARTS_F.map(a => ABBR[a] + '|' + a).join('|') + ')(?![\\wáéíóúñ])');
@@ -69,7 +77,7 @@ const cargasTxt = n => (n ? n + (n === 1 ? ' carga' : ' cargas') : 'Sin cargas')
 const ptsDe = x => (esMagico(x) && numv(x.nivel) > 0 ? 2 * Math.ceil(numv(x.nivel) / 5) : 0);
 function datosObjeto(x) {
   const magico = esMagico(x), a = artesDe(x), n = cantOf(x), tipo = x.tipo || 'Otro';
-  return { img: x.img, color: colorDe(x), dibujo: () => dibujoObjeto(colorDe(x), tipo), insignia: tipo, artes: a ? chipsTefo({ tec: a.t, forma: a.f }) : null,
+  return { img: x.img, color: colorDe(x), dibujo: () => (magico ? dibujoMagico(x) : dibujoObjeto(colorDe(x), tipo)), insignia: tipo, artes: a ? chipsTefo({ tec: a.t, forma: a.f }) : null,
     cifra: magico && numv(x.nivel) ? numv(x.nivel) : '', cifraTxt: 'Nivel', marcas: (n === 1 ? [] : [{ t: n ? '× ' + n : 'No queda', mal: !n }]).concat(conCargas(x) ? [{ t: cargasTxt(numv(x.cargas)), mal: !numv(x.cargas) }] : []).concat(x.uso === 'secreto' ? [{ t: 'Secreto', mal: true, title: 'Solo lo ven su jugador y el máster' }] : []),
     titulo: String(x.n || '').trim() || 'Sin nombre', desc: String(x.nota || '').trim(), autor: String(x.donde || '').trim() || 'Sin asignar', sub: n === 1 ? '1 pieza' : n + ' piezas' };
 }
@@ -147,26 +155,31 @@ function openArmEditor(id, pre, alGuardar) {
   const d = Object.assign({ n: '', tipo: 'Objeto mágico', cant: 1, donde: '', nota: '' }, pre || {}, ex || {});
   d.st = stDe(d);   // (a copy: null if it has no figures or its kind does not carry them)
   const dl = datalist('dl-arm-donde', ['En la armería'].concat(pjsSorted(true).map(p => p.nombre)));
-  const nIn = inp(d.n, v => { d.n = v; }, { placeholder: 'Espada larga, cota de malla, ballesta…' });
+  // (what its bonuses say it is made of stays while it keeps its name)
+  const n0 = d.n, asp = () => Object.assign({}, d, { clase: d.tipo, mats: d.n === n0 && d.mats ? d.mats : null });
+  const nIn = inp(d.n, v => { d.n = v; verForma(); }, { placeholder: 'Espada larga, cota de malla, ballesta…' });
   // (the level of a magic item's effects: the covenant's Build Points follow it, saga/pcedit.js)
   const nivF = field('Nivel de los efectos', inp(d.nivel || '', v => { d.nivel = v; }, { type: 'number', min: '0', inputmode: 'numeric' }), 'Si cuenta en los Puntos de Construcción de la alianza: 2 puntos por cada 5 niveles.');
   const carF = field('Cargas que le quedan', inp(d.cargas == null ? '' : d.cargas, v => { d.cargas = v; }, { type: 'number', min: '0', inputmode: 'numeric' }), 'Solo si es un objeto con cargas: entre todas las piezas.');
-  const img = campoImagen(d, () => dibujoObjeto(colorDe(d), d.tipo), 'Si no pones ninguna, la tarjeta lleva el dibujo de su tipo.');
+  const img = campoImagen(d, () => (esMagico(d) ? dibujoMagico(asp()) : dibujoObjeto(colorDe(d), d.tipo)), 'Si no pones ninguna, la tarjeta lleva el dibujo de su tipo.');
+  const forma = selectorForma({ objeto: asp, vacio: true, forma: k => { d.dib = k; verForma(); }, material: i => { d.mat = i; verForma(); } }), formaF = h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Forma y material' }), forma.el]);
+  const verForma = () => { forma.ve(); if (esMagico(d) && !d.img) img.redibuja(); };
   // (the name follows the choice while nobody writes another)
   let puesto = '';
-  const val = campoValores(d, n => { if (String(d.n || '').trim() && d.n !== puesto) return; puesto = n; d.n = n; nIn.value = n; });
+  const val = campoValores(d, n => { if (String(d.n || '').trim() && d.n !== puesto) return; puesto = n; d.n = n; nIn.value = n; verForma(); });
   if (!ex && pre && pre.n) val.deNombre(pre.n);
-  const verNiv = () => { nivF.style.display = carF.style.display = esMagico(d) ? '' : 'none'; };
+  const verNiv = () => { nivF.style.display = carF.style.display = formaF.style.display = esMagico(d) ? '' : 'none'; };
   const body = [field('Objeto', nIn, null, 'req'),
-    h('div', { class: 'fld-row tri' }, [field('Tipo', sel(ARM_TIPOS, d.tipo, v => { d.tipo = v; verNiv(); val.ve(); img.redibuja(); })), field('Cantidad', inp(d.cant, v => { d.cant = v; }, { type: 'number', min: '0', inputmode: 'numeric' })),
+    h('div', { class: 'fld-row tri' }, [field('Tipo', sel(ARM_TIPOS, d.tipo, v => { d.tipo = v; verNiv(); val.ve(); forma.ve(); img.redibuja(); })), field('Cantidad', inp(d.cant, v => { d.cant = v; }, { type: 'number', min: '0', inputmode: 'numeric' })),
       field('Quién lo lleva', inp(d.donde, v => { d.donde = v; }, { list: dl, autocomplete: 'off' }))]),
-    val, h('div', { class: 'fld-row' }, [nivF, carF]), field('Nota', inp(d.nota, v => { d.nota = v; }, { placeholder: 'Calidad, estado, en qué aventura se encontró…' })), img];
+    formaF, val, h('div', { class: 'fld-row' }, [nivF, carF]), field('Nota', inp(d.nota, v => { d.nota = v; }, { placeholder: 'Calidad, estado, en qué aventura se encontró…' })), img];
   verNiv();
   const valida = () => (String(d.n || '').trim() ? null : [nIn, 'Escribe qué es.']);
   // (img: null takes away the one it had)
   const doc = () => Object.assign({ n: String(d.n || '').trim(), tipo: d.tipo, cant: d.cant === '' || d.cant == null ? 1 : Math.max(0, parseInt(d.cant, 10) || 0), donde: String(d.donde || '').trim(), nota: String(d.nota || '').trim() },
     stDe(d) ? Object.assign(ex && ex.cob ? { cob: '' } : {}, guardaValores(d)) : ex && ex.st ? { base: '', st: null, cob: '' } : {},
-    numv(d.nivel) > 0 ? { nivel: Math.round(numv(d.nivel)) } : ex && ex.nivel ? { nivel: 0 } : {}, conCargas(d) ? { cargas: Math.max(0, Math.round(numv(d.cargas))) } : ex && ex.cargas != null ? { cargas: null } : {}, d.img && d.img.id ? { img: { id: d.img.id } } : ex && ex.img ? { img: null } : {}, ex && ex.auto ? { auto: ex.auto } : {});
+    numv(d.nivel) > 0 ? { nivel: Math.round(numv(d.nivel)) } : ex && ex.nivel ? { nivel: 0 } : {}, conCargas(d) ? { cargas: Math.max(0, Math.round(numv(d.cargas))) } : ex && ex.cargas != null ? { cargas: null } : {}, d.img && d.img.id ? { img: { id: d.img.id } } : ex && ex.img ? { img: null } : {}, ex && ex.auto ? { auto: ex.auto } : {},
+    esMagico(d) ? Object.assign(ex ? Object.fromEntries(['dib', 'mat', 'mats'].filter(k => ex[k] != null).map(k => [k, null])) : {}, guardaAspecto(asp()), d.n === n0 && d.mats ? { mats: d.mats } : {}) : {});
   saveModal(ex ? 'Armería' : 'Añadir a la armería', 'armeria', 'arm', id, ex, body, () => {
     const e = valida();
     if (e) { falta(e[0], e[1]); return null; }

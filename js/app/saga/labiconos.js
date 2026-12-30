@@ -54,4 +54,4 @@ function svgPlanta(k, an, al) {
   return trozo(F_PLANTA, PLANTA_TAM, q, an, al);
 }
 
-export { estiloIcono, ICONO, PLANTA, svgIcono, svgPlanta };
+export { estiloIcono, ICONO, PLANTA, svgIcono, svgPlanta, trozo };

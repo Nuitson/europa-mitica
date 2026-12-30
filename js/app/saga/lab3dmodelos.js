@@ -2,6 +2,7 @@
    MODELOS[clave de DIB, SUELO o FUERA](p, w, d): p, la pieza (Pieza); w y d, su hueco en metros. x va a lo ancho, z hacia delante (el muro
    queda en −z) e y hacia arriba. Lo que no está aquí sale con su icono, de pie (lab3d.js). */
 import * as T from '../../lib/three-lab.js';
+import { FORMAS3D } from './lab3dobjetos.js';
 
 const MAD = '#b5703c', MAD2 = '#7f4a28', MAD3 = '#d69a5c', PIE = '#9a9088', PIE2 = '#6b625c', PIE3 = '#c4bab0', ORO = '#e0b040', HIE = '#4a4a54', PLA = '#c8d0d6', VID = '#a9dbe2', PAPEL = '#f6e8c4', ROJO = '#a3271d', ROJO2 = '#d1443a',
   VER = '#4f9a3a', VER2 = '#2f6b2a', AZUL = '#2f6ea8', AGUA = '#4aa7d0', VIO = '#8a4fd8', VIO2 = '#c79bff', FUEGO = '#ff8a1e', FUEGO2 = '#ffd84a', TINTA = '#23160f', PIEL = '#eebf94', HUESO = '#f1e8d2', NEG = '#26201f';
@@ -19,6 +20,7 @@ class Pieza {
   // o: { rx, ry, rz, m: 'l' luz | 'v' vidrio, st: sin trazo }
   mete(g, col, x, y, z, o) {
     o = o || {};
+    col = (this.tinte && this.tinte.get(col)) || (/^cuerpo/.test(col) ? '#a3afba' : col);   // (a magic item, in the colour of its material: lab3dobjetos.js)
     if (g.index) g = g.toNonIndexed();
     const M = new T.Matrix4().makeTranslation(x, y, z);
     if (o.ry) M.multiply(new T.Matrix4().makeRotationY(o.ry));
@@ -226,5 +228,6 @@ const MODELOS = {
   f_rueda: p => p.en(0, .42, 0, 0, 1, () => { p.t(.36, .05, MAD2, 0, 0, 0); for (let i = 0; i < 4; i++) { const a = i * .785; p.barra([-Math.cos(a) * .35, -Math.sin(a) * .35, 0], [Math.cos(a) * .35, Math.sin(a) * .35, 0], .025, MAD); } p.e(.08, HIE, 0, 0, 0); }), f_ave: p => { p.e(.07, '#54616e', 0, 0, 0, { k: [1, .9, 2.2] }); [-1, 1].forEach(i => p.b(.34, .015, .12, '#54616e', i * .17, .04, 0, { rz: i * .45 })); p.k(.025, .08, ORO, 0, -.02, .17, { rx: 1.57 }); }, f_peligro: p => { p.c(.03, .03, .7, MAD2, 0, 0, 0, { n: 6 }); p.k(.32, .5, FUEGO2, 0, .5, 0, { n: 3 }); p.b(.05, .18, .05, TINTA, 0, .62, .13, { st: true }); }
 };
 Object.keys(O).forEach(k => { MODELOS['ob_' + k] = O[k]; });
+Object.keys(FORMAS3D).forEach(k => { MODELOS['ob_' + k] = FORMAS3D[k]; });
 
 export { cristal, llama, MODELOS, Pieza, vela };

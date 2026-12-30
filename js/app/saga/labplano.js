@@ -5,7 +5,7 @@
      le quitan sitio a la sala (como mucho, PARTE_HAB del total) y en la sala hay que poder pasar (LLENO). Lo que no tiene sitio no se dibuja:
      va en noCabe, y el esquema lo dice. El «Estudio» y la «Entrada Majestuosa», según el libro, no le quitan sitio al laboratorio.
    - Dentro va el equipo sin el que no hay laboratorio (EQUIPO), menos lo que falte por un Defecto, y lo que ponen los Distintivos, las demás
-     Virtudes y Defectos (PINTA y, según su Especialización, DE_ESP) y los objetos mágicos, cada uno como lo que es (OBJETOS). Nada sale sin
+     Virtudes y Defectos (PINTA y, según su Especialización, DE_ESP) y los objetos mágicos, cada uno con su forma y su material (formaobjeto.js). Nada sale sin
      una Virtud, un Defecto o un objeto que lo diga, salvo los otros elementos que el jugador ponga.
      El Perfeccionamiento y el orden se ven en lo rectos que están los muebles. Lo que no tiene sitio en una planta
      (una leyenda, una maldición…) va en un sello, debajo.
@@ -16,7 +16,8 @@
    siempre igual. modeloLab() da { svg, tres, leyenda, noCabe, espacio }; esquemaLab(), el elemento con la leyenda y los tooltips; los dibujos, en labplanodibujos.js. */
 import { esc, h, tipOn } from '../base.js';
 import { efectivo, efectoTxt, labCalc, modsTxt, tipoTxt } from './laboratory.js';
-import { COMPACTOS, DIB, dibObjeto, FUERA, SUELO } from './labplanodibujos.js';
+import { COMPACTOS, DIB, FUERA, SUELO } from './labplanodibujos.js';
+import { aspecto, dibLab, enEsquema } from './formaobjeto.js';
 
 const U = 40, M2 = 50, M2_PUNTO = 6.25, RAD = Math.PI / 180, ORO = 137.508;
 const num = v => { const n = Number(v); return isFinite(n) ? n : 0; };
@@ -518,34 +519,34 @@ function trazaLab(lab, D, sc, intento, comp, pasillo, alto) {
     }
     return null;
   }
-  function aLoAlto(x, dib, q, ang, cls, c) {
-    const [w, d, f] = DIB[dib], o = q.a === 'altillo' ? altillo && altillo.sitios.get(q.id) : q.a === 'techo' ? enViga(w, d) : busca(w, d, 'muro', ang == null ? 200 : ang, null, q.id, '^');
+  function aLoAlto(x, dib, q, ang, cls, c, asp) {
+    const [w, d] = DIB[dib], f = asp ? enEsquema(asp, dib, w, d) : DIB[dib][2], o = q.a === 'altillo' ? altillo && altillo.sitios.get(q.id) : q.a === 'techo' ? enViga(w, d) : busca(w, d, 'muro', ang == null ? 200 : ang, null, q.id, '^');
     if (!o) return null;
     Object.assign(o, { w: w, d: d });
     if (q.a !== 'altillo') arriba.push(o);
     c[0]++; nAlto++; x.alto = SUBE[q.a][1];
     capas.alto = (capas.alto || '') + g_(x, '<rect x="' + (-w / 2 - 2) + '" y="' + (-d / 2 - 2) + '" width="' + (w + 4) + '" height="' + (d + 4) + '" rx="3" fill="#fff" fill-opacity="0"/><g opacity=".82">' + f(o.g) + '</g><rect x="' + (-w / 2 - 2) + '" y="' + (-d / 2 - 2) + '" width="' + (w + 4) + '" height="' + (d + 4) + '" rx="3" fill="none" stroke="#1d1614" stroke-width="1.6" stroke-dasharray="4 3"/>', 'translate(' + n1(o.x) + ' ' + n1(o.y) + ') rotate(' + n1(o.g) + ')', cls);
-    (tres.altos = tres.altos || []).push({ e: x, k: dib, a: q.a, x: o.x, y: o.y, w: w, d: d, g: o.g });
+    (tres.altos = tres.altos || []).push({ e: x, k: dib, a: q.a, x: o.x, y: o.y, w: w, d: d, g: o.g, asp: asp });
     marca(x, o.x, o.y, o);
     return o;
   }
-  function pon(x, dib, modo, ang, fr, esc_, clave, cls) {
+  function pon(x, dib, modo, ang, fr, esc_, clave, cls, asp) {   // asp: the look of a magic item (formaobjeto.js)
     const c = quiere(x, 1), K = (esc_ || 1) === 1 && COMPACTOS[dib], id_ = entradas.indexOf(x) + '|' + (clave || dib);
     if ((esc_ || 1) === 1 && DONDE_SUBE[dib] && !/^lp-(foco|dist)$/.test(cls || '')) {
       const q = { id: id_, a: DONDE_SUBE[dib], w: DIB[dib][0], d: DIB[dib][1], comun: x.k === 'equ' || x.k === 'ele' || x.k === 'def' };
       subibles.push(q);
-      const o = alto && alto.L.has(id_) && aLoAlto(x, dib, q, modo === 'muro' ? ang : null, cls, c);
+      const o = alto && alto.L.has(id_) && aLoAlto(x, dib, q, modo === 'muro' ? ang : null, cls, c, asp);
       if (o) return o;
     }
     if (K) piezas.push([id_, DIB[dib][0] * DIB[dib][1] - DIB[K[0]][0] * DIB[K[0]][1]]);
-    const queda = K && comp && nComp < comp.max, o = (queda && comp.ya.has(id_) ? null : coloca(x, dib, modo, ang, fr, esc_, clave, cls, c));
+    const queda = K && comp && nComp < comp.max, o = (queda && comp.ya.has(id_) ? null : coloca(x, dib, modo, ang, fr, esc_, clave, cls, c, asp));
     if (o || !queda) return o;
-    const z = coloca(x, K[0], modo, ang, fr, 1, clave || dib, cls, c);
+    const z = coloca(x, K[0], modo, ang, fr, 1, clave || dib, cls, c, asp);
     if (z) { nComp++; x.compacto = K[1]; }
     return z;
   }
-  function coloca(x, dib, modo, ang, fr, esc_, clave, cls, c) {
-    const [w, d, f] = DIB[dib], s = esc_ || 1, m2 = w * d * s * s / (U * U);
+  function coloca(x, dib, modo, ang, fr, esc_, clave, cls, c, asp) {
+    const [w, d] = DIB[dib], f = asp ? enEsquema(asp, dib, w, d) : DIB[dib][2], s = esc_ || 1, m2 = w * d * s * s / (U * U);
     let modos = [modo];
     const puesto = dib === 'guardia' && guardias.shift();
     if (modo === 'muro') modos.push('libre');
@@ -557,7 +558,7 @@ function trazaLab(lab, D, sc, intento, comp, pasillo, alto) {
       o.bajo = !ALTOS.test(dib);
       c[0]++;
       capas.cosas += g_(x, '<rect x="' + -w / 2 + '" y="' + -d / 2 + '" width="' + w + '" height="' + d + '" fill="#fff" fill-opacity="0"/>' + (cls === 'lp-mag' && dib !== 'runas' ? '<ellipse rx="' + n1(w / 2 + 5) + '" ry="' + n1(d / 2 + 5) + '" fill="#8656cf" fill-opacity=".3"/>' : '') + f(o.g), 'translate(' + n1(o.x) + ' ' + n1(o.y) + ') rotate(' + n1(o.g) + ') scale(' + s + ')', cls);
-      tres.piezas.push({ e: x, k: dib, x: o.x, y: o.y, w: w, d: d, g: o.g, s: s, mag: cls === 'lp-mag', foco: cls === 'lp-foco', fuera: !!o.fuera });
+      tres.piezas.push({ e: x, k: dib, x: o.x, y: o.y, w: w, d: d, g: o.g, s: s, mag: cls === 'lp-mag', foco: cls === 'lp-foco', fuera: !!o.fuera, asp: asp });
       marca(x, o.x, o.y, o);
       return o;
     }
@@ -589,20 +590,20 @@ function trazaLab(lab, D, sc, intento, comp, pasillo, alto) {
   const foco = tiene('Gran Foco') ? distL.find(x => x.n === 'Distintivo Mayor') || distL[0] : tiene('Pequeño Foco') ? distL.find(x => x.n === 'Distintivo Menor') || distL[0] : null;
   const eDe = x => eVd.find(q => q.x === x).e;
   let oFoco = null;
-  if (foco) oFoco = pon(eDe(foco), DIST[foco.dist], 'libre', 180, .05, foco.n === 'Distintivo Mayor' ? 1.7 : 1.35, 'foco', 'lp-foco');
+  const aspX = x => { const q = juntos.get(x); return q ? aspO(q.o) : null; };
   // an item that is itself what it gives (an orb that is the Feature «Orbe», the «Objeto Mágico») is drawn once, with both numbers
-  const HZ = o => o.tipo === 'hechizo' || o.tipo === 'ritual', dibO = o => (HZ(o) ? (/c[íi]rculo/i.test(o.n) ? 'circulo' : 'runas') : dibObjeto(o)), dibDe = x => (x.dist ? DIST[x.dist] : (PINTA[x.n] || { m: 0 }).m && PINTA[x.n].m[0]);
+  const HZ = o => o.tipo === 'hechizo' || o.tipo === 'ritual', dibO = o => (HZ(o) ? (/c[íi]rculo/i.test(o.n) ? 'circulo' : 'runas') : dibLab(o)), aspO = o => (HZ(o) ? null : aspecto(o)), dibDe = x => (x.dist ? DIST[x.dist] : (PINTA[x.n] || { m: 0 }).m && PINTA[x.n].m[0]);
   const juntos = new Map();
   eObj.forEach(q => { const v = q.o.vd && eVd.find(z => z.x.por && z.x.por === q.o.id); if (v && !HZ(q.o) && (v.x.n === 'Objeto Mágico' || dibDe(v.x) === dibO(q.o))) juntos.set(v.x, q); });
   const junta2 = (x, o) => { const q = juntos.get(x); if (!q) return; quiere(q.e, 1); if (o) { cuenta.get(q.e)[0]++; marca(q.e, o.x, o.y, o); } };
-  if (foco) junta2(foco, oFoco);
-  distL.filter(x => x !== foco).forEach(x => { const dd = DIST[x.dist], q = EQUIPO.find(z => z[2] === dd); junta2(x, pon(eDe(x), dd, AL_MURO.test(dd) ? 'muro' : 'libre', q ? q[4] : null, q && q[5] ? q[5] : null, x.n === 'Distintivo Mayor' ? 1.5 : 1.15, x.dist, 'lp-dist')); });
+  if (foco) { oFoco = pon(eDe(foco), DIST[foco.dist], 'libre', 180, .05, foco.n === 'Distintivo Mayor' ? 1.7 : 1.35, 'foco', 'lp-foco', aspX(foco)); junta2(foco, oFoco); }
+  distL.filter(x => x !== foco).forEach(x => { const dd = DIST[x.dist], q = EQUIPO.find(z => z[2] === dd); junta2(x, pon(eDe(x), dd, AL_MURO.test(dd) ? 'muro' : 'libre', q ? q[4] : null, q && q[5] ? q[5] : null, x.n === 'Distintivo Mayor' ? 1.5 : 1.15, x.dist, 'lp-dist', aspX(x))); });
   vds.filter(x => /^Distintivo/.test(x.n) && !distL.includes(x)).forEach(x => pon(eDe(x), 'pedestal', 'libre', null, null, 1, x.n));
   const grandes = q => { const m = (PINTA[q.x.n] || {}).m; return m ? DIB[m[0]][0] * DIB[m[0]][1] : 0; };
   const conM = eVd.filter(q => (PINTA[q.x.n] || {}).m).sort((a, b) => grandes(b) - grandes(a));
   // («Objeto Mágico»: what its item or its note says it is)
-  const dibM = q => (q.x.n !== 'Objeto Mágico' ? PINTA[q.x.n].m[0] : juntos.has(q.x) ? dibO(juntos.get(q.x).o) : dibObjeto({ nota: q.x.nota }));
-  conM.forEach(q => { const P = PINTA[q.x.n]; if (P.m[1] !== 'puerta') junta2(q.x, pon(q.e, dibM(q), P.m[1], null, null, 1, q.x.n + 0, q.x.n === 'Objeto Mágico' ? 'lp-mag' : '')); });
+  const dibM = q => (q.x.n !== 'Objeto Mágico' ? PINTA[q.x.n].m[0] : juntos.has(q.x) ? dibO(juntos.get(q.x).o) : dibLab({ nota: q.x.nota })), aspM = q => (juntos.has(q.x) ? aspO(juntos.get(q.x).o) : q.x.n === 'Objeto Mágico' ? aspecto({ nota: q.x.nota }) : null);
+  conM.forEach(q => { const P = PINTA[q.x.n]; if (P.m[1] !== 'puerta') junta2(q.x, pon(q.e, dibM(q), P.m[1], null, null, 1, q.x.n + 0, q.x.n === 'Objeto Mágico' ? 'lp-mag' : '', aspM(q))); });
   // the specialized equipment of the Expansions, and the second piece of furniture of others
   eVd.forEach(q => {
     const P = PINTA[q.x.n] || {}, L = /Expansión$/.test(q.x.n) ? [...new Set((q.x.sel || []).map(k => DE_ESP[k]).filter(Boolean))] : [];
@@ -611,7 +612,7 @@ function trazaLab(lab, D, sc, intento, comp, pasillo, alto) {
   });
   conM.filter(q => PINTA[q.x.n].m[1] === 'puerta').forEach(q => pon(q.e, PINTA[q.x.n].m[0], 'puerta', null, null, 1, q.x.n));
   const yaEsta = new Set([...juntos.values()]);
-  eObj.filter(q => !yaEsta.has(q)).forEach(q => { const d = dibO(q.o); pon(q.e, d, AL_MURO.test(d) || MUEBLE_MURO.test(d) ? 'muro' : 'libre', null, null, q.o.tipo === 'hechizo' && d === 'runas' ? .7 : 1, q.o.n, 'lp-mag'); });
+  eObj.filter(q => !yaEsta.has(q)).forEach(q => { const d = dibO(q.o); pon(q.e, d, AL_MURO.test(d) || MUEBLE_MURO.test(d) ? 'muro' : 'libre', null, null, q.o.tipo === 'hechizo' && d === 'runas' ? .7 : 1, q.o.n, 'lp-mag', aspO(q.o)); });
   eExt.slice().sort((a, b) => DIB[b.x.t][0] * DIB[b.x.t][1] - DIB[a.x.t][0] * DIB[a.x.t][1]).forEach(({ x, e }) => {
     const n = Math.min(12, Math.max(1, Math.round(num(x.q)) || 1));
     for (let i = 0; i < n; i++) if (!pon(e, x.t, AL_MURO.test(x.t) || MUEBLE_MURO.test(x.t) ? 'muro' : 'libre', null, null, 1, x.t + i)) { quiere(e, n - i - 1); break; }

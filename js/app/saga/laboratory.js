@@ -19,6 +19,7 @@ import { zoomImg } from '../blocks.js';
 import { puede, SIN_PERMISO, canWrite, labDe, numv, sgn } from './rules.js';
 import { openGenerarLab } from './generadores.js';
 import { openObjeto } from '../objetos.js';
+import { dibujoForma, selectorForma } from './formaobjeto.js';
 import { openLabAsist } from './labasist.js';
 import { sanctumSec, sanctumTextos } from './sanctum.js';
 import { LAB_COMUNES, LAB_DISPOSICION, LAB_EJ_OBJ, LAB_ESTANDAR, LAB_HECHIZOS, LAB_INTRO, LAB_OBJETOS, LAB_PRINCIPIOS, LAB_VIDA } from './laboratoriolibro.js';
@@ -26,7 +27,7 @@ import { anotaInformidad } from './informidad.js';
 import { ampliable, campoImg, conFoto, guardaFoto, guardaImagen, miniatura } from './imagenes.js';
 import { autoGuardado, restaura } from './autoguardado.js';
 import { camarasDe, esquemaLab, faltaSitio, FORMAS_SALA, habitacionesVd, modeloLab, TIPOS_CAMARA, TIPOS_LAB, tipoLab } from './labplano.js';
-import { conHechizos, conIconos, deArmeria, dibujo, dibujoVd, eligeCamara, eligeObjeto, eligeTam, hechizosDe, openLabArmeria, openLabElementos, openLabHechizos, openLabVd, openLabVdObj } from './labmenus.js';
+import { conHechizos, conIconos, deArmeria, dibujo, dibujoVd, eligeCamara, eligeTam, hechizosDe, openLabArmeria, openLabElementos, openLabHechizos, openLabVd, openLabVdObj } from './labmenus.js';
 import { conCaja, ocultaDescripcion } from './hechizotip.js';
 
 let LD = null, LD_P = null;
@@ -309,7 +310,7 @@ function pjLab(content, id, pj, matriz) {
     const objs = (lab.obj || []).filter(o => o && o.n);
     if (objs.length) {
       const TIPO = { objeto: 'Objeto mágico', ritual: 'Hechizo Ritual', hechizo: 'Hechizo no Ritual' };
-      sec(der, 'lb-vd', 'Objetos mágicos y hechizos', [h('ul', { class: 'lab-vd-l' }, objs.map(o => h('li', null, [h('b', { text: o.n }), h('span', { class: 'vtag', text: TIPO[o.tipo] || TIPO.objeto }),
+      sec(der, 'lb-vd', 'Objetos mágicos y hechizos', [h('ul', { class: 'lab-vd-l' }, objs.map(o => h('li', null, [(o.tipo || 'objeto') === 'objeto' ? dibujoForma(o) : null, h('b', { text: o.n }), h('span', { class: 'vtag', text: TIPO[o.tipo] || TIPO.objeto }),
         h('span', { class: 'lab-ef', text: [o.vd ? 'Da ' + o.vd : '', modsTxt(o.car), modsTxt(o.esp), o.tipo === 'hechizo' ? (o.pena === 'Seguridad' ? '−1 Seguridad' : '+1 Informidad') + ' por lanzarlo a menudo' : ''].filter(Boolean).join('; ') }),
         [o.artes, o.nota].filter(Boolean).length ? h('span', { class: 'fh', text: [o.artes, o.nota].filter(Boolean).join(' · ') }) : null])))]);
     }
@@ -434,13 +435,13 @@ function openLabEditor(labId, pjId, base, alGuardar, como) {
         o.vd ? h('button', { type: 'button', class: 'lnk', onclick: () => { elige(''); draw(); } }, 'Quitarla') : null])]);
       // what it is, for its drawing: by its name, or the one chosen
       const tit = h('b', { text: o.n || 'Sin nombre' });
-      const cosa = (o.tipo || 'objeto') === 'objeto' ? eligeObjeto(o, v => { if (v) o.dib = v; else delete o.dib; drawRes(); }) : null;
+      const cosa = (o.tipo || 'objeto') === 'objeto' ? selectorForma({ objeto: () => o, vacio: true, forma: v => { if (v) o.dib = v; else delete o.dib; cosa.ve(); drawRes(); }, material: i => { if (i == null) delete o.mat; else o.mat = i; cosa.ve(); drawRes(); } }) : null;
       const ctl = [
-        field('Nombre', inp(o.n || '', v => { o.n = v; tit.textContent = v || 'Sin nombre'; if (cosa) cosa.pinta(); drawRes(); }, { placeholder: 'El Facistol de Hespera' })),
+        field('Nombre', inp(o.n || '', v => { o.n = v; tit.textContent = v || 'Sin nombre'; delete o.mats; if (cosa) cosa.ve(); drawRes(); }, { placeholder: 'El Facistol de Hespera' })),
         field('Qué es', sel(TIPOS, o.tipo || 'objeto', v => { o.tipo = v; draw(); })),
         field('Nivel del efecto', inp(o.nivel == null ? '' : o.nivel, v => { o.nivel = v; pinta(); drawRes(); }, { type: 'number', step: '5', inputmode: 'numeric' })),
         field('Diseño (Artes)', inp(o.artes || '', v => { o.artes = v; drawRes(); }, { placeholder: 'ReHe 15 (Base 10, +1 Concentración)' })),
-        cosa ? h('div', { class: 'fld lab-cosa' }, [h('span', { class: 'fl', text: 'Qué objeto es' }), cosa.boton]) : null, cosa ? cosa.panel : null,
+        cosa ? h('div', { class: 'fld lab-cosa' }, [h('span', { class: 'fl', text: 'Qué objeto es' }), cosa.el]) : null,
         otorga,
         field('Características', inp(modsTxt(o.car), v => { o.car = leeMods(v, CARS); pinta(); drawRes(); }, { placeholder: 'Calidad General +1, Seguridad +1' })),
         field('Especializaciones', inp(modsTxt(o.esp), v => { o.esp = leeMods(v, ESPS); pinta(); drawRes(); }, { placeholder: 'Herbam +2, Experimentación +1' }))];

@@ -17,7 +17,7 @@
    The hosting tells browsers to keep .js and .css for a month, so every request that goes to the network asks the server
    (cache: 'no-cache', a short 304 when nothing changed).
    Keep FILES in step with the repository: a new module, image or data file goes here too. */
-const CACHE = 'europa-mitica-v686';
+const CACHE = 'europa-mitica-v687';
 const FILES = [
   './',
   'index.html',
@@ -402,8 +402,10 @@ const FILES = [
   'js/app/saga/labplano.js',
   'js/app/saga/labplanodibujos.js',
   'js/app/saga/labiconos.js',
+  'js/app/saga/formaobjeto.js',
   'js/app/saga/lab3d.js',
   'js/app/saga/lab3dmodelos.js',
+  'js/app/saga/lab3dobjetos.js',
   'js/app/saga/lab3dsitios.js',
   'js/lib/three-lab.js',
   'js/app/saga/library.js',
@@ -526,6 +528,7 @@ const FILES = [
   // data/astro.json (600 KB, only the master's screen uses it) is kept the first time it is opened
   'img/iconos-magia.svg',
   'img/lab/iconos.webp',
+  'img/lab/objetos.webp',
   'img/lab/planta.webp',
   'img/defecto/alianza.svg',
   'img/combate.webp',

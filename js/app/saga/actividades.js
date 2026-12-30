@@ -37,6 +37,7 @@ import { chipsTefo } from './hechizotip.js';
 import { conocidosAntes, magSim, selectorSimilar, simComun, simDe, similares } from './similar.js';
 import { campoValores, guardaValores } from './valoresarma.js';
 import { MATERIALES, TAMANOS } from '../formamaterial.js';
+import { guardaAspecto, matDeNombre, selectorForma } from './formaobjeto.js';
 import { fymDe, fymSuma, selectorFym } from '../fymselector.js';
 import { domaPanel, TIPO_DOMA } from './doma.js';
 import { grupoPanel, TIPO_GRUPO } from './grupo.js';
@@ -475,8 +476,9 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     w.cosa = o.cosa;
     if (sinTocar) return;
     // (what it does not say goes back to the usual, not to that of another text)
-    Object.assign(w, { mat: o.mat < 0 ? 1 : o.mat, tam: o.tam < 0 ? 1 : o.tam, cap: o.cap, fym: o.fym, clase: o.cosa ? claseDeNombre(o.cosa) : '', base: '', cob: '', st: null });
+    Object.assign(w, { mat: o.mat < 0 ? 1 : o.mat, tam: o.tam < 0 ? 1 : o.tam, cap: o.cap, fym: o.fym, dib: '', matC: o.mat < 0 ? null : o.mat, clase: o.cosa ? claseDeNombre(o.cosa) : '', base: '', cob: '', st: null });
   }
+  const aspObj = (w, cur, enc, tx) => ({ n: cur ? cur.n : w.n, cosa: (tx && w.cosa) || (cur && cur.cosa) || '', dib: w.dib, mat: enc === 'cargas' ? w.matC : cur && cur.mat == null ? null : w.mat, fym: w.fym, clase: w.tipo });
   function calcObj() {
     const w = d.obj, cur = w.proyecto ? objProyectos().get(w.proyecto) : null, conTx = w.modo === 'texto' && !(cur && cur.empezado), tx = textoObj(w, cur), x = cur && cur.empezado ? cur : w, nivel = nivelObj(x), enc = encDe(w, cur), MT = mtObj(), cap = cabeDe(w), av = [];
     const base0 = { cur, x, nivel, enc, MT, cap, av, pts: 0, acc: cur ? cur.acc : 0, vis: 0, gasto: null, cargas: 0, LT: 0, partes: [] };
@@ -527,12 +529,15 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
   function ponDiseno(w, x) {
     const e = x.efecto || {}, i = MATERIALES.findIndex(m => m[0] === x.material), j = TAMANOS.findIndex(t => t[0] === x.tamano);
     Object.assign(w, { proyecto: '', n: x.n || '', efecto: [e.n, (x.desc || '').split('\n')[0]].filter(Boolean).join(': '), tec: e.tec || '', forma: e.forma || '', nivel: numv(e.nivel) || '', enc: x.tipo || 'menor', mat: Math.max(0, i), tam: Math.max(0, j),
-      cap: x.tipo !== 'cargas' && i >= 0 && numv(x.capacidad) !== MATERIALES[i][1] * TAMANOS[Math.max(0, j)][1] ? numv(x.capacidad) : '', tal: !!x.talisman, fym: fymDe(x.fym), clase: '', tipo: '', base: '', cob: '', st: null, abierto: false, texto: '', modo: '' });
+      cap: x.tipo !== 'cargas' && i >= 0 && numv(x.capacidad) !== MATERIALES[i][1] * TAMANOS[Math.max(0, j)][1] ? numv(x.capacidad) : '', tal: !!x.talisman, fym: fymDe(x.fym), dib: x.dib || '', matC: i < 0 ? null : i, matT: true, clase: '', tipo: '', base: '', cob: '', st: null, abierto: false, texto: '', modo: '' });
   }
   function drawObjeto() {
-    const viejo = d.obj && !d.obj.enc && d.obj.proyecto, w = d.obj = Object.assign({ proyecto: '', n: '', efecto: '', tec: '', forma: '', nivel: '', mat: 1, tam: 1, fym: [], sim: '', otros: '', abierto: !!viejo }, viejo ? { enc: 'imbuido', gastar: false } : { enc: 'menor' }, d.obj || {});
+    const matG = d.obj && d.obj.mat, viejo = d.obj && !d.obj.enc && d.obj.proyecto, w = d.obj = Object.assign({ proyecto: '', n: '', efecto: '', tec: '', forma: '', nivel: '', mat: 1, tam: 1, fym: [], sim: '', otros: '', abierto: !!viejo }, d.obj ? {} : { matC: null }, viejo ? { enc: 'imbuido', gastar: false } : { enc: 'menor' }, d.obj || {});
     if (w.gastar == null) w.gastar = d.obj.gasto !== null;
     if (!w.visArte && w.gasto) w.visArte = Object.keys(w.gasto)[0] || '';
+    // (a charged item holds no vis: its material, if it is said, is only for its drawing, and is kept apart: matC)
+    if (w.matC === undefined) w.matC = w.enc === 'cargas' && matG != null ? matG : null;
+    if (matG == null && w.n && w.enc !== 'cargas') { const m = matDeNombre(w.n); if (m >= 0) w.mat = m; }   // (one that comes with its name only: a project, a proposal)
     w.fym = fymDe(w.fym);
     const P2 = objProyectos(), abiertos = [...P2.values()].filter(p => !p.fin), cur = w.proyecto ? P2.get(w.proyecto) : null;
     if (!esMago(pj)) box.appendChild(h('p', { class: 'note', text: 'Encantar objetos es trabajo de laboratorio de un magus.' }));
@@ -549,7 +554,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     if (abiertos.length || cur) box.appendChild(field('Objeto', sel([['', 'Un objeto nuevo']].concat(abiertos.concat(cur && cur.fin ? [cur] : []).map(p => [p.proyecto, llevaTxt(p)])), w.proyecto, v => {
       const p = v ? P2.get(v) : null;
       w.proyecto = v;
-      ['mat', 'tam', 'cap', 'tal', 'fym', 'sim', 'otros', 'clase', 'base', 'cob', 'st', 'tec', 'forma', 'nivel', 'efecto'].forEach(k => { if (p && p[k] != null) w[k] = clone(p[k]); });
+      ['mat', 'tam', 'cap', 'tal', 'fym', 'dib', 'sim', 'otros', 'clase', 'base', 'cob', 'st', 'tec', 'forma', 'nivel', 'efecto'].forEach(k => { if (p && p[k] != null) w[k] = clone(p[k]); });
       w.cosa = null; w.texto = (p && p.texto) || ''; w.modo = w.texto ? 'texto' : '';
       w.tipo = ''; draw(tipo);
     })));
@@ -563,9 +568,9 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     if (D.length) box.appendChild(field('Desde un diseño', sel([['', '—']].concat(D.map((o, i) => [String(i), o.nombre || o.objeto.n])), '', v => { if (v !== '') { ponDiseno(w, D[Number(v)].objeto); draw(tipo); } }), 'Los que guardó en sus proyectos el generador de objetos.'));
     const enc = encDe(w, cur), prep = enc === 'imbuido' && !w.abierto && !(cur && cur.prep), sigue = !!(cur && cur.empezado);
     const res = h('div', { 'aria-live': 'polite' });
-    let nI = null;
+    let nI = null, forma = null;
     if (!cur) {
-      nI = inp(w.n, v => { w.n = v; if (!w.clase) ponClase(claseDeNombre(v)); fymS.draw(); }, { placeholder: 'Un anillo de plata, un bastón…' });
+      nI = inp(w.n, v => { w.n = v; if (!w.clase) ponClase(claseDeNombre(v)); if (!w.matT && !origId && !tx) { const m = matDeNombre(v); if (m >= 0 && m !== w.mat) { w.mat = m; upd(); } } fymS.draw(); if (forma) forma.ve(); }, { placeholder: 'Un anillo de plata, un bastón…' });
       box.appendChild(h('div', { class: 'fld-row' }, [field('Objeto', nI, null, 'w2'), field('Clase de encantamiento', sel(ENCS.map(x => x.slice(0, 2)), enc, v => { w.enc = v; draw(tipo); }, tx ? { disabled: true } : {}), tx ? 'La del texto' : ENCS.find(x => x[0] === enc)[2], 'w2')]));
       if (enc === 'imbuido') box.appendChild(h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: w.abierto ? true : null, onchange: ev => { w.abierto = ev.target.checked; draw(tipo); } }), h('span', { text: 'Ya está preparado: esta estación le imbuye el efecto' })]));
     }
@@ -579,21 +584,27 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     w.tipo = claseObj({ clase: w.clase, n: cur ? cur.n : w.n });
     const claseS = sel(CLASES_OBJ, w.tipo, v => { w.clase = v; ponClase(v); });
     const val = campoValores(w, n => { if (nI && !String(w.n || '').trim()) { w.n = n; nI.value = n; if (!w.clase) w.clase = w.tipo; } });
-    const ponClase = v => { w.tipo = v; claseS.value = v; val.ve(); };
+    const ponClase = v => { w.tipo = v; claseS.value = v; val.ve(); if (forma) forma.ve(); };
     if (nI) nI.addEventListener('change', () => val.deNombre(w.n));
     if (tx && w.cosa) val.deNombre(w.cosa); else if (!cur && w.n) val.deNombre(w.n);
-    if (tx) box.appendChild(field('Qué objeto es', inp(w.cosa, v => { w.cosa = v; fymS.draw(); upd(); }, { placeholder: 'Pico de bronce, varita de tejo…' }), O.cosa ? 'Como el del texto: ' + O.cosa : 'El texto no lo dice'));
+    if (tx) box.appendChild(field('Qué objeto es', inp(w.cosa, v => { w.cosa = v; fymS.draw(); forma.ve(); upd(); }, { placeholder: 'Pico de bronce, varita de tejo…' }), O.cosa ? 'Como el del texto: ' + O.cosa : 'El texto no lo dice'));
     box.appendChild(h('div', { class: 'fld-row' }, [field('Qué es', claseS, 'Decide en qué pestaña de la armería entra'), w.uso ? field('En la armería', sel(USOS, w.uso, v => { w.uso = v; }), usoTxt(pj.nombre)) : null].filter(Boolean)));
     box.appendChild(val);
-    // what it is made of: how much vis it holds (a charged item holds none)
+    // its shape and what it is made of, with its drawing (formaobjeto.js)
+    forma = selectorForma({ objeto: () => aspObj(w, cur, enc, tx), vacio: enc === 'cargas', nota: enc === 'cargas' ? null : i => MATERIALES[i][1] + (MATERIALES[i][1] === 1 ? ' punto' : ' puntos'),
+      forma: k => { w.dib = k; forma.ve(); }, material: i => { if (enc === 'cargas') w.matC = i; else { w.mat = i; w.matT = true; } forma.ve(); if (enc !== 'cargas') { ph(); upd(); } } });
+    box.appendChild(h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Forma y material' }), forma.el, tx && enc !== 'cargas' ? fh(O.mat < 0 ? 'El texto no dice el material: elígelo' : 'El material del texto: ' + MATERIALES[O.mat][0].toLowerCase()) : null].filter(Boolean)));
+    let ph = () => {};
+    // how much vis it holds (a charged item holds none)
     if (enc !== 'cargas') {
-      const capI = inp(w.cap == null ? '' : w.cap, v => { w.cap = v; upd(); }, { type: 'number', min: '0', inputmode: 'numeric' }), ph = () => { capI.placeholder = String(cabeDe(Object.assign({}, w, { cap: '' }))); };
+      const capI = inp(w.cap == null ? '' : w.cap, v => { w.cap = v; upd(); }, { type: 'number', min: '0', inputmode: 'numeric' });
+      ph = () => { capI.placeholder = String(cabeDe(Object.assign({}, w, { cap: '' }))); };
       ph();
-      box.appendChild(h('div', { class: 'fld-row tri' }, [field('Material', sel(MATERIALES.map((m, i) => [i, m[0] + ' (' + m[1] + ')']), w.mat, v => { w.mat = Number(v); ph(); upd(); }), tx ? (O.mat < 0 ? 'El texto no lo dice: elígelo' : 'El del texto') : null), field('Tamaño', sel(TAMANOS.map((t, i) => [i, t[0] + ' (×' + t[1] + '): ' + t[2]]), w.tam, v => { w.tam = Number(v); ph(); upd(); }), tx ? (O.tam < 0 ? 'El texto no lo dice: elígelo' : 'El del texto') : null),
+      box.appendChild(h('div', { class: 'fld-row' }, [field('Tamaño', sel(TAMANOS.map((t, i) => [i, t[0] + ' (×' + t[1] + '): ' + t[2]]), w.tam, v => { w.tam = Number(v); ph(); upd(); }), tx ? (O.tam < 0 ? 'El texto no lo dice: elígelo' : 'El del texto') : null),
         field('Peones que caben', capI, 'Material × tamaño. Cámbialo si es un objeto compuesto' + (enc === 'imbuido' ? ', un talismán o ya lleva otros efectos.' : '.'))]));
       if (enc === 'imbuido') box.appendChild(h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: w.tal ? true : null, onchange: ev => { w.tal = ev.target.checked; ph(); upd(); } }), h('span', { text: 'Es su talismán (+5 al imbuirlo; caben hasta su Técnica más alta + su Forma más alta, ' + artesMax() + ')' })]));
     }
-    const fymS = selectorFym({ lista: () => w.fym, tope: mtObj, objeto: () => (tx && w.cosa) || (cur ? cur.n : w.n), cambia: () => upd() });
+    const fymS = selectorFym({ lista: () => w.fym, tope: mtObj, objeto: () => (tx && w.cosa) || (cur ? cur.n : w.n), cambia: () => { forma.ve(); upd(); } });
     const X = sigue ? cur : w, sims = (pj.hechizos || []).filter(s => s && s.n && artOf(s.tec) && artOf(s.tec) === artOf(X.tec) && artOf(s.forma) === artOf(X.forma));
     if (!prep) {
       box.appendChild(h('details', { class: 'ob-bonos', open: w.fym.length ? true : null }, [h('summary', { text: 'Bonos por forma y material' }), fymS.el]));
@@ -615,6 +626,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     let visAntes = null;
     const meses3 = () => Number(hooks.meses()) > 0;
     function upd() {
+      ph(); forma.ve();
       const r = calcObj(), x = sigue ? cur : w, k = !prep && artOf(x.tec) && artOf(x.forma) ? clave(artOf(x.tec), artOf(x.forma)) : '';
       const vk = JSON.stringify(r && r.gasto); if (vk !== visAntes) { visAntes = vk; drawVis(r); }
       const mx = prep ? '' : matrizLab(pj, base, pjId, { opts: tx ? optsTexto(tx) : { inventar: true, act: ['Objetos'] }, usado: r ? new Map([[k, r.nivel]]) : new Map(), marca: k ? new Set([k]) : new Set(),
@@ -709,7 +721,7 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
       const n = r.cur ? r.cur.n : String(w.n || '').trim() || 'Objeto encantado';
       return { out: { obj: { proyecto: w.proyecto || ('o' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)), n: n, efecto: r.x === r.cur ? r.cur.efecto || '' : String(w.efecto || '').trim(),
         tec: artOf(r.x.tec) || '', forma: artOf(r.x.forma) || '', nivel: r.nivel, total: r.LT, puntos: r.pts, acumulado: r.acc, fin: !!r.fin, clase: w.tipo, enc: r.enc, fym: r.prep ? [] : w.fym,
-        ...(r.enc === 'cargas' ? { cargas: r.cargas, piezas: Math.max(1, Math.min(r.cargas, numv(w.piezas) || 1)) } : Object.assign({ mat: numv(w.mat), tam: numv(w.tam) }, r.prep && w.tal ? { cap: r.vis } : String(w.cap == null ? '' : w.cap).trim() !== '' ? { cap: r.cap } : {})), ...(r.prep ? { prep: true } : {}), ...(tx ? { texto: tx._id, textoN: String(tx.n || ''), cosa: String(w.cosa || '').trim() } : {}), ...(w.abierto ? { abierto: true } : {}), ...(w.tal && r.enc === 'imbuido' ? { tal: true } : {}),
+        ...(r.enc === 'cargas' ? Object.assign({ cargas: r.cargas, piezas: Math.max(1, Math.min(r.cargas, numv(w.piezas) || 1)) }, w.matC == null ? {} : { mat: w.matC }) : Object.assign({ mat: numv(w.mat), tam: numv(w.tam) }, r.prep && w.tal ? { cap: r.vis } : String(w.cap == null ? '' : w.cap).trim() !== '' ? { cap: r.cap } : {})), ...(r.prep ? { prep: true } : {}), ...(tx ? { texto: tx._id, textoN: String(tx.n || ''), cosa: String(w.cosa || '').trim() } : {}), ...(w.dib ? { dib: w.dib } : {}), ...(w.abierto ? { abierto: true } : {}), ...(w.tal && r.enc === 'imbuido' ? { tal: true } : {}),
         ...(w.sim && !r.prep ? { sim: w.sim } : {}), ...(numv(w.otros) && !r.prep ? { otros: Math.round(numv(w.otros)) } : {}), ...(guardaValores(w) || {}), ...(r.gasto && Object.values(r.gasto)[0] ? { gasto: w.gastar ? r.gasto : null } : {}) } }, add: [], uso: r.fin ? { k: 'obj', que: n, v: w.uso || '' } : null };
     }
     if (tipo === TIPO_CA) {
@@ -774,6 +786,8 @@ function conservado(ex, nuevo, antes, ahora) {
   if (esMagico(ex) && esMagico(nuevo) && (!antes || claseObj(antes) === claseObj(ahora))) o.tipo = ex.tipo;
   // (its figures and its charges, bettered or spent in the armoury)
   if (!antes || JSON.stringify([antes.base, antes.st, antes.cob]) === JSON.stringify([ahora.base, ahora.st, ahora.cob])) ['base', 'st', 'cob'].forEach(k => { if (k in ex) o[k] = ex[k]; });
+  // (its shape and what it is made of, changed there)
+  if (antes && JSON.stringify([antes.n, antes.dib, antes.mat, antes.fym, antes.cosa]) === JSON.stringify([ahora.n, ahora.dib, ahora.mat, ahora.fym, ahora.cosa])) ['dib', 'mat', 'tam', 'mats'].forEach(k => { if (k in ex) o[k] = ex[k]; });
   if (antes && ahora && antes.cargas === ahora.cargas && ex.cargas != null) { o.cargas = ex.cargas; o.cant = ex.cant; }
   if ((ex.uso || 'comun') === nuevo.uso && ex.donde) o.donde = ex.donde;
   return o;
@@ -782,7 +796,7 @@ const conexionDe = (pj, id, x) => Object.assign(usoDe(pj, id, x.ca), { n: 'Conex
   nota: [x.ca.obj, 'Fijada por ' + pj.nombre + ' en ' + sname(Number(x.anio), Number(x.est)).toLowerCase() + ' (imperecedera)'].filter(Boolean).join('. ') + '.', auto: 'ca-' + id });
 const caPasada = x => skey(Number(x.anio), Number(x.est)) < skey(...curSeason());
 const objetoDe = (pj, id, doc) => Object.assign(usoDe(pj, id, doc.obj), { n: doc.obj.n, tipo: claseObj(doc.obj), cant: doc.obj.cargas ? numv(doc.obj.piezas) || 1 : 1,
-  nota: [doc.obj.efecto, tefo(doc.obj) + ' ' + doc.obj.nivel, 'Encantado por ' + pj.nombre + ' en ' + sname(Number(doc.anio), Number(doc.est)).toLowerCase()].filter(Boolean).join('. ') + '.', nivel: doc.obj.nivel, auto: 'obj-' + id }, doc.obj.cargas ? { cargas: numv(doc.obj.cargas) } : {}, doc.obj.st ? { base: doc.obj.base || '', st: doc.obj.st, cob: doc.obj.cob || '' } : {});
+  nota: [doc.obj.efecto, tefo(doc.obj) + ' ' + doc.obj.nivel, 'Encantado por ' + pj.nombre + ' en ' + sname(Number(doc.anio), Number(doc.est)).toLowerCase()].filter(Boolean).join('. ') + '.', nivel: doc.obj.nivel, auto: 'obj-' + id }, guardaAspecto(Object.assign({}, doc.obj, { clase: claseObj(doc.obj) }, doc.obj.enc === 'cargas' ? { tam: null } : {})), doc.obj.cargas ? { cargas: numv(doc.obj.cargas) } : {}, doc.obj.st ? { base: doc.obj.base || '', st: doc.obj.st, cob: doc.obj.cob || '' } : {});
 // (the vis an item takes; its name only when it is of common use: the reserve is seen by everyone)
 const visObjDe = (pj, id, doc) => ({ anio: Number(doc.anio), est: Number(doc.est), tipo: 'Laboratorio', nota: pj.nombre + (doc.obj && doc.obj.uso === 'comun' ? ' encanta «' + doc.obj.n + '»' : ', trabajo de laboratorio'), v: Object.fromEntries(Object.entries(gastoDe(doc)).map(([k, n]) => [k, -numv(n)])), auto: 'obj-' + id });
 const visCaDe = (pj, id, doc) => ({ anio: Number(doc.anio), est: Number(doc.est), tipo: 'Laboratorio', nota: doc.ca.uso === 'secreto' ? pj.nombre + ', trabajo de laboratorio' : pj.nombre + ' fija una Conexión Arcana con ' + doc.ca.con, v: { Vim: -1 }, auto: 'ca-' + id });

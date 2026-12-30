@@ -12,7 +12,7 @@ import { openModal, sel } from './core.js';
 import { esMagico, numv, quedaArm } from './rules.js';
 import { efectoTxt, labCalc } from './laboratory.js';
 import { areaDe, PINTA, TIPOS_CAMARA } from './labplano.js';
-import { OBJETOS, queObjeto } from './labplanodibujos.js';
+import { dibujoForma } from './formaobjeto.js';
 import { estiloIcono, ICONO } from './labiconos.js';
 
 /* ---------- los iconos de las ocho Características */
@@ -80,12 +80,6 @@ function eligeCamara(t, de, alElegir) {
   const q = k => TIPOS_CAMARA.find(x => x[0] === k) || TIPOS_CAMARA[TIPOS_CAMARA.length - 1];
   return despliega({ valor: q(t)[0], ops: TIPOS_CAMARA.map(x => x[0]), cont: k => [dibujo(q(k)[2]), h('span', { class: 'lab-cam-t', text: q(k)[1] })], dice: k => de + q(k)[1], nombre: de, alElegir: alElegir, cls: 'lab-cam' });
 }
-/* qué es un objeto mágico, con su dibujo: '' es lo que diga su nombre. o: el objeto; pinta(), al cambiarle el nombre */
-function eligeObjeto(o, alElegir) {
-  const q = k => OBJETOS[k || queObjeto(o)];
-  return despliega({ valor: OBJETOS[o.dib] ? o.dib : '', ops: [''].concat(Object.keys(OBJETOS)), nombre: 'Qué objeto es', alElegir: alElegir, cls: 'lab-cam',
-    cont: k => [dibujo(q(k)[2]), h('span', { class: 'lab-cam-t' }, k ? q(k)[0] : [q(k)[0] + ' ', h('small', { text: 'por su nombre' })])], dice: k => 'Qué objeto es: ' + q(k)[0] });
-}
 /* el botón con el Tamaño elegido y, al pulsarlo, la lista con todos. → { boton, panel } */
 function eligeTam(valor, alElegir) {
   const v = Math.round(numv(valor));
@@ -136,7 +130,7 @@ function abreFichas(o) {
     } else if (desc) dEl = h('p', { class: 'vdt-d', text: desc });
     const cuerpo = [h('div', { class: 'vdt-h' }, [h('b', { text: it.n }), pasos]), it.k || it.meta ? h('div', { class: 'vdt-m' }, [it.k ? h('span', { class: 'k', text: it.k }) : null, it.meta ? h('span', { text: it.meta }) : null]) : null,
       dEl, it.fx ? h('p', { class: 'vdt-fx', text: it.fx }) : null, it.aviso || it.fijo || it.no ? h('p', { class: 'vdt-lock', text: it.fijo || it.no || it.aviso }) : null, no];
-    if (it.dib) cuerpo.unshift(dibujo(it.dib));
+    if (it.dib) cuerpo.unshift(dibujo(it.dib)); else if (it.obj) cuerpo.unshift(dibujoForma(it.obj));
     if (it.img) li.classList.add('labt-img');
     li.append(cb, ...(it.img ? [it.img] : []), h('div', { class: 'vdt-b' }, cuerpo));
     // the whole card chooses, but for its own buttons
@@ -231,15 +225,15 @@ const deArmeria = () => Object.keys(S.arm || {}).map(k => Object.assign({ _id: k
 function openLabArmeria(d, nuevo, quita, alCerrar) {
   const L = deArmeria(), tipos = [...new Set(L.map(x => x.tipo))];
   abreFichas({
-    titulo: 'Objetos mágicos de la saga', alCerrar: alCerrar, vacio: 'En la armería de la saga no hay ningún objeto mágico.',
-    items: () => L.map(x => ({ n: x.n || 'Sin nombre', x: x, k: x.tipo, meta: [numv(x.nivel) ? 'Nivel ' + numv(x.nivel) : '', x.donde].filter(Boolean).join(' · '), desc: x.nota,
+    titulo: 'Objetos mágicos de la saga', alCerrar: alCerrar, dibujos: true, vacio: 'En la armería de la saga no hay ningún objeto mágico.',
+    items: () => L.map(x => ({ n: x.n || 'Sin nombre', x: x, obj: Object.assign({ clase: x.tipo }, x), k: x.tipo, meta: [numv(x.nivel) ? 'Nivel ' + numv(x.nivel) : '', x.donde].filter(Boolean).join(' · '), desc: x.nota,
       aviso: x.uso === 'secreto' ? 'Es un secreto: si lo pones en el laboratorio, lo verá quien vea el laboratorio.' : '' })),
     filtros: tipos.length > 1 ? [{ l: 'Tipo', ops: [['', 'Todos los tipos']].concat(tipos), f: (it, v) => it.x.tipo === v }] : [],
     cuenta: it => (d.obj.some(o => o.arm === it.x._id) ? 1 : 0),
     pon: (it, n) => {
       const x = it.x, m = RE_NV.exec(String(x.nota || ''));
       if (!n) quita(d.obj.find(o => o.arm === x._id));
-      else nuevo({ n: x.n || '', tipo: 'objeto', arm: x._id, clase: x.tipo || '', nivel: numv(x.nivel) || (m && Number(m[2])) || '', artes: m ? m[1].replace(/\s/, '') : '', nota: x.nota || '' });
+      else nuevo({ n: x.n || '', tipo: 'objeto', arm: x._id, clase: x.tipo || '', nivel: numv(x.nivel) || (m && Number(m[2])) || '', artes: m ? m[1].replace(/\s/, '') : '', nota: x.nota || '', ...Object.fromEntries(['dib', 'mat', 'tam', 'mats'].filter(k => x[k] != null).map(k => [k, x[k]])) });
     }
   });
 }
@@ -296,4 +290,4 @@ function openLabElementos(d, alCerrar, sitio) {
   });
 }
 
-export { conHechizos, conIconos, deArmeria, dibujo, dibujoVd, eligeCamara, eligeObjeto, eligeTam, hechizosDe, icoLab, openLabArmeria, openLabElementos, openLabHechizos, openLabVd, openLabVdObj };
+export { conHechizos, conIconos, deArmeria, dibujo, dibujoVd, eligeCamara, eligeTam, hechizosDe, icoLab, openLabArmeria, openLabElementos, openLabHechizos, openLabVd, openLabVdObj };

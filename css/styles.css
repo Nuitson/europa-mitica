@@ -1376,6 +1376,25 @@ h3.est-h small { font: 500 13px/1 var(--f-ui); letter-spacing: .06em; color: var
 .labt-dibujo { width: 100%; height: 100%; display: block; background-repeat: no-repeat; }
 /* what a magic item is, in its card */
 .lab-ed .lab-vd-c > .lab-tams { flex: 1 0 100%; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); max-height: 340px; overflow-y: auto; }
+.fob { display: block; width: 100%; height: 100%; }
+.fob-s { display: block; }
+.fob-sel { display: grid; gap: 8px; }
+.fob-v { display: flex; gap: 14px; align-items: center; }
+.fob-g { flex: none; box-sizing: border-box; width: 148px; height: 148px; padding: 6px; border: 1px solid #b48f5f; border-radius: 10px; background: #f3e4c6; }
+.fob-d { flex: 1; min-width: 0; max-width: 420px; display: grid; gap: 6px; }
+.fob-n { margin: 0; font-weight: 600; }
+.fob-d .lab-cam-t small, .fob-f small { display: block; font-style: normal; font-size: 13px; line-height: 1.2; color: var(--ink-2); }
+.fob-panel { display: grid; gap: 12px; max-height: 400px; overflow-y: auto; padding: 10px; border: 1px solid var(--rule-2); border-radius: 8px; background: var(--card); }
+.fob-panel[hidden], .fob-gr[hidden], .fob-f[hidden] { display: none; }
+.fob-b { display: flex; flex-wrap: wrap; gap: 8px; }
+.fob-b input { flex: 1 1 180px; min-width: 0; }
+.fob-fs { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px; margin-top: 4px; }
+.fob-f { flex-direction: column; justify-content: flex-start; gap: 4px; padding: 6px 4px; text-align: center; font-size: 14px; }
+.fob-f .labt-ico { width: 68px; height: 68px; }
+.fob-f[aria-pressed="true"] { border-color: var(--blood); box-shadow: inset 0 0 0 1px var(--blood); }
+.lab-ed .lab-vd-c > .lab-cosa { flex: 1 0 100%; }
+.bk-forma .fob-s { box-sizing: border-box; width: 62%; aspect-ratio: 1; padding: 6%; border-radius: 50%; background: radial-gradient(circle, #fbf0d6 55%, #fbf0d600 72%); }
+@media (max-width: 480px) { .fob-g { width: 112px; height: 112px; } }
 .lab-cam-t small { color: var(--ink-2); font-style: italic; }
 .labt-dib { grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
 .labt-dib .vdt-it { align-items: center; }

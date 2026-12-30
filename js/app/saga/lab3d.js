@@ -11,6 +11,7 @@ import { h } from '../base.js';
 import { ICONO } from './labiconos.js';
 import { FUERA, SUELO } from './labplanodibujos.js';
 import { cristal, llama, MODELOS, Pieza, vela } from './lab3dmodelos.js';
+import { conGema, tinte } from './lab3dobjetos.js';
 import { muros, sitios } from './lab3dsitios.js';
 
 const RAD = Math.PI / 180, ALTO = 2.5, BAJO = .3, TAB = 1.15;
@@ -244,17 +245,17 @@ function vistaLab(sitio, op) {
 
     // ---- los muebles, la gente y los objetos
     D.piezas.forEach((q, i) => {
-      const x = q.x / U, z = q.y / U, w = q.w / U, d = q.d / U, p = new Pieza(100 + i * 17), f = MODELOS[q.k], de_mano = /^ob_/.test(q.k) || q.k === 'magico';
+      const x = q.x / U, z = q.y / U, w = q.w / U, d = q.d / U, p = new Pieza(100 + i * 17), f = MODELOS[q.k], de_mano = /^ob_/.test(q.k) || q.k === 'magico', tn = tinte(q.asp, q.k);
       if (q.k === 'pared') { p.b(w, TAB, .2, cT); p.b(w + .02, .07, .26, '#3a2a22', 0, TAB, 0, { st: true }); planta(p, q.e, x, 0, z, -q.g * RAD); return; }   // («Angosto»)
       if (!f) { cartel(q.k, '', 32, Math.max(.7, Math.sqrt(w * d) * 1.3) * q.s, q.e, x, .5 * q.s, z); return; }
-      if (de_mano && !/alfombra|automata|armadura/.test(q.k)) {
+      if (de_mano && !/alfombra|automata|armadura|carreta|ob_barco/.test(q.k)) {
         p.c(.24, .28, .07, '#c4bab0'); p.c(.13, .16, .42, '#9a9088', 0, .07); p.c(.23, .18, .06, '#c4bab0', 0, .49); planta(p, q.e, x, 0, z, 0, q.s, { fantasma: D.invisible });
-        const p2 = new Pieza(i + 5); f(p2, w, d); planta(p2, q.e, x, .66 * q.s, z, .5, q.s * 1.35, { fantasma: D.invisible });
+        const p2 = new Pieza(i + 5); p2.tinte = tn; f(p2, w, d); if (q.asp && q.asp.gema && !conGema(q.k)) { const c = q.asp.gema.c; p2.k(.05, .06, c, .17, 0, .17, { rx: Math.PI, n: 6 }); p2.k(.05, .03, c, .17, .06, .17, { n: 6 }); } planta(p2, q.e, x, .66 * q.s, z, .5, q.s * 1.35, { fantasma: D.invisible });
         halo(x, .9, z, 1.25, '#a970ff');
       } else {
         // (a guard outside: on a step by the door, whatever there is around, and looking outwards)
         if (q.fuera) { const e = new Pieza(9); e.b(w + .3, .12, .95, '#a3978c'); planta(e, null, x, -.14, z, -q.g * RAD); }
-        f(p, w, d);
+        p.tinte = tn; f(p, w, d);
         planta(p, q.e, x, 0, z, /^(persona|sirviente|ayudante|guardia|esclavo|familiar|bestia|bestiamayor|duende|gremlin|criatura|fantasma)$/.test(q.k) ? (q.fuera ? Math.atan2(x, z) : Math.atan2(-x, -z)) + (q.k === 'guardia' ? 0 : azar(i) * 1.2 - .6) : -q.g * RAD, q.s, { fantasma: D.invisible });
         if (q.mag) halo(x, .5, z, 1.5, '#a970ff');
       }
@@ -273,7 +274,7 @@ function vistaLab(sitio, op) {
       planta(p, null, q.x / U, 0, q.y / U, -q.g * RAD);
     }
     (D.altos || []).forEach((q, i) => {
-      const x = q.x / U, z = q.y / U, w = q.w / U, d = q.d / U, p = new Pieza(970 + i * 13), f = MODELOS[q.k], y0 = Math.max(.75, Math.min(1.5, alto - .8));
+      const x = q.x / U, z = q.y / U, w = q.w / U, d = q.d / U, p = new Pieza(970 + i * 13), f = MODELOS[q.k], tn = (p.tinte = tinte(q.asp, q.k)), y0 = Math.max(.75, Math.min(1.5, alto - .8));
       if (q.a === 'altillo') { if (f) p.en(0, 0, 0, 0, q.k === 'armario' ? .55 : 1, () => f(p, q.k === 'armario' ? w / .55 : w, q.k === 'armario' ? d / .55 : d)); planta(p, q.e, x, YA + .08, z, -q.g * RAD); return; }
       if (q.a === 'techo') {
         const k = .8, yb = YV - (q.k === 'maceta' ? 1 : 1.25);
