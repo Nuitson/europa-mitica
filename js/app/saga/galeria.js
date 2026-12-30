@@ -22,6 +22,7 @@ import { confirmButton, dbWrite, falta, field, inp, pjsSorted, shrinkImage, toas
 import { canWrite } from './rules.js';
 import { writeEstado } from './seasons.js';
 import { notasDe, openNotas, viewPartida } from './partidas.js';
+import { elegidos } from './mesaquien.js';
 
 const IMG_MAX = 1280;
 const SUBIDAS = {};   // the photos just uploaded, until the saga's data brings them
@@ -139,6 +140,11 @@ function jugadoresPres(pres) {
   if (!pres.pjs) return pjsSorted(false).filter(p => String(p.jugador || '').trim());
   const L = pjsSorted(true);
   return pres.pjs.map(id => L.find(p => p._id === id)).filter(Boolean);
+}
+// the same, and whoever a player has said they run in the game (saga/mesaquien.js); presJugadores saves from jugadoresPres
+function jugadoresMesa(pres) {
+  const L = jugadoresPres(pres), ya = new Set(L.map(p => p._id)), mas = elegidos();
+  return L.concat(pjsSorted(true).filter(p => mas.has(p._id) && !ya.has(p._id)));
 }
 let PJS_ABIERTO = false;
 function presJugadores() {
@@ -370,4 +376,4 @@ function crear() {
   return { root: root, panel: panel, body: body, titulo: titulo, tab: tab, tabN: tabN, aviso: aviso };
 }
 
-export { botonGaleria, botonesPantalla, fotoSrc, fotosDe, galeria, galeriaFlotante, guarda, jugadoresPres, nuevoId, presAcciones, subirFotos, viewGaleria };
+export { botonGaleria, botonesPantalla, fotoSrc, fotosDe, galeria, galeriaFlotante, guarda, jugadoresMesa, jugadoresPres, nuevoId, presAcciones, subirFotos, viewGaleria };

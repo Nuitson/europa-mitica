@@ -15,7 +15,7 @@ import { estres, fichaCombate, nivelHerida } from './combate.js';
 import { combate as combatePj, equipoDe } from './equipo.js';
 import { reglaOf } from './reglasoficiales.js';
 import { defecto, tipoPj } from './imagenes.js';
-import { galeria, jugadoresPres } from './galeria.js';
+import { galeria, jugadoresMesa } from './galeria.js';
 import { partidaDe } from './partidas.js';
 import { anotaTirada, idTiempo } from './registrotiradas.js';
 
@@ -216,7 +216,7 @@ export function creaCombate() {
   function elegir(nuevo) {
     if (!parEnCurso()) return;
     const par = partidaDe(parEnCurso()), deLaPartida = new Set(((par && par.pnj) || []).map(x => x.pj).filter(Boolean));
-    const jug = jugadoresPres(galeria().pres), ids = new Set(jug.map(p => p._id));
+    const jug = jugadoresMesa(galeria().pres), ids = new Set(jug.map(p => p._id));
     const todos = pjsSorted(true).filter(p => p.porElegir !== true && !ids.has(p._id));
     const cajas = jug.map(p => h('input', { type: 'checkbox', value: p._id, checked: nuevo ? true : null }));
     const filas = [];

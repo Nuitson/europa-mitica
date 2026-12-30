@@ -205,9 +205,31 @@ const nivelIn = (v, label, off) => h('input', { type: 'number', min: '0', max: '
 const notasDe = (pid, ref) => Object.entries(S.pno || {}).map(([id, x]) => Object.assign({ _id: id }, x))
   .filter(x => x.par === pid && (ref == null || x.ref === ref)).sort((a, b) => (a.creado || 0) - (b.creado || 0));
 const fecha = t => { try { return new Date(t).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } };
-function notaLi(x, puede) {
-  return h('li', { class: 'pn-it' }, [h('p', { text: x.texto }), h('small', null, [(x.nombre || 'Alguien') + (x.creado ? ' · ' + fecha(x.creado) : ''),
-    puede ? h('button', { type: 'button', class: 'lnk', onclick: async ev => { ev.currentTarget.disabled = true; if (await dbWrite(() => S.db.doc('pnotas/' + x._id).delete(), 'Nota borrada')) localDel('pno', x._id); } }, 'Borrar') : null])]);
+const OJO = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M1 8s2.6-4.5 7-4.5S15 8 15 8s-2.6 4.5-7 4.5S1 8 1 8z M2 14 14 2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
+/* one note, signed; a hidden one, marked. puede: may delete it; its author also hides it or makes it public. repinta: after a change */
+function notaLi(x, puede, repinta) {
+  const otra = async ev => {
+    ev.currentTarget.disabled = true;
+    const oculta = !x.oculta;
+    if (await dbWrite(() => S.db.doc('pnotas/' + x._id).update({ oculta: oculta }), oculta ? 'Nota oculta' : 'Nota pública')) localPut('pno', x._id, Object.assign({}, S.pno[x._id], { oculta: oculta }));
+    if (repinta) repinta();
+  };
+  const borra = async ev => {
+    ev.currentTarget.disabled = true;
+    if (await dbWrite(() => S.db.doc('pnotas/' + x._id).delete(), 'Nota borrada')) { localDel('pno', x._id); if (repinta) repinta(); }
+  };
+  return h('li', { class: 'pn-it' + (x.oculta ? ' oculta' : '') }, [
+    h('div', { class: 'pn-cab' }, [h('b', { class: 'pn-autor', text: x.nombre || 'Alguien' }), x.oculta ? h('span', { class: 'pn-ojo', title: 'Solo la ven el máster y quien la escribió' }, [h('span', { html: OJO }), 'Oculta']) : null]),
+    h('p', { text: x.texto }), h('small', null, [x.creado ? fecha(x.creado) : '',
+      x.autor === S.uid ? h('button', { type: 'button', class: 'lnk', onclick: otra }, x.oculta ? 'Hacer pública' : 'Ocultar') : null,
+      puede ? h('button', { type: 'button', class: 'lnk', onclick: borra }, 'Borrar') : null])]);
+}
+/* who will see a new note: «Pública» (as it starts) or «Oculta». oculta(): the second one */
+function notaModo() {
+  let oculta = false;
+  const B = [[false, 'Pública', 'La ven todos los de la saga'], [true, 'Oculta', 'Solo la ven el máster y tú']].map(([v, t, title]) =>
+    h('button', { type: 'button', class: 'seg', title: title, 'aria-pressed': String(v === oculta), onclick: () => { oculta = v; B.forEach((b, i) => b.setAttribute('aria-pressed', String(!!i === oculta))); } }, t));
+  return { el: h('div', { class: 'pn-modo', role: 'group', 'aria-label': 'Quién ve la nota' }, B), oculta: () => oculta };
 }
 /* the window with the notes of one part (from the floating gallery: item = { par, ref, n }) */
 function openNotas(item) {
@@ -215,18 +237,20 @@ function openNotas(item) {
   const list = h('ul', { class: 'pn-list' });
   const pinta = () => {
     const L = notasDe(item.par, item.ref);
-    list.replaceChildren(...(L.length ? L.map(x => notaLi(x, x.autor === S.uid || S.owner === true)) : [h('li', { class: 'note', text: 'Todavía no hay notas.' })]));
+    list.replaceChildren(...(L.length ? L.map(x => notaLi(x, x.autor === S.uid || S.owner === true, pinta)) : [h('li', { class: 'note', text: 'Todavía no hay notas.' })]));
   };
   pinta();
   const ta = h('textarea', { rows: 3, maxlength: '1500', 'aria-label': 'Tu nota sobre ' + item.n, placeholder: 'Lo que sabéis, sospecháis o queréis recordar de ' + item.n + '…' });
   const go = h('button', { type: 'button', class: 'btn' }, 'Añadir la nota');
-  const close = openModal('Notas sobre ' + item.n, [h('p', { class: 'fh', text: 'Las ven todos los de la saga; el máster, dentro de su partida.' }), list, field('Nueva nota', ta)],
+  const modo = notaModo();
+  const close = openModal('Notas sobre ' + item.n, [list, field('Nueva nota', ta), modo.el],
     [go, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
   go.addEventListener('click', async () => {
     const t = ta.value.trim();
     if (!t) { ta.focus(); return; }
     const id = newId('nota');
     const datos = stamp({ par: item.par, ref: item.ref, n: item.n, texto: t, autor: S.uid, nombre: (W().user && W().user.nombre) || yo() }, true);
+    if (modo.oculta()) datos.oculta = true;
     go.disabled = true;
     if (await dbWrite(() => S.db.doc('pnotas/' + id).set(datos), 'Nota guardada')) { localPut('pno', id, datos); ta.value = ''; pinta(); }
     go.disabled = false;
@@ -589,4 +613,4 @@ function openTerminar(id) {
   });
 }
 
-export { partidaDe, elegirPartida, fotoUsada, nombreDelPnj, notasDe, olvidaPnjPartida, openNotas, partidaDelPnj, pnjEnPartida, viewPartida, viewPartidas };
+export { partidaDe, elegirPartida, fotoUsada, nombreDelPnj, notaLi, notaModo, notasDe, olvidaPnjPartida, openNotas, partidaDelPnj, pnjEnPartida, viewPartida, viewPartidas };

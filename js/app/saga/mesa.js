@@ -10,7 +10,8 @@ import { calc, canCeremony, canWrite, castAura, ceremonialOn, entriesOf, esMio, 
 import { combate as combatePj, equipoDe } from './equipo.js';
 import { panelCombate } from './modocombate.js';
 import { tiraLanzamiento } from './magiaasist.js';
-import { botonesPantalla, galeria, jugadoresPres } from './galeria.js';
+import { botonesPantalla, galeria, jugadoresMesa } from './galeria.js';
+import { abre as abreQuien, elegido, mios as elegibles } from './mesaquien.js';
 import { creaCombate } from './mesacombate.js';
 import { panelTiradas, ponOculto, tirandoOculto } from './registrotiradas.js';
 import { abreTirada, CAR_INI, partesHab, sumaDe } from './tirador.js';
@@ -49,7 +50,7 @@ function monta(root) {
   M.panel = h('div', { class: 'ms-panel' }, [M.tabs, M.cuerpo.pj, M.cuerpo.tir, M.cuerpo.mas]);
   root.appendChild(M.panel);
   M.ver = h('button', { type: 'button', class: 'seg', hidden: true, onclick: () => { M.escena = !M.escena; vista(); } });
-  M.ojo = h('button', { type: 'button', class: 'seg ms-ojo-b', title: 'Pantalla limpia: sin controles, para la tele', onclick: () => { M.limpia = !M.limpia; M.combate.pinta(M.limpia); M.tiradas.pinta(); vista(); } });
+  M.ojo = h('button', { type: 'button', class: 'seg ms-ojo-b', title: 'Pantalla limpia: sin controles, para la tele', onclick: () => { M.limpia = !M.limpia; M.combate.pinta(M.limpia); M.tiradas.pinta(); vista(); root.dispatchEvent(new CustomEvent('em:limpia')); } });
   root.querySelector('.pres-barra').prepend(M.ver, M.ojo);
   M.combate.alCambiar(abre => { if (abre) { M.escena = false; if (M.tab === 'mas') M.tab = 'tir'; } vista(); if (M.tab === 'mas' && master()) pintaMaster(); });
 }
@@ -62,6 +63,8 @@ export function desmontaMesa() {
   M.root.classList.remove('con-mesa', 'limpia', 'en-combate', 'tab-com');
   Object.assign(M, { root: null, panel: null, tabs: null, cuerpo: {}, combate: null, tiradas: null, ojo: null, ver: null, pj: '', firmaPj: '', firmaHur: '', firmaMov: '', firmaMas: '', hur: null, mov: null, tirada: null, escena: false });
 }
+// the clean screen, for whoever watches the table (saga/presentacion.js): no hidden notes on it
+export const pantallaLimpia = () => !!M.root && M.limpia;
 function pestana(k) {
   M.tab = k;
   M.escena = k !== 'com' && window.matchMedia('(max-width: 760px)').matches;
@@ -121,23 +124,27 @@ function pintaMaster() {
 
 /* ---------- Personaje */
 function mios() {
-  if (master()) return jugadoresPres(galeria().pres);
+  if (master()) return jugadoresMesa(galeria().pres);
   return Object.keys(S.pj || {}).filter(id => { const p = S.pj[id]; return p && !p.pnj && p.tipo !== 'Criatura' && p.porElegir !== true && esMio(id); })
     .map(id => Object.assign({ _id: id }, S.pj[id])).sort((a, b) => String(a.nombre).localeCompare(String(b.nombre), 'es'));
 }
 function pintaPersonaje() {
   const L = mios(), box = M.cuerpo.pj;
   if (!L.length) { M.firmaPj = ''; box.replaceChildren(h('p', { class: 'fh', text: master() ? 'No hay personajes de jugadores en la partida.' : 'Todavía no llevas ningún personaje.' })); return; }
+  const mio = master() ? '' : elegido(), varios = !master() && elegibles().length > 1;
+  if (mio && L.some(p => p._id === mio)) M.pj = mio;
   if (!L.some(p => p._id === M.pj)) { try { M.pj = localStorage.getItem('em:mesa-pj') || ''; } catch (e) { M.pj = ''; } if (!L.some(p => p._id === M.pj)) M.pj = L[0]._id; }
   const id = M.pj, pj = S.pj[id];
   const c = calc(pj, entriesOf(id));
-  const f = JSON.stringify([id, L.map(p => p._id + p.nombre), (pj.hechizos || []).map(s => s.n), (c.hab || []).map(x => x.n), pj.car]);
+  const f = JSON.stringify([id, varios, L.map(p => p._id + p.nombre), (pj.hechizos || []).map(s => s.n), (c.hab || []).map(x => x.n), pj.car]);
   if (f !== M.firmaPj) {
     M.firmaPj = f; M.firmaHur = ''; M.firmaMov = '';
     M.hur = h('div', { class: 'ms-hur' });
     M.mov = h('details', { class: 'ms-mov' }, [h('summary', { text: 'Movimientos de combate' }), h('div')]);
     M.mov.addEventListener('toggle', () => pintaMovimientos());
-    const quien = L.length > 1 ? h('select', { 'aria-label': 'Mi personaje', class: 'ms-quien', onchange: ev => { M.pj = ev.target.value; try { localStorage.setItem('em:mesa-pj', M.pj); } catch (e) { /* da igual */ } pintaPersonaje(); } }, L.map(p => h('option', { value: p._id, selected: p._id === id ? true : null, text: p.nombre })))
+    // the player changes character in the selector (saga/mesaquien.js); the master, in the list
+    const quien = varios ? h('button', { type: 'button', class: 'ms-quien ms-quien-b', 'aria-haspopup': 'dialog', title: 'Cambiar de personaje', onclick: () => abreQuien() }, pj.nombre + ' ▾')
+      : master() && L.length > 1 ? h('select', { 'aria-label': 'Mi personaje', class: 'ms-quien', onchange: ev => { M.pj = ev.target.value; try { localStorage.setItem('em:mesa-pj', M.pj); } catch (e) { /* da igual */ } pintaPersonaje(); } }, L.map(p => h('option', { value: p._id, selected: p._id === id ? true : null, text: p.nombre })))
       : h('b', { class: 'ms-quien', text: pj.nombre });
     box.replaceChildren(quien, M.hur, tirada(id), hechizo(id, c) || '', M.mov);
   }

@@ -149,6 +149,7 @@ saga/interacciones.js
 saga/efectosdur.js
 saga/imagenlibro.js
 saga/imagenarte.js
+saga/mesaquien.js
 saga/bestiarioregla.js
 saga/criaturaregla.js
 saga/criaturareglaf.js
