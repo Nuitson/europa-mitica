@@ -437,8 +437,9 @@ async function añadeMago(m) {
   d.nombre = m.nombre;
   d.pnj = true;
   d.publicado = false;
+  if (m.impronta) d.impronta = m.impronta;
   d.notas = ['Ficha de ' + LIBRO_DE(m) + ', página ' + m.pag + ' (Bestiario, «Magos»).',
-    m.bestia ? 'Bestia interior: ' + m.bestia + (m.tamBestia ? ', Tamaño ' + m.tamBestia : '') + '.' : '', m.impronta ? 'Impronta: ' + m.impronta : '',
+    m.bestia ? 'Bestia interior: ' + m.bestia + (m.tamBestia ? ', Tamaño ' + m.tamBestia : '') + '.' : '',
     m.equipo ? 'Equipo: ' + m.equipo : '',
     m.objetos ? 'Objetos mágicos: ' + m.objetos : '', m.apariencia ? 'Apariencia: ' + m.apariencia : '', m.notas ? 'Notas: ' + m.notas : ''].filter(Boolean).join('\n');
   // the weapons, shield and armour it carries, in its equipment (the rest of the book's text stays in the notes)

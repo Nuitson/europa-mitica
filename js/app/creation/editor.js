@@ -104,6 +104,8 @@ function viewEditor(id, override, opts) {
   ARTS.forEach(a => { artExtra[a] = now.arts[a] - afXp(numv(d.artes[a]), now.fx.af.art.has(a)); });
   // (the seasons alone: the Mastery of each spell and the Informidad they gave)
   const deEst = calc({ hechizos: [], hab: [], virtudes: [], defectos: [] }, entries);
+  let impFld = null;
+  const conImpronta = () => /^(Magus|Maga|Aprendiz)$/.test(d.tipo || '') || !!String(d.impronta || '').trim();
   EDITOR = { d: d, isNew: !orig };
   const [ca] = curSeason();
   page.appendChild(h('h1', { class: 'doc-title', text: orig ? 'Editar ' + orig.nombre : nuevoTxt }));
@@ -183,7 +185,7 @@ function viewEditor(id, override, opts) {
   f.appendChild(sec('Datos', [h('p', { class: 'fh' }, ['Los campos con ', h('span', { class: 'req-m', text: '*' }), ' son obligatorios.']), h('div', { class: 'fgrid' }, [
     field('Nombre', inp(d.nombre, v => { d.nombre = v; }, { required: true, placeholder: 'Nombre ex Casa', id: 'pj-nombre', autocomplete: 'off' }), null, 'w2 req'),
     field('Epíteto o apodo', inp(d.sub, v => { d.sub = v; }, { placeholder: 'fili de…' })),
-    field('Tipo', sel(TIPOS, d.tipo, v => { d.tipo = v; resFld.hidden = v !== 'Grog'; syncCasa(); ensureGift(d); syncAnio(); drawLin(); drawVd(); drawHab(); if (artSec) artSec.hidden = !showArts(); if (eaField) eaField.hidden = !isMagic(CLASE[d.tipo]); }, { id: 'pj-tipo', 'data-dd': 'tipo' })),
+    field('Tipo', sel(TIPOS, d.tipo, v => { d.tipo = v; resFld.hidden = v !== 'Grog'; if (impFld) impFld.hidden = !conImpronta(); syncCasa(); ensureGift(d); syncAnio(); drawLin(); drawVd(); drawHab(); if (artSec) artSec.hidden = !showArts(); if (eaField) eaField.hidden = !isMagic(CLASE[d.tipo]); }, { id: 'pj-tipo', 'data-dd': 'tipo' })),
     // the gender of the names of the virtues and flaws on the sheet: «Compasivo», «Compasiva», «Compasive»
     // (hombre or mujer is asked for every character: the inhabitants of a covenant are counted by it; the names of the virtues and flaws follow it)
     field('Género', sel([['', 'Elige…'], ['m', 'Hombre'], ['f', 'Mujer'], ['n', 'Neutro']], d.genero || '', v => { d.genero = v; drawVd(); const e = document.getElementById('pj-genero'); if (e) e.removeAttribute('aria-invalid'); }, { id: 'pj-genero', 'data-dd': 'genero' }), 'Hombre o mujer. También pone en masculino o femenino los nombres de las virtudes y los defectos (el neutro, en -e).', 'req'),
@@ -1128,6 +1130,10 @@ function viewEditor(id, override, opts) {
   }
   f.appendChild(sec('Hechizos', [showRules ? regla('Magos: 120 niveles al acabar el aprendizaje, y ninguno por encima de Técnica + Forma + Inteligencia + Teoría Mágica + 3. La maestría se paga como una habilidad (1 = 5 px, 2 = 15, 3 = 30); Hechizos dominados da 50 px para ella.') : null, spBots, spLista.el], 'hz'));
   // the rest
+  // the wizard's sigil (Magia Hermética, «Improntas»): the same text as in the «Magia» tab of the sheet
+  impFld = field('Impronta', h('textarea', { rows: 2, id: 'pj-impronta', placeholder: 'El olor de las flores de azahar, un escalofrío, todo en blanco…', oninput: ev => { d.impronta = ev.target.value; } }, d.impronta || ''),
+    '«Todos los hechizos que el magus lanza tienen algo en común, algo que deja claro, para aquellos que lo conozcan, que él fue el lanzador.» Sale en la pestaña Magia de la ficha.', 'w3');
+  impFld.hidden = !conImpronta();
   const infCajas = conEst ? pxCajas({ n: 'Informidad', u: 'puntos', est: deEst.inf, m: 1, mana: 0, nivel: abLvl, coste: abCost, luego: () => {},
     ini: () => d.informidad, ponIni: v => { d.informidad = v; }, aj: () => d.informidadAj, ponAj: v => { if (v) d.informidadAj = v; else delete d.informidadAj; } }) : null;
   if (infCajas) infCajas.upd();
@@ -1136,6 +1142,7 @@ function viewEditor(id, override, opts) {
     field('Puntuación de Confianza', inp(d.confianza != null ? d.confianza : 1, v => { d.confianza = numv(v); }, { type: 'number', min: '0', inputmode: 'numeric' }), 'Normalmente 1. Los grogs no tienen Confianza.'),
     field('Puntos de Confianza', inp(d.confPts != null ? d.confPts : 3, v => { d.confPts = numv(v); }, { type: 'number', min: '0', inputmode: 'numeric' }), 'Se empieza con 3; se gastan para +3 a una tirada.'),
     /^(Magus|Maga)$/.test(d.tipo || '') || String(d.cicatrices || '').trim() ? field(/^(Magus|Maga)$/.test(d.tipo || '') ? 'Cicatrices del Crepúsculo' : 'Cicatrices', h('textarea', { rows: 3, oninput: ev => { d.cicatrices = ev.target.value; } }, d.cicatrices || ''), 'Efectos permanentes de un Crepúsculo del mago (como una Virtud o Defecto menor), si los hay.') : null,
+    impFld,
     field('Notas: historia, familia, equipo…', h('textarea', { rows: 6, oninput: ev => { d.notas = ev.target.value; } }, d.notas || ''), null, 'w3')])], 'otros'));
   const puntos = showRules ? scrollHint(h('div', { class: 'pj-puntos', 'aria-live': 'polite' })) : null;
   const save = h('button', { type: 'button', class: 'btn', id: 'pj-save' }, orig ? 'Guardar cambios' : 'Crear personaje');
@@ -1248,6 +1255,7 @@ function viewEditor(id, override, opts) {
     out.hab = out.hab.filter(x => String(x.n || '').trim()).map(x => ({ n: String(x.n).trim(), cat: catHab(x.n, x.cat), esp: String(x.esp || '').trim(), base: numv(x.base), ...(numv(x.aj) ? { aj: numv(x.aj) } : {}) }))
       .filter(x => x.base > 0 || x.aj || x.esp || x.cat !== guessCat(x.n) || !(CAT_OF[tkey(x.n)] || now.hab.some(y => y.implicit && tkey(y.n) === tkey(x.n))));
     out.hechizos = out.hechizos.filter(x => String(x.n || '').trim()).map(x => { const m = Math.max(0, Math.round(numv(x.maestria))); const o = Object.assign({}, x); if (Array.isArray(o.req) && !o.req.length) delete o.req; if (m) o.maestria = m; else delete o.maestria; ['maestriaMas', 'maestriaAj'].forEach(k => { if (!numv(o[k])) delete o[k]; }); if (Array.isArray(o.domEsp) && o.domEsp.length && maeNiv(x)) o.domEsp = o.domEsp.slice(); else delete o.domEsp; if (String(o.desc || '').trim()) o.desc = String(o.desc).trim(); else delete o.desc; return o; });
+    if (out.impronta != null) out.impronta = String(out.impronta).trim();
     out.virtudes = cleanVd(out.virtudes);
     out.defectos = cleanVd(out.defectos);
     out.personalidad = (out.personalidad || []).filter(t => String(t.n || '').trim()).map(t => (t.auto === 'vd' ? { n: String(t.n).trim(), v: numv(t.v), auto: 'vd', vd: t.vd } : { n: String(t.n).trim(), v: numv(t.v) }));   // (auto: the trait a Personality Flaw made)

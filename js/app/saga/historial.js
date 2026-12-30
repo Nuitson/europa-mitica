@@ -10,10 +10,10 @@ const NO_CUENTA = new Set(['actualizado', 'por', 'creado']);
 const APARTADOS = [
   ['Características', ['car', 'tam']], ['Habilidades', ['hab']], ['Artes', ['artes']], ['Hechizos', ['hechizos', 'maestrias']],
   ['Virtudes y defectos', ['virtudes', 'defectos']], ['Equipo', ['equipo']], ['Heridas y fatiga', ['heridas', 'fatiga', 'contusiones', 'cicatrices']],
-  ['Personalidad y textos', ['nombre', 'sub', 'concepto', 'notas', 'personalidad', 'reputaciones', 'aparenta']]
+  ['Personalidad y textos', ['nombre', 'sub', 'concepto', 'notas', 'personalidad', 'reputaciones', 'aparenta', 'impronta', 'sigil']]
 ];
 const RESTO = 'Otros datos';
-const NOM = { tam: 'Tamaño', confianza: 'Confianza', nombre: 'Nombre', sub: 'Subtítulo', concepto: 'Concepto', notas: 'Notas', aparenta: 'Aparenta', fatiga: 'Fatiga', cicatrices: 'Cicatrices', jugador: 'Jugador', casa: 'Casa', tipo: 'Tipo', nacimiento: 'Nacimiento', retrato: 'Retrato' };
+const NOM = { tam: 'Tamaño', confianza: 'Confianza', nombre: 'Nombre', sub: 'Subtítulo', concepto: 'Concepto', notas: 'Notas', aparenta: 'Aparenta', fatiga: 'Fatiga', cicatrices: 'Cicatrices', impronta: 'Impronta', sigil: 'Voto sigil', jugador: 'Jugador', casa: 'Casa', tipo: 'Tipo', nacimiento: 'Nacimiento', retrato: 'Retrato' };
 const obj = v => !!v && typeof v === 'object';
 const vacio = v => v == null || v === '' || (obj(v) && !Object.keys(v).length);
 const igual = (a, b) => (vacio(a) && vacio(b)) || (obj(a) && obj(b) ? [...new Set([...Object.keys(a), ...Object.keys(b)])].every(k => igual(a[k], b[k])) : a === b);

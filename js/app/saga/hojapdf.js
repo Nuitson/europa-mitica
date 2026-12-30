@@ -206,6 +206,7 @@ function valores(J, pj, id) {
   put(F.sexo, GENERO_TXT[pj.genero]);
   put(F.lugar, pj.creacion && pj.creacion.tierra);
   put(F.titulo, pj.tipo);
+  put(F.impronta, pj.impronta);
   CHARS.forEach((n, i) => { if (J.car[i]) put(J.car[i][1], num(ch(n))); });
   // Virtues and Flaws, with what each grants under it and the player's note
   const tree = vdNest(pj);

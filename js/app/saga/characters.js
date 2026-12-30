@@ -388,7 +388,7 @@ function viewPj(id, tab) {
     const main = h('div', { class: 'sheet-main' });
     // la que no es hermética, de cualquier reino, delante: la de su tradición (saḥirs, vitkir, gruagachan, feérica…), los maleficia y los milagros
     const propias = pj.tipo === 'Criatura' ? [] : [sheetMagiaPropia(pj, c, id), sheetMaleficia(pj, c, id), sheetMilagros(pj, c, id)].filter(Boolean), propia = propias.length > 0 || formasOf(pj).length > 0;
-    main.append(...propias);
+    main.append(...[sheetImpronta(pj, id)].concat(propias).filter(Boolean));
     espDe(id);
     const ms = s => domLvl(c, s);
     const anyM = true;   // the Mastery column is always there: every spell has its Ability (ArM5, «Spell Mastery»)
@@ -674,6 +674,14 @@ function sheetCicatrices(pj) {
   const l = String(pj.cicatrices || '').split(/\n+/).map(x => x.trim()).filter(Boolean);
   if (!l.length) return null;
   return h('section', { class: 'sh-sec s-cic', 'aria-labelledby': 'sh-cic' }, [shHead('sh-cic', /^(Magus|Maga)$/.test(pj.tipo || '') ? 'Cicatrices del Crepúsculo' : 'Cicatrices'), h('ul', { class: 'sh-ledger' }, l.map(t => h('li', null, h('span', { text: t }))))]);
+}
+/* the wizard's sigil («Improntas», Magia Hermética), at the top of the Magia tab. It is written in the editor («Otros») or in its rule window */
+function sheetImpronta(pj, id) {
+  const t = String(pj.impronta || '').trim(), can = puedo(id) && !!id;
+  if (!t && !(can && /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || ''))) return null;
+  return h('section', { class: 'sh-sec s-impronta', 'aria-labelledby': 'sh-impronta' }, [shHead('sh-impronta', 'Impronta'),
+    h('p', { class: t ? null : 'sh-aside', text: t || 'Sin apuntar: lo que tienen en común todos sus hechizos.' }),
+    can ? h('button', { type: 'button', class: 'lnk', onclick: () => openReglaMagia(id, 'impronta') }, t ? 'Cambiarla' : 'Apuntarla') : null]);
 }
 function sheetPers(pj) {
   const pers = rasgosEf(pj), simp = simpatiaDe(pj);

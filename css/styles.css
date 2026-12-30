@@ -4269,7 +4269,7 @@ body:has(.form-bar .auto-desh) .desh-flota { display: none; }   /* (the bar of a
   .vm-nueva .vmc .s-car { order: 1; } .vm-nueva .vmc .s-est { order: 2; } .vm-nueva .vmc .s-her { order: 3; } .vm-nueva .vmc .s-pers { order: 4; }
   .vm-nueva .vmc .sheet-main > .forma { order: 5; } .vm-nueva .vmc .s-hab { order: 6; } .vm-nueva .vmc .s-artes { order: 7; } .vm-nueva .vmc .s-vd { order: 8; }
   .vm-nueva .vmc .sheet-in .sh-sec.s-efectos, .vm-nueva .vmc .sheet-in .s-cic { order: 9; }
-  .vm-nueva .vmc .sheet-in .sh-sec:not([class*="s-car"]):not(.s-est):not(.s-her):not(.s-pers):not(.forma):not(.s-artes):not(.s-hab):not(.s-vd):not(.s-efectos):not(.s-cic) { order: 8; }
+  .vm-nueva .vmc .sheet-in .sh-sec:not([class*="s-car"]):not(.s-est):not(.s-her):not(.s-pers):not(.forma):not(.s-artes):not(.s-hab):not(.s-vd):not(.s-efectos):not(.s-cic):not(.s-impronta) { order: 8; }
   .vm-nueva .vmc .sheet-in { gap: 22px; }
 
   /* secciones plegables: el título con ⌃ (abierta) o ⌄ (plegada) */
@@ -4948,6 +4948,7 @@ html.embed .letra-btn, body.pres-on > .letra-fijo { display: none !important; }
 .sp-guia[hidden], .sp-tabla[hidden], .sheet-main > p[hidden] { display: none; }
 /* (on a phone the Magia tab keeps the order: Arts, casting card, list) */
 .vm-nueva .vmc .sheet-hz .sheet-main > .s-artes { order: 2; }
+.vm-nueva .vmc .sheet-in .sheet-main > .s-impronta { order: 1; }
 .sp-guia-t { font: 700 30px/1 var(--f-body); color: var(--blood-ink); }
 /* la pestaña «Historia» (historia.js) */
 .hi { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 32px; align-items: start; }
@@ -5462,6 +5463,8 @@ select.dd-oculto { display: none !important; }
 .px-celdas i { display: block; margin-bottom: 3px; font: 500 10px/1.2 var(--f-ui); text-align: center; text-transform: uppercase; color: var(--ink-2); }
 .fx .px-celdas input.hg-px[type=number] { width: 100%; }
 .pl-cuerpo .lrow.sp.sin-mae { grid-template-columns: minmax(0, 1.8fr) 132px 142px 70px repeat(3, minmax(0, 1fr)) minmax(0, 1fr); }
+.s-impronta { display: block; }
+.s-impronta p { margin: 0; max-width: 68ch; white-space: pre-line; overflow-wrap: anywhere; }
 .dom-esp { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 4px 0 10px; }
 .hg-row > .dom-esp { grid-column: 1 / -1; }
 .dom-esp[hidden], .dom-l[hidden] { display: none; }
