@@ -89,22 +89,53 @@ const FX_TXT = {
   dominados: 'Da 50 px para la maestría de hechizos.', magister: 'Suma 240 px (8 años × 30) para habilidades académicas o Enseñanza.',
   redcap: 'Sus 15 años de formación dan 20 px por año en vez de 15 (300 en total) y permite académicas, arcanas y marciales.',
   maestro: 'El aprendizaje da 60 px y 30 niveles de hechizo más.', malMaestro: 'El aprendizaje da 60 px y 30 niveles de hechizo menos.',
-  feral: 'Sin lengua materna: la infancia da sus 120 px a otras habilidades.', custos: 'Permite un grupo de habilidades restringidas, a elegir.'
+  feral: 'Sin lengua materna: la infancia da sus 120 px a otras habilidades.'
 };
 /* restricted Abilities at creation (ArM5 p. 31): magi always; anyone else needs one of these virtues or flaws */
 const G_RESTR = ['Marciales', 'Académicas', 'Arcanas'];
 const ACCESS = {
   'knight': ['Marciales'], 'mercenary-captain': ['Marciales'], 'branded-criminal': ['Marciales'], 'outlaw': ['Marciales'], 'outlaw-leader': ['Marciales'],
-  'brother-knight': ['Marciales'], 'warrior': ['Marciales'],
-  'mendicant-friar': ['Académicas'], 'priest': ['Académicas'], 'clerk': ['Académicas'], 'magister-in-artibus': ['Académicas'], 'magister-in-medicina': ['Académicas'],
+  'brother-knight': ['Marciales', 'Académicas'], 'warrior': ['Marciales'],
+  'mendicant-friar': ['Académicas'], 'priest': ['Académicas'], 'religious': ['Académicas'], 'clerk': ['Académicas'], 'magister-in-artibus': ['Académicas'], 'magister-in-medicina': ['Académicas'],
   'educated': ['Académicas'], 'educated-islamic': ['Académicas'], 'educated-hebrew': ['Académicas'],
   'baccalaureus': ['Académicas'], 'cathedral-school-master': ['Académicas'], 'doctor-in-faculty': ['Académicas'], 'rosh-beth-din': ['Académicas'],
   'marshal': ['Marciales'], 'master-of-kennels': ['Marciales'],
-  'wise-one': ['Académicas', 'Arcanas'], 'arcane-lore': ['Arcanas'], 'privileged-upbringing': ['Académicas', 'Marciales'],
-  'failed-apprentice': G_RESTR, 'redcap': G_RESTR
+  'arcane-lore': ['Arcanas'], 'privileged-upbringing': ['Académicas', 'Marciales'],
+  'failed-apprentice': G_RESTR, 'redcap': G_RESTR,
+  // social statuses whose text opens a whole group
+  'guild-dean': ['Académicas'], 'senior-master': ['Académicas'], 'guild-master': ['Académicas'], 'venditor': ['Académicas'], 'archieunuch': ['Académicas'],
+  'eunuch': ['Académicas'], 'beadle': ['Académicas'], 'town-magistrate': ['Académicas'], 'alim': ['Académicas'], 'brother-chaplain': ['Académicas'],
+  'mazdean-priest': ['Académicas'], 'templar-administrator': ['Académicas'], 'alfaqui': ['Académicas'], 'doctor': ['Académicas'], 'qadi': ['Académicas'],
+  'troubadour-trobairitz': ['Académicas'], 'notary': ['Académicas'], 'perfectus': ['Académicas'], 'bureaucrat': ['Académicas'], 'eastern-priest': ['Académicas'],
+  'failed-monk-nun': ['Académicas'],
+  'almogavar': ['Marciales'], 'amazon': ['Marciales'], 'lasiq': ['Marciales'], 'almogaten': ['Marciales'], 'turb-trained': ['Marciales'], 'emir': ['Marciales'],
+  'mamluk': ['Marciales'], 'brother-sergeant': ['Marciales'], 'fida-i': ['Marciales'], 'saqaliba': ['Marciales'],
+  'milites': ['Marciales', 'Académicas'], 'amazon-sorceress': ['Marciales', 'Arcanas'], 'mustajib': ['Académicas', 'Arcanas'], 'sahir': ['Académicas', 'Arcanas']
 };
+/* single restricted Abilities some statuses open, without their whole group */
+const ACCESS_HAB = {
+  'jurist': ['Latín', 'Artes Liberales', 'Ley civil y canónica', 'Derecho civil y canónico'],
+  'lupus-the-wolf': ['Latín', 'Artes Liberales'], 'simple-student': ['Latín', 'Artes Liberales'], 'university-grammar-teacher': ['Latín', 'Artes Liberales'],
+  'sufi': ['Teología Islámica', 'Derecho Islámico', 'Con. divino', 'Conocimiento del Dominio'],
+  'mamluk': ['Teología Islámica'], 'saqaliba': ['Teología Islámica'],
+  'falconer': ['Latín'], 'marshal': ['Latín'], 'master-of-kennels': ['Latín'],
+  'custos': ['Latín'] // spoken Latin with Martial or Arcane too
+};
+// second names of an Ability listed above: they count, but are not said twice
+const HAB_ALIAS = ['Derecho civil y canónico', 'Conocimiento del Dominio'];
+// statuses that open one group only, chosen by the player (stored in obj)
+const TRES = ['Académicas', 'Arcanas', 'Marciales'];
+const ELIGE = { 'wise-one': ['Académicas', 'Arcanas'], 'custos': TRES, 'templar-specialist': TRES };
+// what a virtue or flaw opens; «eunuch» is also a General flaw, which opens nothing
+function accesoDe(x, clase) {
+  const k = vdKeyOf(x, clase), no = k === 'eunuch' && clase !== 'virtud';
+  const g = (!no && ACCESS[k]) || [], hab = (!no && ACCESS_HAB[k]) || [], op = ELIGE[k];
+  if (!op) return { g: g, hab: hab };
+  const el = op.find(v => tkey(v) === tkey(x.obj || ''));
+  return el ? { g: [el], hab: hab } : { g: [], hab: hab, elige: op };
+}
 const G_TXT = { Marciales: 'marciales', 'Académicas': 'académicas', Arcanas: 'arcanas' };
-const G_HOW = { Marciales: 'Guerrero, Caballero, Capitán mercenario o Infancia Privilegiada', 'Académicas': 'Instruido, Letrado, Sacerdote, Magister in Artibus o Infancia Privilegiada', Arcanas: 'Conocimiento arcano, Sabio, Aprendiz Fracasado o Boina Roja' };
+const G_HOW = { Marciales: 'Guerrero, Caballero, Capitán mercenario o Infancia Privilegiada', 'Académicas': 'Instruido, Letrado, Sacerdote, Religioso, Magister in Artibus o Infancia Privilegiada', Arcanas: 'Conocimiento arcano, Sabio, Aprendiz Fracasado o Boina Roja' };
 
 /* ---------- the compendium as an index */
 // the saga's own virtues and flaws (virtudes/{id}, in S.vd) join the shared compendium as one more book, «Propias de la
@@ -481,6 +512,8 @@ const LISTAS_DETALLE = {
   // Skinchanger (ArM5 p. 48): any mundane animal from Size −10 (a robin) to +2 (a bear); the animal the garment is made of
   'skinchanger': { w: 'el animal', get grupos() { return animalOpts(); } }
 };
+// the statuses of ELIGE: a closed list, with no «Otra…»
+Object.keys(ELIGE).forEach(k => { LISTAS_DETALLE[k] = { w: 'el grupo de Habilidades', cerrada: true, grupos: [['Solo uno', ELIGE[k].map(g => [g, g])]] }; });
 /* the animals a skinchanger or shapeshifter takes: the Bestiary's (ArM5, chapter 13, without the war horse: Size +3, above the Skinchanger's
    limit) and the robin, the book's example of the smallest (p. 48). [name, Size] — saga/cambiaformas.js finds their figures by name */
 const ANIMALES_FORMA = [['Petirrojo', -10], ['Víbora', -4], ['Gato', -3], ['Halcón', -3], ['Lobo', -1], ['Jabalí', 0], ['Perro', 0], ['Caballo Ligero', 2], ['Ciervo', 2], ['León', 2], ['Oso', 2], ['Toro', 2]];
@@ -531,7 +564,7 @@ function sangreUnica(x) {
 }
 const detalleOptsHtml = key => {
   const L = LISTAS_DETALLE[key], esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-  return '<option value="">— Elige ' + esc(L.w) + ' —</option>' + L.grupos.map(([g, l]) => '<optgroup label="' + esc(g) + '">' + l.map(([v, t]) => '<option value="' + esc(v) + '">' + esc(t) + '</option>').join('') + '</optgroup>').join('') + '<option value="__otra">Otra…</option>';
+  return '<option value="">— Elige ' + esc(L.w) + ' —</option>' + L.grupos.map(([g, l]) => '<optgroup label="' + esc(g) + '">' + l.map(([v, t]) => '<option value="' + esc(v) + '">' + esc(t) + '</option>').join('') + '</optgroup>').join('') + (L.cerrada ? '' : '<option value="__otra">Otra…</option>');
 };
 /* what the player fills in for this virtue or flaw: [{k: kind, w: the bracket's word}] — the target of a Maña,
    Afinidad or Característica Notable/Mediocre (stored in obj), or each bracket of the name (obj, then obj2) */
@@ -794,15 +827,16 @@ function ensureHouse(d) {
 function ageOf(d) { const [ca] = curSeason(); const n = parseInt(d.nacimiento, 10); return n ? ca - n : null; }
 function abilityCap(age) { return age == null || age < 30 ? 5 : age <= 35 ? 6 : age <= 40 ? 7 : age <= 45 ? 8 : 9; }
 
-/* restricted Abilities a companion or grog may learn ({cls, acc, custos}); null for magi (all) and «Otro» (not checked) */
+/* restricted Abilities a companion or grog may learn ({cls, acc, libre, pend, hab}: libre, the groups that a choice not made yet may open;
+   pend, those choices); null for magi (all) and «Otro» (not checked) */
 function accessOf(d) {
   const cls = CLASE[d.tipo] || 'otro';
   if (cls !== 'companero' && cls !== 'grog') return null;
-  const acc = new Set();
-  let custos = false;
-  (d.virtudes || []).forEach(x => { if (!x || !String(x.n || '').trim()) return; const k = vdKeyOf(x, 'virtud'); if (k === 'custos') custos = true; (ACCESS[k] || []).forEach(g => acc.add(g)); });
-  (d.defectos || []).forEach(x => { if (!x || !String(x.n || '').trim()) return; (ACCESS[vdKeyOf(x, 'defecto')] || []).forEach(g => acc.add(g)); });
-  return { cls: cls, acc: acc, custos: custos };
+  const acc = new Set(), hab = new Set(), libre = new Set(), pend = [];
+  const suma = (x, clase) => { if (!x || !String(x.n || '').trim()) return; const a = accesoDe(x, clase); a.g.forEach(g => acc.add(g)); a.hab.forEach(n => hab.add(tkey(n))); if (a.elige) { a.elige.forEach(g => libre.add(g)); pend.push(a.elige); } };
+  (d.virtudes || []).forEach(x => suma(x, 'virtud'));
+  (d.defectos || []).forEach(x => suma(x, 'defecto'));
+  return { cls: cls, acc: acc, libre: libre, pend: pend, hab: hab };
 }
 const grpOf = c => c === 'Lenguas muertas' ? 'Académicas' : c; // a dead language is an Academic Ability
 /* ---------- the rules: what a new character may spend, and what it spends */
@@ -924,9 +958,9 @@ function creationCheck(d) {
     if (!FX_OBJ[F[i]]) {
       // the other brackets to fill: the realm, the Form, the beings…
       const sl = vdSlots(x, clase);
-      const sinLista = sl.find(s => s.k === 'lista' && s.lista !== 'compulsion' && !String(x.obj || '').trim());
+      const sinLista = sl.find(s => s.k === 'lista' && s.lista !== 'compulsion' && !LISTAS_DETALLE[s.lista].cerrada && !String(x.obj || '').trim());
       if (sinLista) mal('vd:aplica', 'Elige ' + sinLista.w + ' de «' + x.n + '»' + (sinLista.lista === 'skinchanger' ? ': el animal en que se transforma' : '') + ' (columna «Se aplica a»).');
-      else if (sl.some((s, j) => !String((j ? x.obj2 : x.obj) || '').trim())) noObj.push('«' + x.n + '»');
+      else if ((sl.length && accesoDe(x, clase).elige) || sl.some((s, j) => !String((j ? x.obj2 : x.obj) || '').trim())) noObj.push('«' + x.n + '»');
       return;
     }
     const t = vdTarget(x, F[i]);
@@ -1081,10 +1115,11 @@ function creationCheck(d) {
   const ax = accessOf(d);
   if (ax) {
     const used = {};
-    (d.hab || []).forEach(x => { const c = grpOf(x.cat || guessCat(x.n)); if (numv(x.base) > 0 && G_RESTR.includes(c) && !ax.acc.has(c)) (used[c] = used[c] || []).push(x.n); });
+    (d.hab || []).forEach(x => { const c = grpOf(x.cat || guessCat(x.n)); if (numv(x.base) > 0 && G_RESTR.includes(c) && !ax.acc.has(c) && !ax.hab.has(tkey(x.n))) (used[c] = used[c] || []).push(x.n); });
     let gs = Object.keys(used).sort((a, b) => used[b].length - used[a].length);
-    if (ax.custos) gs = gs.slice(1); // Custos opens one group, the player's choice
-    gs.forEach(g => avisa('hab', used[g].join(', ') + ': las habilidades ' + G_TXT[g] + ' necesitan una virtud que las permita (' + G_HOW[g] + (ax.custos ? '; Custos solo abre un grupo' : '') + ').'));
+    // each choice not made yet opens one group (the narrowest choices first)
+    ax.pend.slice().sort((a, b) => a.length - b.length).forEach(l => { const i = gs.findIndex(g => l.includes(g)); if (i >= 0) gs.splice(i, 1); });
+    gs.forEach(g => avisa('hab', used[g].join(', ') + ': las habilidades ' + G_TXT[g] + ' necesitan una virtud que las permita (' + G_HOW[g] + (ax.pend.length ? '; la suya solo abre un grupo' : '') + ').'));
   }
   const sobre = (d.hab || []).filter(x => numv(x.base) > 0 && (x.cat || guessCat(x.n)) === 'Sobrenaturales');
   if (sobre.length && !V.some(x => catV(x) === 'sobrenatural')) avisa('hab', sobre.map(x => x.n).join(', ') + ': las habilidades sobrenaturales necesitan su virtud sobrenatural.');
@@ -1179,10 +1214,18 @@ function objOptionsHtml(kind, d) {
   Object.keys(ABIL_STD).forEach(c => { html += grpH(c, ABIL_STD[c].filter(n => !seen.has(claveHab(n))).map(n => optH(n)).join('')); });
   return html;
 }
+// «habilidades académicas», «Latín y Artes Liberales», or both; '' if it opens nothing
+function accesoTxt(x, clase) {
+  const a = accesoDe(x, clase), lista = l => l.join(', ').replace(/, ([^,]*)$/, ' y $1');
+  if (a.elige) return 'un grupo de habilidades, a elegir: ' + a.elige.map(k => G_TXT[k]).join(', ').replace(/, ([^,]*)$/, ' o $1');
+  const g = a.g.length ? 'habilidades ' + lista(a.g.map(k => G_TXT[k])) : '';
+  const s = lista(a.hab.filter(n => !HAB_ALIAS.includes(n) && !(n === 'Latín' && a.g.includes('Académicas'))));
+  return g && s ? g + ', además de ' + s : g || s;
+}
 function vdEffTxt(x, clase, f) {
   if (FX_TXT[f]) return FX_TXT[f];
-  const acc = ACCESS[vdKeyOf(x, clase)];
-  return acc ? 'Permite habilidades ' + acc.map(g => G_TXT[g]).join(', ').replace(/, ([^,]*)$/, ' y $1') + ' al crearlo.' : '';
+  const t = accesoTxt(x, clase);
+  return t ? 'Permite ' + t + (accesoDe(x, clase).elige ? '.' : ' al crearlo.') : '';
 }
 
-export { ANIMALES_FORMA, bookAbbr, tamTxt, tipoSangreDe, sangreUnica, tieneDon, esHermetica, rasgosDeDefectos, LISTAS_DETALLE, detalleOptsHtml, etqChips, VD_ETQ, spellCap, pideNota, sobGranted, vdBloqueo, vdReset, AFIN_POR, casaVariantes, ensureHouse, habReino, magiaFx, vdReinoFijo, REINO_POW, REINO_POW_TXT, vdSobHab, abilityCap, accessOf, ageOf, catOf, CLASE, CLASE_TXT, creationCheck, DRAFT_KEY, ensureGift, FX_OBJ, G_HOW, G_RESTR, G_TXT, GENERO, GENERO_TXT, grpOf, isMagic, vdGen, objOptionsHtml, PRESETS, PROPIAS, SLOT_TXT, valorOf, vdEffects, vdEffTxt, vdEntry, vdFind, vdFx, vdGrantOf, vdGrantSync, vdIndex, vdLabel, vdNest, vdNormalize, vdEvolve, vdNota, vdRef, vdOptionsHtml, vdSlots, vdTarget };
+export { bookAbbr, ANIMALES_FORMA, tamTxt, tipoSangreDe, sangreUnica, tieneDon, esHermetica, rasgosDeDefectos, LISTAS_DETALLE, detalleOptsHtml, etqChips, VD_ETQ, spellCap, pideNota, sobGranted, vdBloqueo, vdReset, AFIN_POR, casaVariantes, ensureHouse, habReino, magiaFx, vdReinoFijo, REINO_POW, REINO_POW_TXT, vdSobHab, abilityCap, accessOf, accesoTxt, ageOf, catOf, CLASE, CLASE_TXT, creationCheck, DRAFT_KEY, ensureGift, FX_OBJ, G_HOW, G_RESTR, G_TXT, GENERO, GENERO_TXT, grpOf, isMagic, vdGen, objOptionsHtml, PRESETS, PROPIAS, SLOT_TXT, valorOf, vdEffects, vdEffTxt, vdEntry, vdFind, vdFx, vdGrantOf, vdGrantSync, vdIndex, vdLabel, vdNest, vdNormalize, vdEvolve, vdNota, vdRef, vdOptionsHtml, vdSlots, vdTarget };

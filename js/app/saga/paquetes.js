@@ -275,7 +275,7 @@ async function openPaquete(pjId, avId) {
     close();
   });
 }
-const tieneAcceso = (pj, g) => { const a = accessOf(pj); return !a || a.acc.has(g) || (a.custos && g === 'Marciales'); };
+const tieneAcceso = (pj, g) => { const a = accessOf(pj); return !a || a.acc.has(g) || a.libre.has(g); };
 // more age is an earlier birth year
 async function sumaEdad(pjId, anios, msg) {
   const pj = S.pj[pjId], patch = { nacimiento: parseInt(pj.nacimiento, 10) - anios };

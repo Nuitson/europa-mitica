@@ -390,6 +390,47 @@ grupo('notas', function () {
     comprueba(bien(escribe('ana', borrar($r))), 'y la borra su autor');
 });
 
+/* ---------- animales domados: los lleva el jugador del personaje al que son leales */
+grupo('doma', function () {
+    escribe('master', cambiar('saga/estado', ['anio' => 1250, 'est' => 2]), poner('personajes/plobo', ['nombre' => 'Lobo', 'tipo' => 'Criatura']),
+        poner('personajes/poculto', ['nombre' => 'Sombra', 'tipo' => 'Criatura', 'publicado' => false]));
+    $doma = fn(string $pj, int $anio, int $est, array $dom) => poner("avance/$pj--$anio-$est", ['pj' => $pj, 'anio' => $anio, 'est' => $est, 'dom' => (object) $dom]);
+    $domar = fn(string $cria, bool $fin = true) => ['que' => 'domar', 'proyecto' => "d-$cria", 'cria' => $cria, 'fin' => $fin];
+    $toca = fn(string $quien, string $cria = 'plobo') => bien(escribe($quien, cambiar("personajes/$cria", ['nota' => "de $quien"])));
+    comprueba(!$toca('ana') && !$toca('beto'), 'un animal sin domar no lo toca ningún jugador');
+    escribe('ana', $doma('pana', 1249, 4, $domar('plobo', false)));
+    comprueba(!$toca('ana'), 'ni con la doma sin terminar');
+    escribe('ana', $doma('pana', 1250, 2, $domar('plobo')));
+    comprueba(!$toca('ana'), 'ni si termina en la estación en curso');
+    comprueba(bien(escribe('ana', $doma('pana', 1250, 1, $domar('plobo')))) && $toca('ana'), 'domado: su jugador lo cambia');
+    comprueba(!$toca('beto') && falla(escribe('beto', poner('avance/plobo--1250-2', ['pj' => 'plobo']))), 'otro jugador no, ni sus estaciones');
+    comprueba(bien(escribe('ana', poner('avance/plobo--1250-2', ['pj' => 'plobo']))) && bien(escribe('ana', borrar('avance/plobo--1250-2'))), 'escribe y borra su estación');
+    comprueba(bien(escribe('ana', poner('mesa/pj-plobo', []))), 'y declara por él en la mesa');
+    comprueba(falla(escribe('ana', borrar('personajes/plobo'))), 'no lo borra');
+    $d = doc('personajes/plobo');
+    comprueba(bien(escribe('ana', poner('personajes/plobo', ['nota' => 'entera'] + $d))), 'guarda la ficha entera');
+    foreach (['tipo' => 'Magus', 'publicado' => false, 'pnj' => true] as $k => $v)
+        comprueba(falla(escribe('ana', cambiar('personajes/plobo', [$k => $v]))) && falla(escribe('ana', poner('personajes/plobo', [$k => $v] + $d))), "no cambia «{$k}»");
+    comprueba(falla(escribe('ana', poner('personajes/plobo', ['nombre' => 'Lobo']))), 'ni quita «tipo»');
+    comprueba(autor('personajes/plobo') === uid('master') && doc('personajes/plobo')['tipo'] === 'Criatura', 'sigue siendo del máster y criatura');
+
+    escribe('ana', $doma('pana', 1250, 2, ['que' => 'ganar', 'doma' => 'c-plobo', 'para' => 'pbeto', 'fin' => true]));
+    comprueba($toca('ana') && !$toca('beto'), '«ganar» de la estación en curso todavía no cuenta');
+    escribe('master', cambiar('saga/estado', ['est' => 3]));
+    comprueba($toca('beto') && !$toca('ana'), '«ganar»: pasa al otro');
+    escribe('ana', borrar('avance/pana--1250-2'));
+    comprueba($toca('ana') && !$toca('beto'), 'al borrar esa estación vuelve');
+    escribe('ana', borrar('avance/pana--1250-1'), borrar('avance/pana--1249-4'));
+    comprueba(!$toca('ana'), 'al borrar la estación de la doma, deja de llevarlo');
+
+    comprueba(bien(escribe('ana', $doma('pana', 1250, 1, $domar('pbeto')))), 'apunta como «cria» el magus de otro');
+    comprueba(!$toca('ana', 'pbeto') && falla(escribe('ana', poner('avance/pbeto--1250-1', ['pj' => 'pbeto']))), 'y eso no le da nada');
+    escribe('ana', $doma('pana', 1250, 1, $domar('poculto')));
+    comprueba(!$toca('ana', 'poculto'), 'una criatura sin publicar, tampoco');
+    escribe('master', $doma('pgrog', 1250, 1, $domar('plobo')));
+    comprueba($toca('ana') && $toca('beto'), 'leal a un grog de reserva: cualquiera');
+});
+
 /* ---------- eliminar */
 grupo('eliminar', function () {
     global $SAGA;

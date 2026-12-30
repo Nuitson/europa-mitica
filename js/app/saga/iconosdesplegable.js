@@ -60,7 +60,7 @@ const DE = {
   virtud: vd('virtud'), defecto: vd('defecto'), 'tipo-virtud': v => ({ ico: imgVd({ cat: v }, 'virtud') }), 'tipo-defecto': v => ({ ico: imgVd({ cat: v }, 'defecto') }),
   // what gives it: «virtud:clave»
   por: (v, t) => ({ ico: imgVd({ n: t }, /^defecto/.test(v) ? 'defecto' : 'virtud') }),
-  detalle: (v, t) => { const k = norm(v), i = t.indexOf(': '); return Object.assign({ ico: v === '__otra' ? ico('lapiz') : SER[k] ? img('vd', SER[k]) : ico(COMPULSION[k] || 'nada') }, i > 0 ? { n: t.slice(0, i), sub: t.slice(i + 2) } : {}); },
+  detalle: (v, t) => { const k = norm(v), i = t.indexOf(': '); return Object.assign({ ico: v === '__otra' ? ico('lapiz') : ABIL_CATS.includes(v) ? iconoCat(v) : SER[k] ? img('vd', SER[k]) : ico(COMPULSION[k] || 'nada') }, i > 0 ? { n: t.slice(0, i), sub: t.slice(i + 2) } : {}); },
   hab: v => ({ ico: iconoHab(v, guessCat(v)) }), 'cat-hab': v => ({ ico: iconoCat(v) }),
   alcance: tabla(ALC, '', () => ico('estrella4')), duracion: tabla(DUR, '', () => ico('estrella4')), objetivo: tabla(OBJ, '', () => ico('estrella4')),
   hechizo: v => { const e = hechizo(v); return e ? Object.assign(arte(e.forma), { sub: [e.tec + ' ' + e.forma, String(e.nivel) === 'Gen' ? 'nivel general' : 'nivel ' + e.nivel].join(' · ') }) : { ico: ico('pergamino') }; },

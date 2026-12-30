@@ -485,6 +485,13 @@ function viewEditor(id, override, opts) {
           const L = LISTAS_DETALLE[s.lista], enLista = L.grupos.some(([, l]) => l.some(([v]) => v === cur));
           const sl = h('select', { 'aria-label': lbl, title: lbl, 'data-dd': 'detalle', class: cur ? null : 'need' });
           sl.innerHTML = detalleOptsHtml(s.lista);
+          if (L.cerrada) {
+            // (a value from another list counts as not chosen, and stays until one is chosen)
+            sl.value = ([...sl.options].find(o => tkey(o.value) === tkey(cur)) || sl.options[0]).value;
+            sl.classList.toggle('need', !sl.value);
+            sl.addEventListener('change', () => { x[key] = sl.value; afterVd({ k: k, i: i, el: 'obj' }); });
+            return sl;
+          }
           const ti = inp(enLista ? '' : cur, v => { x[key] = v.trim(); ti.classList.toggle('need', !v.trim()); }, { 'aria-label': 'Otra: ' + s.w, placeholder: 'Escríbela', autocomplete: 'off', class: 'vd-otra' + (cur && !enLista ? '' : ' need') });
           ti.hidden = !(cur && !enLista);
           sl.value = !cur ? '' : enLista ? cur : '__otra';
@@ -860,9 +867,10 @@ function viewEditor(id, override, opts) {
       if (!list.length) return;
       hay += list.length;
       const g = grpOf(cat);
-      const warn = cat === 'Sobrenaturales' ? (!sup ? 'necesita su virtud' : '') : ax && !ax.custos && G_RESTR.includes(g) && !ax.acc.has(g) ? 'necesita virtud' : '';
+      const cerrado = ax && !ax.libre.has(g) && G_RESTR.includes(g) && !ax.acc.has(g), algunas = cerrado ? list.filter(a => ax.hab.has(tkey(a.n))).map(a => a.n) : [];
+      const warn = cat === 'Sobrenaturales' ? (!sup ? 'necesita su virtud' : '') : algunas.length ? 'solo algunas' : cerrado ? 'necesita virtud' : '';
       habGrid.appendChild(h('div', { class: 'hg-h' }, [h('span', { class: 'hg-t' }, [iconoCat(cat), cat]), h('i', { text: 'Nivel' }), ...(conEst ? COLS.map(([t, x]) => h('i', { text: t, title: x })) : [h('i', { text: 'Faltan' }), h('i', { text: 'PX' })]),
-        warn ? h('small', { class: 'vtag warn hg-warn', text: warn, title: cat === 'Sobrenaturales' ? 'Cada habilidad sobrenatural necesita su virtud.' : 'Para ' + CLASE_TXT[ax.cls] + ', las habilidades ' + G_TXT[g] + ' necesitan una virtud: ' + G_HOW[g] + '.' }) : null]));
+        warn ? h('small', { class: 'vtag warn hg-warn', text: warn, title: cat === 'Sobrenaturales' ? 'Cada habilidad sobrenatural necesita su virtud.' : 'Para ' + CLASE_TXT[ax.cls] + ', las habilidades ' + G_TXT[g] + ' necesitan una virtud: ' + G_HOW[g] + '.' + (algunas.length ? ' Las suyas permiten solo: ' + algunas.join(', ') + '.' : '') }) : null]));
       // the trades nobody has are folded away
       const vacio = a => !habQ.trim() && a.oficio && !seasonXp(a.n), ver = verOficios.has(cat), n = list.filter(vacio).length;
       list.filter(a => ver || !vacio(a)).forEach(a => habGrid.appendChild(habCell(a, F, cap, cat)));

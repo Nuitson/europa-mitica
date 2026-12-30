@@ -15,7 +15,7 @@ import { avisaCartas, sinLeerYo } from './correspondencia.js';
 import { avisaRevisiones, marcadasDe } from './revision.js';
 import { avisaCrepPend, cuantos as crepCuantos } from './crepusculopend.js';
 import { avisaLanz } from './lanzapend.js';
-import { criaturasSorted } from './criaturas.js';
+import { criasPorDueno, criaturasSorted } from './criaturas.js';
 import { pnjPorLugar } from './pnjlugar.js';
 import { sigue } from './paquetes.js';
 import { tarjetaProxima } from './agenda.js';
@@ -82,7 +82,18 @@ function renderSagaSide() {
   // the characters, in groups that fold, like the folder itself; the grogs (occasional characters) and the master's (PNJ) go in their own sections below
   const todos = pjsSorted(false), pjs = todos.filter(p => !p.pnj && !esGrog(p)), grogs = todos.filter(esGrog), pnjs = todos.filter(p => p.pnj);
   const groups = h('ul');
-  const fila = p => h('li', null, h('a', { class: 't-doc t-pj', href: '#pj--' + p._id, 'aria-current': raw === 'pj--' + p._id || raw.startsWith('pj--' + p._id + '--') ? 'page' : null, title: esReserva(p) ? 'Grog de reserva: lo puede llevar cualquier jugador' : null, }, [retratoDe(p, 'img-xs'), h('span', { text: p.nombre + (esReserva(p) ? ' · reserva' : '') }), sinLeerYo(p._id).length ? h('span', { class: 't-carta', title: 'Carta nueva', 'aria-label': 'Carta nueva', text: '✉' }) : null, marcadasDe(p._id).length ? h('span', { class: 't-carta t-mal', title: 'El máster ha marcado una estación para revisar', 'aria-label': 'Estación para revisar', text: '⚠' }) : null]));
+  // the tamed animals hang under their owner's row (rules.js, duenoDe); without a row (out of play), they stay under «Criaturas»
+  const crias = criaturasSorted().filter(p => p.activo !== false), conFila = new Set(todos.map(p => p._id)), suyas = new Map(), colgadas = new Set();
+  criasPorDueno().forEach((L, d) => {
+    const act = L.filter(p => p.activo !== false);
+    if (!conFila.has(d) || !act.length) return;
+    suyas.set(d, act);
+    act.forEach(p => colgadas.add(p._id));
+  });
+  const aqui = p => raw === 'pj--' + p._id || raw.startsWith('pj--' + p._id + '--');
+  const simple = p => h('li', null, h('a', { class: 't-doc t-pj', href: '#pj--' + p._id, 'aria-current': aqui(p) ? 'page' : null }, [retratoDe(p, 'img-xs'), h('span', { text: p.nombre })]));
+  const conSuyas = (li, p) => { const L = suyas.get(p._id); if (L) li.appendChild(h('ul', { class: 't-crias' }, L.map(simple))); return li; };
+  const fila = p => conSuyas(h('li', null, h('a', { class: 't-doc t-pj', href: '#pj--' + p._id, 'aria-current': raw === 'pj--' + p._id || raw.startsWith('pj--' + p._id + '--') ? 'page' : null, title: esReserva(p) ? 'Grog de reserva: lo puede llevar cualquier jugador' : null, }, [retratoDe(p, 'img-xs'), h('span', { text: p.nombre + (esReserva(p) ? ' · reserva' : '') }), sinLeerYo(p._id).length ? h('span', { class: 't-carta', title: 'Carta nueva', 'aria-label': 'Carta nueva', text: '✉' }) : null, marcadasDe(p._id).length ? h('span', { class: 't-carta t-mal', title: 'El máster ha marcado una estación para revisar', 'aria-label': 'Estación para revisar', text: '⚠' }) : null])), p);
   PJ_GRUPOS.forEach(([k, name, tipos]) => {
     const L = pjs.filter(p => k === 'comp' ? !['Magus', 'Aprendiz'].includes(p.tipo) : tipos.includes(p.tipo));
     const sub = h('ul', null, L.map(fila));
@@ -91,16 +102,16 @@ function renderSagaSide() {
     if (!sub.children.length) sub.appendChild(h('li', { class: 't-none', text: 'Ninguno' }));
     groups.appendChild(foldLi('pj-' + k, groupLabel('', name + (L.length ? ' · ' + L.length : '')), sub));
   });
-  // the creatures (pj.tipo 'Criatura'), in their own group, as on the Personajes page
-  const crias = criaturasSorted().filter(p => p.activo !== false);
-  const subC = h('ul', null, crias.map(p => h('li', null, h('a', { class: 't-doc t-pj', href: '#pj--' + p._id, 'aria-current': raw === 'pj--' + p._id || raw.startsWith('pj--' + p._id + '--') ? 'page' : null }, [retratoDe(p, 'img-xs'), h('span', { text: p.nombre })]))));
+  // the creatures (pj.tipo 'Criatura') without an owner, in their own group, as on the Personajes page
+  const sueltas = crias.filter(p => !colgadas.has(p._id));
+  const subC = h('ul', null, sueltas.map(simple));
   if (!subC.children.length) subC.appendChild(h('li', { class: 't-none', text: 'Ninguna' }));
-  groups.appendChild(foldLi('pj-cria', groupLabel('', 'Criaturas' + (crias.length ? ' · ' + crias.length : '')), subC));
+  groups.appendChild(foldLi('pj-cria', groupLabel('', 'Criaturas' + (sueltas.length ? ' · ' + sueltas.length : '')), subC));
   u.appendChild(foldLi('pjs', docLink('#personajes', SVG.pj, 'Personajes', raw === 'personajes' || raw === 'pj-nuevo'), groups));
   // the grogs and the PNJ, by place or covenant and, inside, by the work they do or their standing (pnjlugar.js); each of these opens by itself when the character on the page is in it
-  const aqui = p => raw === 'pj--' + p._id || raw.startsWith('pj--' + p._id + '--');
+  const dentro = p => aqui(p) || (suyas.get(p._id) || []).some(aqui);
   const porLugar = (pre, G, li, subP) => {
-    const estatusDe = (g, ul) => { g.estatus.forEach(t => ul.appendChild(foldLi(pre + '-' + g.k + '-' + t.k, groupLabel('', t.n + ' · ' + t.lista.length), h('ul', null, t.lista.map(li)), t.lista.some(aqui)))); return ul; };
+    const estatusDe = (g, ul) => { g.estatus.forEach(t => ul.appendChild(foldLi(pre + '-' + g.k + '-' + t.k, groupLabel('', t.n + ' · ' + t.lista.length), h('ul', null, t.lista.map(li)), t.lista.some(dentro)))); return ul; };
     if (G.length === 1 && !G[0].k) estatusDe(G[0], subP);   // (nobody has a place yet)
     else G.forEach(g => {
       const txt = '<span>' + esc(g.n) + ' · ' + g.lista.length + '</span>';
@@ -115,7 +126,7 @@ function renderSagaSide() {
   if (nPor) subG.appendChild(h('li', null, h('a', { class: 't-doc t-pj', href: '#grogs', onclick: () => { enfoca('por-elegir'); if (raw === 'grogs') focusPending(); }, text: (S.owner === true ? 'Por elegir · ' : 'Elegir un grog · ') + nPor })));
   u.appendChild(foldLi('grogs', docLink('#grogs', SVG.grog, 'Grogs', raw === 'grogs', grogs.length ? String(grogs.length) : ''), porLugar('grog', pnjPorLugar(grogs, true), fila, subG)));
   if (pnjs.length || S.owner === true) {
-    const subP = porLugar('pnj', pnjPorLugar(pnjs), p => h('li', null, h('a', { class: 't-doc t-pj', href: '#pj--' + p._id, 'aria-current': aqui(p) ? 'page' : null }, [retratoDe(p, 'img-xs'), h('span', { text: p.nombre })])), h('ul'));
+    const subP = porLugar('pnj', pnjPorLugar(pnjs), p => conSuyas(simple(p), p), h('ul'));
     u.appendChild(foldLi('pnjs', docLink('#pnj', SVG.pnj, 'PNJ', raw === 'pnj' || raw === 'pnj-nuevo', pnjs.length ? String(pnjs.length) : ''), subP));
   }
   // the homebrew material switched on (and, for the master, the way to it); its spells must be here for the catalogue

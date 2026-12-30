@@ -6,11 +6,12 @@
    - lealtad: una estación con un animal que le es leal sube su Leal +1, hasta +3; ganar: el animal pasa a ser leal a otro personaje, o a él.
    avance.dom: { que: 'domar', proyecto, cria (su ficha, o ''), n, mund, conf, poder, forma, modo: 'mundano' | 'mago' | 'maestro', texto, textoNv, otros, propio, misma,
    cant, puntos, acumulado, total, leal, fin } o { que: 'lealtad' | 'ganar', doma (cuál: su clave en domasHasta), n, para, fin }.
-   Lo domado no se escribe en ningún otro sitio: sale de las estaciones (domasHasta), así que cambiar o borrar una lo rehace. */
+   Lo domado no se escribe en ningún otro sitio: sale de las estaciones (domasHasta, en rules.js; el servidor, en lib.php, criasDomadas),
+   así que cambiar o borrar una lo rehace. */
 import { h } from '../base.js';
 import { S, tkey } from './state.js';
 import { field, inp, sel } from './core.js';
-import { curSeason, habLevel, labTotal, numv, pjCar, skey, sname, sprev } from './rules.js';
+import { domaDeCria, domasAhora, domasHasta, habLevel, labTotal, numv, pjCar, skey, sname, sprev } from './rules.js';
 import { reglaOf } from './reglasoficiales.js';
 import { conSigno, tarjetaPuntos } from './tarjetaavance.js';
 
@@ -36,25 +37,10 @@ function penDon(pj) {
 }
 const lealDe = c => { const m = /\bLeal\b[^,;+\-−\d]*([+\-−]\s*\d+)/i.exec(String((c && c.rasgos) || '')); return m ? numv(m[1].replace('−', '-').replace(/\s/g, '')) : 0; };
 
-/* what has been tamed before the season k (skey), without the entry «sin»: Map key → { k, cria, n, cant, domador, por (who it is loyal to), leal, anio, est } */
-function domasHasta(k, sin) {
-  const out = new Map();
-  Object.keys(S.av).map(id => [id, S.av[id]]).filter(([id, x]) => id !== sin && x && x.dom && x.dom.fin && S.pj[x.pj] && skey(x.anio, x.est) < k)
-    .sort((a, b) => skey(a[1].anio, a[1].est) - skey(b[1].anio, b[1].est)).forEach(([, x]) => {
-      const o = x.dom;
-      if (o.que === 'domar') { const c = o.cria ? 'c-' + o.cria : 'p-' + o.proyecto; out.set(c, { k: c, cria: o.cria || '', n: (S.pj[o.cria] && S.pj[o.cria].nombre) || o.n, cant: numv(o.cant) || 1, domador: x.pj, por: x.pj, leal: numv(o.leal), anio: Number(x.anio), est: Number(x.est) }); return; }
-      const y = out.get(o.doma);
-      if (!y) return;
-      if (o.que === 'ganar') { if (S.pj[o.para]) y.por = o.para; } else if (y.por === x.pj && y.leal < 3) y.leal++;
-    });
-  return out;
-}
-const ahora = () => domasHasta(skey(...curSeason()));
-const domaDeCria = id => ahora().get('c-' + id) || null;
 const nCant = y => y.n + (y.cant > 1 ? ' (' + y.cant + ')' : '');
 /* the section of a character's sheet with the animals that are loyal to it; null without any */
 function domadasDe(pjId) {
-  const L = [...ahora().values()].filter(y => y.por === pjId);
+  const L = [...domasAhora().values()].filter(y => y.por === pjId);
   return L.length ? h('section', { class: 'sh-sec av-domas', 'aria-labelledby': 'av-domas' }, [h('h3', { class: 'reglas-h', id: 'av-domas', text: 'Animales domados' }),
     h('ul', { class: 'ef-list' }, L.map(y => h('li', null, [y.cria && S.pj[y.cria] ? h('a', { href: '#pj--' + y.cria, text: nCant(y) }) : h('b', { text: nCant(y) }), ': Leal ' + (sL(y.leal)) + '. ' + (y.domador === pjId ? 'Domado en ' : 'Lo domó ' + nombre(y.domador) + ' en ') + sname(y.anio, y.est).toLowerCase() + '.'])))]) : null;
 }

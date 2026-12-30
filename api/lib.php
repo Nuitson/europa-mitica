@@ -1120,8 +1120,9 @@ function escribir(array $saga, array $u, $ops, string $rol = 'master'): array {
     });
 }
 
-/* Lo que un jugador puede cambiar: sus personajes (los que creó o los que el máster le asignó: docs.autor) y los grogs de reserva,
-   que lleva cualquiera; de ellos, la ficha y las estaciones (avance/{personaje}--{año}-{estación}). De los demás personajes solo se
+/* Lo que un jugador puede cambiar: sus personajes (los que creó o los que el máster le asignó: docs.autor), los grogs de reserva,
+   que lleva cualquiera, y los animales domados que son leales a unos u otros (domadaPor); de ellos, la ficha y las estaciones
+   (avance/{personaje}--{año}-{estación}). De los demás personajes solo se
    toca la parte que un maestro calcula para su alumno (las filas «apr» de su estación, al dar la clase). La estación de la saga,
    su aura y todo lo que cambia el cuerpo de la saga lo cambia un máster. */
 function personajeDe(string $saga, string $id): ?array {
@@ -1131,6 +1132,61 @@ function personajeDe(string $saga, string $id): ?array {
 function esReservaDoc(?string $json): bool {
     $d = json_decode((string) $json);
     return $d instanceof stdClass && ($d->tipo ?? '') === 'Grog' && !empty($d->reserva);
+}
+/* a quién es leal cada animal domado, como en la web (js/app/saga/rules.js, domasHasta): {animal: personaje}, con las estaciones
+   terminadas anteriores a la de la saga. No se guarda en ningún otro sitio */
+function criasDomadas(string $saga): array {
+    $e = estadoSaga($saga);
+    $anio = (int) ($e->anio ?? 0); $est = (int) ($e->est ?? 0);
+    if (!$anio || $est < 1 || $est > 4) { $s = sagaPorId($saga); $anio = (int) ($s['anio'] ?? 0) ?: 1220; $est = (int) ($s['est'] ?? 0) ?: 1; }
+    $hoy = $anio * 10 + $est;
+    $hay = [];
+    $existe = function (string $id) use ($saga, &$hay): bool { return $hay[$id] ??= personajeDe($saga, $id) !== null; };
+    $L = [];
+    foreach (consulta("SELECT ruta, datos FROM docs WHERE saga = ? AND ruta LIKE 'avance/%' AND datos LIKE ? ORDER BY ruta", [$saga, '%"dom"%'])->fetchAll() as $f) {
+        $d = json_decode((string) $f['datos']);
+        $o = $d->dom ?? null;
+        $i = strrpos($f['ruta'], '--');
+        if ($i === false || !($o instanceof stdClass) || empty($o->fin) || !is_numeric($d->anio ?? null) || !is_numeric($d->est ?? null)) continue;
+        $pj = substr($f['ruta'], 7, $i - 7);
+        $k = $d->anio * 10 + $d->est;
+        if (($d->pj ?? null) === $pj && $k < $hoy && $existe($pj)) $L[] = [$k, $pj, $o];
+    }
+    usort($L, fn($a, $b) => $a[0] <=> $b[0]);
+    $domas = [];
+    $txt = fn($v) => is_string($v) || is_int($v) ? (string) $v : '';
+    foreach ($L as [, $pj, $o]) {
+        $que = $o->que ?? '';
+        if ($que === 'domar') {
+            $cria = $txt($o->cria ?? '');
+            $domas[$cria !== '' ? 'c-' . $cria : 'p-' . $txt($o->proyecto ?? '')] = ['cria' => $cria, 'por' => $pj];
+        } elseif ($que === 'ganar') {
+            $c = $txt($o->doma ?? ''); $para = $txt($o->para ?? '');
+            if (isset($domas[$c]) && $para !== '' && $existe($para)) $domas[$c]['por'] = $para;
+        }
+    }
+    $o = [];
+    foreach ($domas as $y) if ($y['cria'] !== '') $o[$y['cria']] = $y['por'];
+    return $o;
+}
+/* si el documento es un animal publicado y leal a un personaje de esta cuenta (o a un grog de reserva). Lo de «Criatura» es una barrera:
+   cada jugador escribe en sus estaciones la «cria» que quiera, y eso no puede darle el personaje de otro */
+function domadaPor(string $saga, string $uid, string $id, ?array $f): bool {
+    $d = $f ? json_decode((string) $f['datos']) : null;
+    if (!($d instanceof stdClass) || ($d->tipo ?? '') !== 'Criatura' || ($d->publicado ?? true) === false) return false;
+    $por = criasDomadas($saga)[$id] ?? null;
+    $p = $por === null ? null : personajeDe($saga, (string) $por);
+    return $p !== null && ($p['autor'] === $uid || esReservaDoc($p['datos']));
+}
+/* quien lleva un animal por tenerlo domado no lo hace otra cosa, ni lo oculta, ni lo pasa a PNJ (o de PNJ) */
+function domadaIntacta(string $json, string $que, stdClass $op): void {
+    $v = json_decode($json);
+    if (!($op->datos instanceof stdClass)) throw new Fallo('peticion', 'Datos no válidos.');
+    $n = $op->datos;
+    if ($que === 'update') { $n = clone $v; foreach ($op->datos as $k => $x) if ($k !== '') $n->$k = $x; }
+    foreach (['tipo', 'publicado', 'pnj'] as $k)
+        if (property_exists($v, $k) !== property_exists($n, $k) || json_encode($v->$k ?? null) !== json_encode($n->$k ?? null))
+            throw new Fallo('permiso', 'Eso de un animal domado solo lo cambia el máster.');
 }
 /* un avance ajeno solo cambia en lo que calcula el maestro: sin las filas «apr», los objetos apr y entr y las marcas, queda igual */
 function avanceAjenoIgual(?string $antes, stdClass $despues): bool {
@@ -1149,11 +1205,15 @@ function permisoJugador(string $saga, string $uid, string $ruta, string $que, st
     if (str_starts_with($ruta, 'personajes/')) {
         $f = personajeDe($saga, substr($ruta, 11));
         if (!$f) { if ($que === 'delete') throw new Fallo('no_encontrado', 'No existe ' . $ruta); return; }   // (uno nuevo: queda a nombre de quien lo crea)
-        if ($f['autor'] !== $uid && !esReservaDoc($f['datos'])) throw new Fallo('permiso', 'Solo puedes cambiar tus personajes: lo demás es del máster.');
+        if ($f['autor'] !== $uid && !esReservaDoc($f['datos'])) {
+            // (a tamed animal: changed, not deleted)
+            if ($que === 'delete' || !domadaPor($saga, $uid, substr($ruta, 11), $f)) throw new Fallo('permiso', 'Solo puedes cambiar tus personajes: lo demás es del máster.');
+            domadaIntacta((string) $f['datos'], $que, $op);
+        }
     } elseif (str_starts_with($ruta, 'avance/') && ($i = strrpos($ruta, '--')) !== false) {
         $f = personajeDe($saga, substr($ruta, 7, $i - 7));
         if (!$f) throw new Fallo('permiso', 'Esa estación es de un personaje que no existe.');
-        if ($f['autor'] === $uid || esReservaDoc($f['datos'])) return;
+        if ($f['autor'] === $uid || esReservaDoc($f['datos']) || domadaPor($saga, $uid, substr($ruta, 7, $i - 7), $f)) return;
         $a = consulta('SELECT datos FROM docs WHERE saga = ? AND ruta = ?', [$saga, $ruta])->fetchColumn();
         if ($a === false || $que === 'delete' || !isset($op->datos) || !($op->datos instanceof stdClass)) throw new Fallo('permiso', 'Solo puedes pasar las estaciones de tus personajes.');
         $nuevo = $que === 'update' ? (function () use ($a, $op) { $n = json_decode($a); foreach ($op->datos as $k => $v) $n->$k = $v; return $n; })() : $op->datos;
@@ -1173,10 +1233,10 @@ function permisosDe(stdClass $estado): array {
     }
     return $o;
 }
-/* whether a character is this account's to run: its own, or a reserve grog */
+/* whether a character is this account's to run: its own, a reserve grog, or an animal loyal to one of those */
 function esPropio(string $saga, string $uid, string $pj): bool {
     $f = personajeDe($saga, $pj);
-    return $f && ($f['autor'] === $uid || esReservaDoc($f['datos']));
+    return $f && ($f['autor'] === $uid || esReservaDoc($f['datos']) || domadaPor($saga, $uid, $pj, $f));
 }
 /* whether the request writes (or deletes) a season of one of their characters: what goes with it is what that season does
    (the vis it spends, the book it finishes, the laboratory it sets up…), and is saved whatever the sections say */

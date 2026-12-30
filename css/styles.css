@@ -963,6 +963,17 @@ h3.est-h small { font: 500 13px/1 var(--f-ui); letter-spacing: .06em; color: var
 .mono.big.ini { font-size: 23px; }
 .saga-cards .pj-card { flex-direction: row; align-items: flex-start; gap: 14px; }
 .saga-cards .pj-card.inactive { opacity: .62; }
+/* a character's card with its tamed animals below (characters.js, conCrias); in the side panel, its row with them (home.js) */
+.pj-con-crias { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.pj-con-crias > .pj-card { flex: 1; }
+.pj-crias { list-style: none; margin: 0 0 0 18px; padding: 0 0 0 10px; border-left: 2px solid var(--rule-2); display: flex; flex-wrap: wrap; gap: 5px; }
+.pj-crias li { min-width: 0; margin: 0; }
+.pj-crias a { display: flex; align-items: center; gap: 6px; padding: 3px 10px 3px 3px; border: 1px solid var(--rule); border-radius: 999px; background: var(--card); color: var(--ink); text-decoration: none; font: 400 14.5px/1.2 var(--f-body); }
+.pj-crias a:hover { border-color: var(--blood); }
+.pj-crias a.inactive { opacity: .62; }
+.pj-crias a > .mono { width: 26px; height: 26px; }
+.pj-crias a > .mono.ini { font-size: 12px; }
+.t-crias .t-pj { font-size: 14px; }
 .season-card { background: var(--blood-soft); border-color: color-mix(in srgb, var(--blood) 35%, var(--rule)); }
 .season-card .dp { color: var(--blood-ink); }
 .add-card { border-style: dashed; background: transparent; }
