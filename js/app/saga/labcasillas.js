@@ -5,7 +5,7 @@
      los objetos y hechizos que no sirven a ninguna están en los almacenes;
    - el inventario: un hueco por punto de sitio (Tamaño + Perfeccionamiento, y uno más por cada punto de Defectos). Una Virtud Mayor ocupa tres,
      una Menor, uno; las Gratuitas y las que da un objeto, ninguno.
-   No guarda nada suyo: es otra forma de ver y cambiar d.vd y d.obj. Todo se hace pulsando; con ratón, además, se arrastra una cosa a su casilla. */
+   No guarda nada suyo: es otra forma de ver y cambiar d.vd y d.obj. Todo se hace pulsando; con ratón, además, se arrastra una cosa a su casilla (de una actividad a otra, lo que da se mueve). */
 import { h } from '../base.js';
 import { field, sel as lista_, toast } from './core.js';
 import { numv, sgn } from './rules.js';
@@ -61,7 +61,7 @@ function casillasLab(o) {
   const d = o.d, D = o.D;
   const fijas = h('div', { class: 'lc-b' }), bolsa = h('div', { class: 'lc-bolsa' });
   const ficha = h('div', { class: 'lc-ficha', hidden: true }), zonaF = h('div', {}, [fijas]), zonaB = h('div', {}, [bolsa]);
-  let sel = null, lleva = null;   // sel: el nombre de una casilla fija, o la Virtud, Defecto u objeto elegido (el propio dato)
+  let sel = null, lleva = null, sale = '';   // sel: el nombre de una casilla fija, o la Virtud, Defecto u objeto elegido (el propio dato)
   const ids = new WeakMap();
   let nId = 0;
   const clave = c => { if (typeof c === 'string') return c; if (!ids.has(c)) ids.set(c, 'c' + (++nId)); return ids.get(c); };
@@ -97,7 +97,9 @@ function casillasLab(o) {
   const huecos = (x, k) => { const v = efDe(x), L = []; let i = 0; ((v && v.esp) || []).forEach(g => { if (!g.libre && g.de && g.de.length === 1) return; const vale = g.v > 0 && opciones(g, x, v, d, D).includes(k), n = g.libre ? g.v : 1; for (let j = 0; j < n; j++, i++) if (vale) L.push(i); }); return L; };
   const mejora = (v, k) => (efectivo(v, { n: v.n }, D).esp || []).some(g => g.v > 0 && opciones(g, { n: v.n }, v, d, D).includes(k));
 
-  function lleva_a(c, k) {
+  // de: the activity it is dragged from, if any: what it gives there goes to k (otherwise, it gives one more to k)
+  function lleva_a(c, k, de) {
+    if (de === k) return false;
     if (!esObj(c) && basDe(c.n)) { toast('«' + c.n + '» va en la casilla «' + basDe(c.n)[0] + '».'); return false; }
     if (k !== ALM && casDe(k)[3]) { toast('En «' + k + '» no va «' + nombre(c) + '».'); return false; }
     if ((c.n === ELEM || c.n === 'Restricción') && !esObj(c)) { c.sel = [k]; return true; }
@@ -107,8 +109,14 @@ function casillasLab(o) {
       D.actividades.forEach(a => { delete (c.esp || {})[a]; });
       return true;
     }
-    if (esObj(c)) { c.esp = Object.assign({}, c.esp, { [k]: Math.round(numv((c.esp || {})[k])) + 1 }); return true; }
-    const L = huecos(c, k), s = c.sel || [], i = L.find(j => !s[j]), va = i != null ? i : L.filter(j => s[j] !== k).pop();
+    if (esObj(c)) {
+      const n = D.actividades.includes(de) ? Math.round(numv((c.esp || {})[de])) : 0;
+      c.esp = Object.assign({}, c.esp, { [k]: Math.round(numv((c.esp || {})[k])) + (n || 1) });
+      if (n) delete c.esp[de];
+      if (!c.esp[k]) delete c.esp[k];
+      return true;
+    }
+    const L = huecos(c, k), s = c.sel || [], suya = L.find(j => de && s[j] === de), i = suya != null ? suya : L.find(j => !s[j]), va = i != null ? i : L.filter(j => s[j] !== k).pop();
     if (va == null) { toast(da(c)[k] ? '«' + c.n + '» ya mejora ' + k + '.' : '«' + c.n + '» no puede mejorar ' + k + '.'); return false; }
     c.sel = s.slice(); c.sel[va] = k;
     return true;
@@ -121,7 +129,7 @@ function casillasLab(o) {
     const v = esObj(c) ? null : efDe(c);
     const b = h('button', { type: 'button', class: 'lc-p' + (mini ? ' mini' : '') + (cls ? ' ' + cls : '') + (v && v.clase === 'Defecto' ? ' def' : ''), draggable: 'true', 'data-k': (mini || '') + clave(c), 'aria-pressed': String(sel === c), 'aria-label': nombre(c) + (extra ? ', ' + extra : ''), onclick: () => abre(c) },
       [imagen(c), mini ? null : h('span', { class: 'lc-n', text: nombre(c) }), extra && !mini ? h('span', { class: 'lc-x', text: extra }) : null]);
-    b.addEventListener('dragstart', e => { lleva = c; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', nombre(c)); fijas.classList.add('suelta'); });
+    b.addEventListener('dragstart', e => { lleva = c; sale = mini || ''; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', nombre(c)); fijas.classList.add('suelta'); });
     b.addEventListener('dragend', () => { lleva = null; fijas.classList.remove('suelta'); });
     if (v) conTextoVd(b, v); else b.title = nombre(c);
     return b;
@@ -138,7 +146,7 @@ function casillasLab(o) {
       L.length ? h('div', { class: 'lc-c-l' }, L.map(([x, p]) => pieza(x, k, '', p ? sgn(p) : ''))) : null]);
     el.addEventListener('dragover', e => { if (lleva) { e.preventDefault(); el.classList.add('encima'); } });
     el.addEventListener('dragleave', e => { if (!el.contains(e.relatedTarget)) el.classList.remove('encima'); });
-    el.addEventListener('drop', e => { if (!lleva) return; e.preventDefault(); const x = lleva; lleva = null; fijas.classList.remove('suelta'); el.classList.remove('encima'); if (lleva_a(x, k)) { sel = x; o.cambia(); } });
+    el.addEventListener('drop', e => { if (!lleva) return; e.preventDefault(); const x = lleva; lleva = null; fijas.classList.remove('suelta'); el.classList.remove('encima'); if (lleva_a(x, k, sale)) { sel = x; o.cambia(); } });
     return el;
   }
   // Equipment, Tools and Ingredients: one of each kind; they change how all the furniture looks
