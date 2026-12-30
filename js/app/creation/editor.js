@@ -11,7 +11,7 @@ import { retratoPj } from '../saga/imagenes.js';
 import { allSeen, cell, confirmButton, datalist, dbWrite, falta, field, inp, localPut, monogram, pasos, sagaCrumbs, sel, shrinkImage, stamp, statusNote, toast } from '../saga/core.js';
 import { borrarPj } from '../saga/pjfile.js';
 import { ESPECIALES } from '../saga/magiaregla.js';
-import { abCost, abLvl, maeIni, acelerada, costeHab, nivelHab, afHab, afXp, artCost, artLvl, calc, canWrite, catHab, clone, curSeason, entriesOf, esMio, fichaCerrada, guessCat, pasadaSt, seccionPj, isRitual, manaHab, multNum, multPx, multTxt, newId, numv, sgn, TXT_RESERVA } from '../saga/rules.js';
+import { abCost, abLvl, maeIni, acelerada, costeHab, nivelHab, afHab, afXp, artCost, artLvl, calc, canWrite, catHab, clone, curSeason, entriesOf, esMio, fichaCerrada, guessCat, seccionPj, isRitual, manaHab, multNum, multPx, multTxt, newId, numv, sgn, TXT_RESERVA } from '../saga/rules.js';
 import { tieneDon, esHermetica, rasgosDeDefectos, LISTAS_DETALLE, detalleOptsHtml, spellCap, pideNota, sobGranted, vdBloqueo, abilityCap, accessOf, ageOf, catOf, CLASE, CLASE_TXT, casaVariantes, creationCheck, DRAFT_KEY, ensureGift, ensureHouse, FX_OBJ, G_HOW, G_RESTR, G_TXT, GENERO, grpOf, isMagic, objOptionsHtml, PRESETS, SLOT_TXT, vdEvolve, vdGen, valorOf, vdEffects, vdEffTxt, REINO_POW, vdReinoFijo, vdSobHab, vdEntry, vdFind, vdFx, vdGrantOf, vdGrantSync, vdIndex, vdLabel, vdNest, vdNormalize, vdNota, vdOptionsHtml, vdRef, vdSlots, vdTarget } from './rules.js';
 import { hechCat, spellCat, spellDiseno } from '../info.js';
 import { openVdTab } from './vdtab.js';
@@ -107,8 +107,7 @@ function viewEditor(id, override, opts) {
   EDITOR = { d: d, isNew: !orig };
   const [ca] = curSeason();
   page.appendChild(h('h1', { class: 'doc-title', text: orig ? 'Editar ' + orig.nombre : nuevoTxt }));
-  page.appendChild(h('p', { class: 'doc-blurb', text: entries.length ? 'Cada habilidad, cada Arte, la Maestría de cada hechizo y la Informidad dicen sus px iniciales, los ganados en las estaciones ya pasadas (' + entries.filter(e => e.paquete || pasadaSt(e)).length + ') y los actuales. Para añadir o quitar px, escribe en «Ajuste» o cambia «Actuales»: las estaciones no se tocan' + (entries.some(e => !e.paquete && !pasadaSt(e)) ? ' (las planeadas que aún no han pasado no cuentan)' : '') + '.'
-    : 'Rellena la ficha con las reglas de creación de Ars Magica: la página va comprobando los puntos mientras escribes. Lo que se gane después se reparte en cada estación.' }));
+  if (!entries.length) page.appendChild(h('p', { class: 'doc-blurb', text: 'Rellena la ficha con las reglas de creación de Ars Magica: la página va comprobando los puntos mientras escribes. Lo que se gane después se reparte en cada estación.' }));
   if (restored) page.appendChild(h('p', { class: 'note draft-note' }, ['Se ha recuperado el personaje que dejaste a medias. ',
     h('button', { type: 'button', class: 'lnk', onclick: () => { store(DRAFT_KEY, null); viewEditor(null, blankPj()); } }, 'Empezar de cero')]));
   // a new one can start from one of the book's characters (saga/plantillas.js); what is written already gives way to it
