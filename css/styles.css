@@ -1354,6 +1354,54 @@ h3.est-h small { font: 500 13px/1 var(--f-ui); letter-spacing: .06em; color: var
 .vdt-it.labt-img { grid-template-columns: auto 56px minmax(0, 1fr); }
 .labt-img > .labt-ico { width: 56px; height: 56px; }
 .lab-vd-h .labt-ico { align-self: center; width: 34px; height: 34px; padding: 2px; }
+/* the slots of the laboratory (labcasillas.js): the basic ones, each a piece of furniture, and the inventory */
+.lc-b { display: flex; flex-direction: column; gap: 8px; }
+.lc-act, .lc-bas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.lc-c { display: flex; flex-direction: column; border: 2px solid #b48f5f; border-radius: 10px; background: var(--card); box-shadow: inset 0 0 14px color-mix(in srgb, var(--gold) 22%, transparent); }
+.lc-c-b { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 6px 8px; border: 0; border-radius: 8px; background: none; color: var(--ink); font: inherit; text-align: center; cursor: pointer; }
+.lc-c-b > .labt-ico, .lc-c-b > .lc-hueco { width: 66px; height: 66px; }
+.lc-hueco { flex: none; box-sizing: border-box; width: 40px; height: 40px; border: 2px dashed var(--ink-3); border-radius: 7px; background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.lc-c-n { font: 600 15px/1.2 var(--f-body); overflow-wrap: anywhere; }
+.lc-q { font: italic 400 14px/1.2 var(--f-body); color: var(--ink-2); }
+.lc-v { font: 600 14px/1.3 var(--f-body); color: var(--blood-ink); font-variant-numeric: lining-nums; }
+.lc-c.hueca { border-style: dashed; border-color: var(--ink-3); box-shadow: none; background: transparent; }
+.lc-c.fuera .lc-v { color: var(--ink-3); }
+.lc-c.tacha .labt-ico { position: relative; }
+.lc-c.tacha .labt-ico::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(to top left, transparent calc(50% - 2px), #8a3f22 calc(50% - 2px) calc(50% + 2px), transparent calc(50% + 2px)); }
+.lc-c.tacha .lc-p .labt-ico::after { content: none; }
+.lc-c.prohibida .lc-c-b .labt-ico::after { background: linear-gradient(to top left, transparent calc(50% - 2.5px), #b3170d calc(50% - 2.5px) calc(50% + 2.5px), transparent calc(50% + 2.5px)), linear-gradient(to top right, transparent calc(50% - 2.5px), #b3170d calc(50% - 2.5px) calc(50% + 2.5px), transparent calc(50% + 2.5px)); }
+.lc-cal { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 8px 14px; align-items: end; }
+.lc-cal .chk { grid-column: 1 / -1; }
+.lc-c:hover, .lc-c.sel { border-color: var(--blood); }
+.lc-c.encima { border-color: var(--blood); background: color-mix(in srgb, var(--blood) 10%, var(--card)); }
+.lc-c-l { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 0 6px 8px; }
+.lc-bolsa { display: flex; flex-direction: column; gap: 12px; }
+.lc-f-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin-bottom: 5px; }
+.lc-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); grid-auto-flow: dense; gap: 6px; padding: 8px; border: 1px solid var(--rule-2); border-radius: 10px; background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.lc-g > .note { grid-column: 1 / -1; margin: 0; }
+.lc-p { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; min-height: 88px; padding: 6px 4px; border: 2px solid var(--gold); border-radius: 8px; background: var(--card); color: var(--ink); font: inherit; text-align: center; cursor: pointer; }
+.lc-p.tres { grid-column: span 3; }
+.lc-p.def { border-color: #b24a35; }
+.lc-p.sobra { border-style: dashed; border-color: var(--blood); opacity: .75; }
+.lc-p.vacio { border: 2px dashed var(--rule-2); background: transparent; color: var(--ink-3); font-size: 22px; }
+.lc-p:hover, .lc-p[aria-pressed="true"] { border-color: var(--blood); }
+.lc-p[aria-pressed="true"] { box-shadow: 0 0 0 1px var(--blood); }
+.lc-p.mini { min-height: 0; padding: 1px; }
+.lc-p.mini .labt-ico { width: 34px; height: 34px; padding: 2px; border: 0; }
+.lc-n { max-width: 100%; font: 400 13.5px/1.15 var(--f-body); overflow-wrap: anywhere; }
+.lc-x { font: italic 400 12.5px/1.1 var(--f-body); color: var(--ink-2); }
+.lc-letra { display: grid; place-items: center; color: #4a3420; font: 600 20px/1 var(--f-body); }
+.lc-ficha { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; padding: 12px; border: 2px solid var(--blood); border-radius: 10px; background: var(--paper); }
+.lc-ficha[hidden] { display: none; }
+.lc-ficha > .lab-vd:only-child { border: 0; padding: 0; background: none; }
+.lc-ops { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 8px; }
+.lc-op { display: flex; align-items: center; gap: 10px; padding: 8px; border: 1px solid var(--rule-2); border-radius: 8px; background: var(--card); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.lc-op > :last-child { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.lc-op:hover { border-color: var(--blood); }
+.lc-op[aria-pressed="true"] { border-color: var(--blood); box-shadow: inset 0 0 0 1px var(--blood); background: color-mix(in srgb, var(--blood) 8%, var(--card)); }
+.lc-ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.lc-ul li { display: flex; align-items: center; gap: 10px; }
+@media (max-width: 560px) { .lc-act, .lc-bas { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lc-c-b > .labt-ico, .lc-c-b > .lc-hueco { width: 54px; height: 54px; } .lc-g { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); } }
 /* what an item gives: the one chosen, or a button to choose it */
 .lab-ed .lab-vd-c .lab-da { flex: 1 0 100%; }
 .lab-da-f { display: flex; align-items: center; gap: 10px; }
@@ -2396,6 +2444,7 @@ body.pres-on { overflow: hidden; }
 /* el aura de «Propiedades de lanzamiento» (aurasel.js): el dibujo del editor de alianzas, de dónde sale, su reino y su nivel */
 .au-sel { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; min-width: 0; }
 .au-sel .av { margin: 0; }
+.au-sel .av[hidden] { display: none; }
 .au-sel .av-svg { width: 104px; overflow: visible; }
 .au-sel .av-num { dominant-baseline: central; transform: translateY(-9px); }
 .au-datos { display: grid; gap: 8px; justify-items: start; min-width: 0; }

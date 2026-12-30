@@ -183,8 +183,10 @@ saga/generadores.js
 objetos.js
 saga/labasist.js
 saga/sanctum.js
+saga/labaspectos.js
 saga/labplano.js
 saga/labmenus.js
+saga/labcasillas.js
 saga/valoresarma.js
 saga/aegis.js
 saga/fichaalianza.js
@@ -210,6 +212,7 @@ saga/hechizossaga.js
 objetosalianzas.js
 saga/sanctumlibro.js
 saga/labplanodibujos.js
+saga/labmuebles.js
 saga/reglasalianza.js
 /* precarga:fin */
 `;

@@ -191,12 +191,14 @@ const filtrosVd = D => [
 
 /* ---------- Virtudes y Defectos. d: el laboratorio del editor (se cambia su d.vd); alCambiar: tras cada cambio */
 const signos = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v);
-function openLabVd(d, D, alCerrar) {
+// op: solo una parte de ellas: { titulo, ayuda, vale: v => bool, nueva: x => al añadir una }
+function openLabVd(d, D, alCerrar, op) {
+  const q = op || {};
   const guardadas = {};   // what is taken off, with its choices, in case it is ticked again
   const mias = n => d.vd.filter(x => x.n === n && !x.por);
   abreFichas({
-    titulo: 'Virtudes y defectos del laboratorio', alCerrar: alCerrar,
-    items: () => ordenVd(D).map(v => {
+    titulo: q.titulo || 'Virtudes y defectos del laboratorio', ayuda: q.ayuda, alCerrar: alCerrar,
+    items: () => ordenVd(D).filter(q.vale || (() => true)).map(v => {
       const por = d.vd.find(x => x.n === v.n && x.por), o = por && (d.obj || []).find(z => z.id === por.por);
       return Object.assign(fichaVd(v), { varias: !!v.multi, fijo: por && !v.multi ? 'La da «' + ((o || {}).n || 'un objeto') + '», sin ocupar sitio.' : '' });
     }),
@@ -205,12 +207,12 @@ function openLabVd(d, D, alCerrar) {
     pon: (it, n) => {
       const L = mias(it.n), G = guardadas[it.n] = guardadas[it.n] || [];
       while (L.length > n) { const x = L.pop(); G.push(x); d.vd.splice(d.vd.indexOf(x), 1); }
-      for (let i = L.length; i < n; i++) d.vd.push(G.pop() || { n: it.n });
+      for (let i = L.length; i < n; i++) { const x = G.pop() || { n: it.n }; d.vd.push(x); if (q.nueva) q.nueva(x); }
     },
     cifras: () => {
-      const p = labCalc(d, D).puntos, q = p.limite - p.neto;
-      return { cls: q < 0 ? 'over' : q ? 'under' : 'ok', L: [['Defectos', String(p.defectos)], ['Virtudes', String(p.virtudes)], ['Sitio ocupado', signos(p.neto) + ' / ' + signos(p.limite)]],
-        msg: q < 0 ? (q === -1 ? 'Sobra 1 punto' : 'Sobran ' + -q + ' puntos') + ' de Virtudes' : q ? (q === 1 ? 'Queda 1 punto' : 'Quedan ' + q + ' puntos') : 'Lleno' };
+      const p = labCalc(d, D).puntos, r = p.limite - p.neto;
+      return { cls: r < 0 ? 'over' : r ? 'under' : 'ok', L: [['Defectos', String(p.defectos)], ['Virtudes', String(p.virtudes)], ['Sitio ocupado', signos(p.neto) + ' / ' + signos(p.limite)]],
+        msg: r < 0 ? (r === -1 ? 'Sobra 1 punto' : 'Sobran ' + -r + ' puntos') + ' de Virtudes' : r ? (r === 1 ? 'Queda 1 punto' : 'Quedan ' + r + ' puntos') : 'Lleno' };
     }
   });
 }
@@ -297,4 +299,4 @@ function openLabElementos(d, alCerrar, sitio) {
   });
 }
 
-export { conHechizos, conIconos, deArmeria, dibujo, dibujoVd, eligeCamara, eligeObjeto, eligeTam, hechizosDe, icoLab, openLabArmeria, openLabElementos, openLabHechizos, openLabVd, openLabVdObj };
+export { cuadro, conHechizos, conIconos, deArmeria, dibujo, dibujoVd, eligeCamara, eligeObjeto, eligeTam, hechizosDe, icoLab, openLabArmeria, openLabElementos, openLabHechizos, openLabVd, openLabVdObj };
