@@ -28,6 +28,7 @@ import { botonesPantalla, fotoSrc, galeria, guarda, nuevoId, controlesGaleria, s
 import { openPremios, porRellenar, seccionEscenas, temporada } from './escenas.js';
 import { viewReglas } from './reglas.js';
 import { viewCalendario } from './calendario.js';
+import { viewPjsPartida } from './partidapjs.js';
 import { ponOculto } from './registrotiradas.js';
 import { asentarLugar, sigueLugar } from './asentar.js';
 
@@ -334,9 +335,9 @@ function repartir(id) {
 }
 
 /* ---------- one game */
-// sub: the game's id, or {id}--reglas for its tab with all the rules (saga/reglas.js), or {id}--calendario for its calendar (saga/calendario.js)
+// sub: the game's id, or {id}--reglas for its tab with all the rules (saga/reglas.js), {id}--calendario for its calendar (saga/calendario.js) or {id}--personajes for its players' characters (saga/partidapjs.js)
 function viewPartida(content, sub) {
-  const tab = (/--(reglas|calendario)$/.exec(sub) || [])[1] || '', enReglas = tab === 'reglas', id = tab ? sub.slice(0, -(tab.length + 2)) : sub;
+  const tab = (/--(reglas|calendario|personajes)$/.exec(sub) || [])[1] || '', enReglas = tab === 'reglas', id = tab ? sub.slice(0, -(tab.length + 2)) : sub;
   const back = h('a', { class: 'lnk par-back', href: '#master', text: '← Todas las partidas' });
   if (!S.par || !S.par[id]) {
     content.appendChild(back);
@@ -347,9 +348,10 @@ function viewPartida(content, sub) {
   const save = msg => guardaPar(id, p, msg);
   content.appendChild(back);
   content.appendChild(h('div', { class: 'tabs-wrap par-tabs' }, h('div', { class: 'tabs', role: 'navigation', 'aria-label': 'Pestañas de la partida' },
-    [['', 'Partida'], ['reglas', 'Reglas'], ['calendario', 'Calendario']].map(([k, t]) => h('a', { class: 'tab', href: '#master--galeria--' + id + (k ? '--' + k : ''), 'aria-current': k === tab ? 'page' : null, text: t })))));
+    [['', 'Partida'], ['personajes', 'Personajes'], ['reglas', 'Reglas'], ['calendario', 'Calendario']].map(([k, t]) => h('a', { class: 'tab', href: '#master--galeria--' + id + (k ? '--' + k : ''), 'aria-current': k === tab ? 'page' : null, text: t })))));
   if (enReglas) { content.appendChild(h('h2', { class: 'm-h', text: p.n })); viewReglas(content); return; }
   if (tab === 'calendario') { content.appendChild(h('h2', { class: 'm-h', text: p.n })); viewCalendario(content, p); return; }
+  if (tab === 'personajes') { content.appendChild(h('h2', { class: 'm-h', text: p.n })); viewPjsPartida(content, id); return; }
   // the head: title, short description, state; who prepared it
   const tIn = h('input', { type: 'text', class: 'par-tin', value: p.n, maxlength: '120', 'aria-label': 'Título de la partida', disabled: can ? null : true });
   tIn.addEventListener('change', () => { const v = tIn.value.trim() || p.n; cambiaPar(id, p, x => { x.n = v; }, 'Título guardado'); });

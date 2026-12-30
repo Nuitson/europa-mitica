@@ -8,6 +8,8 @@ const es = (sale, debe, que) => { const a = JSON.stringify(sale), b = JSON.strin
 document.getElementById('web').innerHTML = /<body[^>]*>([\s\S]*)<\/body>/.exec(await (await fetch('index.html')).text())[1];
 window.EM_DATA = { data: await (await fetch('data/ayudas.json')).json(), hech: await (await fetch('data/hechizos.json')).json(), img: {} };
 window.EM_WEB = { guest: true, saga: null, rol: null, uid: null, user: null, db: null, assets: null, api: () => Promise.reject(new Error('sin servidor')), blobUrl: () => null, entrar: () => {}, refresh: () => {} };
+// (los módulos se importan en círculo: se entra por todo.js, como la web, para que carguen en su orden)
+await import('../../js/app/saga/todo.js');
 const [R, C, B, V, E, ST, TR, PF, LB, TO, RM, IN] = await Promise.all(['saga/rules.js', 'creation/rules.js', 'saga/combate.js', 'saga/envejecimiento.js', 'saga/equipo.js', 'saga/state.js', 'saga/traspaso.js', 'saga/pjfile.js', 'saga/library.js', 'saga/textoobjeto.js', 'saga/rdomisterio.js', 'info.js'].map(m => import('../../js/app/' + m)));
 const S = ST.S;
 S.estado = { anio: 1220, est: 1, aura: 3 };

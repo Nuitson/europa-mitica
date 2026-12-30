@@ -2118,6 +2118,38 @@ button.eq-cell:hover { border-color: var(--gold); }
 .par-add input[type=file] { flex: 1 1 200px; }
 .par-ficha { justify-self: start; }
 .par-pnj + .fh { margin: 0 0 4px; }
+.ppj-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 12px; align-items: start; margin-bottom: 20px; }
+.ppj { display: grid; gap: 12px; min-width: 0; padding: 14px; border: 1px solid var(--rule); border-radius: 10px; background: var(--card); overflow-wrap: anywhere; }
+.ppj ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.ppj-cab { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.ppj-ret { flex: none; width: 64px; height: 64px; border-radius: 10px; object-fit: cover; object-position: 50% 20%; border: 1px solid var(--rule-2); }
+.ppj-nom { flex: 1 1 130px; min-width: 0; }
+.ppj-nom h3 { margin: 0; font: 600 19px/1.2 var(--f-body); }
+.ppj-nom h3 a { color: var(--ink); }
+.ppj-nom small { color: var(--ink-3); font: 13px/1.3 var(--f-ui); }
+.ppj-conf { display: grid; justify-items: end; gap: 5px; margin-left: auto; font: 600 13px/1.2 var(--f-ui); color: var(--ink-2); }
+.ppj-pts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 3px; max-width: 70px; }
+.ppj-pts i { width: 10px; height: 10px; border-radius: 50%; background: var(--gold); }
+.ppj-salud { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 8px 0; border-block: 1px solid var(--rule); }
+.ppj .ppj-her { gap: 10px; }
+.ppj-her li { display: flex; align-items: center; gap: 2px; color: var(--ink-3); opacity: .45; }
+.ppj-her li.on { color: var(--neg); opacity: 1; }
+.ppj-fat { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font: 600 13px/1.2 var(--f-ui); color: var(--ink-2); }
+.ppj .ppj-fat ul { gap: 2px; }
+.ppj-fat li { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--rule-2); color: var(--ink-3); }
+.ppj-fat li.on { border-color: var(--neg); color: var(--neg); }
+.ppj-fat li.ahora { background: var(--ink-2); border-color: var(--ink-2); color: var(--card); }
+.ppj-con, .ppj-malus { display: flex; align-items: center; gap: 4px; margin: 0; font: 600 13px/1.2 var(--f-ui); color: var(--ink-2); }
+.ppj-malus { color: var(--neg); }
+.ppj-sec h4 { margin: 0 0 6px; font: 500 12px/1 var(--f-ui); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
+.ppj-rasgo, .ppj-def { border: 1px solid var(--rule-2); border-radius: 999px; font: 14px/1.3 var(--f-body); color: var(--ink); }
+.ppj-rasgo { padding: 3px 10px; }
+.ppj-rasgo.neg { border-color: var(--neg); color: var(--neg); }
+.ppj-chips li { min-width: 0; max-width: 100%; }
+.ppj-def { display: flex; align-items: center; gap: 6px; max-width: 100%; padding: 3px 10px 3px 4px; background: transparent; text-align: left; cursor: pointer; }
+.ppj-def:hover { border-color: var(--gold); }
+.ppj-def .img-vd { flex: none; width: 24px; height: 24px; margin: 0; border-width: 1.5px; }
+.ppj-def small { flex: none; white-space: nowrap; color: var(--ink-3); font: 12px/1 var(--f-ui); }
 .par-aura { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: flex-end; }
 .par-aura input[type=number], .par-add input[type=number] { width: 5.5em; }
 .par-aqui { font: 500 12px/1 var(--f-ui); letter-spacing: .05em; text-transform: uppercase; align-self: center; }

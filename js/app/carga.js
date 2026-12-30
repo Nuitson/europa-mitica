@@ -213,6 +213,7 @@ saga/alianzaviabilidad.js
 saga/imagenvt.js
 saga/reglas.js
 saga/calendario.js
+saga/partidapjs.js
 saga/tiradas.js
 saga/filtros.js
 saga/librosnombres.js
