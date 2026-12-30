@@ -350,6 +350,14 @@ grupo('mesa', function () {
     comprueba(bien(escribe('beto', poner('mesa/pj-pgrog', []))) && bien(escribe('master', poner('mesa/pj-pana', []))), 'grog de reserva y máster');
     comprueba(isset(lee('beto')['mesa/combate']), 'todos leen la mesa');
 
+    $ja = 'mesa/j-' . uid('ana');
+    comprueba(bien(escribe('ana', poner($ja, ['pj' => 'pana', 'par' => 's1', 'quien' => 'Otro', 'uid' => 'otro']))), 'elige a quién lleva');
+    comprueba(doc($ja)['quien'] === 'Ana' && doc($ja)['uid'] === uid('ana'), 'quién lo pone el servidor');
+    comprueba(falla(escribe('ana', poner($ja, ['pj' => 'pbeto', 'par' => 's1']))) && falla(escribe('ana', poner($ja, ['par' => 's1']))), 'no el personaje de otro ni ninguno');
+    comprueba(falla(escribe('beto', poner($ja, ['pj' => 'pbeto']))) && falla(escribe('beto', borrar($ja))), 'no escribe la de otro');
+    comprueba(bien(escribe('beto', poner('mesa/j-' . uid('beto'), ['pj' => 'pgrog', 'par' => 's1']))), 'un grog de reserva sí');
+    comprueba(isset(lee('beto')[$ja]) && bien(escribe('ana', borrar($ja))), 'todos la leen; la suya la borra');
+
     comprueba(bien(escribe('master', poner('sesiones/s1', ['n' => 'Sesión 1', 'par' => 's1', 'estado' => 'prevista']))), 'el máster pone una sesión');
     comprueba(falla(escribe('ana', poner('sesiones/s2', []))) && falla(escribe('ana', cambiar('sesiones/s1', ['n' => 'x']))) && falla(escribe('ana', borrar('sesiones/s1'))), 'un jugador no');
     $a = lee('ana');
@@ -361,6 +369,25 @@ grupo('mesa', function () {
     comprueba(bien(escribe('master', poner($ma, ['r' => 'quiza']))) && doc($ma)['quien'] === 'Ana', 'el máster la apunta');
     comprueba(falla(escribe('master', poner('asistencia/s1--nadie', ['r' => 'si'])), 'usuario'), 'de una cuenta que no existe, no');
     comprueba(!array_filter(llama('ana', 'contenido')['items'], fn($i) => preg_match('#^(tiradas|mesa|sesiones|asistencia)/#', $i['ruta'])), 'no salen en «Mis creaciones»');
+});
+
+/* ---------- las notas de los jugadores */
+grupo('notas', function () {
+    $r = 'pnotas/n1';
+    $ve = fn(string $quien) => isset(lee($quien)[$r]);
+    comprueba(bien(escribe('ana', poner($r, ['par' => 's1', 'ref' => 'x', 'texto' => 'secreta', 'oculta' => true, 'autor' => uid('beto'), 'nombre' => 'Beto']))), 'un jugador escribe una nota oculta');
+    comprueba(doc($r)['autor'] === uid('ana') && doc($r)['nombre'] === 'Ana', 'la firma la pone el servidor');
+    comprueba($ve('ana') && $ve('master') && !$ve('beto'), 'oculta: la ven su autor y el máster');
+    comprueba(!in_array($r, llama('beto', 'leer', ['desde' => 1])['rutas'], true) && !isset(llama('beto', 'leer', ['desde' => 1])['docs'][$r]) && !isset(llama('beto', 'leer', ['solo' => [$r]])['docs'][$r]), 'ni en la lista ni pidiéndola');
+    comprueba(in_array($r, llama('ana', 'leer', ['desde' => 1])['rutas'], true), 'en la lista de su autor sí');
+    comprueba(falla(escribe('beto', cambiar($r, ['oculta' => false]))) && falla(escribe('beto', borrar($r))), 'otro no la cambia ni la borra');
+    comprueba(bien(escribe('ana', cambiar($r, ['oculta' => false, 'autor' => uid('beto'), 'nombre' => 'Beto']))) && $ve('beto'), 'al hacerla pública la ve otro');
+    comprueba(doc($r)['autor'] === uid('ana') && doc($r)['nombre'] === 'Ana', 'al cambiarla no se cambia la firma');
+    escribe('ana', cambiar($r, ['oculta' => true]));
+    $d = doc($r);
+    comprueba(bien(escribe('master', borrar($r))) && bien(escribe('master', poner($r, $d))), 'el máster la borra y la repone');
+    comprueba(autor($r) === uid('ana') && $ve('ana') && !$ve('beto'), 'sigue siendo de quien la escribió, y oculta');
+    comprueba(bien(escribe('ana', borrar($r))), 'y la borra su autor');
 });
 
 /* ---------- eliminar */

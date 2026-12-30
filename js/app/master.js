@@ -7,7 +7,7 @@ import { KEYP, S, TIPOS, TIPOS_PL, tkey } from './saga/state.js';
 import { retratoPj } from './saga/imagenes.js';
 import { confirmButton, falta, field, monogram, openModal, pjsSorted, sagaCrumbs, statusNote, toast } from './saga/core.js';
 import { delAnimal, formaTxt } from './saga/virtudesjuego.js';
-import { edadTxt, AURA_TIPOS, AURA_X, auraNow, auraRevelada, auraVistaCon, auraTxt, botchDice, calc, canCeremony, canWrite, ceremonialOn, ceremonyToggle, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaButtons, formasOf, isRitual, malusOf, numv, REALM_POW, realmMod, refocusCer, sagaAura, sgn, spellTotal, vdCards, vdTreeCards, impioToggle, magiaAura, magiaAuraTxt } from './saga/rules.js';
+import { edadTxt, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, ceremonialOn, ceremonyToggle, curSeason, entriesOf, estadoFisico, estadoTxt, formaActiva, formaButtons, formasOf, isRitual, malusOf, numv, REALM_POW, realmMod, refocusCer, sagaSede, sgn, spellTotal, vdCards, vdTreeCards, impioToggle, magiaAura, magiaAuraTxt, auraRevelada, auraVistaCon } from './saga/rules.js';
 import { iconoReino } from './saga/reinos.js';
 import { writeEstado } from './saga/seasons.js';
 import { spellInfo } from './info.js';
@@ -20,12 +20,12 @@ import { seresSec } from './saga/nuevo.js';
 import { principalSec } from './saga/alianzaprincipal.js';
 import { cuantasOf, reglasOfSec } from './saga/reglasoficiales.js';
 import { hayReglas, panelReglas } from './saga/reglaspanel.js';
-import { viewGaleria } from './saga/galeria.js';
-import { viewPartidas } from './saga/partidas.js';
+import { viewPartida, viewPartidas } from './saga/partidas.js';
 import { ritualesSec } from './saga/rituales.js';
 import { crepPendSec } from './saga/crepusculopend.js';
 import { lanzMaster } from './saga/efectosmagicos.js';
 import { auraReferencia } from './saga/auras.js';
+import { asentarLugar } from './saga/asentar.js';
 import { masterTablas } from './saga/tablas.js';
 import { masterViaje } from './saga/viaje.js';
 import { openCombate, openPeligros } from './saga/combate.js';
@@ -41,20 +41,16 @@ import { botonMenos, conConfianza, openSesionConfianza, puntosDe, puntuacion } f
    aura mágica ×1, feérica ×½ (redondeando hacia arriba), divina ×−3 e infernal ×−1, y en un aura de otro reino un dado de
    pifia más por cada punto de aura. El laboratorio sigue usando el aura de la alianza. Un desplegable muestra los rasgos
    de personalidad, virtudes y defectos de cualquier personaje, y sus hechizos con el aura elegida.
-   La pestaña «Sesión» lo junta todo en una página: el aura y la fecha de la escena, la galería de la sesión con sus
-   partidas (saga/galeria.js, saga/partidas.js) y los personajes. */
+   La pestaña «Sesión» lo junta todo en una página: las partidas (saga/partidas.js), el aura y la fecha de la escena y
+   los personajes. */
 const MST = { tipo: null, nivel: null, lugar: null, redraw: null };
 
 const M_TABS = [['escena', 'Sesión'], ['tribunales', 'Tribunales'], ['formulas', 'Fórmulas'], ['tablas', 'Tablas'], ['correspondencia', 'Correspondencia'], ['viaje', 'Viaje'], ['reglas', 'Nuevas reglas', 'reglas'], ['pendiente', 'Pendiente de mover y asignar'], ['libros', 'Libros', 'dev']];
 /* «dev»: only for the developers of the web (accounts with the administrator level) */
 const isDev = () => !!(window.EM_WEB && window.EM_WEB.user && window.EM_WEB.user.admin);
 const mTabs = () => M_TABS.filter(t => (t[2] === 'reglas' ? hayReglas('master') : t[2] !== 'dev' || isDev()));   // «reglas»: only with one of them switched on (saga/reglaspanel.js)
-// until when the «Sesión» page keeps going to its gallery (coming back from a game); scrolling or a key stops it
-let IR_GAL = 0;
-['wheel', 'touchstart', 'keydown'].forEach(t => window.addEventListener(t, () => { IR_GAL = 0; }, { passive: true }));
-
-/* sub: what comes after the tab in the address. The scene and the session's gallery are one tab («Sesión», #master):
-   #master--galeria is that page at its gallery, and #master--galeria--{partida} one of its games */
+/* sub: what comes after the tab in the address. #master is the «Sesión» tab (also #master--galeria, its old gallery),
+   and #master--galeria--{partida} one of its games */
 function viewMaster(tab, sub) {
   page.innerHTML = '';
   MST.redraw = null; MST.drawAura = null;
@@ -86,7 +82,7 @@ function viewMaster(tab, sub) {
   // the spells cast on another player's character, waiting to be accepted (saga/lanzapend.js)
   const lnz = lanzMaster();
   if (lnz) content.appendChild(lnz);
-  if (gal && sub) { viewGaleria(content, sub); return; }   // one game (saga/partidas.js)
+  if (gal && sub) { viewPartida(content, sub); return; }   // one game (saga/partidas.js)
   if (cur === 'libros') { content.appendChild(masterHecho()); content.appendChild(masterLibros()); return; }
   if (cur === 'tribunales') { content.appendChild(masterTribunales()); return; }
   if (cur === 'formulas') { content.appendChild(masterFormulas()); return; }
@@ -95,30 +91,15 @@ function viewMaster(tab, sub) {
   if (cur === 'viaje') { content.appendChild(masterViaje()); return; }
   if (cur === 'reglas') { content.appendChild(h('p', { class: 'doc-blurb', text: 'Las reglas opcionales de otros libros que tienes encendidas en «Opciones», «Nuevas reglas oficiales», y que usa el máster.' })); content.appendChild(panelReglas('master')); return; }
   if (cur === 'pendiente') { content.appendChild(masterPendiente()); return; }
-  content.appendChild(h('p', { class: 'doc-blurb', text: 'La sesión de juego en una página: arriba, las partidas; después, el aura de la escena (al aplicarla cambian los totales de lanzamiento de todas las fichas) y la fecha con su cielo; luego, la galería de la sesión, con lo que ven los jugadores; y debajo, cualquier personaje con sus rasgos de personalidad, virtudes y defectos.' }));
+  content.appendChild(h('p', { class: 'doc-blurb', text: 'La sesión de juego en una página: arriba, las partidas; después, el aura de la escena (al aplicarla cambian los totales de lanzamiento de todas las fichas) y la fecha con su cielo; y debajo, cualquier personaje con sus rasgos de personalidad, virtudes y defectos.' }));
   content.appendChild(h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn ghost', onclick: () => window.print() }, 'Imprimir la pantalla'),
     canWrite() ? h('button', { type: 'button', class: 'btn ghost', onclick: () => openSesionConfianza() }, 'Puntos de Confianza de la sesión') : null]));
   // the games, the first section (saga/partidas.js)
   foldable(viewPartidas(content), 'partidas');
   // the scene's aura on the left, the day and its sky on the right; each folds away
   content.appendChild(h('div', { class: 'm-duo' }, [foldable(masterAura(), 'aura'), foldable(masterFecha(), 'fecha')]));
-  // the session's gallery: what the players see and the presentation (saga/galeria.js)
-  const galSec = h('section', { class: 'm-sec m-gal', 'aria-labelledby': 'm-gal-h' }, [h('h2', { class: 'm-h', id: 'm-gal-h', text: 'Galería de la sesión' })]);
-  viewGaleria(galSec);
-  content.appendChild(foldable(galSec, 'galeria'));
   content.appendChild(masterPjs());
-  // coming back from a game (#master--galeria): the page opens at the gallery, and stays there while the saga's data
-  // arrive and draw it again (a few seconds), unless the master scrolls first. The address becomes #master
-  if (gal) {
-    history.replaceState(null, '', '#master');
-    IR_GAL = Date.now() + 3000;
-    if (galSec.classList.contains('folded')) galSec.querySelector('.m-fold-btn').click();
-  }
-  if (IR_GAL > Date.now()) {
-    const ir = () => { const s = document.querySelector('.m-gal'); if (s && IR_GAL > Date.now()) s.scrollIntoView({ block: 'start' }); };
-    queueMicrotask(ir);   // after the router's own scroll to the top
-    requestAnimationFrame(() => requestAnimationFrame(ir));   // after it puts back where a page drawn again was
-  }
+  if (gal) history.replaceState(null, '', '#master');   // (#master--galeria: the old address of the gallery)
 }
 
 /* «Pendiente de mover y asignar»: tools taken out of where they were (the armoury), until they get a place of their own */
@@ -580,7 +561,7 @@ function masterAura() {
   const back = h('button', { type: 'button', class: 'btn ghost', id: 'm-back' }, 'Volver a la alianza');
   back.addEventListener('click', async () => {
     back.disabled = true;
-    if (await writeEstado({ escena: null }, 'De vuelta en la alianza: aura ' + auraTxt('magica', sagaAura()))) { MST.tipo = 'magica'; MST.nivel = sagaAura(); MST.lugar = ''; MST.rTipo = ''; }
+    if (await writeEstado({ escena: null }, 'De vuelta en la alianza: aura ' + auraTxt(sagaSede().tipo, sagaSede().nivel))) { MST.tipo = sagaSede().tipo; MST.nivel = sagaSede().nivel; MST.lugar = ''; MST.rTipo = ''; }
     back.disabled = false;
   });
   const keep = h('button', { type: 'button', class: 'btn ghost', id: 'm-keep' }, 'Guardar lugar');
@@ -603,12 +584,12 @@ function masterAura() {
       const del = canWrite() ? h('button', { type: 'button', class: 'x m-del', 'aria-label': 'Quitar ' + x.n, title: 'Quitar', onclick: async () => {
         await writeEstado({ lugares: places.filter((_, j) => j !== i) }, 'Lugar quitado: ' + x.n);
       } }, '×') : null;
-      box.appendChild(h('span', { class: 'm-pl', role: 'listitem' }, [go, del]));
+      box.appendChild(h('span', { class: 'm-pl', role: 'listitem' }, [go, del].concat(canWrite() ? asentarLugar({ ref: 'n:' + tkey(x.n), n: x.n, tipo: x.tipo, nivel: numv(x.nivel) }, null, 'lnk') : [])));
     });
     sec.appendChild(h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Lugares guardados' }), box]));
   }
   sec.appendChild(auraReferencia((tipo, n, lugar) => { MST.tipo = tipo; MST.nivel = n; MST.lugar = lugar; MST.rTipo = ''; nivel.value = String(n); lugar_.value = lugar; draw(); }));
-  sec.appendChild(h('p', { class: 'note', html: 'Tabla de interacción de reinos de <i>Ars Magica</i> 5ª ed., cap. 12 (Reinos): el modificador se suma a los totales de lanzamiento; los medios se redondean hacia arriba. En un aura de otro reino se tira un dado de pifia más por cada punto de aura. El laboratorio usa el aura de la alianza (' + esc(auraTxt('magica', sagaAura())) + ').' }));
+  sec.appendChild(h('p', { class: 'note', html: 'Tabla de interacción de reinos de <i>Ars Magica</i> 5ª ed., cap. 12 (Reinos): el modificador se suma a los totales de lanzamiento; los medios se redondean hacia arriba. En un aura de otro reino se tira un dado de pifia más por cada punto de aura. El laboratorio usa el aura de la alianza (' + esc(auraTxt(sagaSede().tipo, sagaSede().nivel)) + ').' }));
 
   function draw() {
     segs.querySelectorAll('.seg').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === MST.tipo ? 'true' : 'false'));

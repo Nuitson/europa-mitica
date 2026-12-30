@@ -20,7 +20,7 @@ import { zoomImg } from '../blocks.js';
 import { page } from '../views.js';
 import { S, SEASONS } from './state.js';
 import { confirmButton, dbWrite, falta, field, inp, localDel, localPut, openModal, sagaCrumbs, seasonPicker, shrinkImage, stamp, statusNote, toast } from './core.js';
-import { puede, SIN_PERMISO, canWrite, curSeason, numv, sname } from './rules.js';
+import { puede, SIN_PERMISO, canWrite, curSeason, numv, skey, sname } from './rules.js';
 import { EXTS, esDocumento, leerDocumento } from './documentos.js';
 import { CASAS, casaDeSlug, casaSlug, color, COLOR_HISTORIA, COLOR_ORDEN, COLOR_SAGA, PAGINA } from './casas.js';
 import { autoGuardado, restaura } from './autoguardado.js';
@@ -436,7 +436,7 @@ function openImport() {
       } catch (e) { fallos.push(f.name + (e && e.message ? ' (' + e.message + ')' : '')); }
     }
     ponImagenes(imgs, nuevos);
-    nuevos.sort(orden).forEach(x => drafts.push(x));
+    nuevos.sort((a, b) => skey(a.anio, a.est) - skey(b.anio, b.est)).forEach(x => drafts.push(x));
     const msg = [];
     const conImg = nuevos.filter(x => x.file).length;
     if (nuevos.length) msg.push(nuevos.length + (nuevos.length === 1 ? ' entrada leída' : ' entradas leídas') + (conImg ? ', ' + conImg + ' con imagen' : '') + '.');

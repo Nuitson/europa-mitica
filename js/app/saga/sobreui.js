@@ -1,4 +1,4 @@
-/* Piezas comunes de las tiradas sobrenaturales de la ficha (maleficia.js, milagros.js): una casilla numérica, un desplegable y el bloque «Más opciones»,
+/* Piezas comunes de las tiradas sobrenaturales de la ficha (maleficia.js, milagros.js, magiapropia.js): una casilla numérica, un desplegable, las fichas de elegir, las cifras del total y el bloque «Más opciones»,
    para que la ficha enseñe solo lo necesario (qué lanzas y el botón) y lo demás quede plegado. */
 import { h, load, store } from '../base.js';
 import { vmOn } from './vistamovil.js';
@@ -25,6 +25,18 @@ export function chk(label, get, set) {
   c.addEventListener('change', () => set(c.checked));
   return h('label', { class: 'sob-c' }, [c, ' ' + label]);
 }
+
+/* elegir una entre pocas, en fichas pequeñas (por dentro, botones de radio). op: [[valor, texto, detalle]]; con runa: su signo delante; con ayuda: lo que sale al pasar el ratón */
+let nf = 0;
+export function fichas(label, op, valor, on) {
+  const id = 'mp-' + (++nf);
+  return h('div', { class: 'mp-g', role: 'radiogroup', 'aria-labelledby': id }, [h('span', { class: 'mp-l', id, text: label }),
+    h('div', { class: 'mp-fs' }, op.map(o => h('label', { class: 'mp-f' + (o.runa ? ' mp-runa' : ''), title: o.ayuda || null }, [h('input', { type: 'radio', name: id, value: String(o[0]), checked: String(o[0]) === String(valor) ? true : null, onchange: () => on(o[0]) }),
+      o.runa ? h('i', { 'aria-hidden': 'true', text: o.runa }) : null, h('span', { text: o[1] }), o[2] != null && o[2] !== '' ? h('small', { text: String(o[2]) }) : null])))]);
+}
+/* las tres cifras de una tirada: el total sin el dado, el factor (o el nivel) y lo que hay que sacar */
+export const cifras = (total, fd, falta, rotulo) => h('p', { class: 'mp-num' }, [h('span', null, ['Total ', h('b', { text: String(total).replace('-', '−') })]), fd == null ? null : h('span', null, [(rotulo || 'Factor') + ' ', h('b', { text: String(fd) })]),
+  falta == null ? null : h('span', { class: falta > 10 ? 'mp-lejos' : '' }, falta <= 0 ? 'Sale, salvo pifia' : ['Un ', h('b', { text: String(falta) }), ' en el dado'])].filter(Boolean));
 
 /* lo que no hace falta casi nunca, plegado */
 export const mas = (titulo, hijos) => h('details', { class: 'sob-mas' }, [h('summary', { text: titulo }), h('div', { class: 'sob-campos' }, hijos)]);

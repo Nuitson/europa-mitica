@@ -7,7 +7,7 @@ import { h, fmt } from '../base.js';
 import { ARTS_F, ARTS_T } from '../base.js';
 import { S } from './state.js';
 import { dbWrite, falta, inp, localPut, openModal, pjsSorted, sel, stamp, toast } from './core.js';
-import { abLvl, artLvl, veloAura, calc, canWrite, curSeason, entriesOf, habLevel, labTotal, labTxt, manaArt, numv, pjCar, sagaAura, sgn } from './rules.js';
+import { abLvl, artLvl, auraLab, calc, canWrite, curSeason, entriesOf, habLevel, labTotal, labTxt, manaArt, numv, pjCar, sgn, veloAura } from './rules.js';
 import { estres } from './combate.js';
 import { edadEn, envDe } from './envejecimiento.js';
 import { anotaInformidad } from './informidad.js';
@@ -147,7 +147,7 @@ function tiraExtraordinaria(o) {
 
 function pExp(ctx) {
   const { pj, c, id } = ctx, root = h('div'), per = numv(pjCar(pj)['Percepción']);
-  const st = { riesgo: 0, aura: Math.max(0, numv(sagaAura())), nivel: 0, hist: [] }, log = h('ul', { class: 'ef-list', 'aria-live': 'polite' }), b = h('button', { type: 'button', class: 'btn' }, 'Tirar en la tabla de Resultados Extraordinarios');
+  const st = { riesgo: 0, aura: Math.max(0, numv(auraLab(c, id).v)), nivel: 0, hist: [] }, log = h('ul', { class: 'ef-list', 'aria-live': 'polite' }), b = h('button', { type: 'button', class: 'btn' }, 'Tirar en la tabla de Resultados Extraordinarios');
   const linea = (t, z) => {
     const li = h('li', { text: t });
     if (z && ctx.can && id) { const a = h('button', { type: 'button', class: 'btn ghost' }, 'Anotar ' + z + (z === 1 ? ' punto' : ' puntos') + ' de Informidad'); a.addEventListener('click', async () => { a.disabled = true; if (!(await anotaInformidad(id, z, 'Experimentación arcana'))) a.disabled = false; }); li.appendChild(a); }
@@ -344,7 +344,7 @@ function pErr(ctx) {
   const { pj, c, id } = ctx, root = h('div'), log = h('ul', { class: 'ef-list', 'aria-live': 'polite' });
   const intl = numv(pjCar(pj).Inteligencia), tm = habLevel(c, 'Teoría Mágica'), per = numv(pjCar(pj)['Percepción']);
   const web = txList().filter(t => t.src === 'web').sort((a, b) => (b.errores ? 1 : 0) - (a.errores ? 1 : 0) || String(a.n).localeCompare(String(b.n), 'es'));
-  const st = { tx: (web.find(t => t.errores) || {}).doc || '', aura: Math.max(0, numv(sagaAura())), mod: 0 };
+  const st = { tx: (web.find(t => t.errores) || {}).doc || '', aura: Math.max(0, numv(auraLab(c, id).v)), mod: 0 };
   const velo = veloAura(true);
   const linea = (t, z) => {
     const li = h('li', { text: t });

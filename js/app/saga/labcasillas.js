@@ -10,12 +10,14 @@ import { h } from '../base.js';
 import { field, sel as lista_, toast } from './core.js';
 import { numv, sgn } from './rules.js';
 import { conTextoVd, efectivo, efectoTxt, espDe, labCalc, opciones, sinActs, SOLAS } from './laboratory.js';
-import { cuadro, dibujo, dibujoVd, openLabVd } from './labmenus.js';
+import { dibujo, dibujoVd, openLabVd } from './labmenus.js';
 import { muebleDe } from './labmuebles.js';
-import { OBJETOS, queObjeto } from './labplanodibujos.js';
+import { dibujoForma } from './formaobjeto.js';
 
+// a drawing of labmuebles.js as a little picture, like dibujo (labmenus.js)
+const cuadro = ([q, f]) => h('span', { class: 'labt-ico', 'aria-hidden': 'true', html: '<svg viewBox="' + [-q, -q, 2 * q, 2 * q].join(' ') + '">' + f() + '</svg>' });
 const ALM = 'Almacenes', FALTA = 'Equipamiento Faltante', ELEM = 'Elemental';
-// each activity, with its piece of furniture: [activity, drawing (labplanodibujos.js), its name]
+// each activity, with its piece of furniture: [activity, drawing (labdibujoscas.js), its name]
 const ACT = [['Enseñanza', 'encerado', 'Encerado'], ['Experimentación', 'alambique', 'Alambiques'], ['Extracción de vis', 'balanza', 'Balanza'], ['Familiar', 'jaula', 'Jaula'],
   ['Objetos', 'herramientas', 'Herramientas'], ['Hechizos', 'atril', 'Atril'], ['Rituales de longevidad', 'caldero', 'Caldero'], ['Textos', 'escritorio', 'Escritorio']];
 // the other basic slots: what leaves them empty and what may take the place of the usual thing
@@ -32,7 +34,7 @@ function daDe(c, esObj, D) {
   else { const v = efecto(c, D); if (v) espDe(v, c).L.forEach(([k, n]) => { r[k] = (r[k] || 0) + n; }); }
   return r;
 }
-const imagenDe = (c, esObj) => (esObj ? dibujo((c.tipo || 'objeto') === 'objeto' ? (OBJETOS[c.dib] || OBJETOS[queObjeto(c)])[2] : c.tipo === 'ritual' ? 'circulo' : 'runas') : dibujoVd(c.n)) || h('span', { class: 'labt-ico lc-letra', 'aria-hidden': 'true', text: String(c.n || '?').slice(0, 1) });
+const imagenDe = (c, esObj) => (esObj ? ((c.tipo || 'objeto') === 'objeto' ? dibujoForma(c) : dibujo(c.tipo === 'ritual' ? 'circulo' : 'runas')) : dibujoVd(c.n)) || h('span', { class: 'labt-ico lc-letra', 'aria-hidden': 'true', text: String(c.n || '?').slice(0, 1) });
 // what a laboratory has in a basic slot instead of the usual thing, and what leaves it empty
 const puestoEn = (d, k) => (d.vd || []).filter(x => { const b = basDe(x.n); return b && b[0] === k; });
 const vaciaEn = (d, k, D) => (casDe(k)[3] ? puestoEn(d, k).find(x => x.n === casDe(k)[3]) : (d.vd || []).find(x => (x.n === FALTA || x.n === ELEM) && sinActs(x, D).includes(k)));
@@ -187,7 +189,7 @@ function casillasLab(o) {
     if (con) {
       const salas = k === ALM ? o.camaras().filter(x => x.t === 'almacen') : [];
       return [cab, ops, ...P.map(x => o.filaVd(x))].concat(k === ALM ? [h('b', { text: 'Objetos y hechizos guardados' }), lista || h('p', { class: 'note', text: 'Ninguno.' }), o.anadir,
-        salas.length ? h('p', { class: 'fh', text: 'Habitaciones: ' + salas.map(x => (x.n || 'Almacén') + ' (' + Math.round(numv(x.sup)) + ' m²)').join(', ') + '. Se cambian más abajo, en «Forma y habitaciones».' }) : null] : []);
+        salas.length ? h('p', { class: 'fh', text: 'Habitaciones: ' + salas.map(x => (x.n || 'Almacén') + ' (' + Math.round(numv(x.sup)) + ' m²)').join(', ') + '. Se cambian más abajo, en «Habitaciones».' }) : null] : []);
     }
     return [cab, ops, h('b', { text: 'Lo que la mejora' }), lista || h('p', { class: 'note', text: 'Nada.' }),
       h('div', { class: 'lab-add' }, [boton('Poner una Virtud o Defecto', () => elegir({ titulo: 'Lo que mejora ' + k, ayuda: 'Al elegir una, su punto va a ' + k + '.', vale: v => mejora(v, k), nueva: x => { if (!da(x)[k] && huecos(x, k).length) lleva_a(x, k); } }))]
@@ -206,7 +208,7 @@ function casillasLab(o) {
   return { fijas: zonaF, bolsa: zonaB, draw: draw, pinta: pinta, elige: c => { sel = c; } };
 }
 
-/* ---------- las casillas del plano (labplano.js). Con Tamaño 0 hay doce, las básicas, y ninguna libre; cada punto de Tamaño o de Perfeccionamiento
+/* ---------- las casillas del plano (labplanocas.js). Con Tamaño 0 hay doce, las básicas, y ninguna libre; cada punto de Tamaño o de Perfeccionamiento
    añade una y cada punto de Virtud ocupa una. El Defecto que vacía una básica deja la suya para una Virtud; los demás añaden una por punto.
    → { basicas: [{ k, mueble, dicho, sin: el Defecto que la vacía, otra: lo que hay en vez de lo corriente, tacha: { x: quien la tacha, t } }], virtudes: [{ x, n: cuántas ocupa, sobra }], libres, total } */
 function repartoLab(lab, D) {

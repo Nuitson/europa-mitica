@@ -1,7 +1,7 @@
 /* Creación de personajes: el compendio de virtudes y defectos y las reglas de creación. */
 import { artOf, ARTS, ARTS_F, ARTS_T, DATA, DOCS, esc, h, norm } from '../base.js';
 import { ABIL_STD, CASAS, CAT_OF, catOficio, CHARS, claveHab, KEYP, S, tkey, VD_CATS } from '../saga/state.js';
-import { abCost, abLvl, afHab, afXp, artLvl, calc, curSeason, guessCat, multPx, numv, sgn } from '../saga/rules.js';
+import { acelerada, nivelHab, abCost, abLvl, afHab, afXp, artLvl, calc, curSeason, guessCat, multPx, numv, sgn } from '../saga/rules.js';
 import { GEN_F } from './generos.js';
 
 /* ---------- the character's grammatical gender (pj.genero: 'm', 'f' or 'n'; none means the compendium's masculine).
@@ -1071,8 +1071,8 @@ function creationCheck(d) {
   const over = [];
   (d.hab || []).forEach(x => {
     if (!String(x.n || '').trim()) return;
-    const on = afHab(fx, x.n), L = abLvl(afXp(numv(x.base), multPx(fx, x.n, x.cat)));
-    if (L > cap + (on ? 2 : 0)) over.push(x.n + ' ' + L);
+    const on = afHab(fx, x.n), L = nivelHab(x.n, afXp(numv(x.base), multPx(fx, x.n, x.cat)), d.hab);
+    if (!acelerada(x.n, d.hab) && L > cap + (on ? 2 : 0)) over.push(x.n + ' ' + L);   // (an accelerated Ability goes up as an Art, with no limit by age: HMRE, p. 139)
   });
   if (over.length && cls !== 'otro') avisos.push('Con ' + (age == null ? '?' : age) + ' años, ninguna habilidad debería pasar de ' + cap + ' al crear el personaje (' + (cap + 2) + ' con Afinidad): ' + over.join(', ') + '.');
   const ax = accessOf(d);

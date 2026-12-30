@@ -121,6 +121,8 @@ function noHermeticaLi() {
   return h('li', null, h('a', { class: 't-doc', href: '#nohermetica', html: ESTRELLA + '<span>Magia no hermética</span>' }));
 }
 
+const librosUl = () => h('ul', null, [reinoMagicoLi(), lordsOfMenLi(), citiesGuildsLi(), artAcademeLi(), reinoInfernalLi(), reinoDivinoLi()].concat(librosTextoLi()));
+
 /* the shared aids (game aids…); the saga's own folder goes in its sections (saga/home.js) */
 function renderTree() {
   const root = document.getElementById('tree');
@@ -135,8 +137,10 @@ function renderTree() {
         // in the game aids, the guides (the documents named «Guía…») go in a subfolder of their own, which folds too
         const aids = !trail.length && n.f === 'Ayudas de juego', esGuia = c => c.d && /^Guía/.test(DOCS[c.d].title);
         const dentro = ul((n.children || []).filter(c => !aids || !esGuia(c)), trail.concat(n.f));
+        // and so do the books with a page of their own, in «Libros», under the guides
+        if (aids) dentro.insertBefore(foldLi('t:' + key + '/Libros', folderLabel('Libros'), librosUl()), dentro.firstChild);
         if (aids) dentro.insertBefore(foldLi('t:' + key + '/Guías', folderLabel('Guías'), ul(n.children.filter(esGuia), trail.concat(n.f, 'Guías'))), dentro.firstChild);
-        if (!trail.length && n.f === 'Ayudas de juego') { dentro.insertBefore(reglasLi(), dentro.firstChild); dentro.appendChild(hechizosLi()); dentro.appendChild(bestiarioLi()); dentro.appendChild(noHermeticaLi()); dentro.appendChild(ordenLi()); dentro.appendChild(reinoMagicoLi()); dentro.appendChild(lordsOfMenLi()); dentro.appendChild(citiesGuildsLi()); dentro.appendChild(artAcademeLi()); dentro.appendChild(reinoInfernalLi()); dentro.appendChild(reinoDivinoLi()); dentro.append(...librosTextoLi()); dentro.appendChild(traspasoLi()); }
+        if (!trail.length && n.f === 'Ayudas de juego') { dentro.insertBefore(reglasLi(), dentro.firstChild); dentro.appendChild(hechizosLi()); dentro.appendChild(bestiarioLi()); dentro.appendChild(noHermeticaLi()); dentro.appendChild(ordenLi()); dentro.appendChild(traspasoLi()); }
         u.appendChild(foldLi('t:' + key, folderLabel(n.f), dentro));
       }
     });

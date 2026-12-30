@@ -170,13 +170,9 @@ function limiteActividad(pj) {
 /* the combat figures of a character or creature, from its sheet */
 function fichaCombate(id) {
   const pj = conId(id);
-  if (pj.tipo === 'Criatura' && pj.criatura) {   // a creature fights with its first attack and its Soak; its other attacks are on the sheet
-    const k = pj.criatura, a = (k.ataques || [])[0] || {};
-    return { pj: id, nombre: pj.nombre, ini: numv(a.ini), ata: numv(a.ata), def: numv(a.def), dan: numv(a.dan), agu: numv(k.aguante), tam: numv(pj.tam), hab: 0, esc: 0, lid: 0, heridas: {}, fl: 0 };
-  }
   const cb = (() => { try { return combatePj(pj, calc(pj, entriesOf(id)), equipoDe(pj)); } catch (e) { return null; } })();
   const m = cb ? cb.mano : null;
-  return { pj: id, nombre: pj.nombre, ini: m ? m.ini : numv(pjCar(pj).Rapidez), ata: m ? m.ata : 0, def: m ? m.def : 0, dan: m ? m.dan : 0, agu: cb ? cb.soak : numv(pjCar(pj).Vitalidad), tam: tamDe(pj), hab: m ? m.hab : 0, esc: m ? numv(m.escudo) : 0, lid: habLevel(calc(pj, entriesOf(id)), 'Liderazgo'), heridas: {}, fl: 0 };
+  return { pj: id, nombre: pj.nombre, ini: m ? numv(m.ini) : numv(pjCar(pj).Rapidez), ata: m ? numv(m.ata) : 0, def: m ? numv(m.def) : 0, dan: m ? numv(m.dan) : 0, agu: cb ? cb.soak : numv(pjCar(pj).Vitalidad), tam: tamDe(pj), hab: m ? m.hab : 0, esc: m ? numv(m.escudo) : 0, lid: habLevel(calc(pj, entriesOf(id)), 'Liderazgo'), heridas: {}, fl: 0 };
 }
 
 /* ---------------------------------------------------------------- the combat assistant (máster) */

@@ -25,6 +25,7 @@ import { conAvances, ritualAvance } from './saga/avances.js';
 import { ALCANCES as ALC_L, DURACIONES as DUR_L, guiaDe, nivelDe, OBJETIVOS as OBJ_L, SOLO_RITUAL } from './guias.js';
 import { baseTxt, fichasDeEfectos } from './generador.js';
 import { anadirProyecto, contextoMago, magosProyecto } from './saga/proyectos.js';
+import { formaElegida, guardaAspecto, matDeNombre, selectorForma } from './saga/formaobjeto.js';
 import { FRECUENCIAS, FUENTE, MATERIALES, TAMANOS, TEMPORALES } from './formamaterial.js';
 import { fymDe, fymTxt, selectorFym } from './fymselector.js';
 import { EJEMPLOS_ALIANZAS } from './objetosalianzas.js';
@@ -155,10 +156,11 @@ function openObjeto(o) {
   const tipoBox = h('div', { class: 'ob-tipos', role: 'radiogroup', 'aria-label': 'Tipo de objeto' });
   TIPOS.forEach(([k, t, s]) => tipoBox.appendChild(radio('ob-tipo', k, t, s, g.tipo, v => { g.tipo = v; vistaTipo(); drawRes(); })));
   const objIn = h('input', { type: 'text', maxlength: '80', placeholder: 'Varita de pino, anillo de plata, capa…', 'aria-label': 'El objeto', autocomplete: 'off' });
-  objIn.addEventListener('input', () => { g.objeto = objIn.value; drawRes(); });
-  const matS = h('select', { 'aria-label': 'Material' }, MATERIALES.map(([n, p], i) => h('option', { value: String(i), text: n + ' (' + p + ')', selected: i === g.mat ? true : null })));
+  // its shape and what it is made of, with its drawing; the material its name says goes in until another is chosen
+  const aspG = () => ({ n: g.objeto, dib: g.dib, mat: cargas() ? g.matC : g.mat, tam: cargas() ? null : g.tam, fym: g.fym, comps: imbuido() ? g.comps.map(c => c[0]) : [] });
+  const forma = selectorForma({ objeto: aspG, nota: i => MATERIALES[i][1] + (MATERIALES[i][1] === 1 ? ' punto' : ' puntos'), forma: k => { g.dib = k; forma.ve(); }, material: i => { g.mat = g.matC = i; g.matT = true; drawRes(); } });
+  objIn.addEventListener('input', () => { g.objeto = objIn.value; const m = g.matT || ej ? -1 : matDeNombre(g.objeto); if (m >= 0) g.mat = m; drawRes(); });
   const tamS = h('select', { 'aria-label': 'Tamaño' }, TAMANOS.map(([n, m, ej], i) => h('option', { value: String(i), text: n + ' (×' + m + '): ' + ej, selected: i === g.tam ? true : null })));
-  matS.addEventListener('change', () => { g.mat = num(matS.value); drawRes(); });
   tamS.addEventListener('change', () => { g.tam = num(tamS.value); drawRes(); });
   const talIn = h('input', { type: 'checkbox', id: 'ob-tal' });
   talIn.addEventListener('change', () => { g.talisman = talIn.checked; drawRes(); });
@@ -193,7 +195,8 @@ function openObjeto(o) {
     h('p', { class: 'fh', text: 'El libro no dice el material ni el tamaño: los de abajo son una propuesta.' + (ej.id === 'conservador-viandas' ? ' El libro pone «D: Concentración», pero su diseño suma +2 Solar, y así sale el nivel 19.' : '') })]) : null;
   const sTipo = h('section', { class: 'gn-s' }, [h('h3', { text: 'Tipo y objeto' }), h('div', { class: 'actions' }, [ejBtn]), ejNota, tipoBox,
     h('label', null, [h('span', { class: 'fl', text: 'El objeto' }), objIn]),
-    h('div', { class: 'gn-fila' }, [h('label', null, [h('span', { class: 'fl', text: 'Material' }), matS]), h('label', { class: 'gn-ancho' }, [h('span', { class: 'fl', text: 'Tamaño' }), tamS])]),
+    h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Forma y material' }), forma.el]),
+    h('label', null, [h('span', { class: 'fl', text: 'Tamaño' }), tamS]),
     capTxt, soloImb]);
 
   /* ---------------------------------------------------------------- 2 Efecto */
@@ -321,6 +324,7 @@ function openObjeto(o) {
   /* ---------------------------------------------------------------- the summary, always in sight */
   const res = h('div', { class: 'gn-res', 'aria-live': 'polite' });
   function drawRes() {
+    forma.ve();
     const cap = capacidad();
     capTxt.textContent = cargas() ? 'Un objeto con cargas no guarda vis: sirve cualquier material y tamaño (su forma y material siguen dando bonos).'
       : imbuido() && g.talisman && ctx ? 'Como talismán, le caben ' + cap + ' peones (su Técnica más alta + su Forma más alta), sea cual sea el material.'
@@ -355,6 +359,7 @@ function openObjeto(o) {
       lt: T.hay ? T.total : null, vis: c.vis, estaciones: c.estaciones, resumen: resumenTxt() };
     if (!cargas()) { x.material = MATERIALES[g.mat][0]; x.tamano = TAMANOS[g.tam][0]; }
     if (imbuido() && g.talisman) x.talisman = true;
+    if (formaElegida(aspG())) x.dib = g.dib;
     if (cargas() && c.cargas) x.cargas = c.cargas;
     if (g.compTxt.trim()) x.efecto.nota = g.compTxt.trim();
     if (g.guia) x.efecto.guia = g.guia;
@@ -416,7 +421,7 @@ function openObjeto(o) {
       ej ? '«Alianzas», pág. ' + ej.pag + '.' : '', (x.desc || '').split('\n')[0]].filter(Boolean).join(' ');
     // (its editor, already filled in: whether it is a weapon, a shield or an armour, and its figures, are said there)
     const [{ openArmEditor }, { claseDeNombre }] = await Promise.all([import('./saga/armeria.js'), import('./saga/actividades.js')]);
-    openArmEditor(null, Object.assign({ n: x.n, tipo: claseDeNombre(x.n), cant: 1, donde: 'En la armería', nota: nota.slice(0, 1500), nivel: e.nivel || 0 }, x.cargas ? { cargas: x.cargas } : {}), () => { arm.disabled = true; arm.title = 'Ya está en la armería'; destello(arm, 'hechizo'); });
+    openArmEditor(null, Object.assign({ n: x.n, tipo: claseDeNombre(x.n), cant: 1, donde: 'En la armería', nota: nota.slice(0, 1500), nivel: e.nivel || 0 }, guardaAspecto(aspG()), x.cargas ? { cargas: x.cargas } : {}), () => { arm.disabled = true; arm.title = 'Ya está en la armería'; destello(arm, 'hechizo'); });
   });
   copia.addEventListener('click', async () => {
     const x = diseno(), e = x.efecto;

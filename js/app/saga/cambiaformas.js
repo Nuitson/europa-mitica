@@ -161,7 +161,7 @@ function cfAviso(id, c, pj) {
   return h('p', { class: 'sh-aside cf-aviso', role: 'status' }, ['Cambiaformas: falta elegir ' + (pend === 1 ? 'un animal' : pend + ' animales') + '. ', h('button', { type: 'button', class: 'lnk', onclick: () => openCambiaformas(id) }, 'Elegir')]);
 }
 
-/* the buttons that change the shape, floating at the side of the sheet (tabs Ficha and Combate y equipo) as those of the Characteristics do at its foot:
+/* the buttons that change the shape, floating at the side of the sheet (tabs Ficha, Magia and Combate y equipo) as those of the Characteristics do at its foot:
    one for the human shape and one for each animal, by its initials. The one it is in is pressed; an animal's, pressed again, goes back to human.
    On a phone only the pressed one shows, not to cover the figures: touched, it opens the rest */
 function formaFlota(id, pj) {

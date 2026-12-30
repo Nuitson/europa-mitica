@@ -5,7 +5,7 @@
 import { ARTS, fmt } from '../base.js';
 import { S } from './state.js';
 import { dbWrite, localPut, pjsSorted, stamp } from './core.js';
-import { artLvl, calc, entriesOf, manaArt, numv, pjCar, sagaAura } from './rules.js';
+import { artLvl, calc, entriesOf, manaArt, numv, pjCar, sagaAura, visPropia, visSuma } from './rules.js';
 import { dadoEstres } from './envejecimiento.js';
 import { guarda, objetivosDe, opciones, progreso, tiraVis } from './objetivos.js';
 
@@ -22,10 +22,14 @@ function propuestasPnj(a, e) {
       px = Math.round(px);
       out.push({ tag: 'PNJ', txt: p.nombre + ': ' + op.actividad + ' (+' + fmt(px) + ' px)', run: async () => {
         const docId = id + '--' + a + '-' + e, doc = stamp({ pj: id, anio: a, est: e, tipo: op.tipo, actividad: op.actividad, reparto: [{ r: op.reparto[0].r, px: px }], nota: nota }, true);
-        const visRef = op.vis && ARTS.includes(op.vis.arte) ? S.db.collection('vis').doc() : null;
-        const visDoc = visRef ? stamp({ anio: a, est: e, tipo: 'Estudio', nota: p.nombre + ' estudia vis de ' + op.vis.arte, v: { [op.vis.arte]: -(op.vis.peones || 1) }, auto: 'estudio-' + docId }, true) : null;
-        const ok = await dbWrite(() => { const b = S.db.batch(); b.set('avance/' + docId, doc); if (visRef) b.set('vis/' + visRef.id, visDoc); return b.commit(); }, null);
-        if (ok) { localPut('av', docId, doc); if (visRef) localPut('vis', visRef.id, visDoc); }
+        // (the vis: his own and, what he lacks, the covenant's)
+        const ve = op.vis && ARTS.includes(op.vis.arte) ? { arte: op.vis.arte, peones: op.vis.peones || 1 } : null, suyos = ve ? Math.min(ve.peones, visPropia(S.pj[id], ve.arte)) : 0;
+        const visPj = suyos ? visSuma(S.pj[id].vis, ve.arte, -suyos) : null;
+        if (ve) doc.visEst = Object.assign(ve, suyos ? { mago: suyos } : {});
+        const visRef = ve && ve.peones > suyos ? S.db.collection('vis').doc() : null;
+        const visDoc = visRef ? stamp({ anio: a, est: e, tipo: 'Estudio', nota: p.nombre + ' estudia vis de ' + op.vis.arte, v: { [op.vis.arte]: suyos - ve.peones }, auto: 'estudio-' + docId }, true) : null;
+        const ok = await dbWrite(() => { const b = S.db.batch(); b.set('avance/' + docId, doc); if (visRef) b.set('vis/' + visRef.id, visDoc); if (visPj) b.update('personajes/' + id, stamp({ vis: visPj }, false)); return b.commit(); }, null);
+        if (ok) { localPut('av', docId, doc); if (visRef) localPut('vis', visRef.id, visDoc); if (visPj) localPut('pj', id, Object.assign({}, S.pj[id], { vis: visPj })); }
         return ok;
       } });
     } else {

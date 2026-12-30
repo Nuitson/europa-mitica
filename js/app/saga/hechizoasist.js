@@ -7,6 +7,7 @@ import { dbWrite, inp, localPut, openModal, sel, stamp, toast } from './core.js'
 import { calc, canWrite, entriesOf, habLevel, numv } from './rules.js';
 import { basesDe } from '../guias.js';
 import * as R from './hechizoregla.js';
+import { gruposMisterio, leeMisterio, magMisterio, misteriosDe } from './rdomisterio.js';
 
 const nota = t => h('p', { class: 'fh', text: t });
 const notas = (...ts) => ts.map(nota);
@@ -38,25 +39,30 @@ function pVar(ctx) {
   const { pj } = ctx, root = h('div'), out = salida(), av = h('ul', { class: 'ef-list' });
   const st = { nom: '', tec: '', forma: '', nivel: '', ritual: false, de: { alc: 'Personal', dur: 'Momentánea', obj: 'Individuo' }, a: { alc: 'Personal', dur: 'Momentánea', obj: 'Individuo' } };
   const al = h('div', { class: 'fld-row' }), nu = h('div', { class: 'fld-row' });
-  const base = (cat, k, lab, o) => lista(cat, R.nombreCanon(k, o[k]), v => { o[k] = v; draw(); }, lab);
+  // those of the Mysteries and Virtues he has (rdomisterio.js); a Duration with a second one, once with each
+  const MIST = pj ? misteriosDe(pj, ctx.c) : [], magO = (k, v) => magMisterio(k, v, s => R.mag('dur', s)), leeM = (k, v) => (R.mag(k, v) == null ? leeMisterio(k, v) : null);
+  const suyos = k => gruposMisterio(MIST, k).flatMap(([, ps]) => ps.flatMap(p => (p.seg ? R.DURACIONES.map(([s]) => p.n + ' + ' + s) : [p.n])));
+  const ritM = o => ['alc', 'dur', 'obj'].some(k => { const r = leeM(k, o[k]); return r && (r.p.rit || R.mag('dur', r.seg) === 4); });
+  const base = (cat, k, lab, o) => { const v = R.mag(k, o[k]) == null ? o[k] : R.nombreCanon(k, o[k]), L = cat.concat(suyos(k).map(n => [n])); return lista(L.some(x => x[0] === v) ? L : L.concat([[v]]), v, y => { o[k] = y; draw(); }, lab); };
   function pinta() {
     al.replaceChildren(h('span', { class: 'fl', text: 'Ahora' }), base(R.ALCANCES, 'alc', 'Alcance actual', st.de), base(R.DURACIONES, 'dur', 'Duración actual', st.de), base(R.OBJETIVOS, 'obj', 'Objetivo actual', st.de));
     nu.replaceChildren(h('span', { class: 'fl', text: 'Variante' }), base(R.ALCANCES, 'alc', 'Alcance nuevo', st.a), base(R.DURACIONES, 'dur', 'Duración nueva', st.a), base(R.OBJETIVOS, 'obj', 'Objetivo nuevo', st.a));
   }
   function draw() {
-    const niv = numv(st.nivel), v = R.variante(niv, st.de, st.a), lm = R.limites({ nivel: v.nivel, alc: st.a.alc, dur: st.a.dur, obj: st.a.obj, ritual: st.ritual }), ml = Math.abs(v.delta);
+    const niv = numv(st.nivel), v = R.variante(niv, st.de, st.a, magO), lm = R.limites({ nivel: v.nivel, alc: st.a.alc, dur: st.a.dur, obj: st.a.obj, ritual: st.ritual }), ml = Math.abs(v.delta);
     out.textContent = !niv ? 'Escribe el nivel del hechizo de partida.'
       : 'De nivel ' + niv + ' a nivel ' + v.nivel + (v.delta === 0 ? ' (los parámetros están al mismo nivel: no cambia)' : (v.delta > 0 ? ': sube ' : ': baja ') + plural(ml, 'magnitud', 'magnitudes') + ' (' + (v.delta > 0 ? '+' : '−') + ')') + '.'
       + (lm.nivelRitual !== v.nivel ? ' Como ritual cuenta como nivel ' + lm.nivelRitual + '.' : '');
     av.replaceChildren(...lm.av.map(t => h('li', { text: t })));
-    if (lm.ritualObligado) av.appendChild(h('li', { text: 'Con estos parámetros tiene que ser un ritual.' }));
+    ['alc', 'dur', 'obj'].forEach(k => { const r = leeM(k, st.a[k]), t = r && r.p.av ? r.p.av(Object.assign({ tec: st.tec, forma: st.forma }, st.a)) : ''; if (t) av.appendChild(h('li', { text: t })); });
+    if (lm.ritualObligado || (!st.ritual && ritM(st.a))) av.appendChild(h('li', { text: 'Con estos parámetros tiene que ser un ritual.' }));
     apaga(add, !ctx.can ? 'Solo quien puede editar la ficha añade variantes.' : !st.tec || !st.forma ? 'Elige la Técnica y la Forma.' : !niv ? 'Indica el nivel.' : '');
-    add._n = lm.nivelRitual;
+    add._n = !st.ritual && ritM(st.a) ? Math.max(20, lm.nivelRitual) : lm.nivelRitual;
   }
   const add = h('button', { type: 'button', class: 'btn' }, 'Añadir la variante a la ficha');
   add.addEventListener('click', async () => {
     const x = { n: (st.nom || 'Hechizo') + ' (variante)', tec: st.tec, forma: st.forma, nivel: String(add._n), alc: st.a.alc, dur: st.a.dur, obj: st.a.obj };
-    if (st.ritual || R.limites({ nivel: add._n, alc: st.a.alc, dur: st.a.dur, obj: st.a.obj, ritual: false }).ritualObligado) x.ritual = true;
+    if (st.ritual || ritM(st.a) || R.limites({ nivel: add._n, alc: st.a.alc, dur: st.a.dur, obj: st.a.obj, ritual: false }).ritualObligado) x.ritual = true;
     add.disabled = true;
     const patch = { hechizos: (pj.hechizos || []).concat([x]) };
     const ok = await dbWrite(() => S.db.doc('personajes/' + ctx.id).update(stamp(patch)), 'Variante añadida a la ficha');
@@ -66,7 +72,7 @@ function pVar(ctx) {
   const carga = pj && (pj.hechizos || []).length ? sel([['', 'Cargar un hechizo de la ficha…']].concat(pj.hechizos.map((x, i) => [String(i), (x.n || 'Sin nombre') + (x.nivel ? ' (' + x.nivel + ')' : '')])), '', v => {
     const x = pj.hechizos[Number(v)]; if (!x) return;
     st.nom = x.n || ''; st.tec = x.tec || ''; st.forma = x.forma || ''; st.nivel = x.nivel || ''; st.ritual = !!x.ritual;
-    ['alc', 'dur', 'obj'].forEach(k => { const c = R.nombreCanon(k, x[k]); st.de[k] = R.mag(k, x[k]) == null ? st.de[k] : c; st.a[k] = st.de[k]; });
+    ['alc', 'dur', 'obj'].forEach(k => { const c = R.nombreCanon(k, x[k]); st.de[k] = R.mag(k, x[k]) == null && magO(k, x[k]) == null ? st.de[k] : c; st.a[k] = st.de[k]; });
     nivIn.value = st.nivel; ritIn.checked = st.ritual; pinta(); draw();
   }, { 'aria-label': 'Hechizo de la ficha' }) : null;
   const nivIn = inp('', v => { st.nivel = v; draw(); }, { type: 'number', inputmode: 'numeric', style: 'width:5.5em', 'aria-label': 'Nivel del hechizo de partida' });

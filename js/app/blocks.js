@@ -6,11 +6,12 @@ import { LIBROS, ABBR, artChip, artHref, artOf, ARTS, ARTS_F, ARTS_T, artVar, br
 import { conIcono } from './estandarte.js';
 import { cell, field, openModal, sel, toast } from './saga/core.js';
 import { resetIndex } from './search.js';
-import { canWrite, puede } from './saga/rules.js';
+import { canWrite, puede, tipoVis } from './saga/rules.js';
 import { imgSer, imgVd } from './imagenvd.js';
 import { liveStats, liveStock, visDbRows } from './saga/home.js';
 import { pendingFocus } from './views.js';
 import { openVisEditor } from './saga/seasons.js';
+import { S } from './saga/state.js';
 
 /* ---------------------------------------------------------------- block renderers */
 function renderBlocks(blocks, ctx) {
@@ -724,7 +725,8 @@ R.table = (b, ctx) => {
 // each ledger's filters, kept while the page is open: a redraw (someone saved a movement) must not clear them
 const VL_FILTERS = new Map();
 R.visledger = (b) => {
-  const rows = b.live ? b.rows.concat(visDbRows()) : b.rows; // web movements follow the sheet's
+  // web movements follow the sheet's; each one with its type, and what was written as a type without being one, in its note
+  const rows = (b.live ? b.rows.concat(visDbRows()) : b.rows).map(r => { const [tp, n] = tipoVis(r.tp, r.n); return Object.assign({}, r, { tp: tp, n: n, tp0: r.tp || '' }); });
   const st = VL_FILTERS.get(b.id) || { q: '', raw: '', y: '', tp: '', a: '' };
   VL_FILTERS.set(b.id, st);
   const wrap = h('div', { class: 'dt vl' });
@@ -764,7 +766,7 @@ R.visledger = (b) => {
       if (st.y && r.y !== st.y) return;
       if (st.tp && r.tp !== st.tp) return;
       if (st.a && r.v[st.a] == null) return;
-      if (st.q && !norm([r.y, r.s, r.tp, r.n, Object.keys(r.v).join(' ')].join(' ')).includes(st.q)) return;
+      if (st.q && !norm([r.y, r.s, r.tp, r.tp0, r.n, Object.keys(r.v).join(' ')].join(' ')).includes(st.q)) return;
       shown++;
       let net = 0;
       const vv = h('span', { class: 'vv' });

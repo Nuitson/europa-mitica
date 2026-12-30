@@ -10,7 +10,7 @@ import { ARTS, fmt, h, norm } from '../base.js';
 import { ABIL_CATS, CHARS, S } from './state.js';
 import { toast } from './core.js';
 import { conConfianza, puntuacion } from './confianza.js';
-import { abLvl, artLvl, auraOculta, calc, curSeason, entriesOf, habLevel, HER, malusOf, humano, manaArt, manaHab, numv, pjCar, quedaArm, sagaAura, sgn, spellTotal, domLvl } from './rules.js';
+import { nivelHab, abLvl, artLvl, auraLab, calc, curSeason, entriesOf, habLevel, HER, malusOf, humano, manaArt, manaHab, numv, pjCar, quedaArm, sgn, spellTotal, domLvl, auraOculta } from './rules.js';
 import { GENERO_TXT, vdLabel, vdNest } from '../creation/rules.js';
 import { combate, equipoDe, ropaTxt } from './equipo.js';
 import { spellCat } from '../info.js';
@@ -223,7 +223,7 @@ function valores(J, pj, id) {
     if (i === rows.length - 1 && list.length > rows.length) { put(rows[i][col || 0], 'y ' + (list.length - i) + ' más: ver la web'); return; }
     fill(rows[i], x);
   });
-  filas(J.hab, habs, (r, x) => { put(r[0], fmt(x.xp)); put(r[1], x.n); put(r[2], x.esp); put(r[3], abLvl(x.xp) + manaHab(c, x.n)); }, 1);
+  filas(J.hab, habs, (r, x) => { put(r[0], fmt(x.xp)); put(r[1], x.n); put(r[2], x.esp); put(r[3], nivelHab(x.n, x.xp, c.hab) + manaHab(c, x.n)); }, 1);
   // page 2: Personality, Reputations, wounds, equipment
   filas(J.pers, (pj.personalidad || []).filter(t => t && String(t.n || '').trim()), (r, t) => { put(r[0], t.n); put(r[1], sgn(numv(t.v))); });
   filas(J.rep, c.hab.filter(x => x.xp > 0 && x.cat === 'Reputaciones'), (r, x) => { put(r[0], x.n); put(r[1], x.esp); put(r[2], abLvl(x.xp)); });
@@ -233,6 +233,7 @@ function valores(J, pj, id) {
   const eq = equipoDe(pj), cb = combate(pj, c, eq), Fc = cb.car;
   if (J.armas) filas(J.armas, cb.armas, (r, a) => {
     const w = a.w;
+    if (w.libro) { [w.t, '', '', '', a.ini, '', a.hab, '', a.ata, '', a.hab, '', a.def, '', '', a.dan, '', ''].forEach((v, i) => put(r[i], typeof v === 'number' ? num(v) : v == null ? '—' : v)); return; }   // (of a creature, only its totals)
     [w.n || w.t, Fc('Rapidez'), w.ini, cb.carga, a.ini, Fc('Destreza'), a.hab, w.ata, a.ata, Fc('Rapidez'), a.hab, w.def + a.escudo, a.def, Fc('Fuerza'), w.dan, a.dan, w.peso, w.alc]
       .forEach((v, i) => put(r[i], typeof v === 'number' ? num(v) : v));
   });
@@ -251,7 +252,7 @@ function valores(J, pj, id) {
     put(F.casaM, pj.casa); put(F.alianzaM, saga.alianza);
     ARTS.forEach(a => { const r = J.artes[a]; if (!r) return; put(r[0], fmt(c.arts[a])); put(r[1], artLvl(c.arts[a]) + manaArt(c, a)); });
     const int = ch('Inteligencia'), per = ch('Percepción'), vit = ch('Vitalidad'), rap = ch('Rapidez');
-    const tm = hl('Teoría Mágica'), prec = hl('Precisión'), aten = hl('Atención'), conc = hl('Concentración'), parma = hl('Parma Mágica'), aura = sagaAura(), tapada = auraOculta(true);   // (hidden: its boxes stay blank)
+    const tm = hl('Teoría Mágica'), prec = hl('Precisión'), aten = hl('Atención'), conc = hl('Concentración'), parma = hl('Parma Mágica'), labS = auraLab(c, id), aura = labS.v, tapada = labS.al ? S.owner !== true : auraOculta(true);   // (hidden: its boxes stay blank)
     [[F.labInt, int], [F.labTeo, tm], [F.labAura, tapada ? null : aura], [F.labTot, tapada ? null : int + tm + aura], [F.visLim, tm * 2],
       [F.rapRap, rap], [F.rapPrec, prec], [F.rapTot, rap + prec], [F.efPer, per], [F.efAten, aten], [F.efTot, per + aten],
       [F.apPer, per], [F.apPrec, prec], [F.apTot, per + prec], [F.coVit, vit], [F.coConc, conc], [F.coTot, vit + conc],

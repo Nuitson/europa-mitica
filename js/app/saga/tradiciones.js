@@ -198,16 +198,16 @@ const CALC = {
     calc('Invocar (o mover) una tormenta', [{ k: 'com', l: 'Comunicación' }, { k: 'tem', l: 'Tempestiario' }, { k: 'au', l: 'Auram' },
       { k: 'tam', l: 'Tamaño', op: [[3, 'Local, 5 km (+3, 1 peón)'], [6, 'Provincial, 30 km (+6, 2 peones)'], [12, 'Nacional, 250 km (+12, 4 peones)']] },
       { k: 'dur', l: 'Duración', op: [[3, 'Diámetro (+3)'], [6, 'Una hora (+6)'], [9, 'Solar (+9)'], [12, 'Lunar (+12)']] }, { k: 'mov', l: 'Moverla (solo cuenta el tamaño)', chk: true }], v => {
-      const base = v.com + v.tem + v.au / 5, fd = Number(v.tam) + (v.mov ? 0 : Number(v.dur)), vis = { 3: 1, 6: 2, 12: 4 }[v.tam];
+      const base = v.com + v.tem + Math.ceil(v.au / 5), fd = Number(v.tam) + (v.mov ? 0 : Number(v.dur)), vis = { 3: 1, 6: 2, 12: 4 }[v.tam];
       return { base: base, pifia: 1, res: vsFd(fd, v.mov ? 'La mueve un kilómetro por Diámetro (mientras se mueve, es un efecto sobrenatural a efectos de penetración).' : 'La tormenta aparece en ' + fd + ' asaltos y luego es del todo natural.', 'No lo consigue.'),
-        lineas: [linea('Total sin el dado:', dec(base) + ' (Auram/5 = ' + dec(v.au / 5) + ') contra un factor de dificultad de ' + fd + '.'), v.mov ? null : linea('Vis Auram:', vis + (vis === 1 ? ' peón.' : ' peones.'))].filter(Boolean) };
+        lineas: [linea('Total sin el dado:', dec(base) + ' (Auram/5 = ' + dec(Math.ceil(v.au / 5)) + ') contra un factor de dificultad de ' + fd + '.'), v.mov ? null : linea('Vis Auram:', vis + (vis === 1 ? ' peón.' : ' peones.'))].filter(Boolean) };
     }),
     calc('Viajar en una tormenta', [{ k: 'per', l: 'Percepción' }, { k: 'tem', l: 'Tempestiario' }, { k: 'au', l: 'Auram' }, { k: 'den', l: 'Está dentro de la tormenta (+3)', chk: true }, { k: 'otro', l: 'Lleva a otra persona (15+)', chk: true }], v => {
-      const base = v.per + v.tem + v.au / 5 + (v.den ? 3 : 0), fd = v.otro ? 15 : 12;
+      const base = v.per + v.tem + Math.ceil(v.au / 5) + (v.den ? 3 : 0), fd = v.otro ? 15 : 12;
       return { base: base, pifia: 1, res: vsFd(fd, 'Viaja (si no ve el destino, una distancia y una dirección dichas al tirar).', 'No viaja.'), lineas: [linea('Total sin el dado:', dec(base) + ' contra ' + fd + '.')] };
     }),
     calc('Atacar con una tormenta', [{ k: 'fue', l: 'Fuerza' }, { k: 'tem', l: 'Tempestiario' }, { k: 'pre', l: 'Precisión' }, { k: 'au', l: 'Auram' }], v => {
-      const base = v.fue + v.tem + v.pre + v.au / 5;
+      const base = v.fue + v.tem + v.pre + Math.ceil(v.au / 5);
       const res = t => (t >= 12 ? 'Hasta un rayo (12): +20 de daño a un objetivo (sin la Precisión, y debe superar su resistencia mágica).' : t >= 9 ? 'Hasta desgaste (9): derriba una estructura.' : t >= 6 ? 'Hasta granizada (6): daño +3 en treinta metros.' : t >= 3 ? 'Diluvio (3): Destreza 6+ para moverse en treinta metros.' : 'Nada.');
       return { base: base, pifia: 1, res: res, lineas: [linea('Total sin el dado:', dec(base) + '. Ejemplos: 3 diluvio, 6 granizada, 9 desgaste, 12 rayo.')] };
     }),

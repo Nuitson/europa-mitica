@@ -8,7 +8,9 @@ const es = (sale, debe, que) => { const a = JSON.stringify(sale), b = JSON.strin
 document.getElementById('web').innerHTML = /<body[^>]*>([\s\S]*)<\/body>/.exec(await (await fetch('index.html')).text())[1];
 window.EM_DATA = { data: await (await fetch('data/ayudas.json')).json(), hech: await (await fetch('data/hechizos.json')).json(), img: {} };
 window.EM_WEB = { guest: true, saga: null, rol: null, uid: null, user: null, db: null, assets: null, api: () => Promise.reject(new Error('sin servidor')), blobUrl: () => null, entrar: () => {}, refresh: () => {} };
-const [R, C, B, V, E, ST, TR, PF] = await Promise.all(['saga/rules.js', 'creation/rules.js', 'saga/combate.js', 'saga/envejecimiento.js', 'saga/equipo.js', 'saga/state.js', 'saga/traspaso.js', 'saga/pjfile.js'].map(m => import('../../js/app/' + m)));
+// (los módulos se importan en círculo: se entra por todo.js, como la web, para que carguen en su orden)
+await import('../../js/app/saga/todo.js');
+const [R, C, B, V, E, ST, TR, PF, LB, TO, RM, IN] = await Promise.all(['saga/rules.js', 'creation/rules.js', 'saga/combate.js', 'saga/envejecimiento.js', 'saga/equipo.js', 'saga/state.js', 'saga/traspaso.js', 'saga/pjfile.js', 'saga/library.js', 'saga/textoobjeto.js', 'saga/rdomisterio.js', 'info.js'].map(m => import('../../js/app/' + m)));
 const S = ST.S;
 S.estado = { anio: 1220, est: 1, aura: 3 };
 
@@ -32,6 +34,28 @@ g('Experiencia: la ficha con sus estaciones', () => {
   es(R.calc(pj, [est([{ r: 'Informidad', px: 2, auto: 1 }], 1219, 1)]).inf, 2, 'la Informidad no es experiencia');
   const m = R.calc(mago({ hechizos: [{ n: 'Palpabunt', maestria: 1 }] }), [est([{ r: 'Maestría: Palpabunt', px: 10 }], 1219, 1)]);
   es(R.traitLevel(m, 'Maestría: Palpabunt').lv, 2, 'la Maestría de un hechizo suma a la que tenía');
+});
+g('Encantar con un texto de laboratorio', () => {
+  es(['Encantamiento Menor', 'Encantamiento Mayor', 'Objeto con Cargas', 'Poción o ungüento', 'Talismán', 'Familiar', ''].map(LB.encDeTipo), ['menor', 'imbuido', 'cargas', 'cargas', 'imbuido', '', 'menor'], 'la clase que dice su tipo');
+  es([LB.conTextoEnc('menor', 20, 20), LB.conTextoEnc('menor', 19, 20)], [{ llega: true, cargas: 0 }, { llega: false, cargas: 0 }], 'basta con llegar al nivel');
+  es([LB.conTextoEnc('cargas', 31, 20).cargas, LB.conTextoEnc('cargas', 15, 20).cargas], [7, 0], 'un quinto del Total, hacia arriba');
+  const t = { tipo: 'Talismán', tec: 'Creo', forma: 'Ignem', nivel: 10, autor: 'Prueba ex Bonisagus' };
+  es([LB.encSirve(mago(), t), LB.encSirve(mago({ nombre: 'Otra' }), t), LB.encSirve(mago(), { tipo: 'Encantamiento Menor', tec: 'Creo' })], [true, false, false], 'el de un talismán, solo a su autor; sin nivel, a nadie');
+  const p = TO.objetoTexto({ n: 'El Pico de los enanos' });
+  es([p.cosa, p.mat, p.tam, p.fym.map(x => x.b)], ['Pico de bronce', 4, -1, [3, 4]], 'el objeto de la hoja, por su nombre, con sus bonos');
+  es(TO.objetoTexto({ n: 'El Pico de los enanos', cosa: 'Pala', tam: 'Medio' }), { cosa: 'Pala', mat: -1, tam: 2, cap: '', fym: [] }, 'los campos del texto mandan');
+  es([TO.distintoTexto(p, { cosa: 'pico grande de Bronce', mat: '4', tam: 1 }).length, TO.distintoTexto(p, { cosa: 'Pico de hierro', mat: 1, tam: 1 }).length, TO.distintoTexto(TO.objetoTexto({ n: 'x' }), { cosa: '', mat: 1, tam: 1 }).length], [0, 2, 0], 'la forma y el material, como en el original');
+  es(['Studiosus Amicum', 'Incendior Homines', 'El Horno de Vulcano', 'Vara de los Ayudantes', 'Primer Hermano', 'Macetero Prodigioso', 'Perdición de Gelu', 'La Miel Preservada', 'La perdición del bosque', 'El desafío a Urano'].map(n => TO.objetoTexto({ n: n }).fym.reduce((s, x) => s + x.b, 0)), [7, 4, 8, 4, 3, 8, 4, 2, 4, 5], 'los bonos de la hoja están en la tabla');
+  es([R.textosEst({ obj: { texto: 'a' } }), R.textosEst({ obj: { texto: 'a', prep: true } })], [['a'], []], 'ocupa el texto, salvo al preparar el objeto');
+});
+g('Vis: el tipo de cada movimiento', () => {
+  es(['Recolección de Vis', 'recoger vis', 'Recolección de vis y recoger vis', 'Extraer el vis', 'Reparto de la vis', 'Compra de un libro', 'INtercambio', ''].map(t => R.tipoVis(t)[0]),
+    ['Recolección', 'Recolección', 'Recolección', 'Extracción', 'Reparto de vis', 'Comercio', 'Comercio', 'Otro'], 'los repetidos, en uno');
+  es(R.tipoVis('Estandarte de Arazas', ''), ['Laboratorio', 'Estandarte de Arazas'], 'el nombre de un objeto es su nota');
+  es(R.tipoVis('Aegis', ''), ['Ritual', 'Aegis'], 'el Aegis es un ritual');
+  es([R.visPropia({ vis: { Creo: 3 } }, 'Creo'), R.visSuma({ Creo: 3 }, 'Creo', -3), R.visSuma({ Creo: 3 }, 'Vim', 2)], [3, {}, { Creo: 3, Vim: 2 }], 'la reserva del mago');
+  es(R.tipoVis('El regalo a Uria', 'Presencia'), ['Otro', 'El regalo a Uria · Presencia'], 'lo que no es un tipo, delante de su nota');
+  es(R.tipoVis('Pago de vis', 'x'), ['Pago de vis', 'x'], 'los que pone la web se quedan');
 });
 g('Oficios: da igual cómo se escriban', () => {
   const formas = ['Escriba', 'Profesión: Escriba', 'Profesión (Escriba)', 'Profesion escriba'];
@@ -66,11 +90,38 @@ g('Lanzar hechizos', () => {
   es([R.realmMod('magica', 4), R.realmMod('divina', 4), R.realmMod('infernal', 4), R.realmMod('feerica', 4)], [4, -12, -4, 2], 'lo que da o quita cada aura a la magia hermética');
   es([R.botchDice('magica', 4), R.botchDice('divina', 4)], [0, 4], 'dados de pifia de más');
 });
-g('Laboratorio', () => {
+g('Laboratorio', async () => {
   const pj = mago(), c = R.calc(pj, []);
   es(R.labTotal(pj, c, 'Creo', 'Ignem').total, 10 + 8 + 3 + 5 + 3, 'Técnica + Forma + Inteligencia + Teoría Mágica + aura');
   es(R.labTotal(pj, c, 'Creo', 'Ignem', { horas: 3 }).total, Math.floor(29 * 0.7), 'con 3 horas menos: −30 %');
   es(R.labTotal(pj, c, 'Creo', 'Ignem', { foco: true }).total, 37, 'con Foco mágico');
+  // un laboratorio va con el aura de la alianza en cuya hoja está
+  const calcL = { car: { 'Calidad General': 2 }, esp: {} }, al = inter => ({ naj: { n: 'Nájera', aura: 6, rec: { pc: [['Construcción', 'Laboratorio', '50', 'lab:inv']] }, inter: inter } });
+  const t = (base, id) => [R.labTotal(pj, base, 'Creo', 'Ignem', { pjId: id }).total, R.auraLab(base, id).v];
+  Object.assign(S, { lab: { inv: { n: 'De invitados', dueno: '', calc: calcL }, casa: { n: 'De casa', dueno: 'm2', calc: calcL } }, al: al({ m1: { visita: true, lab: true }, m2: { visita: true, lab: true } }) });
+  es(t(c, 'm1'), [26 + 6 + 2, 6], 'invitado sin laboratorio: el libre de Nájera, con su aura');
+  es(t(c, 'm2'), [26 + 3 + 2, 3], 'el laboratorio de casa: el aura de casa');
+  es(t(Object.assign({}, c, { labEn: { al: 'naj', lab: 'inv' } }), 'm2'), [26 + 6 + 2, 6], 'elegido en la estación el de Nájera: su aura');
+  S.lab.inv.dueno = 'm3'; S.al = al({});
+  es(t(c, 'm3'), [26 + 6 + 2, 6], 'con dueño y en Nájera: el aura de Nájera');
+  es(t(Object.assign({}, c, { labEn: { al: '', lab: '' } }), 'm3'), [26 + 6 + 2, 6], 'el suyo, elegido en la estación: el aura de Nájera');
+  // una alianza móvil toma el aura del lugar donde se asienta
+  const AS = await import('../../js/app/saga/asentar.js'), VS = await import('../../js/app/saga/visitas.js');
+  const pon = (f, x, a) => { f.aura = { tipo: x.tipo || 'magica', hist: AS.historiaEn((f.aura || {}).hist, x, a) }; };
+  const naj = S.al.naj; naj.ficha = { vt: [{ id: 'movimiento-erratico-t1' }], aura: { hist: [{ a: 1220, base: 6, act: 6 }] } };
+  es(AS.moviles().map(x => x.id), ['naj'], 'móvil por su Traba');
+  pon(naj.ficha, { ref: 'l1', n: 'Bosque', tipo: 'feerica', nivel: 5 }, 1220);
+  es([t(c, 'm3'), VS.sedeDe('naj').nivel, AS.moviles()[0].lug], [[26 + 3 + 2, 3], 5, 'l1'], 'asentada en un aura feérica 5: +3 al laboratorio');
+  pon(naj.ficha, { ref: 'l1', n: 'Bosque', tipo: 'feerica', nivel: 2 }, 1221);
+  es([t(c, 'm3')[1], naj.ficha.aura.hist.length], [1, 2], 'cambia el aura del lugar: la sigue, sin otra fila');
+  pon(naj.ficha, { ref: 'l2', n: 'Cumbre', tipo: 'magica', nivel: 4 }, 1221);
+  es([t(c, 'm3')[1], naj.ficha.aura.hist.length], [4, 3], 'asentada en otro lugar: su aura');
+  S.estado.ficha = { vt: [{ id: 'movimiento-perpetuo-t3' }] };
+  pon(S.estado.ficha, { ref: 'l3', n: 'Ermita', tipo: 'divina', nivel: 2 }, 1220);
+  es([R.sagaAura(), R.auraNow().tipo, R.auraNow().nivel], [-6, 'divina', 2], 'la de la saga, en un aura divina 2');
+  delete S.estado.ficha;
+  es([R.sagaAura(), R.auraNow().tipo], [3, 'magica'], 'sin asentar, como siempre');
+  Object.assign(S, { lab: {}, al: {} });
 });
 g('Combate', () => {
   es([0, 1, 5, 6, 11, 16, 21, 99].map(x => B.nivelHerida(x, 0)), [null].concat([0, 0, 1, 2, 3, 4, 4].map(i => B.KEYS[i])), 'Heridas de un personaje de Tamaño 0 (de 5 en 5)');
@@ -140,6 +191,113 @@ g('Lo que el laboratorio no deja hacer en la estación (Alianzas)', () => {
   es(['Laboratorio: extraer vis', 'Laboratorio: inventar un hechizo', 'Laboratorio: crear un objeto mágico', 'Laboratorio: mejorar el laboratorio'].map(t => no(E_, t)), [false, true, true, false], 'uno Elemental solo hace la suya, y se puede mejorar');
   es([no(R_, 'Laboratorio', 'Vincular un familiar'), no(R_, 'Laboratorio', 'Ritual de Longevidad'), no(R_, 'Laboratorio', '')], [true, false, false], '«Otro trabajo», por lo que se escribe');
   es([no([{ n: 'Angosto', sel: ['Textos'] }], 'Laboratorio: inventar un hechizo'), no([], 'Laboratorio: extraer vis'), no([{ n: 'Elemental' }], 'Laboratorio: extraer vis')], [false, false, false], 'Angosto no impide nada; ni un Elemental sin elegir');
+});
+
+const RV = await import('../../js/app/saga/repartovis.js');
+g('Reparto de la vis entre los magos', () => {
+  const s = v => Object.values(v).reduce((t, n) => t + n, 0), q = (m, x) => RV.cuotas(m, x, ['a', 'b', 'c']);
+  es(q('mitad', { total: 21 }), { alianza: 11, magos: { a: 3, b: 3, c: 3 } }, 'a medias: 21 peones, 11 para la alianza y 3 por mago');
+  es(q('derecho', { total: 20, guarda: 8 }), { alianza: 8, magos: { a: 4, b: 4, c: 4 } }, 'derecho a vis: aparta 8 y reparte 12');
+  es(q('servicios', { total: 20, pagos: { a: 1, b: 2 } }), { alianza: 0, magos: { a: 3, b: 6, c: 0 } }, 'por servicios: la mitad entre tres, uno o dos pagos');
+  es(q('estipendio', { total: 20, est: { b: 2 } }).magos, { a: 0, b: 4, c: 0 }, 'estipendio: dos peones por estación');
+  const T = { Creo: 6, Ignem: 4, Vim: 10 }, r = RV.reparte(T, { n: 10, w: { Rego: 6, Vim: 6 } }, [{ id: 'a', n: 5, w: { Ignem: 1 } }, { id: 'b', n: 5, w: {} }]);
+  es(r.alianza, { Vim: 10 }, 'la alianza elige primero, del Arte de su Aegis');
+  es(r.magos.a, { Ignem: 4, Creo: 1 }, 'el mago de Ignem se lleva la Ignem que hay');
+  es(r.magos.b, { Creo: 5 }, 'el que no tiene proyectos deja la Ignem a quien la pide');
+  es(s(r.alianza) + s(r.magos.a) + s(r.magos.b), 20, 'no se pierde ni se crea ningún peón');
+  es(RV.reparte({ Vim: 4 }, { n: 0, w: {} }, [{ id: 'a', n: 2, w: { Vim: 1 } }, { id: 'b', n: 2, w: { Vim: 5 } }]).magos, { a: { Vim: 2 }, b: { Vim: 2 } }, 'dos que piden lo mismo reciben lo mismo');
+  es(s(RV.reparte({ Creo: 3 }, { n: 0, w: {} }, [{ id: 'a', n: 5, w: {} }]).magos.a), 3, 'no da más de lo que hay');
+});
+
+const EA = await import('../../js/app/saga/elegiractividad.js');
+g('Elegir la actividad: las tarjetas salen también cuando la alianza tiene vis', () => {
+  const pj = mago({ vis: { Ignem: 3 } }), A = { maestros: [], reglas: {} };
+  S.pj = { prueba: pj }; S.vis = { v1: { anio: 1219, est: 1, tipo: 'Recolección', v: { Creo: 9 } } };
+  const nada = new Proxy(A, { get: (o, k) => (k in o ? o[k] : []) });
+  const L = EA.gruposActividad({ pjId: 'prueba', base: R.calc(pj, []), mago: true, libros: () => ({ sumas: [], tratL: [], ocupados: [] }), lab: { hay: () => new Proxy({}, { get: () => [] }) }, act: { hay: () => nada }, elige: () => {} });
+  const vis = L.map(x => x.querySelector('[data-tipo="Estudio: vis"]')).find(Boolean);
+  es([!!vis, /Creo/.test(vis ? vis.textContent : '')], [true, true], 'estudiar vis dice de qué Artes hay bastante');
+  S.pj = {}; S.vis = {};
+});
+
+const MP = await import('../../js/app/saga/magiapropiadatos.js');
+g('Habilidades aceleradas: suben como un Arte', () => {
+  const H = L => mago({ hab: L.map(([n, base]) => ({ n, cat: 'Sobrenaturales', base })) }), niv = (L, n) => nivel(R.calc(H(L), []), n);
+  es([niv([['Tempestiario', 30]], 'Tempestiario'), niv([['Siḥr', 75]], 'Siḥr'), niv([['Runa: Hagalaz', 45]], 'Runa: Hagalaz')], [7, 11, 9], 'con la tabla de las Artes');
+  es([niv([['Abjuración', 105]], 'Abjuración'), niv([['Abjuración', 105], ['Invocación', 5]], 'Abjuración')], [14, 6], 'la Abjuración de los Métodos santos, no');
+  es([niv([['Mal de Ojo', 75]], 'Mal de Ojo'), niv([['Magia Rúnica', 30]], 'Magia Rúnica')], [5, 3], 'las demás, como siempre');
+});
+g('Magia no hermética: totales, factores y penetración', () => {
+  const P = id => MP.PODERES.find(p => p.id === id), H = (L, mas) => mago(Object.assign({ hab: L.map(([n, base]) => ({ n, cat: 'Sobrenaturales', base })) }, mas));
+  const tira = (id, pj, v0, dado, a, m) => { const x = MP.personaje(pj, R.calc(pj, [])), p = P(id), v = MP.valores(p, v0, x), s = MP.suma(p, v, x, Object.assign({ aura: 0, malus: 0, mod: 0 }, a)), r = MP.resuelve(p, v, x, s, dado ? { v: dado, pifia: false, ceros: 0 } : { v: 0, pifia: true, ceros: 1 }, m); return [s.base, s.fd, r.total, r.sale, r.pen, r.fat]; };
+  const tem = H([['Tempestiario', 30], ['Precisión', 15]], { artes: { Auram: 56 }, car: { Comunicación: 1, Fuerza: 0, Percepción: 1 } });
+  es(tira('t-invocar', tem, { tam: 6, dur: 9 }, 5), [10, 15, 15, true, null, 0], 'invocar: Com 1 + 7 + Auram 10 ÷ 5; provincial y solar, 15');
+  es([tira('t-atacar', tem, { at: 6 }, 1)[0], tira('t-atacar', tem, { at: 12 }, 5)[0], tira('t-atacar', tem, { at: 12 }, 5)[4]], [11, 9, 2], 'atacar: con Precisión, menos el rayo, que tiene que penetrar');
+  const sah = H([['Siḥr', 66], ['Penetración', 15]], { car: { Presencia: 3 } });
+  es(tira('s-invocar', sah, { pod: 15, q: 2 }, 6), [14, 15, 20, true, 11, 2], 'invocar un yinnī: penetración 5 + Penetración 2 + 4, y dos de Fatiga');
+  const dis = H([['Abjuración', 105], ['Ataduras de Protección', 45], ['Penetración', 15]], { car: { Vitalidad: 2 } });
+  es([tira('d-abjurar', dis, { ca: true }, 5)[2], tira('d-atar', dis, { ca: true, vis: 9 }, 5)[2]], [46, 54], 'la conexión arcana dobla: en la abjuración también la Penetración, en la atadura no; vis, la mitad de la puntuación como mucho');
+  const sor = H([['Mal de Ojo', 75]], { car: { Comunicación: 1 }, virtudes: [{ n: 'Magia Ctónica de las sorginak' }] });
+  es([tira('o-ojo', sor, { gra: 12, dur: 3, ret: 6 }, 9)[1], tira('o-ojo', sor, { gra: 6, dur: 0, ret: -12, bla: true }, 1)[0]], [21, 12], 'el Príncipe Verrugoso, 21; la blasfemia, +6');
+  const vit = H([['Runa: Hagalaz', 45], ['Runa: Tiwaz', 10]], { car: { Vitalidad: 2 }, virtudes: [{ n: 'Runa dominada', obj: 'Hagalaz' }] });
+  es([tira('r-runas', vit, { r1: 'Hagalaz', r2: 'Tiwaz', niv: 15 }, 9), tira('r-runas', vit, { r1: 'Hagalaz', niv: 20 }, 1), tira('r-runas', vit, { r1: 'Hagalaz', niv: 25 }, 1)],
+    [[6, 15, 15, true, 0, 0], [11, 20, 12, true, -8, 1], [11, 25, 12, false, null, 1]], 'runas: la más baja; hasta 10 por debajo salen con Fatiga');
+  es(tira('r-runas', vit, { r1: 'Hagalaz', niv: 20, nom: -5, des: -5 }, 1)[0], 6, 'Runa dominada: las penalizaciones, a la mitad');
+  es([Object.keys(MP.RUNAS).filter(r => !(MP.FORMAS_RUNA[r] || []).length), MP.formasDeRunas(['Mannaz', 'Isa']).map(f => f[0]), MP.formasDeRunas(['Kauno', 'Naudiz'])[1]],
+    [[], ['Corpus', 'Mentem', 'Aquam', 'Ignem'], ['Corpus', 'llagas y dolor; moribundos']], 'runas: cada una con sus Formas; con dos, las del objetivo delante y sin repetir');
+  es(tira('e-robar', H([['Robo de emociones', 75]], { car: { Presencia: 3 } }), { ras: 3, ver: true }, 0), [8, 12, 0, false, null, 0], 'robar un amor verdadero, 12; una pifia no sale');
+  es([MP.tieneMagiaPropia(mago(), R.calc(mago(), [])), MP.tieneMagiaPropia(sor, R.calc(sor, []))], [false, true], 'solo sale a quien tiene un poder');
+});
+g('Magia no hermética: las tradiciones con Artes propias', () => {
+  const P = id => MP.PODERES.find(p => p.id === id), H = (L, mas) => mago(Object.assign({ hab: L.map(([n, base]) => ({ n, cat: 'Sobrenaturales', base })) }, mas));
+  const X = pj => MP.personaje(pj, R.calc(pj, [])), hace = (id, pj, v0) => { const x = X(pj), p = P(id), v = MP.valores(p, v0, x), s = MP.suma(p, v, x, { aura: 0, malus: 0, mod: 0 }); return [s.base, s.fd]; };
+  const sabe = pj => MP.poderesDe(pj, R.calc(pj, [])).map(p => p.id), suelta = pj => MP.otras(R.calc(pj, [])).map(h => h.n);
+  const gru = H([['Dar', 50], ['Forma gruagach: Transformación', 36]]), ama = H([['Vocal: Alala', 21], ['Consonante: Soma', 21]]), goe = H([['Invocar (goético)', 105], ['Dominar (goético)', 91]]);
+  es([gru, ama, goe].map(pj => R.calc(pj, []).hab.filter(h => h.cat === 'Sobrenaturales').map(h => nivel(R.calc(pj, []), h.n))), [[4, 8], [6, 6], [14, 13]], 'las Artes, con su tabla, también con los nombres de la ficha');
+  es([gru, ama, goe].map(suelta), [[], [], []], 'y no salen además como poder suelto');
+  es([sabe(gru), sabe(ama)], [['gr-lanzar'], ['am-canto']], 'cada una lanza lo suyo');
+  es(['Magia del olíbano', 'Magia de la mirra', 'Luchar en la tormenta', 'Luchar con Tormentas', 'Invocar (teúrgico)', 'Forma: Salutem', 'Magia Ctónica', 'Mal de Ojo'].map(R.claveTrad), ['magia-olibanum', 'magia-mirra', 'luchar-con-tormentas', 'luchar-con-tormentas', 'elementalista-invocacion', 'salutem', 'magia-ctonica', 'mal-de-ojo'], 'un nombre por Arte');
+  const caz = H([['Arte de presa: Vampiros', 75], ['Matar', 75], ['Escudriñar', 50]], { car: { Percepción: 1, Destreza: 2 } });
+  es([hace('ca-escudrinar', caz, { que: 3, alc: 1, mor: true }), hace('ca-matar', caz, { dat: 3 }), hace('ca-matar', caz, { dat: 9, mor: true })], [[10, 14], [12, 10], [12, 15]], 'cazador: mortal a la vista, 14; el arma, 25 menos 5 por dato, hasta 5 (15 si es mortal)');
+  const sol = H([['Viajes salomónicos', 28]], { car: { Presencia: 1 } });
+  es(hace('sa-naranj', sol, { fue: 4, niv: 15, rit: 'r', vis: 9 }), [20, 15], 'naranj: Presencia 1 + 7 + 4, y 4 peones de más: con los 3 del ritual, su puntuación');
+});
+g('Alcances, Duraciones y Objetivos de los Misterios y otras Virtudes', () => {
+  const de = (...v) => RM.misteriosDe(mago({ virtudes: v.map(n => ({ n })) })).map(o => o.k), seg = t => ({ luna: 3, ano: 4 })[t] ?? null;
+  es([de(), de('Magia Feérica'), de('Magia Feérica', 'Hechizos Cadentes', 'Perpetuidad'), de('Magia Sensorial'), de('Magia Ctónica')], [[], ['feerica'], ['feerica', 'cadentes', 'perpetuidad'], ['sensorial'], ['ctonica']], 'salen de sus Virtudes');
+  es(RM.misteriosDe(mago({ hab: [{ n: 'Magia Feérica', base: 5 }] })).map(o => o.k), ['feerica'], 'o de la Habilidad del Misterio');
+  RM.ORIGENES.forEach(o => es((e => !!e && de(e.n).includes(o.k))(C.vdEntry({ en: o.vd[0] }, 'virtud')), true, 'la Virtud «' + o.n + '» está en el compendio'));
+  const m = (k, t) => RM.magMisterio(k, t, seg);
+  es([m('alc', 'Camino'), m('obj', 'Linaje'), m('dur', 'Año + 1'), m('dur', 'Un año y un día'), m('dur', 'Hasta que [toque el hierro]'), m('dur', 'Hasta que no [hable]'), m('dur', 'Mientras esté despierto')], [2, 3, 4, 4, 4, 2, 1], 'las magnitudes, también escritas a mano');
+  es([m('dur', 'Acuerdo + Luna'), m('dur', 'Si [alguien la toca] + Año'), m('dur', 'Acuerdo'), m('dur', 'Sol'), m('alc', 'Voz')], [6, 8, null, null, null], 'con segunda Duración, las dos; las comunes no son suyas');
+  es(IN.spellDiseno({ n: 'x', base: 4, alc: 'Camino', dur: 'Hasta que [amanezca]', obj: 'Línea de Sangre', cat: '-' }).nivel, 45, 'el nivel en la ficha: base 4 y 9 magnitudes');
+  es(IN.spellDiseno(IN.hechCat().byKey.get('la-fragancia-del-depredador')[0]).nivel, 20, 'en el catálogo, «+2 Olor» es su Objetivo, no complejidad');
+  const bj = mago({ virtudes: [{ n: 'Magia Sensorial' }], hab: [{ n: 'Teoría Mágica', base: 75 }, { n: 'Bestia Interior', base: 30 }] }), lt = obj => R.labTotal(bj, R.calc(bj, []), 'Creo', 'Ignem', { inventar: true, hz: { obj } }).total;
+  es(lt('Olor') - lt('Grupo'), 3, 'la Magia Sensorial suma la Bestia Interior al inventar');
+});
+
+const BA = await import('../../js/app/saga/bestiarioasist.js'), BI = await import('../../js/app/saga/bestiarioinfernal.js');
+g('Bestiario: los magi, en «Magos»', () => {
+  const donde = n => BA.indiceBestiario().filter(x => x.n.startsWith(n)).map(x => x.k);
+  es([donde('Releganta'), donde('Nicolai'), donde('Malachi')], [['magos'], ['mundano'], ['infernal']], 'Releganta es maga; los demás personajes infernales siguen en su reino');
+  const rel = BA.borradorPersona(BI.INFERNAL.find(e => e.id === 'rpi-releganta'));
+  es([rel.tipo, rel.casa, rel.artes.Perdo > 0, rel.hechizos.length], ['Magus', 'Flambeau', true, 7], 'se añade como maga de Flambeau, con sus Artes y hechizos');
+  es(rel.virtudes.filter(v => v.casaGratis).map(v => v.n + ' ' + (v.obj || '')), ['Maña con Arte Perdo'], 'su Maña con Perdo es la gratuita de la Casa');
+});
+
+const CEQ = await import('../../js/app/saga/equipo.js'), CVD = await import('../../js/app/saga/criaturavd.js'), BF = await import('../../js/app/saga/bestiariofeerico.js');
+g('Criaturas: el combate, en «Combate y equipo»', () => {
+  const pj = x => Object.assign({ tipo: 'Criatura', car: { Fuerza: 5, Vitalidad: 1, Destreza: 2, Rapidez: 3 }, criatura: { aguante: 4, habilidades: [{ n: 'Pelea', v: 5 }, { n: 'Arma arrojadiza', v: 3 }],
+    ataques: [{ n: 'Esquivar', ini: 3, ata: 'n/a', def: 9, dan: 'n/a' }, { n: 'Mordisco', ini: 2, ata: 11, def: 9, dan: 0 }, { n: 'Arrojar rocas', ini: 1, ata: 6, def: '–1', dan: 8 }] } }, x);
+  const de = (x, i) => { const cb = CEQ.combate(pj(x)), m = i == null ? cb.mano : cb.armas[i]; return [m.w.t, m.ini, m.ata, m.def, m.dan, m.hab, cb.soak]; };
+  es(de(), ['Mordisco', 2, 11, 9, 0, 5, 4], 'sus cifras son totales: no se les suman las Características ni la Habilidad; en uso, el primero que golpea');
+  es([de({ formaArma: 0 }), de({ formaArma: 2 })], [['Esquivar', 3, null, 9, null, 5, 4], ['Arrojar rocas', 1, 6, -1, 8, 3, 4]], 'el que se elige; «n/a» no es una cifra');
+  es(de({ equipo: { armas: [{ t: 'Maza', hab: 'Pelea', ini: 1, ata: 3, def: 0, dan: 8 }], armadura: { t: 'x', prot: 2, peso: 0 } } }), ['Maza', 4, 10, 8, 13, 5, 6], 'el arma que lleva se calcula, y la armadura se suma a su Aguante');
+  const c = { cualidades: 'Virtudes y Defectos: Duro. Aguante: +4 (pelaje). Combate: Garras: Ini 0, Ataq +3. Orden: Ira. · Heridas: –1 (1–5), –3 (6–10), –5 (11–15), Incapacitado (16–20), Muerto (21+)', equipo: 'Un collar. Armas naturales: Garras.' };
+  es(CVD.partesFicha(c.cualidades).ficha.map(x => x[0]), ['Virtudes y Defectos', 'Orden'], 'la Ficha no enseña el combate');
+  es(CVD.notasCombate(c).map(x => x[0]), ['Aguante', 'Combate', 'Armas naturales'], 'lo enseña «Combate y equipo», sin las heridas de siempre');
+  es(CVD.equipoFicha(c), 'Un collar', 'las armas naturales no son equipo');
+  es(BF.FEERICO.filter(e => (e.c.ataques || []).some(a => /^(\(|\+|tamaño|2 [^x])/i.test(a.n))).map(e => e.id), [], 'los nombres de los ataques, bien cortados');
 });
 
 let bien = 0, mal = 0;

@@ -112,6 +112,63 @@ function sumadoExtra(pj, c) {
   }
   return [lin, propias];
 }
+/* ---------- the conditional roll modifiers, for the dice roller (tirador.js) */
+const llano = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+// what is not a Characteristic + Ability roll
+const RE_NO_TIRADA = /envejec|recupera|reputacion|informidad|poder infernal|pifia|aguante|\ba (la )?iniciativa|laboratorio|lanzamiento|lanzar|hechizo|formulaic|\bla magia\b|\bun arte\b|rasgos? de (personalidad|simpat)|confianza|\bquien te\b|coste|magnitud|\bpx\b|calidad|estudi(o|ar)\b|experiencia de|^al? ensenar$|^(al )?(dano|resto)$|identificar|otros criamon/;
+const noTirada = t => { const s = llano(t).replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim(); return /^(en )?combate$/.test(s) || RE_NO_TIRADA.test(s); };
+/* the signed modifiers of a summary: [{ v, t, alt }]; the ones with the same alt (a number) are alternatives of each other («+1 a +3», «+1 (menor) o +3 (mayor)») */
+function modsDe(txt) {
+  const s = String(txt || ''), out = [];
+  const N = Array.from(s.matchAll(/(?:[+−]|(?<![\p{L}\p{N}])-)\d+/gu), m => ({ v: Number(m[0].replace('−', '-')), i: m.index, f: m.index + m[0].length }));
+  for (let i = 0; i < N.length; i++) {
+    let vs = [N[i].v], ult = i;
+    const hueco = i + 1 < N.length ? s.slice(N[i].f, N[i + 1].i) : null;
+    if (hueco != null && /^\s*a\s*$/.test(hueco)) {
+      const a = N[i].v, b = N[i + 1].v, paso = b < a ? -1 : 1;
+      vs = []; for (let v = a; v !== b + paso; v += paso) vs.push(v);
+      ult = i + 1;
+    } else if (hueco != null && /^\s*(\([^)]*\)\s*)?o\s*$/.test(hueco)) { vs.push(N[i + 1].v); ult = i + 1; }
+    const resto = s.slice(N[ult].f, ult + 1 < N.length ? N[ult + 1].i : s.length).split(/[;.]|, luego /)[0].replace(/\s+y (?:un|\d+) dados? (?:de pifia )?(?:más|menos)/, '');   // (the botch dice apart)
+    const m = resto.match(/^\s*(?:\([^)]*\)\s*)?(?:o más\s+)?((?:a|al|en|social(?:es)?)(?![\p{L}]).*)$/u);
+    i = ult;
+    // what goes just before the number: a Reputation or a Personality Trait is not a roll; a Characteristic belongs to the text
+    const antes = s.slice(0, N[i - (vs.length > 1 ? 1 : 0)].i);
+    if (!m || /(reputaci[oó]n(?: \p{L}+)?|rasgos? de personalidad)\s*$/iu.test(antes)) continue;
+    let t = m[1].replace(/\([^)]*$/, '').replace(/(?:[\s,:]+(?:y|o|e))?[\s,:]*$/, '');
+    if (noTirada(t) || /^[^(]*\)/.test(t)) continue;   // (nor the figure of a remark in parentheses)
+    t = t.replace(/^a (?:las tiradas y totales de|toda tirada de|las de) /, '').replace(/^(?:a|en) (?:todas )?(?:las )?tiradas(?: de)? (?!que |donde |estrés )/, '').replace(/^(?:a las(?! otr)|a los|a la|al|a) /, '');
+    const car = antes.match(/(Inteligencia|Percepción|Fuerza|Vitalidad|Presencia|Comunicación|Destreza|Rapidez)\s*$/);
+    if (car) t = car[1] + ' ' + t;
+    vs.forEach(v => out.push({ v: v, t: t, alt: vs.length > 1 ? ult : null }));
+  }
+  return out;
+}
+/* [{ n, clase, v, t, g }] of the character's Virtues and Flaws that are not added to the figures; the ones with the same g exclude each other.
+   Without the summaries (VB) only the hand-made texts count */
+function condicionales(pj, c) {
+  const ef = efectosDe(pj), vdAuto = sumadoExtra(pj, c)[1], out = [];
+  let k = 0;
+  const pon = (n, clase, L) => {
+    const base = ++k;
+    L.forEach((m, i) => out.push({ n: n, clase: clase, v: m.v, t: m.t, g: base + ':' + (m.alt == null ? 'u' + i : 'a' + m.alt) }));
+  };
+  const deVd = (vd, clase) => { const b = vd ? breveDe(vd, clase) : null; return b ? modsDe(b.b) : []; };
+  ef.it.forEach(x => {
+    if (x.sumado || x.estudio || x.edad || x.g === 'familiar' || vdAuto.has(x.vd) || (x.auto && !x.cond && !x.acc)) return;
+    let L = deVd(x.vd, x.clase);
+    if (!L.length) L = modsDe(x.cond);
+    if (!L.length) L = modsDe(x.acc);
+    if (!L.length && x.bono && x.g !== 'magia' && !x.auto) { const t = corto(x.cond); if (!noTirada(t)) L = [{ v: x.bono, t: t, alt: null }]; }
+    pon(x.n, x.clase, L);
+  });
+  const hechas = new Set(ef.it.map(x => x.vd).filter(Boolean));
+  (pj.virtudes || []).map(x => ['virtud', x]).concat((pj.defectos || []).map(x => ['defecto', x])).forEach(([clase, x]) => {
+    if (!x || typeof x !== 'object' || hechas.has(x) || vdAuto.has(x) || !String(x.n || x.en || '').trim()) return;
+    pon(String(x.n || x.en).trim() + (x.obj ? ' (' + x.obj + ')' : ''), clase, deVd(x, clase));
+  });
+  return out;
+}
 function construye(pj, id, c, o) {
   const magia = !!(o && o.modo === 'magia');
   const ef = efectosDe(pj), it = ef.it.filter(util).filter(x => !magia || x.g === 'magia');
@@ -212,4 +269,4 @@ function construye(pj, id, c, o) {
   sec.appendChild(out);
   return sec;
 }
-export { panelEfectos };
+export { panelEfectos, condicionales, cargaVB };

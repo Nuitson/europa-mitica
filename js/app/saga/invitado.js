@@ -8,7 +8,7 @@ import { h } from '../base.js';
 import { S } from './state.js';
 import { field, sel } from './core.js';
 import { curSeason, labDe, numv, sgn, skey } from './rules.js';
-import { auraDe, invitadoEn, labsDe } from './visitas.js';
+import { auraDe, invitadoEn, labConSitio, labsDe } from './visitas.js';
 
 const invTxt = i => 'Este personaje está invitado en la alianza de ' + i.n + '.';
 const deLab = t => /^Laboratorio|^Traducir textos de laboratorio/.test(t || '') && t !== 'Laboratorio: crear o montar un laboratorio';
@@ -16,7 +16,7 @@ const calidad = l => sgn(numv(l.calc && l.calc.car && l.calc.car['Calidad Genera
 
 /* d: la estación; ex: la guardada; base: el cálculo del personaje; alCambiar(): otro laboratorio. { aviso, box, draw(), collect() } */
 function invitadoBox(d, pjId, ex, base, alCambiar) {
-  const inv = invitadoEn(pjId), prev = ex && ex.labEn ? ex.labEn : null, suyo = labDe(pjId);
+  const inv = invitadoEn(pjId), prev = ex && ex.labEn ? ex.labEn : null, suyo = labConSitio(labDe(pjId));
   const aviso = h('p', { class: 'note warn inv-aviso', role: 'status' }), box = h('div', { class: 'inv-lab' });
   const esAhora = () => skey(numv(d.anio), numv(d.est)) >= skey(...curSeason());
   // la alianza de la lista: la de la estación guardada o la que lo invita ahora
@@ -46,7 +46,7 @@ function invitadoBox(d, pjId, ex, base, alCambiar) {
     const op = L.map(l => [l._id, 'En ' + al.n + ': «' + (l.n || 'Laboratorio') + '» (' + (l.dueno ? 'de ' + ((S.pj[l.dueno] || {}).nombre || 'otro magus') : 'libre') + ', Calidad ' + calidad(l) + ')'])
       .concat([['al', 'En ' + al.n + ', sin laboratorio de la lista (solo su aura)'], ['', suyo ? 'En su laboratorio: «' + (suyo.n || 'Laboratorio') + '» (Calidad ' + calidad(suyo) + ')' : 'Fuera de ' + al.n + ', sin laboratorio propio']]);
     box.replaceChildren(field('En qué laboratorio trabaja', sel(op, v, x => { v = x; elegido = true; draw(); alCambiar(); }, { 'aria-label': 'En qué laboratorio trabaja' }),
-      (v ? 'Cuenta el aura de ' + al.n + (S.owner === true ? ' (' + auraDe(al.id) + ')' : '') + '.' : 'Cuenta el aura de vuestra alianza.') + (L.length ? '' : ' ' + al.n + ' no tiene laboratorios en su hoja: se añaden en su ficha o montando uno allí.')));
+      (v ? 'Cuenta el aura de ' + al.n + (S.owner === true ? ' (' + auraDe(al.id) + ')' : '') + '.' : suyo && suyo.al ? 'Cuenta el aura de ' + suyo.visita + (S.owner === true ? ' (' + auraDe(suyo.al) + ')' : '') + '.' : 'Cuenta el aura de vuestra alianza.') + (L.length ? '' : ' ' + al.n + ' no tiene laboratorios en su hoja: se añaden en su ficha o montando uno allí.')));
   }
   /* al servicio de la alianza que lo invita: se propone uno de allí */
   const sirveA = id => { if (al && al.id === id && !prev && !elegido) { const l = L.find(x => !x.dueno); v = l ? l._id : 'al'; } };

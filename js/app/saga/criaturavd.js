@@ -66,7 +66,7 @@ function claseVD(o) {
    status, may be either); with no Virtue known, from the first group with a known Flaw; else only the last group */
 function vdDeCualidades(txt) {
   // what comes before «Virtudes y Defectos:» (the Infernal's «Jerarquía: 1.») stays in the rest of the text
-  const t = String(txt || ''), m = /(^|\.\s+)Virtudes y Defectos:\s*/i.exec(t), antes = m ? t.slice(0, m.index + (m[1] ? 1 : 0)).trim() : '';
+  const t = String(txt || ''), m = /(^|\.\s+)(?:Virtudes y Defectos|Virtues (?:and|&) Flaws):\s*/i.exec(t), antes = m ? t.slice(0, m.index + (m[1] ? 1 : 0)).trim() : '';
   const s = m ? t.slice(m.index + m[0].length) : t;
   const [lista, resto0] = hastaPunto(s), resto = [antes, resto0].filter(Boolean).join(' ');
   const grupos = /^ningun[oa]s?\b/i.test(lista.trim()) ? [] : partes(lista, ';');
@@ -94,9 +94,35 @@ function cualidadesDe(lista, conInf) {
 }
 // the labelled parts of the text, as the sheet splits them («Cualidades: …. Orden: …»)
 // (the core book's sheets also part with « · », and sometimes put «Cualidades:» with no full stop before it)
-const etiquetas = t => String(t || '').split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚÑ][^:.]{1,40}: )|\s+·\s+|\s+(?=(?:Cualidades|Temperamento)[^:.]{0,40}: )/).filter(Boolean).map(x => /^([A-ZÁÉÍÓÚÑ][^:.]{1,40}): ([\s\S]*)$/.exec(x) || [null, '', x]);
+const etiquetas = t => String(t || '').split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚÑ][^:.]{1,40}: )|\s+·\s+|\s+(?=(?:Cualidades|Temperamento)[^:.]{0,40}: )|(?<=\.)\s+(?=(?:Aguante [+\-−–]?\d|Sus Habilidades son ))/).filter(Boolean).map(x => /^([A-ZÁÉÍÓÚÑ][^:.]{1,40}): ([\s\S]*)$/.exec(x) || [null, '', x]);
 // what the Ficha already shows (combat, Soak, wounds) or another tab (powers, abilities) is not repeated
-const YA_EN_FICHA = /^(aguante|combate|heridas|penaliza|poderes?\b|poder (m[aá]gico|feérico|feerico|divino|infernal)|habilidades|armas naturales)/i;
+const YA_EN_FICHA = /^(soak|wound penalties|natural weapons|aguante|combate|heridas|penaliza|poderes?\b|poder (m[aá]gico|feérico|feerico|divino|infernal)|habilidades|armas naturales)/i;
+/* the text in two: what the Ficha shows and what belongs to the fight («Combate:», «Aguante:», «Armas naturales:», the wounds), which goes in
+   «Combate y equipo» (equipo.js). After «Combate:», the sentences with no label of another subject go with it («Hacha de asta: Ini 0…») */
+const DE_COMBATE = /^(aguante|combate|armas naturales|heridas|penaliza\S* por heridas|soak|combat|natural weapons|wound penalties)/i;
+const DE_FICHA = /^(virtu|cualidad|qualit|inferior|orden|debilidad|jerarq|coro|nota|power|warping|virtue|abilit|estaci|poder|habilidad|tama[ñn]o|decrep|puntuaci|caracter|tempera|rango|artes|hechizos|edad|confianza|vis|rasgos)/i;
+function partesFicha(txt, ataques) {
+  const ficha = [], combate = [], arma = new Set((ataques || []).map(a => tkey(a.n)));   // (a note labelled with one of its attacks: «Mordisco: …»)
+  let en = false;
+  etiquetas(txt).forEach(([, l, t]) => {
+    if (!l && /^Aguante\s/.test(t)) { combate.push(['Aguante', t.replace(/^Aguante\s+/, '')]); en = true; return; }
+    if (/^Sus Habilidades son /.test(l || t)) { ficha.push([l, t]); return; }
+    en = l ? DE_COMBATE.test(l) || arma.has(tkey(l)) || (en && !DE_FICHA.test(l)) : en;
+    (en ? combate : ficha).push([l, t]);
+  });
+  return { ficha, combate };
+}
+/* the notes of the fight; without the ones that say nothing new: an attack or a Soak that are already figures, and the wounds of its Size as the rules have them */
+const cifrasDe = t => (String(t).match(/\d+/g) || []).join(' ');
+const notasCombate = c => partesFicha(c && c.cualidades, c && c.ataques).combate.concat((c && c.equipo ? partesEquipo(c.equipo).naturales : []).map(t => ['Armas naturales', t]))
+  .filter(([l, t]) => !(/^(heridas|penaliza|wound)/i.test(l) && [-4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8].some(tam => { const q = 5 + tam, R = q < 1 ? 1 : q, f = i => (R === 1 ? '' + i : (R * (i - 1) + 1) + ' ' + R * i);
+    return cifrasDe(t.replace(/[−–-]\s*[135]\s*(?=\()/g, '')) === [1, 2, 3, 4].map(f).join(' ') + ' ' + (4 * R + 1); })) && !/^(n\/?a|variable)\.?$/i.test(String(t).trim()));
+/* «Equipo» of a creature's sheet: what it carries, and the «Armas naturales: …» that some sheets put there */
+function partesEquipo(t) {
+  const m = /(?:^|[.;·]\s*)Armas naturales:?\s*([\s\S]*)$/i.exec(String(t || ''));
+  return m ? { lleva: String(t).slice(0, m.index).trim(), naturales: [m[1].trim()].filter(Boolean) } : { lleva: String(t || '').trim(), naturales: [] };
+}
+const equipoFicha = c => partesEquipo(c && c.equipo).lleva;
 /* all of a creature's sheet: { virtudes, defectos, cualidades, inferioridades, otros: [[label, text]] } */
 function vdCriatura(c) {
   const out = { virtudes: [], defectos: [], cualidades: [], inferioridades: [], otros: [] };
@@ -104,13 +130,13 @@ function vdCriatura(c) {
   // a short list with no label at all («Características Mejoradas.», «Maña con Intriga.») is its Virtues and Flaws
   if (E.length === 1 && !E[0][1] && String(E[0][2]).trim().length < 90 && partes(hastaPunto(E[0][2].trim())[0], ',;').every(x => x.split(/\s+/).length <= 5)) E[0] = [null, 'Virtudes y Defectos', E[0][2].trim()];
   E.forEach(([, l, t]) => {
-    if (/^virtudes y defectos$/i.test(l)) {
+    if (/^(virtudes y defectos|virtues (and|&) flaws)$/i.test(l)) {
       vdDeCualidades(t).vd.forEach(o => {
         const k = claseVD(o);
         (o.tipo === 'defecto' || k === 'f' ? out.defectos : out.virtudes).push(o);
         delete o.tipo;
       });
-    } else if (/^cualidades/i.test(l)) cualidadesDe(t, /inferioridad/i.test(l)).forEach(o => (o.inf ? out.inferioridades : out.cualidades).push(o));
+    } else if (/^(cualidades|qualities)/i.test(l)) cualidadesDe(t, /inferioridad/i.test(l)).forEach(o => (o.inf ? out.inferioridades : out.cualidades).push(o));
     else if (/^inferioridades/i.test(l)) cualidadesDe(t, true).forEach(o => { o.inf = true; out.inferioridades.push(o); });
     else if (l && !YA_EN_FICHA.test(l) && String(t).trim()) out.otros.push([l, t.trim()]);
   });
@@ -142,4 +168,4 @@ function pjCriaturaVirtudes(content, pj) {
   content.appendChild(h('p', { class: 'fh', text: 'Sacadas de «Cualidades, Virtudes y Defectos» de su ficha: para cambiarlas, edita la criatura. Las cifras del libro ya las llevan puestas.' }));
 }
 
-export { partes, pjCriaturaVirtudes, tieneVD, vdCriatura, vdDeCualidades };
+export { equipoFicha, notasCombate, partes, partesFicha, pjCriaturaVirtudes, tieneVD, vdCriatura, vdDeCualidades };

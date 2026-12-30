@@ -19,6 +19,7 @@ import { zoomImg } from '../blocks.js';
 import { puede, SIN_PERMISO, canWrite, labDe, numv, sgn } from './rules.js';
 import { openGenerarLab } from './generadores.js';
 import { openObjeto } from '../objetos.js';
+import { dibujoForma, selectorForma } from './formaobjeto.js';
 import { openLabAsist } from './labasist.js';
 import { sanctumSec } from './sanctum.js';
 import { LAB_EJ_OBJ } from './laboratoriolibro.js';
@@ -26,9 +27,11 @@ import { anotaInformidad } from './informidad.js';
 import { ampliable, campoImg, conFoto, guardaFoto, guardaImagen, miniatura } from './imagenes.js';
 import { autoGuardado, restaura } from './autoguardado.js';
 import { ASPECTOS } from './labaspectos.js';
-import { aspectoLab, camarasDe, esquemaLab, faltaSitio, FORMAS_SALA, habitacionesVd, modeloLab, TIPOS_CAMARA } from './labplano.js';
-import { conHechizos, conIconos, deArmeria, dibujo, dibujoVd, eligeCamara, eligeObjeto, eligeTam, hechizosDe, openLabArmeria, openLabElementos, openLabHechizos, openLabVd, openLabVdObj } from './labmenus.js';
+import * as LP from './labplano.js';
+import * as LC from './labplanocas.js';
+import { conHechizos, conIconos, deArmeria, dibujo, dibujoVd, eligeCamara, eligeTam, hechizosDe, openLabArmeria, openLabElementos, openLabHechizos, openLabVd, openLabVdObj } from './labmenus.js';
 import { casillasLab } from './labcasillas.js';
+import { enCasillas, pestanasLab } from './labvistas.js';
 import { conCaja, ocultaDescripcion } from './hechizotip.js';
 
 let LD = null, LD_P = null;
@@ -266,16 +269,20 @@ function planoField(d, p) {
     h('span', { class: 'fh', text: 'Una imagen (JPG o PNG) del plano o un boceto. Se reduce a ' + PLANO_MAX + ' píxeles, se guarda con la saga y sale en la hoja de laboratorio para imprimir.' })]);
 }
 
-/* el esquema de la planta, con lo que el laboratorio tiene (labplano.js); sin laboratorio, el estándar */
+/* el esquema de la planta, con lo que el laboratorio tiene, en una de sus dos pestañas (labvistas.js): el plano (labplano.js) o las casillas
+   (labplanocas.js); sin laboratorio, el estándar */
 function esquemaSec(content, lab, D, pj) {
   if (!D) return;
-  const e = esquemaLab();
-  e.update({ lab: lab, D: D, sc: pj && pj.sanctum });
-  content.append(h('h3', { text: lab ? 'Esquema del laboratorio' : 'Esquema de un laboratorio estándar' }), e.el);
+  const zona = h('div', {});
+  const pinta = () => { const e = (enCasillas() ? LC : LP).esquemaLab(); zona.replaceChildren(e.el); e.update({ lab: lab, D: D, sc: pj && pj.sanctum }); };
+  content.append(h('h2', { class: 'sh-h', text: lab ? 'Esquema del laboratorio' : 'Esquema de un laboratorio estándar' }), pestanasLab(pinta), zona);
+  pinta();
 }
 
-/* ---------- la pestaña «Laboratorio» de la ficha */
-function pjLab(content, id, pj) {
+/* ---------- la pestaña «Laboratorio» de la ficha, en las tres columnas de la ficha (.sheet, css): a la izquierda, los valores del
+   laboratorio y el sanctum (quién puede pasar); en el centro, la matriz (matriz: el elemento, de characters.js) y el dibujo; a la
+   derecha, las Virtudes y Defectos y los objetos. Los textos del libro están en Ayudas de juego, «Guía del laboratorio» */
+function pjLab(content, id, pj, matriz) {
   const D = labData(), lab = labDe(id), mio = puede('laboratorios', lab || { dueno: id });
   // the enchanted-item generator, with this magus's Lab Totals (objetos.js)
   const disenar = conIcono(h('button', { type: 'button', class: 'btn ghost', onclick: () => openObjeto({ pjId: id }) }, 'Diseñar un objeto mágico'), 'anillo'), asist = h('button', { type: 'button', class: 'btn ghost', onclick: () => openLabAsist(id) }, 'Asistentes de laboratorio');
@@ -287,53 +294,58 @@ function pjLab(content, id, pj) {
     h('button', { type: 'button', class: 'btn', onclick: () => openLabChooser(id) }, 'Elegir un laboratorio'),
     h('button', { type: 'button', class: 'btn ghost', onclick: () => openGenerarLab(id) }, 'Generar un laboratorio'), disenar, asist, imprimir, guia]));
   else content.appendChild(h('div', { class: 'actions lab-acts' }, [disenar, asist, imprimir, guia]));
-  if (!lab) {
-    content.appendChild(h('p', { class: 'note', text: (pj.nombre || 'Este magus') + ' no tiene laboratorio asignado: sus Totales de Laboratorio son los de uno estándar (todo a 0). ' +
-      (mio ? 'Crea uno a su medida o elige uno de la alianza o de los ejemplos del libro.' : '') }));
-    content.appendChild(h('p', { class: 'fh', text: 'Las reglas son las de Alianzas, sección 9 (Laboratorio).' }));
-    esquemaSec(content, null, D, pj);
-    sanctumSec(content, id, pj);
-    return;
+  const izq = h('div', { class: 'sheet-rail' }), centro = h('div', { class: 'sheet-main' }), der = h('div', { class: 'sheet-rail sheet-rail-r' });
+  const sec = (col, cls, titulo, nodos) => { const s = h('section', { class: 'lb-sec ' + cls }, [titulo ? h('h2', { class: 'sh-h', text: titulo }) : null].concat(nodos || [])); col.appendChild(s); return s; };
+  const c = (lab && lab.calc) || {}, car = c.car || {}, esp = c.esp || {}, claves = D ? D.car : Object.keys(car);
+  // izquierda: los valores
+  const val = sec(izq, 'lb-val', lab ? lab.n || 'Laboratorio' : 'Laboratorio estándar');
+  if (lab) {
+    const f = ampliable(miniatura(lab.img || null, 'laboratorio', 'img-l', 'Imagen del laboratorio'), lab.n || 'Laboratorio');
+    val.appendChild(h('div', { class: 'lab-foto' }, mio ? conFoto(f, lab.n || 'el laboratorio', lab.img, 'laboratorio', guardaFoto('laboratorios', 'lab', lab._id)) : f));
+    if (lab.ejemplo) val.appendChild(h('p', { class: 'fh', text: 'Copiado del laboratorio de ejemplo «' + lab.ejemplo + '» de Alianzas.' }));
+  } else val.appendChild(h('p', { class: 'note', text: (pj.nombre || 'Este magus') + ' no tiene laboratorio asignado: sus Totales de Laboratorio son los de uno estándar (todo a 0). ' +
+    (mio ? 'Crea uno a su medida o elige uno de la alianza o de los ejemplos del libro.' : '') }));
+  if (claves.length) val.append(...barraLab(claves, car, esp, c.puntos, c.puntos && c.puntos.ocupado !== numv(lab.tam) ? c.puntos.ocupado : null));
+  if (c.puntos) val.appendChild(h('p', { class: 'fh', text: 'Virtudes ' + c.puntos.virtudes + ' − Defectos ' + c.puntos.defectos + ' = ' + c.puntos.neto + ' puntos, de ' + c.puntos.limite + ' que caben (Tamaño + Perfeccionamiento). Entre paréntesis, el Tamaño ocupado.' }));
+  if (lab) {
+    // lo que no sale de la lista (lo que una ficha tenga distinto del libro)
+    const ajustes = [lab.ajuste, lab.espAjuste].map(o => Object.keys(o || {}).filter(k => numv(o[k])).map(k => k + ' ' + fmt(numv(o[k])))).flat();
+    if (ajustes.length) val.appendChild(h('p', { class: 'fh', text: 'Ajustes que no salen de la lista: ' + ajustes.join(', ') + '.' }));
+    if (mio) val.appendChild(h('div', { class: 'actions' }, confirmButton('Dejar el laboratorio', 'Pulsa otra vez: quedará libre en la alianza', () => asignar(lab._id, '', 'Laboratorio libre'))));
   }
-  const c = lab.calc || {}, car = c.car || {}, esp = c.esp || {};
-  content.appendChild(h('h2', { class: 'lab-n', text: lab.n || 'Laboratorio' }));
-  { const f = ampliable(miniatura(lab.img || null, 'laboratorio', 'img-l', 'Imagen del laboratorio'), lab.n || 'Laboratorio');
-    content.appendChild(h('div', { class: 'lab-foto' }, mio ? conFoto(f, lab.n || 'el laboratorio', lab.img, 'laboratorio', guardaFoto('laboratorios', 'lab', lab._id)) : f)); }
-  if (lab.ejemplo) content.appendChild(h('p', { class: 'fh', text: 'Copiado del laboratorio de ejemplo «' + lab.ejemplo + '» de Alianzas.' }));
-  content.append(...barraLab(D ? D.car : Object.keys(car), car, esp, c.puntos, c.puntos && c.puntos.ocupado !== numv(lab.tam) ? c.puntos.ocupado : null));
-  if (c.puntos) content.appendChild(h('p', { class: 'fh', text: 'Virtudes ' + c.puntos.virtudes + ' − Defectos ' + c.puntos.defectos + ' = ' + c.puntos.neto + ' puntos, de ' + c.puntos.limite + ' que caben (Tamaño + Perfeccionamiento). Entre paréntesis, el Tamaño ocupado.' }));
-  esquemaSec(content, lab, D, pj);
-  // virtudes y defectos
-  content.appendChild(h('h3', { text: 'Virtudes y defectos' }));
-  if ((lab.vd || []).length) {
-    content.appendChild(h('ul', { class: 'lab-vd-l' }, lab.vd.map(x => {
+  sanctumSec(sec(izq, 'lb-sanc'), id, pj);
+  // centro: la matriz y el dibujo
+  if (matriz) sec(centro, 'lb-mat', '', [matriz]);
+  const dib = sec(centro, 'lb-dib');
+  esquemaSec(dib, lab, D, pj);
+  if (lab) {
+    { const src = planoSrc(lab); if (src) { const img = h('img', { src: src, alt: 'Plano de ' + (lab.n || 'el laboratorio'), loading: 'lazy' }); zoomImg(img, src); dib.appendChild(h('h2', { class: 'sh-h', text: 'Plano del laboratorio' })); dib.appendChild(h('figure', { class: 'cro-img' }, img)); } }
+    if (lab.desc) sec(centro, 'lb-desc', 'Descripción', String(lab.desc).split(/\n{2,}/).map(p => h('p', { text: p })));
+  }
+  // derecha: virtudes y defectos
+  const secVd = sec(der, 'lb-vd', 'Virtudes y defectos');
+  if (lab && (lab.vd || []).length) {
+    secVd.appendChild(h('ul', { class: 'lab-vd-l' }, lab.vd.map(x => {
       const d = D && D.vd.find(v => v.n === x.n) && efectivo(D.vd.find(v => v.n === x.n), x, D);
       const o = x.por && (lab.obj || []).find(z => z.id === x.por);
       const extra = [o ? 'Por ' + (o.n || 'un objeto') + ', sin ocupar sitio' : '', COMO[x.n] ? 'Como ' + comoDe(x) + ', sin Mantenimiento' : '', x.dist ? 'Distintivo: ' + x.dist : '', (x.sel || []).filter(Boolean).length ? 'Especialización: ' + x.sel.filter(Boolean).join(', ') : '', x.nota || ''].filter(Boolean).join(' · ');
       const li = h('li', { class: d && d.clase === 'Defecto' ? 'def' : null, tabindex: d ? '0' : null }, [dibujoVd(x.n), h('b', { text: x.n }), d ? h('span', { class: 'vtag', text: tipoTxt(d) }) : null, d ? h('span', { class: 'lab-ef', text: efectoTxt(d) }) : null, extra ? h('span', { class: 'fh', text: extra }) : null]);
       return d ? conTextoVd(li, d) : li;
     })));
-  } else content.appendChild(h('p', { class: 'note', text: 'Ninguno: un laboratorio estándar.' }));
-  // objetos mágicos y hechizos
-  const objs = (lab.obj || []).filter(o => o && o.n);
-  if (objs.length) {
-    const TIPO = { objeto: 'Objeto mágico', ritual: 'Hechizo Ritual', hechizo: 'Hechizo no Ritual' };
-    content.appendChild(h('h3', { text: 'Objetos mágicos y hechizos' }));
-    content.appendChild(h('ul', { class: 'lab-vd-l' }, objs.map(o => h('li', null, [h('b', { text: o.n }), h('span', { class: 'vtag', text: TIPO[o.tipo] || TIPO.objeto }),
-      h('span', { class: 'lab-ef', text: [o.vd ? 'Da ' + o.vd : '', modsTxt(o.car), modsTxt(o.esp), o.tipo === 'hechizo' ? (o.pena === 'Seguridad' ? '−1 Seguridad' : '+1 Informidad') + ' por lanzarlo a menudo' : ''].filter(Boolean).join('; ') }),
-      [o.artes, o.nota].filter(Boolean).length ? h('span', { class: 'fh', text: [o.artes, o.nota].filter(Boolean).join(' · ') }) : null]))));
+  } else secVd.appendChild(h('p', { class: 'note', text: 'Ninguno: un laboratorio estándar.' }));
+  if (lab) {
+    // objetos mágicos y hechizos
+    const objs = (lab.obj || []).filter(o => o && o.n);
+    if (objs.length) {
+      const TIPO = { objeto: 'Objeto mágico', ritual: 'Hechizo Ritual', hechizo: 'Hechizo no Ritual' };
+      sec(der, 'lb-vd', 'Objetos mágicos y hechizos', [h('ul', { class: 'lab-vd-l' }, objs.map(o => h('li', null, [(o.tipo || 'objeto') === 'objeto' ? dibujoForma(o) : null, h('b', { text: o.n }), h('span', { class: 'vtag', text: TIPO[o.tipo] || TIPO.objeto }),
+        h('span', { class: 'lab-ef', text: [o.vd ? 'Da ' + o.vd : '', modsTxt(o.car), modsTxt(o.esp), o.tipo === 'hechizo' ? (o.pena === 'Seguridad' ? '−1 Seguridad' : '+1 Informidad') + ' por lanzarlo a menudo' : ''].filter(Boolean).join('; ') }),
+        [o.artes, o.nota].filter(Boolean).length ? h('span', { class: 'fh', text: [o.artes, o.nota].filter(Boolean).join(' · ') }) : null])))]);
+    }
+    if (lab.rasgos) sec(der, 'lb-vd', 'Rasgos de personalidad', [h('p', { text: lab.rasgos })]);
+    if (lab.foco) sec(der, 'lb-vd', 'Distintivos y foco', [h('p', { text: lab.foco })]);
   }
-  // lo que no sale de la lista (lo que una ficha tenga distinto del libro)
-  const ajustes = [lab.ajuste, lab.espAjuste].map(o => Object.keys(o || {}).filter(k => numv(o[k])).map(k => k + ' ' + fmt(numv(o[k])))).flat();
-  if (ajustes.length) content.appendChild(h('p', { class: 'fh', text: 'Ajustes que no salen de la lista: ' + ajustes.join(', ') + '.' }));
-  if (lab.rasgos) { content.appendChild(h('h3', { text: 'Rasgos de personalidad' })); content.appendChild(h('p', { text: lab.rasgos })); }
-  if (lab.foco) { content.appendChild(h('h3', { text: 'Distintivos y foco' })); content.appendChild(h('p', { text: lab.foco })); }
-  if (lab.desc) { content.appendChild(h('h3', { text: 'Descripción' })); String(lab.desc).split(/\n{2,}/).forEach(p => content.appendChild(h('p', { text: p }))); }
-  { const src = planoSrc(lab); if (src) { const img = h('img', { src: src, alt: 'Plano de ' + (lab.n || 'el laboratorio'), loading: 'lazy' }); zoomImg(img, src); content.appendChild(h('h3', { text: 'Plano del laboratorio' })); content.appendChild(h('figure', { class: 'cro-img' }, img)); } }
-  if (mio) content.appendChild(h('div', { class: 'actions' }, [
-    h('button', { type: 'button', class: 'btn ghost', onclick: () => openLabEditor(lab._id, id) }, 'Editar el laboratorio'),
-    confirmButton('Dejar el laboratorio', 'Pulsa otra vez: quedará libre en la alianza', () => asignar(lab._id, '', 'Laboratorio libre'))]));
-  sanctumSec(content, id, pj);
+  content.appendChild(h('div', { class: 'sheet sheet-labo' }, h('div', { class: 'sheet-in' }, [izq, centro, der])));
 }
 /* La Corona de Hermes («Alianzas», pág. 164): su laboratorio imaginario y la Informidad de usarla, para el magus id («Elegir un laboratorio»).
    Los textos del libro están en Ayudas de juego, «Guía del laboratorio» (data/ayudas.json) */
@@ -390,7 +402,27 @@ function openLabEditor(labId, pjId, base, alGuardar, como) {
   const plano = { file: null, quitar: false };
   let casillas = null;
   const res = h('div', { class: 'lab-res' });
-  const draw = () => { ocultaDescripcion(); casillas.draw(); drawHab(); drawExtras(); drawRes(); };
+  const objLista = h('div', { class: 'lab-objs' }), lista = h('div', { class: 'lab-vds' }), zonaAnadir = h('div', {});
+  // the two ways of making it (labvistas.js), over the same laboratory: with lists and the plan, or with slots
+  const pl = () => (enCasillas() ? LC : LP);
+  const soloDe = { plano: [], casillas: [] };
+  const bloque = k => (...L) => { const b = h('div', { class: 'lab-ed-v' }, L); soloDe[k].push(b); return b; };
+  const porPlano = bloque('plano'), porCasillas = bloque('casillas');
+  function drawListas() {
+    lista.replaceChildren(...(d.vd.length ? d.vd.map(filaVd) : [h('p', { class: 'note', text: 'Ninguna: un laboratorio estándar.' })]));
+    objLista.replaceChildren(...(d.obj.length ? d.obj.map(filaObj) : [h('p', { class: 'note', text: 'Ninguno.' })]));
+    zonaAnadir.replaceChildren(anadir);
+  }
+  const draw = () => { ocultaDescripcion(); if (enCasillas()) casillas.draw(); else drawListas(); drawHab(); drawExtras(); drawRes(); };
+  // the other tab: its blocks, its shapes and its plan
+  function ponVista() {
+    const c = enCasillas();
+    soloDe.plano.forEach(b => { b.hidden = c; });
+    soloDe.casillas.forEach(b => { b.hidden = !c; });
+    if (c) { lista.replaceChildren(); objLista.replaceChildren(); }
+    esq = pl().esquemaLab(); zonaEsq.replaceChildren(esq.el);
+    drawFormas(); drawAspectos(); drawTipos(); draw();
+  }
   // the card of a Virtue or a Flaw, with what is chosen in it (it opens under the slots, labcasillas.js)
   function filaVd(x) {
       const dd = D.vd.find(v => v.n === x.n);
@@ -443,13 +475,13 @@ function openLabEditor(labId, pjId, base, alGuardar, como) {
         o.vd ? h('button', { type: 'button', class: 'lnk', onclick: () => { elige(''); draw(); } }, 'Quitarla') : null])]);
       // what it is, for its drawing: by its name, or the one chosen
       const tit = h('b', { text: o.n || 'Sin nombre' });
-      const cosa = (o.tipo || 'objeto') === 'objeto' ? eligeObjeto(o, v => { if (v) o.dib = v; else delete o.dib; drawRes(); }) : null;
+      const cosa = (o.tipo || 'objeto') === 'objeto' ? selectorForma({ objeto: () => o, vacio: true, forma: v => { if (v) o.dib = v; else delete o.dib; cosa.ve(); drawRes(); }, material: i => { if (i == null) delete o.mat; else o.mat = i; cosa.ve(); drawRes(); } }) : null;
       const ctl = [
-        field('Nombre', inp(o.n || '', v => { o.n = v; tit.textContent = v || 'Sin nombre'; if (cosa) cosa.pinta(); drawRes(); }, { placeholder: 'El Facistol de Hespera' })),
+        field('Nombre', inp(o.n || '', v => { o.n = v; tit.textContent = v || 'Sin nombre'; delete o.mats; if (cosa) cosa.ve(); drawRes(); }, { placeholder: 'El Facistol de Hespera' })),
         field('Qué es', sel(TIPOS, o.tipo || 'objeto', v => { o.tipo = v; draw(); })),
         field('Nivel del efecto', inp(o.nivel == null ? '' : o.nivel, v => { o.nivel = v; pinta(); drawRes(); }, { type: 'number', step: '5', inputmode: 'numeric' })),
         field('Diseño (Artes)', inp(o.artes || '', v => { o.artes = v; drawRes(); }, { placeholder: 'ReHe 15 (Base 10, +1 Concentración)' })),
-        cosa ? h('div', { class: 'fld lab-cosa' }, [h('span', { class: 'fl', text: 'Qué objeto es' }), cosa.boton]) : null, cosa ? cosa.panel : null,
+        cosa ? h('div', { class: 'fld lab-cosa' }, [h('span', { class: 'fl', text: 'Qué objeto es' }), cosa.el]) : null,
         otorga,
         field('Características', inp(modsTxt(o.car), v => { o.car = leeMods(v, CARS); pinta(); drawRes(); }, { placeholder: 'Calidad General +1, Seguridad +1' })),
         field('Especializaciones', inp(modsTxt(o.esp), v => { o.esp = leeMods(v, ESPS); pinta(); drawRes(); }, { placeholder: 'Herbam +2, Experimentación +1' }))];
@@ -461,17 +493,17 @@ function openLabEditor(labId, pjId, base, alGuardar, como) {
         h('div', { class: 'lab-vd-c' }, ctl)]);
   }
   const meteObj = o => { d.obj.push(Object.assign({ id: 'o' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), n: '', tipo: 'objeto', car: {}, esp: {} }, o)); };
-  const nuevoObj = o => { meteObj(o); casillas.elige(d.obj[d.obj.length - 1]); draw(); };
+  const nuevoObj = o => { meteObj(o); if (enCasillas()) casillas.elige(d.obj[d.obj.length - 1]); draw(); };
   const quitaObj = o => { d.vd = d.vd.filter(x => x.por !== o.id); d.obj = d.obj.filter(x => x !== o); };
   // whether something more fits: with it (x: what changes of the laboratory) nothing else is left out of the plan
-  const sinSitio = x => faltaSitio(Object.assign({}, d, x), D, pj.sanctum);
+  const sinSitio = x => pl().faltaSitio(Object.assign({}, d, x), D, pj.sanctum);
   const cabe = x => sinSitio(x) <= sinSitio({});
   // a number that takes up space (m², how many): what is written or, if it does not fit, the most that does, and why
   const conSitio = (de, a, prueba) => { if (a <= de || prueba(a)) return a; let lo = de, hi = a; while (hi - lo > 1) { const m = Math.floor((lo + hi) / 2); if (prueba(m)) lo = m; else hi = m; } return lo; };
   const NO_CABE = 'Quita antes otra cosa o una habitación, o sube el Tamaño o el Perfeccionamiento.';
   // the rooms: those the plan would draw by itself, until one is added, changed or taken away; then they are the laboratory's own
   const habs = h('div', { class: 'lab-habs' });
-  const misHab = () => { if (!Array.isArray(d.camaras)) d.camaras = camarasDe(d, D, pj.sanctum); return d.camaras; };
+  const misHab = () => { if (!Array.isArray(d.camaras)) d.camaras = pl().camarasDe(d, D, pj.sanctum); return d.camaras; };
   // the rooms that are a Virtue: which one each is, and what to say of one whose Virtue or Flaw does not match
   const HAB_DICE = { dormitorio: ['Vivienda', 'Dormir en el propio laboratorio es la Virtud Vivienda, y no la tiene.'], galeria: ['Estudio', 'Un cuarto para exponer sus posesiones es la Virtud Estudio, y no la tiene.'] };
   const diceHab = (x, i, V) => {
@@ -482,13 +514,13 @@ function openLabEditor(labId, pjId, base, alGuardar, como) {
     return h('p', { class: 'note lab-hab-n' }, [f[1] + ' ', h('button', { type: 'button', class: 'lnk', onclick: () => { d.vd.push({ n: f[0] }); draw(); } }, 'Añadir ' + f[0])]);
   };
   function drawHab() {
-    const L = Array.isArray(d.camaras) ? d.camaras : camarasDe(d, D, pj.sanctum), V = habitacionesVd(d, D, pj.sanctum);
-    const deVd = V.filter(v => v.i < 0).map(v => { const t = TIPOS_CAMARA.find(q => q[0] === v.t); return h('div', { class: 'lab-hab lab-hab-v' }, [h('span', { class: 'lab-hab-q' }, [dibujo(t[2]), v.t === 'almacen' ? v.vd : t[1]]),
+    const L = Array.isArray(d.camaras) ? d.camaras : pl().camarasDe(d, D, pj.sanctum), V = pl().habitacionesVd(d, D, pj.sanctum);
+    const deVd = V.filter(v => v.i < 0).map(v => { const t = LP.TIPOS_CAMARA.find(q => q[0] === v.t); return h('div', { class: 'lab-hab lab-hab-v' }, [h('span', { class: 'lab-hab-q' }, [dibujo(t[2]), v.t === 'almacen' ? v.vd : t[1]]),
       h('span', { text: 'Por la Virtud ' + v.vd }), h('span', { text: v.sup ? Math.round(v.sup) + ' m²' : '—' }), h('span', { text: v.sup ? (v.vd === 'Estudio' ? 'No le quita sitio al laboratorio' : '') : 'Con este Tamaño, una cama y un armario en la propia sala' })]); });
     habs.replaceChildren(...(L.length || deVd.length ? [h('div', { class: 'lab-hab lab-hab-h', 'aria-hidden': 'true' }, ['Qué es', 'Nombre', 'm²', 'Descripción', ''].map(t => h('span', { text: t })))] : [h('p', { class: 'note', text: 'Ninguna: solo la sala del laboratorio y su entrada.' })]).concat(deVd, L.map((x, i) => {
       const cambia = (k, v) => { misHab()[i][k] = v; drawRes(); }, de = 'Habitación ' + (i + 1) + ': ';
       const tipo = eligeCamara(x.t, de, v => {
-          const antes = TIPOS_CAMARA.find(t => t[0] === x.t), t = TIPOS_CAMARA.find(q => q[0] === v), y = misHab()[i];
+          const antes = LP.TIPOS_CAMARA.find(t => t[0] === x.t), t = LP.TIPOS_CAMARA.find(q => q[0] === v), y = misHab()[i];
           // (a name or a size nobody has written goes with the kind)
           if (!y.n || (antes && y.n === antes[1])) y.n = v === 'otra' ? '' : t[1];
           if (antes && numv(y.sup) === antes[3] && (t[3] <= antes[3] || cabe({ camaras: d.camaras.map(z => (z === y ? Object.assign({}, y, { sup: t[3] }) : z)) }))) y.sup = t[3];
@@ -509,7 +541,7 @@ function openLabEditor(labId, pjId, base, alGuardar, como) {
     deSerie.hidden = !Array.isArray(d.camaras);
   }
   // the size a new room may have (0: none fits)
-  const cabeHab = () => { if (sinSitio({})) return 0; const L = Array.isArray(d.camaras) ? d.camaras : camarasDe(d, D, pj.sanctum); return [6, 4, 2].find(n => cabe({ camaras: L.concat({ n: '', t: 'otra', sup: n, d: '' }) })) || 0; };
+  const cabeHab = () => { if (sinSitio({})) return 0; const L = Array.isArray(d.camaras) ? d.camaras : pl().camarasDe(d, D, pj.sanctum); return [6, 4, 2].find(n => cabe({ camaras: L.concat({ n: '', t: 'otra', sup: n, d: '' }) })) || 0; };
   const noHab = h('p', { class: 'fh', hidden: true, text: 'No cabe otra habitación. ' + NO_CABE });
   const masHab = h('button', { type: 'button', class: 'btn ghost', onclick: () => {
     const m2 = cabeHab();
@@ -535,21 +567,29 @@ function openLabEditor(labId, pjId, base, alGuardar, como) {
   // the shape of the room: its outline in each button
   const formas = h('div', { class: 'lab-formas', role: 'group', 'aria-label': 'Forma del laboratorio' });
   const contorno = f => { let t = ''; for (let g = 0; g < 360; g += 3) t += (g ? 'L' : 'M') + (f(g) * Math.cos(g * Math.PI / 180)).toFixed(2) + ' ' + (f(g) * Math.sin(g * Math.PI / 180)).toFixed(2); return '<svg viewBox="-1.7 -1.15 3.4 2.3" aria-hidden="true"><path d="' + t + 'Z"/></svg>'; };
-  const drawFormas = () => formas.replaceChildren(...[['', 'Automática', null]].concat(FORMAS_SALA).map(([k, n, f]) => h('button', { type: 'button', class: 'lab-forma', 'aria-pressed': String((d.forma || '') === k), title: k ? null : 'La de su aspecto, o la que digan sus Virtudes y Defectos',
+  const drawFormas = () => formas.replaceChildren(...[['', 'Automática', null]].concat(pl().FORMAS_SALA).map(([k, n, f]) => h('button', { type: 'button', class: 'lab-forma', 'aria-pressed': String((d.forma || '') === k), title: k ? null : 'La de su aspecto, o la que digan sus Virtudes y Defectos',
     onclick: () => { if (k) d.forma = k; else delete d.forma; drawFormas(); drawRes(); formas.querySelector('[aria-pressed="true"]').focus(); } }, [h('span', { class: 'lab-forma-d', 'aria-hidden': 'true', html: f ? contorno(f) : '<svg viewBox="-1.7 -1.15 3.4 2.3"><path d="M1 0A1 1 0 11-1 0A1 1 0 111 0Z" stroke-dasharray=".22 .16"/></svg>' }), h('span', { text: n })])));
   drawFormas();
   // what it looks like: a stone room, a cabin, a ship… (only the drawing)
   const aspectos = h('div', { class: 'lab-formas', role: 'group', 'aria-label': 'Aspecto del laboratorio' });
-  const drawAspectos = () => aspectos.replaceChildren(...ASPECTOS.map(a => h('button', { type: 'button', class: 'lab-forma', 'data-k': a.k, 'aria-pressed': String(aspectoLab(d, D).k === a.k),
+  const drawAspectos = () => aspectos.replaceChildren(...ASPECTOS.map(a => h('button', { type: 'button', class: 'lab-forma', 'data-k': a.k, 'aria-pressed': String(LC.aspectoLab(d, D).k === a.k),
     onclick: () => { d.aspecto = a.k; drawAspectos(); drawHab(); drawRes(); aspectos.querySelector('[aria-pressed="true"]').focus(); } }, [h('span', { class: 'lab-forma-d', 'aria-hidden': 'true', html: a.ico }), h('span', { text: a.n })])));
   drawAspectos();
+  // what it is made of: only its looks; a Virtue or Flaw that says it (Al Raso, Volador…) has the last word
+  const tipos = h('div', { class: 'lab-formas', role: 'group', 'aria-label': 'Tipo de laboratorio' }), dTipo = t => '<svg class="lab-tipo-d" viewBox="0 0 48 44" aria-hidden="true">' + t + '</svg>';
+  const drawTipos = () => { const a = LP.tipoLab(Object.assign({}, d, { tipo: '' }), pj.sanctum); tipos.replaceChildren(...[['', a.fijo ? a.n : 'Automático', 0, '<circle cx="24" cy="22" r="16" stroke-dasharray="5 4"/>']].concat(a.fijo ? [] : LP.TIPOS_LAB).map(([k, n, , t]) => h('button', { type: 'button', class: 'lab-forma', 'data-k': k, 'aria-pressed': String((a.fijo ? '' : d.tipo || '') === k), title: k ? null : a.fijo ? 'Lo dicen sus Virtudes y Defectos' : 'El que digan sus Virtudes, sus Defectos y su sanctum: ' + a.n,
+    onclick: () => { if (k) d.tipo = k; else if (!a.fijo) delete d.tipo; drawTipos(); drawRes(); tipos.querySelector('[aria-pressed="true"]').focus(); } }, [h('span', { class: 'lab-forma-d', 'aria-hidden': 'true', html: dTipo(t) }), h('span', { text: n })]))); };
+  drawTipos();
   const tamano = eligeTam(d.tam, n => { d.tam = n; drawHab(); drawRes(); });
   // the plan, drawn again a moment after the last change (d: what is in the editor)
-  const esq = esquemaLab();
-  let tEsq = 0;
-  const pintaEsq = () => { esq.update({ lab: d, D: D, sc: pj.sanctum }); masHab.disabled = !cabeHab(); noHab.hidden = !masHab.disabled; };
+  const zonaEsq = h('div', {});
+  let esq = null;
+  let tEsq = 0, tipoAntes = '';
+  // (drawn again only when its Virtues and Flaws change what it is)
+  const drawTiposSi = () => { const a = LP.tipoLab(Object.assign({}, d, { tipo: '' }), pj.sanctum).n; if (a !== tipoAntes) { tipoAntes = a; if (!tipos.contains(document.activeElement)) drawTipos(); } };
+  const pintaEsq = () => { drawTiposSi(); esq.update({ lab: d, D: D, sc: pj.sanctum }); masHab.disabled = !cabeHab(); noHab.hidden = !masHab.disabled; };
   function drawRes() {
-    casillas.pinta();
+    if (enCasillas()) casillas.pinta();
     clearTimeout(tEsq); tEsq = setTimeout(pintaEsq, tEsq ? 250 : 0);
     res.innerHTML = '';
     const c = labCalc(d, D);
@@ -582,24 +622,28 @@ function openLabEditor(labId, pjId, base, alGuardar, como) {
     }, { placeholder: 'Hechizos +1, Herbam +2' }))]);
   const anadir = h('div', {}, [h('div', { class: 'lab-add' }, [bArm, bHz, h('button', { type: 'button', class: 'btn ghost', onclick: () => nuevoObj({}) }, 'Escribir un objeto'), h('button', { type: 'button', class: 'btn ghost', onclick: () => nuevoObj({ tipo: 'hechizo' }) }, 'Escribir un hechizo')]),
     faltan ? h('p', { class: 'fh', text: faltan }) : null]);
-  casillas = casillasLab({ d: d, D: D, filaVd: filaVd, filaObj: filaObj, cambia: draw, camaras: () => (Array.isArray(d.camaras) ? d.camaras : camarasDe(d, D, pj.sanctum)), anadir: anadir });
+  casillas = casillasLab({ d: d, D: D, filaVd: filaVd, filaObj: filaObj, cambia: draw, camaras: () => (Array.isArray(d.camaras) ? d.camaras : pl().camarasDe(d, D, pj.sanctum)), anadir: anadir });
   const nIn = inp(d.n, v => { d.n = v; });
   const sub = t => h('h3', { class: 'lab-sub', text: t }), fila = L => h('div', { class: 'lab-add' }, L);
   const izq = h('div', { class: 'lab-ed-f' }, [
     field('Nombre del laboratorio', nIn, null, 'req'),
+    porPlano(sub('Tipo de laboratorio'), tipos),
+    porCasillas(sub('Aspecto'), aspectos, h('p', { class: 'fh', text: 'Solo cambia el dibujo, no los puntos ni las Características. Con la forma «Automática», la sala toma la de su aspecto.' })),
+    sub('Forma y tamaño'), formas,
     h('div', { class: 'fld-row lab-tam-f' }, [
       h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Tamaño base' }), tamano.boton]),
-      field('Perfeccionamiento', inp(d.perf, v => { d.perf = v; drawHab(); drawRes(); }, { type: 'number', step: '1', inputmode: 'numeric' }))]), tamano.panel,
-    sub('Casillas básicas'), casillas.fijas,
-    sub('Inventario'), casillas.bolsa, fila([h('button', { type: 'button', class: 'btn', onclick: () => openLabVd(d, D, draw) }, 'Ver todas las virtudes y defectos')]),
-    sub('Aspecto'), aspectos, h('p', { class: 'fh', text: 'Solo cambia el dibujo, no los puntos ni las Características. Con la forma «Automática», la sala toma la de su aspecto.' }),
-    sub('Forma y habitaciones'), formas, habs, fila([masHab, deSerie]), noHab,
-    sub('Otros elementos'), extras, fila([h('button', { type: 'button', class: 'btn ghost', onclick: () => openLabElementos(d, draw, { cabe: L => cabe({ extras: L }), espacio: () => modeloLab(d, D, pj.sanctum).espacio, no: NO_CABE }) }, 'Añadir elementos')]),
+      field('Perfeccionamiento', inp(d.perf, v => { d.perf = v; if (!enCasillas()) drawListas(); drawHab(); drawRes(); }, { type: 'number', step: '1', inputmode: 'numeric' }))]), tamano.panel,
+    porPlano(sub('Virtudes y defectos'), lista, fila([h('button', { type: 'button', class: 'btn', onclick: () => openLabVd(d, D, draw) }, 'Elegir virtudes y defectos')]),
+      sub('Objetos mágicos y hechizos'), objLista, zonaAnadir),
+    porCasillas(sub('Casillas básicas'), casillas.fijas,
+      sub('Inventario'), casillas.bolsa, fila([h('button', { type: 'button', class: 'btn', onclick: () => openLabVd(d, D, draw) }, 'Ver todas las virtudes y defectos')])),
+    sub('Habitaciones'), habs, fila([masHab, deSerie]), noHab,
+    sub('Otros elementos'), extras, fila([h('button', { type: 'button', class: 'btn ghost', onclick: () => openLabElementos(d, draw, { cabe: L => cabe({ extras: L }), espacio: () => pl().modeloLab(d, D, pj.sanctum).espacio, no: NO_CABE }) }, 'Añadir elementos')]),
     sub('Descripción'),
     field('Rasgos de personalidad', inp(d.rasgos, v => { d.rasgos = v; }, { placeholder: 'Extravagante +1…' })),
     field('Distintivos y foco', inp(d.foco, v => { d.foco = v; }, { placeholder: 'Un gran caldero de cobre en el centro…' })),
     field('Descripción', h('textarea', { rows: 4, oninput: ev => { d.desc = ev.target.value; } }, d.desc || '')), campoImg(d, 'laboratorio', 'Imagen del laboratorio'), planoField(d, plano), ajuste]);
-  const body = [h('div', { class: 'lab-ed' }, [conIconos(izq), h('div', { class: 'lab-ed-r' }, [sub('Cómo queda'), res, esq.el])])];
+  const body = [pestanasLab(ponVista), h('div', { class: 'lab-ed' }, [conIconos(izq), h('div', { class: 'lab-ed-r' }, [sub('Cómo queda'), res, zonaEsq])])];
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   // one that exists (not a copy of another) saves each change as it is made (autoguardado.js); a new one is made with «Guardar»
   const editar = !!ex && !base;
@@ -613,7 +657,7 @@ function openLabEditor(labId, pjId, base, alGuardar, como) {
   }));
   const close = openModal(ex ? 'Laboratorio' : 'Crear un laboratorio', body, actions, () => (auto ? auto.alCerrar() : ''));
   [...document.querySelectorAll('.modal')].pop().classList.add('lab-crea');
-  draw();
+  ponVista();
   if (editar) {
     const caja = [...document.querySelectorAll('.modal')].pop();
     const fich = f => (f ? [f.name, f.size, f.lastModified] : null);

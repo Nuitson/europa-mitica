@@ -16,7 +16,7 @@ import { conFoto, guardaRetrato, retratoDe, tipoPj } from './imagenes.js';
 import { allSeen, confirmButton, dbWrite, falta, field, inp, localPut, monogram, openModal, portraitSrc, pjsSorted, sagaCrumbs, sel, stamp, statusNote, sumRep, toast } from './core.js';
 import { gridGrogs } from './grogselegir.js';
 import { openHistorial } from './historial.js';
-import { esGrog, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, labTotal, skey, esperaSt, pasadaSt, edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraOculta, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, sagaAura, saveHurt, sgn, sname, focoOn, focoToggle, spellParts, spellTotal, vdCards, esReserva, TXT_RESERVA, domLvl, domXp, heridaEspontanea } from './rules.js';
+import { costeHab, nivelHab, esGrog, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, auraLab, labTotal, labUsado, skey, esperaSt, pasadaSt, edadTxt, abCost, abLvl, academic, artLvl, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, curSeason, entriesOf, estadoFisico, formaActiva, formasOf, HER, isRitual, magnitude, labBonos, labDe, malusOf, manaArt, manaHab, numv, pjCar, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, realmMod, refocusCer, saveHurt, sgn, sname, focoOn, focoToggle, spellParts, spellTotal, vdCards, esReserva, TXT_RESERVA, domLvl, domXp, heridaEspontanea, auraOculta } from './rules.js';
 import { vidaDePj } from './alianzahojas.js';
 import { envDe, openRitual } from './envejecimiento.js';
 import { openPaquete, pintaSeguido } from './paquetes.js';
@@ -26,13 +26,15 @@ import { openInformidad } from './informidad.js';
 import { filasFicha } from './resistencia.js';
 import { domadasDe } from './doma.js';
 import { MAGIA_SECC, openMagia, openReglaMagia, tiraLanzamiento, usaMagia } from './magiaasist.js';
-import { sheetMaleficia } from './maleficia.js';
+import { sheetMaleficia, tieneMaleficia } from './maleficia.js';
+import { sheetMagiaPropia } from './magiapropia.js';
+import { tieneMagiaPropia } from './magiapropiadatos.js';
 import { plegable } from './sobreui.js';
 import { esMovil, vmBotonVista, vmCabecera, vmOn, vmPestana, vmPlegables, vmTablas } from './vistamovil.js';
 import { crepBotones } from './crepusculos.js';
 import { rangoFeerico, simpatiaDe } from './crepefectos.js';
 import { filasLim } from './crepefectoslim.js';
-import { sheetMilagros } from './milagros.js';
+import { sheetMilagros, tieneMilagros } from './milagros.js';
 import { openHechizoAsist } from './hechizoasist.js';
 import { danoDe } from './hechizoregla.js';
 import { ESPECIALES, vozGestosEsp } from './magiaregla.js';
@@ -43,8 +45,8 @@ import { pjHistoria } from './historia.js';
 import { icoFatiga, icono, pintaMalus } from './saludicono.js';
 import { conDescripcion, descripcionDe, ocultaDescripcion } from './hechizotip.js';
 import { nivelHerida, openDano, openFatiga, openRecuperacion } from './combate.js';
-import { criaturasSorted, openCriatura, pjCriatura, pjCriaturaPoderes, poderDe } from './criaturas.js';
-import { pjCriaturaVirtudes, tieneVD } from './criaturavd.js';
+import { criaturasSorted, pjCriatura, pjCriaturaPoderes, poderDe, viewCriatura } from './criaturas.js';
+import { equipoFicha, pjCriaturaVirtudes, tieneVD } from './criaturavd.js';
 import { dejaEfecto, efNota, openLanzar, pjEfectos } from './efectosmagicos.js';
 import { openNuevo } from './nuevo.js';
 import { viewCreacion } from './criaturaasist.js';
@@ -53,7 +55,7 @@ import { openXpEditor, viewSeasons } from './seasons.js';
 import { viewAnalisis } from './analisis.js';
 import { borrarPj, exportPj, importButton, replaceButton } from './pjfile.js';
 import { imprimirHoja } from './hojapdf.js';
-import { combate, viewEquipo } from './equipo.js';
+import { combate, conHabs, viewEquipo } from './equipo.js';
 import { botones as ritBotones } from './rituales.js';
 import { crepEstadoNota, crepPendNota } from './crepusculopend.js';
 import { conMarcas } from './revision.js';
@@ -80,6 +82,7 @@ import { viewPresentacion } from './presentacion.js';
 import { delAnimal, efectosDe, formaAbs, formaTxt, habMagica, humano, rasgosEf, tamEf } from './virtudesjuego.js';
 import { panelEfectos } from './virtudesficha.js';
 import { botonInfo, openGuiaHabilidades } from './habilidades.js';
+import { abreTirada, CAR_INI } from './tirador.js';
 import { cfAviso, cfCtl, formaFlota } from './cambiaformas.js';
 import { panelReglas } from './reglaspanel.js';
 // the portrait of a character; without one, the figure of its kind (a grog, a servant, a house…) and not its initials
@@ -253,7 +256,7 @@ function viewPj(id, tab) {
   // from the seasons: only the master reopens it: «Reabrir la ficha»)
   if (puedo(id)) {
     const has = S.av[id + '--' + ca + '-' + ce];
-    if (pj.tipo === 'Criatura') acts.push(h('button', { type: 'button', class: 'btn', onclick: () => openCriatura(id) }, 'Editar criatura'));
+    if (pj.tipo === 'Criatura') acts.push(h('a', { class: 'btn', href: '#pj--' + id + '--editar', text: 'Editar criatura' }));
     else {
       acts.push(botonActividad(id, has, ca, ce));
       if (S.owner === true || !fichaCerrada(pj)) acts.push(h('a', { class: 'btn ghost', href: '#pj--' + id + '--editar', text: 'Editar ficha' }));
@@ -317,7 +320,7 @@ function viewPj(id, tab) {
   // vista móvil: cabecera compacta (retrato, nombre, «Magus · Casa», «Elegir actividad» y «⋯» con el resto de botones); en escritorio no se ve
   const vmRol = [pj.tipo, pj.casa].filter(Boolean).join(' · '), vmEx = [pj.activo === false ? 'Fuera de juego' : '', pj.enterrado ? 'Enterrado' : '', formaTxt(pj), pj.publicado === false ? 'Sin publicar' : ''].filter(Boolean);
   idBox.appendChild(h('div', { class: 'vm-rol', text: [vmRol].concat(vmEx).filter(Boolean).join(' · ') }));
-  const vmAct = puedo(id) ? (pj.tipo === 'Criatura' ? h('button', { type: 'button', class: 'btn vm-act', onclick: () => openCriatura(id) }, 'Editar criatura')
+  const vmAct = puedo(id) ? (pj.tipo === 'Criatura' ? h('a', { class: 'btn vm-act', href: '#pj--' + id + '--editar', text: 'Editar criatura' })
     : botonActividad(id, S.av[id + '--' + ca + '-' + ce], ca, ce, true)) : null;
   const vmCab = vmCabecera(head, actsBox, vmRol, vmAct);
   page.appendChild(head);
@@ -325,8 +328,8 @@ function viewPj(id, tab) {
   // the objectives are in Avance (an old link to their tab lands there, on them)
   const aObjetivos = tab === 'objetivos';
   if (aObjetivos) tab = 'avance';
-  const TABS = [['ficha', 'Ficha'], ['historia', 'Historia'], ['poderes', 'Poderes'], ['hechizos', 'Magia'], ['equipo', 'Combate y equipo'], ['efectos', 'Efectos mágicos'], ['varias', 'Reglas varias'], ['avance', 'Avance'], ['laboratorio', 'Laboratorio'], ['virtudes', 'Virtudes y defectos'], ['notas', 'Notas']]
-    .filter(t => t[0] !== 'hechizos' || (pj.hechizos || []).length || ARTS.some(a => c.arts[a] > 0) || /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '') || tab === 'hechizos')
+  const TABS = [['ficha', 'Ficha'], ['poderes', 'Poderes'], ['hechizos', 'Magia'], ['equipo', 'Combate y equipo'], ['efectos', 'Efectos mágicos'], ['varias', 'Reglas varias'], ['avance', 'Avance'], ['laboratorio', 'Laboratorio'], ['virtudes', 'Virtudes y defectos'], ['historia', 'Historia'], ['notas', 'Notas']]
+    .filter(t => t[0] !== 'hechizos' || (pj.hechizos || []).length || ARTS.some(a => c.arts[a] > 0) || /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '') || tab === 'hechizos' || (pj.tipo !== 'Criatura' && (tieneMagiaPropia(pj, c) || tieneMaleficia(c) || tieneMilagros(pj, c) || formasOf(pj).length > 0)))
     .filter(t => t[0] !== 'laboratorio' || /^(Magus|Maga)$/.test(pj.tipo || '') || labDe(id) || tab === 'laboratorio')
     // a creature: its sheet, its powers (with the Might it loses), its equipment and notes
     // (a person of the Bestiary with Might, Malachi, has its powers on a character's sheet: tipo is not «Criatura», its «criatura» holds them)
@@ -367,14 +370,13 @@ function viewPj(id, tab) {
   else if (cur === 'historia') pjHistoria(content, pj, id, puedo(id));
   else if (cur === 'avance') { pjAvance(content, id, entries, c); if (aObjetivos) setTimeout(() => { const o = document.getElementById('objetivos'); if (o) o.scrollIntoView({ block: 'start' }); }, 0); }
   else if (cur === 'laboratorio') {
-    pjLab(content, id, pj);
-    if (ARTS.some(a => c.arts[a] > 0) || pj.tipo === 'Magus' || pj.tipo === 'Aprendiz') {
-      const acts = content.querySelector('.lab-acts'), tabla = sheetArts(pj, c, id, true);
-      if (acts) acts.after(tabla); else content.prepend(tabla);
-    }
+    pjLab(content, id, pj, ARTS.some(a => c.arts[a] > 0) || pj.tipo === 'Magus' || pj.tipo === 'Aprendiz' ? sheetArts(pj, c, id, true) : null);
   }
   else if (cur === 'hechizos') {
     const main = h('div', { class: 'sheet-main' });
+    // la que no es hermética, de cualquier reino, delante: la de su tradición (saḥirs, vitkir, gruagachan, feérica…), los maleficia y los milagros
+    const propias = pj.tipo === 'Criatura' ? [] : [sheetMagiaPropia(pj, c, id), sheetMaleficia(pj, c, id), sheetMilagros(pj, c, id)].filter(Boolean), propia = propias.length > 0 || formasOf(pj).length > 0;
+    main.append(...propias);
     espDe(id);
     const ms = s => domLvl(c, s);
     const anyM = true;   // the Mastery column is always there: every spell has its Ability (ArM5, «Spell Mastery»)
@@ -441,9 +443,10 @@ function viewPj(id, tab) {
       };
       segun();
       repinta = () => { artes.pinta(); drawTabla(); ponNota(); segun(); };
-    } else main.appendChild(h('p', { class: 'note', text: 'Sin hechizos todavía.' }));
+    } else if (!propia) main.appendChild(h('p', { class: 'note', text: 'Sin hechizos todavía.' }));
+    const soloPropia = propia && !hz.length && !ARTS.some(a => c.arts[a] > 0) && !/^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '');   // (sin Artes no hay hechizo hermético que diseñar)
     if (/^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '')) main.appendChild(cifrasPanel(id, pj));
-    main.appendChild(h('div', { class: 'actions' }, [
+    if (!soloPropia) main.appendChild(h('div', { class: 'actions' }, [
       puedo(id) ? conIcono(h('button', { type: 'button', class: 'btn', onclick: () => abreGenerador(id, pj, c) }, 'Diseñar un hechizo'), 'pluma') : null,
       h('a', { class: 'btn ghost', href: '#guias-hechizos', text: 'Guías de hechizos' }),
       puedo(id) && (S.owner === true || !fichaCerrada(pj)) ? h('a', { class: 'btn ghost', href: '#pj--' + id + '--editar', text: 'Añadir o cambiar hechizos' }) : null]));
@@ -484,17 +487,17 @@ function viewPj(id, tab) {
     // what they carry: weapons, shield, armour, clothing, backpack and purse (saga/equipo.js)
     // a creature: its own Abilities (by level, in its sheet) count for the weapons it carries; what its sheet says it carries, above
     if (pj.tipo === 'Criatura') {
-      const k = pj.criatura || {};
-      if (String(k.equipo || '').trim()) content.appendChild(h('p', { class: 'note', text: 'De su ficha: ' + String(k.equipo).trim() }));
-      viewEquipo(content, Object.assign({}, pj, { hab: (k.habilidades || []).filter(x => x && x.n).map(x => ({ n: x.n, esp: x.esp || '', base: abCost(numv(x.v)) })) }), id, { editVis: () => openVisPj(id), hurt: sheetHurt });
+      const lleva = equipoFicha(pj.criatura);
+      if (lleva) content.appendChild(h('p', { class: 'note', text: 'De su ficha: ' + lleva }));
+      viewEquipo(content, conHabs(pj), id, { editVis: () => openVisPj(id), hurt: sheetHurt });
     } else viewEquipo(content, pj, id, { editVis: () => openVisPj(id), hurt: sheetHurt, estado: (p, cc, i) => sheetState(p, cc, i) });
   } else {
     if (pj.notas) String(pj.notas).split(/\n+/).forEach(p => content.appendChild(h('p', { text: p })));
     else content.appendChild(h('p', { class: 'note', text: 'Sin notas.' }));
   }
   page.appendChild(content);
-  // the shapes of a Cambiapieles or Cambiaformas: the floating buttons at the side, in Ficha and in Combate y equipo
-  if ((cur === 'ficha' || cur === 'equipo') && pj.tipo !== 'Criatura' && puedo(id)) { const ff = formaFlota(id, pj); if (ff) page.insertBefore(ff, content); }
+  // the shapes of a Cambiapieles or Cambiaformas: the floating buttons at the side, in Ficha, in Magia and in Combate y equipo
+  if ((cur === 'ficha' || cur === 'equipo' || cur === 'hechizos') && pj.tipo !== 'Criatura' && puedo(id)) { const ff = formaFlota(id, pj); if (ff) page.insertBefore(ff, content); }
   vmPlegables(content, id);   // vista móvil: secciones plegables y tablas en tarjetas
   vmTablas(content, id);
   document.title = pj.nombre + ' — Europa Mítica';
@@ -515,10 +518,6 @@ function pjFicha(content, pj, c, id) {
   // the personality and the Twilight Scars are in the header, beside the description (viewPj)
   if (esMovil() && String(pj.cicatrices || '').trim()) rail2.appendChild(h('section', { class: 'sh-sec s-cic', 'aria-label': 'Cicatrices del Crepúsculo' }, [shHead('sh-cic', /^(Magus|Maga)$/.test(pj.tipo || '') ? 'Cicatrices del Crepúsculo' : 'Cicatrices'), h('p', { text: String(pj.cicatrices).trim() })]));
   rail2.appendChild(sheetVd(pj, id));
-  const malef = sheetMaleficia(pj, c, id);
-  if (malef) main.appendChild(malef);
-  const milag = sheetMilagros(pj, c, id);
-  if (milag) main.appendChild(milag);
   main.appendChild(sheetAbil(c, id, pj, fa));
   const sheet = h('div', { class: 'sheet' }, h('div', { class: 'sheet-in' }, [rail, main, rail2]));
   content.appendChild(sheet);
@@ -574,7 +573,7 @@ function sheetReglas(pj, c, id) {
     .concat(SECC.map(([t, L]) => h('div', { class: 'reglas-sec' }, [h('h3', { class: 'reglas-h', text: t }),
       h('ul', { class: 'reglas-l' }, L.filter(Boolean).map(([n, f]) => h('li', null, h('button', { type: 'button', class: 'reglas-b', onclick: id ? f : null, disabled: id ? null : true }, n))))]))));
 }
-/* o.soak (the Equipo tab): a box for the damage received, whose excess over the Soak becomes the wound */
+/* with the box for the damage received, whose excess over the Soak becomes the wound (o.soak: the Equipo tab has it worked out already) */
 function sheetHurt(pj, id, o) {
   const fa = formaActiva(pj), tam = tamEf(pj), r = Math.max(1, 5 + tam);
   const can = puedo(id) && !!id;
@@ -590,8 +589,8 @@ function sheetHurt(pj, id, o) {
   paint();
   const ins = {};
   // the damage received: minus the Soak, by ranges of 5 + Size (Tabla de Daño), it adds the wound it makes
-  if (can && o && o.soak != null) {
-    const soak = numv(o.soak);
+  if (can) {
+    const soak = numv(o && o.soak != null ? o.soak : combate(pj).soak);
     const dIn = h('input', { type: 'number', min: '0', step: '1', inputmode: 'numeric', class: 'her-in', id: 'her-dano-' + id, placeholder: '0' });
     const dOut = h('p', { class: 'fh her-dano-r', 'aria-live': 'polite', text: 'Se le resta la Absorción (' + sgn(soak) + '); cada ' + r + ' puntos de más, la herida es un nivel más grave.' });
     const aplicar = () => {
@@ -1018,17 +1017,21 @@ function tarjetaLanzamiento(id, pj, c, onChange) {
     const tot = spellTotal(pj, c, xr, aura(), cer(), focoOn(pj));
     if (tot == null) { lanzado.replaceChildren(h('p', { class: 'note', text: 'El hechizo no tiene Técnica y Forma.' })); return; }
     if (estadoFisico(pj).muerto) { lanzado.replaceChildren(h('p', { class: 'note', text: 'Está muerto: no puede lanzar.' })); return; }
-    lanzado.replaceChildren(tiraLanzamiento({ pj: pj, id: id, c: c, x: x, punt: tot + extra(Number(ESP.hz)) + (talSel && talSel.value !== '' ? numv(sint[Number(talSel.value)] && sint[Number(talSel.value)].b) : 0), ritual: isRitual(x), calma: calma.checked, vis: cuenta().n, regioExtrana: regioX.checked, visInfernal: visInf.checked, aura: ESP.aura }));
-    if (conEv && evPlus(Number(ESP.hz))) lanzado.appendChild(h('p', { class: 'fh' }, 'Con Estímulo vital +5×' + ev.gastado + ' (+' + 5 * ev.gastado + ') ya sumado al lanzamiento; los ' + ev.gastado + (ev.gastado === 1 ? ' nivel' : ' niveles') + ' de Fatiga están gastados. El Estímulo vital queda listo para el siguiente lanzamiento.'));
+    // (what comes out, in a window like the other rolls)
+    const sale = h('div', { class: 'tir-hz' });
+    sale.replaceChildren(tiraLanzamiento({ pj: pj, id: id, c: c, x: x, punt: tot + extra(Number(ESP.hz)) + (talSel && talSel.value !== '' ? numv(sint[Number(talSel.value)] && sint[Number(talSel.value)].b) : 0), ritual: isRitual(x), calma: calma.checked, vis: cuenta().n, regioExtrana: regioX.checked, visInfernal: visInf.checked, aura: ESP.aura }));
+    if (conEv && evPlus(Number(ESP.hz))) sale.appendChild(h('p', { class: 'fh' }, 'Con Estímulo vital +5×' + ev.gastado + ' (+' + 5 * ev.gastado + ') ya sumado al lanzamiento; los ' + ev.gastado + (ev.gastado === 1 ? ' nivel' : ' niveles') + ' de Fatiga están gastados. El Estímulo vital queda listo para el siguiente lanzamiento.'));
     if (conEv && ev.gastado) { const antes = ev.extra; Object.assign(ev, { gastado: 0, on: false, extra: 0, dano: ev.dano && !ev.dano.hecho && ev.dano.k ? ev.dano : null }); if (!ev.dano && antes) ev.dano = null; cambia(); if (ev.pinta) ev.pinta(); }
     // what it does stays on whoever it is cast on (efectosmagicos.js)
-    if (puedo(id) && dejaEfecto(x)) lanzado.appendChild(h('p', { class: 'sp-ef' }, h('button', { type: 'button', class: 'btn', onclick: () => openLanzar(id, { s: x }) }, 'Aplicar el efecto a…')));
+    if (puedo(id) && dejaEfecto(x)) sale.appendChild(h('p', { class: 'sp-ef' }, h('button', { type: 'button', class: 'btn', onclick: () => openLanzar(id, { s: x }) }, 'Aplicar el efecto a…')));
     const dn = danoDe(x.desc, x.nota, (spellCat(x) || {}).desc);
     if (dn != null) {
       const tira = h('button', { type: 'button', class: 'btn ghost' }, 'Tirar el daño (dado de estrés +' + dn + ')'), sal = h('p', { class: 'note', 'aria-live': 'polite' });
       tira.addEventListener('click', () => { const d = dadoDano(); anotaTirada({ n: 'Daño: ' + (x.n || 'hechizo'), pj: id, dados: d.tir, total: d.v + dn }); sal.textContent = 'Daño: dado de estrés ' + d.tir.join(' → ') + (d.m > 1 ? ' (×' + d.m + ')' : '') + ' = ' + d.v + ' + ' + dn + ' = ' + (d.v + dn) + ' (menos el Aguante del objetivo; si el hechizo penetra su Resistencia Mágica).'; });
-      lanzado.append(tira, sal);
+      sale.append(tira, sal);
     }
+    lanzado.replaceChildren();
+    const cierra = openModal((x.n || 'Hechizo') + ' · ' + (pj.nombre || ''), [sale], [h('button', { type: 'button', class: 'btn ghost', onclick: () => cierra() }, 'Cerrar')]);
   });
   // the tabs go first, so they stay put whatever each one shows
   const seg = h('div', { class: 'lz-tabs', role: 'tablist', 'aria-label': 'Tipo de lanzamiento' });
@@ -1088,11 +1091,13 @@ function sheetArts(pj, c, id, soloLab, card) {
   let mode = 'Laboratorio';   // (with a casting card, its tab)
   // Magia Sagrada: its Ability instead of Teoría Mágica, and the covenant's aura as Divine magic takes it
   const mfx = magiaFx(pj), teo0 = mfx.teoria;
-  const habLvN = n => { const x = c.hab.find(y => tkey(y.n) === tkey(n)); return (x ? abLvl(x.xp) : 0) + manaHab(c, n); };
+  const habLvN = n => { const x = c.hab.find(y => tkey(y.n) === tkey(n)); return (x ? nivelHab(x.n, x.xp, c.hab) : 0) + manaHab(c, n); };
   // Magia Ctónica: for a dark or sinister effect its Ability may stand for Teoría Mágica in the lab
   const mtOf = () => ESP.oscuro && mfx.ctonica ? habLvN('Magia ctónica') : habLvN(teo0);
   const teoOf = () => ESP.oscuro && mfx.ctonica ? 'Magia ctónica' : teo0;
-  const labA = magiaAura(pj, c, { tipo: 'magica', nivel: sagaAura() }), labAura = labA.mod;
+  // (the laboratory where it works and the aura of the covenant that laboratory is in)
+  const labU = labUsado(c, id), labS = auraLab(c, id), labA = magiaAura(pj, c, { tipo: labS.tipo, nivel: labS.nivel }), labAura = labA.mod;
+  const labTapa = labS.al ? S.owner !== true : auraOculta(true);   // (another covenant's aura, only the master)
   const car = pjCar(pj); // in another shape, its Characteristics
   espDe(id);
   const int = numv(car['Inteligencia']);
@@ -1141,7 +1146,7 @@ function sheetArts(pj, c, id, soloLab, card) {
     // wounded: the spontaneous totals that cannot be cast go as «—» (as all of them when dead)
     const herido = esp && !est.muerto ? heridaEspontanea(pj, ESP.fat) : '', sinTot = est.muerto ? 'Muerto' : herido;
     // (which aura it is, only the master sees until he reveals it)
-    const auraP = v => ((lab ? auraOculta(true) : card && card.au.secreta()) ? 'aura' : 'aura ' + sgn(v));
+    const auraP = v => ((lab ? labTapa : card && card.au.secreta()) ? 'aura' : 'aura ' + sgn(v));
     const cer = card && card.cer() ? ac.sum : 0;
     const roll = esp && ESP.fat ? numv(ESP.tirada) : 0;
     const mt = mtOf(), teo = teoOf();
@@ -1149,9 +1154,9 @@ function sheetArts(pj, c, id, soloLab, card) {
     const low = (t, f) => imp ? Math.min(lv(t), lv(f)) : 0;
     const foco = focoBox && focoOn(pj), lowF = (t, f) => foco ? Math.min(lv(t), lv(f)) : 0;
     const extra = lab ? int + mt + labAura : aura + cer + mal + efC.lanz;
-    const parts = (t, f) => [t + ' ' + lv(t), f + ' ' + lv(f)].concat(imp ? ['acto impío ' + low(t, f)] : []).concat(foco ? ['foco mágico ' + lowF(t, f)] : []).concat(lab ? ['Inteligencia ' + sgn(int), teo + ' ' + mt, auraP(labAura)].concat(labBonos(labDe(id), t, f).map(([l, v]) => l + ' ' + sgn(v)))
+    const parts = (t, f) => [t + ' ' + lv(t), f + ' ' + lv(f)].concat(imp ? ['acto impío ' + low(t, f)] : []).concat(foco ? ['foco mágico ' + lowF(t, f)] : []).concat(lab ? ['Inteligencia ' + sgn(int), teo + ' ' + mt, auraP(labAura)].concat(labBonos(labU, t, f).map(([l, v]) => l + ' ' + sgn(v)))
       : [castCar(t) + ' ' + sgn(carT(t)), auraP(aura)].concat(cer ? ['ceremonial ' + sgn(cer)] : [], mal ? ['malus ' + sgn(mal)] : [], efC.lanz ? ['virtudes ' + sgn(efC.lanz)] : [], esp && ESP.fat ? ['tirada ' + roll] : [])).join(' + ');
-    const labB = (t, f) => lab ? labBonos(labDe(id), t, f).reduce((s, x) => s + x[1], 0) : 0;
+    const labB = (t, f) => lab ? labBonos(labU, t, f).reduce((s, x) => s + x[1], 0) : 0;
     // voice, gestures and vis: on casting totals only, after dividing a spontaneous one. The vis counts only where its Art
     // is the Technique or the Form, and no more than the magus has of it
     // the pawns that count of each Art: in a cell, those of its Technique and those of its Form
@@ -1192,8 +1197,8 @@ function sheetArts(pj, c, id, soloLab, card) {
     table.setAttribute('aria-label', (lab ? 'Totales de laboratorio' : esp ? 'Totales de lanzamiento espontáneo' : 'Totales de lanzamiento') + ' por Técnica y Forma');
     // in the Ficha, nothing is written under the table: only why the spontaneous totals cannot be cast
     note.textContent = !lab ? (herido ? herido + (ESP.fat && !heridaEspontanea(pj, false) ? ' Sin fatiga sí puede.' : '') : '')
-      : 'Laboratorio: Técnica + Forma + Inteligencia (' + sgn(int) + ') + ' + teo + ' (' + mt + ') + aura de la alianza (' + (auraOculta(true) ? 'la sabe el máster' : labA.reino !== 'magica' || labA.lore ? magiaAuraTxt(labA) : sagaAura()) + ')'
-        + (labDe(id) ? ' + su laboratorio (Calidad General y las Especializaciones de la Técnica y la Forma; las de actividades, en cada estación)' : '') + '. Incluye las Mañas; sin dado ni otras virtudes.'
+      : 'Laboratorio: Técnica + Forma + Inteligencia (' + sgn(int) + ') + ' + teo + ' (' + mt + ') + aura de ' + (labS.n || 'la alianza') + ' (' + (labTapa ? 'la sabe el máster' : labS.tipo !== 'magica' || labA.reino !== 'magica' || labA.lore ? magiaAuraTxt(labA) : labS.v) + ')'
+        + (labU ? ' + ' + (labDe(id) ? 'su laboratorio' : 'el laboratorio «' + (labU.n || 'Laboratorio') + '»') + ' (Calidad General y las Especializaciones de la Técnica y la Forma; las de actividades, en cada estación)' : '') + '. Incluye las Mañas; sin dado ni otras virtudes.'
         + (foco ? ' Foco mágico: cada casilla suma otra vez el Arte más bajo de los dos (vale solo para lo que entre en el foco).' : '')
         + (imp ? ' Acto impío (Magia Ctónica): cada casilla suma otra vez el Arte más bajo de los dos.' : '');
     note.hidden = !note.textContent;
@@ -1224,10 +1229,10 @@ function botonActividad(id, has, a, e, corto) {   // (corto: the phone's, withou
 function abreGenerador(id, pj, c, pre) {
   espDe(id);
   const aura = magiaAura(pj, c, ESP.aura).mod, cer = ceremonialOn() && canCeremony(c);
-  openGenerador(Object.assign({ quien: pj.nombre, pjId: id, master: S.owner === true, textoAnadir: 'Añadir a la ficha', alAnadir: puedo(id) && id ? x => addSpell(id, x) : null,
+  openGenerador(Object.assign({ quien: pj.nombre, pj, c, pjId: id, master: S.owner === true, textoAnadir: 'Añadir a la ficha', alAnadir: puedo(id) && id ? x => addSpell(id, x) : null,
     totales: (t, f) => { const tot = spellTotal(pj, c, { tec: t, forma: f }, aura, cer); return tot == null ? null : { form: tot, esp: heridaEspontanea(pj, true) ? null : tot / 2, espSin: heridaEspontanea(pj, false) ? null : tot / 5 }; },   // (null: its wounds do not let it)
     // el Total de laboratorio al inventar un hechizo (las estaciones que tardaría: cada una suma el Total menos el nivel)
-    labTotal: (t, f) => id ? labTotal(pj, c, t, f, { inventar: true, pjId: id, act: ['Hechizos'] }).total : null }, pre || {}));
+    labTotal: (t, f, hz) => id ? labTotal(pj, c, t, f, { inventar: true, hz, pjId: id, act: ['Hechizos'] }).total : null }, pre || {}));
 }
 /* a cell of the totals table: the guide of its Technique and Form, up to the level it reaches */
 // the casting total of a Technique and a Form (no spell): formulaic, or spontaneous (divided, the die with Fatigue); voice,
@@ -1264,11 +1269,10 @@ function guiaDeCasilla(t, f, v, esp, pj, c, id) {
     : 'Un hechizo formulaico de este nivel sale con el total de lanzamiento (' + decs(v) + ', sin el dado); con el dado de estrés puede llegar algo más.';
   openGuiaRapida({ tec: t, forma: f, tope: v, que: que, onGenerar: () => abreGenerador(id, pj, c, { tec: t, forma: f }) });
 }
-const habLv = (c, x) => abLvl(x.xp) + manaHab(c, x.n);
+const habLv = (c, x) => nivelHab(x.n, x.xp, c.hab) + manaHab(c, x.n);
 /* the floating buttons of the Abilities, one per Characteristic by its initials: pressing one turns each Ability into
-   its roll (level + that Characteristic + the wound and fatigue malus, without the die); pressing it again goes back
-   to the levels. The choice is kept while the page is open, so it survives the redraws of the sheet. */
-const CAR_INI = { Inteligencia: 'In', Percepción: 'Pe', Fuerza: 'Fu', Vitalidad: 'Vi', Presencia: 'Pr', Comunicación: 'Co', Destreza: 'De', Rapidez: 'Ra' };
+   its roll (level + that Characteristic + the wound and fatigue malus, without the die), and pressing that figure opens
+   the dice roller (tirador.js); pressing the button again goes back to the levels. The choice is kept while the page is open, so it survives the redraws of the sheet. */
 let habCar = '';
 function sheetAbil(c, id, pj, fa) {
   const sec = h('section', { class: 'sh-sec s-hab', 'aria-labelledby': 'sh-hab' }, [shHead('sh-hab', 'Habilidades')]);
@@ -1292,7 +1296,7 @@ function sheetAbil(c, id, pj, fa) {
     // Cambiaformas has its animals' button next to the specialty's
     const ce = espCtl(id), cf = cfCtl(id, c, pj);
     const ctl = !cf ? ce : x => { const a = ce ? ce(x) : null, b = cf(x); return a && b ? h('span', null, [a, b]) : a || b; };
-    block.replaceChildren(abilBlock(c, habCar ? cv + e.total : null, sob, ctl, x => botonInfo(x, ctxHab), e.muerto, n => habMagica(pj, n)));
+    block.replaceChildren(abilBlock(c, habCar ? cv + e.total : null, sob, ctl, x => botonInfo(x, ctxHab), e.muerto, n => habMagica(pj, n), habCar && id && S.pj[id] ? n => abreTirada(id, habCar, n) : null));
     bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.car === habCar)));
   };
   CHARS.forEach(n => bar.appendChild(h('button', { type: 'button', class: 'hab-car', 'data-car': n, title: n + ' ' + sgn(numv(car[n])), 'aria-label': 'Sumar ' + n + ' (' + sgn(numv(car[n])) + ')',
@@ -1420,17 +1424,17 @@ function vdTabla(pj, id, l, col) {
 }
 
 // mag: what the spells on the character add to an Ability ({ v, de })
-function abilBlock(c, mod, sob, ctl, info, muerto, mag) {
+function abilBlock(c, mod, sob, ctl, info, muerto, mag, tira) {
   const groups = {};
   c.hab.forEach(x => { if (habLv(c, x) >= 1) (groups[x.cat || 'Otras'] = groups[x.cat || 'Otras'] || []).push(x); });
   const order = ABIL_CATS.filter(g => groups[g]).concat(Object.keys(groups).filter(g => !ABIL_CATS.includes(g)));
   return h('div', { class: 'abil' + (mod == null ? '' : ' abil-tira') }, order.map(g => h('section', null, [h('h4', null, [iconoCat(g), g])].concat(groups[g].sort((x, y) => x.n.localeCompare(y.n, 'es')).map(x => {
-    const L = abLvl(x.xp), need = abCost(L + 1) - x.xp, b = manaHab(c, x.n), mg = mag ? mag(x.n) : { v: 0, de: [] }, lv = L + b + mg.v, so = sob ? sob(x.n) : null;
+    const L = nivelHab(x.n, x.xp, c.hab), need = costeHab(x.n, L + 1, c.hab) - x.xp, b = manaHab(c, x.n), mg = mag ? mag(x.n) : { v: 0, de: [] }, lv = L + b + mg.v, so = sob ? sob(x.n) : null;
     const roll = mod == null ? null : lv + mod + (so ? so.aura : 0);
     const tags = [b ? 'Maña ' + sgn(b) : '', mg.v ? 'Hechizo ' + sgn(mg.v) : '', x.af ? 'Afinidad' : '', x.mult === 1.25 || x.mult > 1.5 ? 'Lingüista' : '', so ? REINO_POW_TXT[so.reino] + (mod == null ? '' : auraOculta() ? ' · con el aura' : ' · aura ' + sgn(so.aura)) : ''].filter(Boolean);
     return h('div', { 'data-base': String(L), title: fmt(x.xp) + ' px · faltan ' + fmt(need) + ' para el nivel ' + (L + 1) + (b ? ' · ' + L + ' + ' + b + ' de Maña' : '') + (mg.v ? ' · ' + sgn(mg.v) + ' por ' + mg.de.join(', ') : '') + (so ? ' · reino ' + REINO_POW_TXT[so.reino] + (auraOculta() ? '' : ': el aura le da ' + sgn(so.aura)) : '') }, [
       h('span', null, [iconoHab(x.n, x.cat || g), h('span', { html: esc(x.n) + (x.esp ? ' <em>(' + esc(x.esp) + ')</em>' : '') + tags.map(t => ' <small class="vtag">' + esc(t) + '</small>').join('') }), ctl ? ctl(x) : null, info ? info(x) : null]),
-      h('span', { class: 'ab-r' }, [h('small', { text: roll == null ? fmt(x.xp) + ' px' : 'nivel ' + lv }), h('b', { class: roll != null && roll < 0 && !muerto ? 'neg' : null, text: roll == null ? String(lv) : muerto ? '—' : sgn(roll) })])]);
+      h('span', { class: 'ab-r' }, [h('small', { text: roll == null ? fmt(x.xp) + ' px' : 'nivel ' + lv }), (b => (tira && roll != null && !muerto ? h('button', { type: 'button', class: 'ab-tira', title: 'Tirar', 'aria-label': 'Tirar ' + x.n + ' (' + sgn(roll) + ')', onclick: () => tira(x.n) }, b) : b))(h('b', { class: roll != null && roll < 0 && !muerto ? 'neg' : null, text: roll == null ? String(lv) : muerto ? '—' : sgn(roll) }))])]);
   })))));
 }
 function pjAvance(content, id, entries, c) {
@@ -1469,7 +1473,7 @@ function pjAvance(content, id, entries, c) {
     const obj = h('section', { class: 'sh-sec av-obj', id: 'objetivos', 'aria-labelledby': 'av-obj-h' }, [h('h3', { class: 'sh-h', id: 'av-obj-h', text: 'Objetivos' })]);
     pjObjetivos(obj, id);
     content.appendChild(obj);
-    // the spells and books he wants to study, from the «+» of the library (saga/anadir.js)
+    // the spells, enchantments and books he wants to study, from the «+» of the library (saga/anadir.js)
     const est2 = h('section', { class: 'sh-sec', id: 'estudiar', 'aria-labelledby': 'av-est-h' }, [h('h3', { class: 'sh-h', id: 'av-est-h', text: 'Textos que quiero estudiar' })]);
     pjEstudiar(est2, id);
     content.appendChild(est2);
@@ -1543,7 +1547,7 @@ function sagaRoute(raw) {
   if (/^pn?j-nuevo--/.test(raw)) { viewCreacion(raw.split('--')[1], { pnj: raw.startsWith('pnj') }); return true; }
   if (raw === 'pnj') { viewPnjs(); return true; }
   if (raw === 'pnj-nuevo') { viewEditor(null, null, { pnj: true }); return true; }
-  if (raw.startsWith('pj--')) { const p = raw.split('--'); if (p[2] === 'reglas') viewCreacion(p[3], { id: p[1] }); else if (p[2] === 'editar' && S.pj[p[1]] && S.pj[p[1]].tipo === 'Criatura') { viewPj(p[1]); openCriatura(p[1]); } else if (p[2] === 'editar') viewEditor(p[1]); else viewPj(p[1], p[2]); return true; }
+  if (raw.startsWith('pj--')) { const p = raw.split('--'); if (p[2] === 'reglas') viewCreacion(p[3], { id: p[1] }); else if (p[2] === 'editar' && S.pj[p[1]] && S.pj[p[1]].tipo === 'Criatura') viewCriatura(p[1]); else if (p[2] === 'editar') viewEditor(p[1]); else viewPj(p[1], p[2]); return true; }
   return false;
 }
 

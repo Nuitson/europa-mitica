@@ -69,6 +69,15 @@ function hojaRows() {
 }
 /* the enchantment texts (textos/{id} with clase 'enc', «Biblioteca» → Encantamientos): not spells to learn */
 const esEnc = d => !!d && d.clase === 'enc';
+/* what kind of enchanted item (obj.enc, actividades.js) its «Tipo», written freely, is; '' for the bond of a familiar, that is no item */
+const encDeTipo = t => (/famil/i.test(t || '') ? '' : /carga|poci|ung/i.test(t || '') ? 'cargas' : /mayor|imbuido|talism/i.test(t || '') ? 'imbuido' : 'menor');
+const esTalisman = t => /talism/i.test((t && t.tipo) || '');
+/* does this enchantment text serve him? It has its Arts and its level; that of a talisman, only to who wrote it (ArM5 p. 161) */
+const encSirve = (pj, t) => !!(encDeTipo(t.tipo) && artOf(t.tec) && artOf(t.forma) && numv(t.nivel) > 0 && (!esTalisman(t) || suTexto(pj, t)));
+const suTexto = (pj, t) => !!t.autor && first(t.autor) === first(pj && pj.nombre);
+/* what comes of enchanting with a text, in one season: the Lab Total has to reach the level; a charged item gets a charge for every 5 points of the Total or
+   fraction (ArM5 p. 161). enc: the kind; LT: the Lab Total that counts */
+const conTextoEnc = (enc, LT, nivel) => { const llega = nivel > 0 && LT >= nivel; return { llega: llega, cargas: enc === 'cargas' && llega ? Math.ceil(LT / 5) : 0 }; };
 /* does an entry's season count? hasta: the season key the editor is on (the seasons before it, passed or not); without it, only the seasons that passed */
 const dentro = (e, hasta) => skey(Number(e.anio), Number(e.est)) < (hasta != null ? hasta : skey(...curSeason()));
 /* every text, with what the seasons did (in their order); skip: an entry to leave out (the one being edited) */
@@ -257,6 +266,7 @@ function openTextEditor(id, como) {
     const out = { n: String(d.n || '').trim(), tec: artOf(d.tec), forma: artOf(d.forma), nivel: parseInt(d.nivel, 10), alc: String(d.alc || '').trim(), dur: String(d.dur || '').trim(), obj: String(d.obj || '').trim(),
       idioma: String(d.idioma || '').trim() || 'Latín', autor: String(d.autor || '').trim(), prop: String(d.prop || '').trim(), nota: String(d.nota || '').trim() };
     ['cat', 'ritual', 'agotado', 'errores', 'hoja', 'pag', 'req'].forEach(k => { if (d[k]) out[k] = d[k]; });
+    if (ex && S.tx[id] && S.tx[id].encargo) out.encargo = S.tx[id].encargo;   // (a project of the covenant: anadir.js)
     if (d.img && d.img.id) out.img = { id: d.img.id };
     if (ex && ex.creado) out.creado = ex.creado;
     return out;
@@ -299,4 +309,4 @@ function openTextEditor(id, como) {
   });
 }
 
-export { ayudaTxt, cifrasDe, cifrasInfo, esEnc, first, hasUsed, hojaRows, IDIOMAS, labSummary, libSheet, names, openTextEditor, ownNotes, tefo, textosDesc, txLabel, txList, txProblems };
+export { conTextoEnc, encDeTipo, encSirve, esTalisman, suTexto, ayudaTxt, cifrasDe, cifrasInfo, esEnc, first, hasUsed, hojaRows, IDIOMAS, labSummary, libSheet, names, openTextEditor, ownNotes, tefo, textosDesc, txLabel, txList, txProblems };

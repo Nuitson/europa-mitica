@@ -877,6 +877,16 @@ function tiradasOcultas(string $saga, string $rol, string $uid): array {
         if ($f['autor'] !== $uid && (json_decode((string) $f['datos'])->oculta ?? false) === true) $o[$f['ruta']] = true;
     return $o;
 }
+/* las notas ocultas («oculta») solo las reciben los másteres y quien las escribió. {ruta: true} */
+function notasOcultas(string $saga, string $rol, string $uid): array {
+    if ($rol === 'master') return [];
+    $o = [];
+    foreach (consulta("SELECT ruta, autor, datos FROM docs WHERE saga = ? AND ruta >= 'pnotas/' AND ruta < 'pnotas0' AND datos LIKE ?", [$saga, '%"oculta":true%']) as $f) {
+        $d = json_decode((string) $f['datos']);
+        if (($d->oculta ?? false) === true && $f['autor'] !== $uid && ($d->autor ?? null) !== $uid) $o[$f['ruta']] = true;
+    }
+    return $o;
+}
 /* a session of the calendar reaches the players without its game (par), which is the master's */
 function sinPartida(string $json): string {
     $d = json_decode($json);
@@ -891,7 +901,7 @@ function leer(array $saga, array $p, string $rol = 'master', string $uid = ''): 
     $t = ahora();
     $desde = (int) ($p['desde'] ?? 0);
     $ocultos = ocultosPara($saga['id'], $rol, $uid);
-    $ocultas = partidasOcultas($saga['id'], $rol, $uid) + secretosOcultos($saga['id'], $rol, $uid) + votosOcultos($saga['id'], $rol, $uid) + lugaresOcultos($saga['id'], $rol) + armeriaOculta($saga['id'], $rol, $uid) + tiradasOcultas($saga['id'], $rol, $uid);
+    $ocultas = partidasOcultas($saga['id'], $rol, $uid) + secretosOcultos($saga['id'], $rol, $uid) + votosOcultos($saga['id'], $rol, $uid) + lugaresOcultos($saga['id'], $rol) + armeriaOculta($saga['id'], $rol, $uid) + tiradasOcultas($saga['id'], $rol, $uid) + notasOcultas($saga['id'], $rol, $uid);
     $reservadas = estacionesReservadas($saga['id'], $rol, $uid);
     $trozos = [];
     $rutas = null;
@@ -935,9 +945,10 @@ function leer(array $saga, array $p, string $rol = 'master', string $uid = ''): 
    «actualizado», o 0 si no existía), el cambio solo se hace si nadie lo ha guardado después; si no, falla con 'conflicto' y la
    página lo vuelve a leer, junta los cambios y lo intenta otra vez. Una partida solo la cambian su autor y los másteres con
    permiso, y solo su autor la borra o cambia a quién deja verla; una nota de los jugadores (pnotas/) solo la cambia quien
-   la escribió o un máster; un secreto (secretos/) lo guardan los másteres, y el jugador al que va solo puede rellenarlo; las
+   la escribió o un máster, y la firma (autor, nombre) la pone el servidor; un secreto (secretos/) lo guardan los másteres, y el jugador al que va solo puede rellenarlo; las
    reuniones del concilio (concilio/) las convocan los másteres, y un jugador vota (votos/) solo por los miembros que lleva. Las
-   tiradas no se cambian y solo el máster las borra; el combate de la mesa y las sesiones son del máster; cada uno escribe su
+   tiradas no se cambian y solo el máster las borra; el combate de la mesa y las sesiones son del máster, y en la mesa un jugador
+   solo declara por sus personajes (mesa/pj-) y dice a quién lleva él (mesa/j-{su cuenta}, con su nombre); cada uno escribe su
    asistencia. En las secciones de PERMISOS_SERIE manda además lo que haya puesto el máster (permisoSeccion).
    Antes del primer cambio del día se copia la saga (copiaDiaria), y de cada ficha se guarda cómo estaba (apunta) */
 function escribir(array $saga, array $u, $ops, string $rol = 'master'): array {
@@ -1012,6 +1023,9 @@ function escribir(array $saga, array $u, $ops, string $rol = 'master'): array {
             } elseif (str_starts_with($ruta, 'pnotas/') && $rol !== 'master') {
                 $autor = consulta('SELECT autor FROM docs WHERE saga = ? AND ruta = ?', [$saga['id'], $ruta])->fetchColumn();
                 if ($autor !== false && $autor !== $u['id']) throw new Fallo('permiso', 'Solo puedes cambiar tus notas.');
+                // (nobody signs for another: who wrote it is put here)
+                if ($que === 'set') { $op->datos->autor = $u['id']; $op->datos->nombre = (string) $u['nombre']; }
+                elseif ($que === 'update') unset($op->datos->autor, $op->datos->nombre);
             } elseif (str_starts_with($ruta, 'tiradas/')) {
                 // nobody changes a roll; who made it and when is put here
                 if ($que === 'delete') {
@@ -1020,6 +1034,14 @@ function escribir(array $saga, array $u, $ops, string $rol = 'master'): array {
                     if (consulta('SELECT 1 FROM docs WHERE saga = ? AND ruta = ?', [$saga['id'], $ruta])->fetchColumn() !== false) throw new Fallo('permiso', 'Las tiradas no se cambian.');
                     $op->datos->uid = $u['id']; $op->datos->quien = (string) $u['nombre']; $op->datos->t = $t;
                     $tirada = true;
+                }
+            } elseif (str_starts_with($ruta, 'mesa/j-') && $rol !== 'master') {
+                // (mesa/j-{cuenta}: whom each player runs in the game)
+                if (substr($ruta, 7) !== $u['id']) throw new Fallo('permiso', 'Solo dices a quién llevas tú.');
+                if ($que !== 'delete') {
+                    $pj = $op->datos->pj ?? null;
+                    if (!is_string($pj) || !esPropio($saga['id'], $u['id'], $pj)) throw new Fallo('permiso', 'Solo puedes llevar tus personajes y los grogs de reserva.');
+                    $op->datos->quien = (string) $u['nombre']; $op->datos->uid = $u['id'];
                 }
             } elseif (str_starts_with($ruta, 'mesa/') && $rol !== 'master') {
                 // (mesa/pj-{id}: what its player declares in the combat)
@@ -1084,6 +1106,8 @@ function escribir(array $saga, array $u, $ops, string $rol = 'master'): array {
             // (a deleted sheet that a master brings back is still its player's)
             $de = $u['id'];
             if ($rol === 'master' && str_starts_with($ruta, 'personajes/') && $antes === false) $de = autorBorrada($saga['id'], $ruta) ?? $de;
+            // (and a player's note that a master writes again is still the player's)
+            if ($rol === 'master' && str_starts_with($ruta, 'pnotas/') && is_string($datos->autor ?? null) && rolEn($saga['id'], $datos->autor)) $de = $datos->autor;
             guardarDoc($saga['id'], $ruta, $json, $t, $de);
             $escritas[$ruta] = true;
         }

@@ -3,7 +3,7 @@
    Se guarda en la ficha, pj.sanctum = { donde, lugar, marca, nombres, ante, camaras: [{ n, sup, d }], pasan: [{ q, como }], def: [{ n, tipo, capa, efecto, pen }], nota }:
    nombres, los que se añaden a la marca del sanctum; camaras, sus cámaras con su superficie, como en la hoja de Laboratorio del libro (pág. 181).
    «Comprobar un intruso» dice qué defensas lo detienen: la Parma no resiste lo mundano, y la magia ha de superar su Resistencia
-   Mágica con la Penetración. Se pinta al final de la pestaña Laboratorio (laboratory.js). */
+   Mágica con la Penetración. Se pinta en la columna izquierda de la pestaña Laboratorio (laboratory.js); los textos del libro, en Ayudas de juego, «Guía del laboratorio». */
 import { h } from '../base.js';
 import { S, tkey } from './state.js';
 import { datalist, dbWrite, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
@@ -122,7 +122,7 @@ function openIntruso(id) {
 /* the section of the Laboratory tab */
 function sanctumSec(content, id, pj, redraw) {
   const sc = pj.sanctum, mio = canWrite();
-  content.appendChild(h('h3', { text: 'Sanctum' }));
+  content.appendChild(h('h2', { class: 'sh-h', text: 'Sanctum' }));
   if (!sc) content.appendChild(h('p', { class: 'note', text: 'Sin apuntar: dónde está, quién puede pasar y sus defensas.' }));
   else {
     const lin = [];

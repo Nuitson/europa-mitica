@@ -1,7 +1,7 @@
 /* El aspecto del esquema del laboratorio (lab.aspecto, se elige en su editor): de qué son los muros y el suelo y qué hay alrededor. Solo cambia
    el dibujo: ni los puntos ni las Características. Sin aspecto elegido sale el de siempre, una sala de piedra, o el barco o el carromato si su
-   Virtud «Móvil» dice en la nota (o la descripción del laboratorio) que lo es. Lo usa labplano.js.
-   Cada uno: { k, n: nombre, forma: la de la sala si no se elige otra (FORMAS de labplano.js), piso: color del suelo, tablas: si es de tablas,
+   Virtud «Móvil» dice en la nota (o la descripción del laboratorio) que lo es. Lo usa labplanocas.js.
+   Cada uno: { k, n: nombre, forma: la de la sala si no se elige otra (FORMAS de labplanocas.js), piso: color del suelo, tablas: si es de tablas,
    muro: 'piedra' | 'madera' | 'roca' | 'tela', tab: color de los tabiques, puerta: adónde da la entrada, ico: el dibujo de su botón, escena } */
 const RAD = Math.PI / 180, ORO = 137.508;
 const n1 = v => (Math.round(v * 10) / 10).toString();
@@ -123,7 +123,7 @@ const ASPECTOS = [
 
 /* the one to draw: the chosen one or, without it, what its Virtue «Móvil» says it is (texto: its notes and its description) */
 function aspectoDe(lab, movil, texto) {
-  const k = lab.aspecto || (!movil ? '' : /barco|nave\b|nav[ií]o|galera|buque/i.test(texto) ? 'barco' : /carromato|carreta|\bcarro\b/i.test(texto) ? 'carromato' : '');
+  const k = lab.aspecto || (!movil ? '' : /barco|nave\b|nav[ií]o|galera|buque/i.test(texto) ? 'barco' : /carromato|carreta|\bcarro\b/i.test(texto) ? 'carromato' : '') || { casa: 'madera', cueva: 'cueva' }[lab.tipo];   // (lab.tipo: the kind chosen in «Plano»)
   return ASPECTOS.find(q => q.k === k) || ASPECTOS[0];
 }
 /* the wall of each kind: aro(d), its outline d outwards; vuelta: the angles of its joints */

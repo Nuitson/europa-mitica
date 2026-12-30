@@ -42,9 +42,11 @@ export function baja(n, k) {
 }
 export const cambia = (n, delta) => (delta >= 0 ? sube(n, delta) : baja(n, -delta));
 
-/* nivel de la variante de un hechizo que cambia su alcance, duración u objetivo: { nivel, delta, de, a } */
-export function variante(nivel, de, a) {
-  const g = o => (mag('alc', o.alc) || 0) + (mag('dur', o.dur) || 0) + (mag('obj', o.obj) || 0);
+/* nivel de la variante de un hechizo que cambia su alcance, duración u objetivo: { nivel, delta, de, a }. otra(cat, txt): las magnitudes de uno que no es de la
+   lista común (los de un Misterio: rdomisterio.js) */
+export function variante(nivel, de, a, otra) {
+  const m = (k, v) => { const x = mag(k, v); return x == null && otra ? otra(k, v) || 0 : x || 0; };
+  const g = o => m('alc', o.alc) + m('dur', o.dur) + m('obj', o.obj);
   const delta = g(a) - g(de);
   return { nivel: cambia(nivel, delta), delta: delta, de: g(de), a: g(a) };
 }

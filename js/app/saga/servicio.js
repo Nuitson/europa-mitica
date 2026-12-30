@@ -1,5 +1,5 @@
 /* El servicio a una alianza en la actividad de la estación (seasons.js): el personaje trabaja para la suya o para la que lo tiene invitado.
-   - La estación guarda serv: { al, n, pg, pgN, hecho }: al, el documento de la alianza (alianzas/{id}) o '' si es la de la saga; pg, la que
+   - La estación guarda serv: { al, n, pg, pgN, hecho, proy }: proy, la clave del proyecto de la alianza que hace, si lo eligió (anadir.js); al, el documento de la alianza (alianzas/{id}) o '' si es la de la saga; pg, la que
      paga los gastos (la servida, si no se elige la otra); hecho, lo ya entregado y cobrado a cada una, { id: { vis, tes } } (para
      deshacerlo al cambiar o borrar la estación).
    - Lo que es solo para él (estudiar, aprender, practicar, descifrar…) no se puede elegir (NO_SIRVE).

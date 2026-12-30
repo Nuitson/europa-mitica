@@ -22,6 +22,9 @@ import { LIBRO_TIPOS, libroPts, libros, openInvestigacion, openLibroEditor, open
 import { esEnc, hojaRows, names, openTextEditor, txList } from './library.js';
 import { abreLibro, abreTexto, cuadricula, libroTarjeta, textoTarjeta } from './tarjetalibro.js';
 import { conMas } from './anadir.js';
+import { MATERIALES, TAMANOS } from '../formamaterial.js';
+import { selectorFym } from '../fymselector.js';
+import { objetoTexto } from './textoobjeto.js';
 import { autoGuardado, restaura } from './autoguardado.js';
 
 const TABS = [['inicio', 'Inicio'], ['summas', 'Summas'], ['tractatus', 'Tractatus'], ['encantamientos', 'Encantamientos'], ['hechizos', 'Hechizos'], ['mundanos', 'Libros mundanos']];
@@ -223,6 +226,8 @@ function openEncEditor(id, como) {
   const ex = id ? S.tx[id] : null;
   if (canWrite() && !puede('biblioteca', ex)) { toast(SIN_PERMISO); return; }
   const d = Object.assign({ n: '', tipo: 'Encantamiento Menor', tec: '', forma: '', base: '', alc: '', dur: '', obj: '', extra: '', usos: '', nivel: '', autor: '', prop: 'Alianza', nota: '' }, ex || {});
+  // (the item: its own fields or, until they are saved, those of the group's sheet)
+  { const o = objetoTexto(d); Object.assign(d, { cosa: o.cosa, mat: o.mat < 0 ? '' : MATERIALES[o.mat][0], tam: o.tam < 0 ? '' : TAMANOS[o.tam][0], cap: o.cap, fym: o.fym }); }
   const f = (k, l, o, cls) => field(l, inp(d[k] == null ? '' : String(d[k]), v => { d[k] = v; }, o || {}), null, cls);
   const body = [f('n', 'Efecto', { placeholder: 'El nombre del objeto o del efecto' }, 'req'),
     h('div', { class: 'fld-row tri' }, [f('tipo', 'Tipo', { list: datalist('dl-enc-tipo', ENC_TIPOS), autocomplete: 'off' }),
@@ -230,17 +235,22 @@ function openEncEditor(id, como) {
     h('div', { class: 'fld-row tri' }, [f('base', 'Base', { type: 'number', inputmode: 'numeric' }), f('nivel', 'Nivel', { type: 'number', inputmode: 'numeric' }), f('usos', 'Usos al día', { placeholder: '1, 24, Ilimitado…' })]),
     h('div', { class: 'fld-row tri' }, [f('alc', 'Alcance'), f('dur', 'Duración'), f('obj', 'Objetivo')]),
     f('extra', 'Extra', { placeholder: 'Penetración, control de objeto, efecto ambiental…' }),
+    h('div', { class: 'fld-row tri' }, [f('cosa', 'Qué objeto es', { placeholder: 'Pico de bronce, varita de tejo…' }), field('Material', sel([['', '—']].concat(MATERIALES.map(m => m[0])), d.mat, v => { d.mat = v; })), field('Tamaño', sel([['', '—']].concat(TAMANOS.map(t => [t[0], t[0] + ': ' + t[2]])), d.tam, v => { d.tam = v; }))]),
+    h('details', { class: 'ob-bonos', open: d.fym.length ? true : null }, [h('summary', { text: 'Bonos por forma y material' }), selectorFym({ lista: () => d.fym, tope: () => null, objeto: () => d.cosa, cambia: () => {} }).el]),
     campoImagen(d, () => dibujoTexto(d.tec, d.forma, 'Enc')),
     h('div', { class: 'fld-row' }, [f('autor', 'Autor o escriba'), f('prop', 'Propietario')]), f('nota', 'Notas')];
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
   const valida = () => (String(d.n || '').trim() ? null : [body[0], 'Escribe el efecto.']);
   const salida = () => {
-    const out = { clase: 'enc', n: String(d.n || '').trim() };
+    const out = { clase: 'enc', n: String(d.n || '').trim(), cosa: String(d.cosa || '').trim() };
+    if (numv(d.cap)) out.cap = numv(d.cap);
+    if (d.fym.length) out.fym = d.fym;
     if (d.img && d.img.id) out.img = { id: d.img.id };
-    ['tipo', 'alc', 'dur', 'obj', 'extra', 'usos', 'autor', 'prop', 'nota', 'hoja'].forEach(k => { const v = String(d[k] == null ? '' : d[k]).trim(); if (v) out[k] = v; });
+    ['tipo', 'mat', 'tam', 'alc', 'dur', 'obj', 'extra', 'usos', 'autor', 'prop', 'nota', 'hoja'].forEach(k => { const v = String(d[k] == null ? '' : d[k]).trim(); if (v) out[k] = v; });
     if (artOf(d.tec)) out.tec = artOf(d.tec);
     if (artOf(d.forma)) out.forma = artOf(d.forma);
     ['base', 'nivel'].forEach(k => { if (String(d[k] == null ? '' : d[k]).trim() !== '') out[k] = numv(d[k]); });
+    if (ex && S.tx[id] && S.tx[id].encargo) out.encargo = S.tx[id].encargo;   // (a project of the covenant: anadir.js)
     if (ex && ex.creado) out.creado = ex.creado;
     return out;
   };

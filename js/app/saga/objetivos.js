@@ -14,7 +14,7 @@ import { ARTS, artOf, fmt, h } from '../base.js';
 import { avanceEnsenado, avanceLibro, efectosDe, peonesVis } from './virtudesjuego.js';
 import { ABIL_STD, CAT_OF, claveHab, filaHab, S, tkey } from './state.js';
 import { confirmButton, datalist, dbWrite, falta, field, inp, localPut, openModal, pjLink, pjsSorted, sel, stamp, toast } from './core.js';
-import { abCost, abLvl, auraOculta, artCost, artLvl, calc, canWrite, curSeason, docLevel, entriesOf, habLevel, labTotal, newId, numv, pjCar, sagaAura, skey, sname, traitLevel } from './rules.js';
+import { costeHab, nivelHab, visPropia, artCost, artLvl, calc, canWrite, curSeason, docLevel, entriesOf, habLevel, labTotal, newId, numv, pjCar, sagaAura, skey, sname, traitLevel, auraOculta } from './rules.js';
 import { hechizoTxt } from './proyectos.js';
 import { openXpEditor } from './seasons.js';
 import { destello } from '../efectos.js';
@@ -35,8 +35,8 @@ const TIPOS = [
 ];
 const tipoTxt = t => (TIPOS.find(x => x[0] === t) || TIPOS[TIPOS.length - 1])[1];
 const objetivosDe = pj => ((pj && pj.objetivos) || []).filter(o => o && o.tipo);
-const costo = (nombre, lv) => (artOf(nombre) ? artCost(lv) : abCost(lv));
-const nivelDe = (nombre, xp) => (artOf(nombre) ? artLvl(xp) : abLvl(xp));
+const costo = (nombre, lv) => (artOf(nombre) ? artCost(lv) : costeHab(nombre, lv));
+const nivelDe = (nombre, xp) => (artOf(nombre) ? artLvl(xp) : nivelHab(nombre, xp));
 const rasgoDe = o => (o.tipo === 'arte' ? artOf(o.arte) || o.arte : o.tipo === 'hab' ? o.nombre : '');
 
 /* the spell of an objective as the laboratory and the sheet keep it (labwork.js): the one chosen in the objective (from the
@@ -131,8 +131,8 @@ function opciones(pjId, o, a, e) {
         porque: (l.tipo === 'Tractatus' ? 'Tractatus de calidad ' + l.calidad + '. Solo se lee una vez.' : 'Summa de nivel ' + l.nivel + ' y calidad ' + l.calidad + '.') + (lee ? '' : ' Necesita ' + idi + ' 4 o más y Artes Liberales para leerlo.') + nota });
     });
     if (arte) {
-      const stock = visDe(r), pe = peonesVis(pj, pr.lv);
-      if (stock >= pe) add({ tipo: 'Estudio: vis', actividad: 'Estudiar vis de ' + r, reparto: [{ r: r, px: 0 }], px: 5.5 + sagaAura() + efectosDe(pj).visDado, dado: true, vis: { arte: r, peones: pe }, porque: 'Dado de estrés + aura' + (auraOculta(true) ? '' : ' ' + sagaAura()) + '; gasta ' + pe + (pe === 1 ? ' peón' : ' peones') + ' (1 por cada 5 niveles; la reserva tiene ' + stock + ' de ' + r + '). Con un 0 en el dado hay pifia: ' + pe + (pe === 1 ? ' dado' : ' dados') + '. Se tira al usarla.' });
+      const stock = visDe(r) + visPropia(pj, r), pe = peonesVis(pj, pr.lv);
+      if (stock >= pe) add({ tipo: 'Estudio: vis', actividad: 'Estudiar vis de ' + r, reparto: [{ r: r, px: 0 }], px: 5.5 + sagaAura() + efectosDe(pj).visDado, dado: true, vis: { arte: r, peones: pe }, porque: 'Dado de estrés + aura' + (auraOculta(true) ? '' : ' ' + sagaAura()) + '; gasta ' + pe + (pe === 1 ? ' peón' : ' peones') + ' (1 por cada 5 niveles; entre la suya y la de la alianza hay ' + stock + ' de ' + r + '). Con un 0 en el dado hay pifia: ' + pe + (pe === 1 ? ' dado' : ' dados') + '. Se tira al usarla.' });
     }
     // teachers: another character with a higher score
     pjsSorted(false).filter(p => p._id !== pjId).forEach(p => {
@@ -163,7 +163,7 @@ function opciones(pjId, o, a, e) {
       let porque = 'Su total de laboratorio con la Técnica y la Forma debe llegar al nivel' + (o.nivel ? ' ' + o.nivel : ' del hechizo') + '; si no, se acumula por estaciones.', ok = true;
       if (x && artOf(x.tec) && artOf(x.forma) && niv) {
         const sim = simDe(conocidosAntes(pjId, pj, null, skey(a, e)), x, o.sim);
-        const LT = labTotal(pj, c, x.tec, x.forma, { inventar: true, sim: sim, pjId: pjId, act: ['Hechizos'] }).total, pts = LT - niv;
+        const LT = labTotal(pj, c, x.tec, x.forma, { inventar: true, hz: x, sim: sim, pjId: pjId, act: ['Hechizos'] }).total, pts = LT - niv;
         const lleva = Object.values(S.av || {}).filter(y => y && y.pj === pjId && y.lab && y.lab.tipo === 'inventar' && y.lab.proyecto === o.id).reduce((s, y) => s + (numv(y.lab.puntos) || 0), 0);
         const falta = Math.max(0, niv - lleva), est = pts > 0 ? Math.ceil(falta / pts) : 0;
         porque = 'Proyecto: ' + hechizoTxt(x) + '. Total de Laboratorio ' + LT + (sim ? ' (con «' + sim.n + '» como hechizo similar)' : '') + (pts > 0 ? ': suma ' + pts + ' puntos por estación' + (lleva ? ' y lleva ' + lleva + ' de ' + niv : '') + (est <= 1 ? '; lo termina en una estación.' : '; le quedan unas ' + est + ' estaciones.') : ': no supera el nivel ' + niv + ', así que todavía no puede inventarlo.');
@@ -261,7 +261,7 @@ function openObjetivo(pjId, id) {
         if (t) { d.hechizo = deTexto(t); d.nombre = t.n; d.nivel = numv(t.nivel) || d.nivel; if (d.via === 'inventar') d.via = 'aprender'; }
         draw();
       }, { rotulo: 'Elegir un texto', vacio: 'Ninguno: elige uno de la biblioteca para ver su tarjeta.', titulo: 'Elige el texto de la biblioteca' }) : null;
-      const gen = h('button', { type: 'button', class: 'btn ghost', onclick: () => openGenerador({ master: S.owner === true, quien: pj.nombre, sinProyectos: true, textoAnadir: 'Usar en el objetivo',
+      const gen = h('button', { type: 'button', class: 'btn ghost', onclick: () => openGenerador({ master: S.owner === true, pj, quien: pj.nombre, sinProyectos: true, textoAnadir: 'Usar en el objetivo',
         alAnadir: x => { d.hechizo = x; d.nombre = x.n; d.nivel = numv(x.nivel) || d.nivel; d.texto = ''; if (d.via === 'aprender') d.via = 'inventar'; draw(); return true; } }) }, 'Crear el hechizo con el generador');
       const dz = d.hechizo ? h('p', { class: 'fh' }, ['Hechizo: ' + (d.hechizo.n || d.nombre) + ' · ' + hechizoTxt(d.hechizo) + ' ', h('button', { type: 'button', class: 'lnk', onclick: () => { d.hechizo = null; d.texto = ''; draw(); } }, 'Quitar')])
         : h('p', { class: 'fh', text: 'Elígelo del catálogo (escribe su nombre y elígelo de la lista), de un texto de la biblioteca o créalo con el generador: al usar la propuesta en una estación, el laboratorio se abre con él.' });
@@ -396,4 +396,4 @@ function objetivoTxt(p) {
   return o ? tituloDe(o) : '';
 }
 
-export { deCatalogo, esSobre, tiraVis, guarda, objetivoTxt, objetivosDe, opciones, panelMaestro, pjObjetivos, progreso, propuestaDe };
+export { deCatalogo, disenoDe, esSobre, tiraVis, guarda, objetivoTxt, objetivosDe, opciones, panelMaestro, pjObjetivos, progreso, propuestaDe };

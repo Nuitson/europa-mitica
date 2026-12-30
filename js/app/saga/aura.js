@@ -8,6 +8,7 @@ import { S, SEASONS } from './state.js';
 import { falta, field, inp, openModal, pjsSorted, sel, toast } from './core.js';
 import { numv, porElegir } from './rules.js';
 import { ctxId, esAjena } from './alianzactx.js';
+import { ultimaAura } from './visitas.js';
 import { anotaTirada } from './registrotiradas.js';
 
 const d10 = () => { const b = new Uint32Array(1); crypto.getRandomValues(b); return b[0] % 10; };
@@ -70,6 +71,9 @@ function extraccionesDe(al, anio) {
     && (e.lab.aura != null ? e.lab.aura : (e.labEn && e.labEn.al) || '') === (al || '') && (anio == null || Number(e.anio) === Number(anio)))
     .map(([k, e]) => ({ id: k, pj: S.pj[e.pj].nombre || 'otro personaje', anio: Number(e.anio), est: Number(e.est), peones: numv(e.lab.peones) })).sort((x, y) => x.anio - y.anio || x.est - y.est);
 }
+/* where the covenant has settled (asentar.js), for a new row of its history: { lugar, lug }, or {} */
+const asientoDe = H => { const r = ultimaAura(H); return r && r.lugar ? { lugar: r.lugar, lug: r.lug || '' } : {}; };
+const deAsentar = x => !!x.lugar && (x.mod === '' || x.mod == null);   // (the row that settled it, not a year worked out)
 /* is the aura of that year already worked out, in the covenant's history? */
 function auraCalculada(al, anio) {
   const f = (al ? (S.al[al] || {}).ficha : (S.estado || {}).ficha) || {}, H = (f.aura && f.aura.hist) || [];
@@ -104,7 +108,7 @@ function openCalculoAura(f, guarda, sagaAura) {
   const visAqui = anio => (ajena ? { gasto: 0, extrae: extraccionesDe(al, anio).length } : visDelAnio(anio));
   const H = f.aura.hist.slice().sort((x, y) => numv(x.a) - numv(y.a));
   const ult = H[H.length - 1] || null;
-  const anio0 = ult ? numv(ult.a) + 1 : (parseInt(f.fundada, 10) || new Date().getFullYear());
+  const anio0 = ult ? numv(ult.a) + (deAsentar(ult) ? 0 : 1) : (parseInt(f.fundada, 10) || new Date().getFullYear());
   const etapa0 = /otoño|invierno/i.test(f.estacion) ? '3' : /verano/i.test(f.estacion) ? '2' : '1';
   const d = { a: anio0, base: ult && ult.base !== '' && ult.base != null ? ult.base : sagaAura(), act: ult ? (ult.act !== '' && ult.act != null ? ult.act : ult.base) : sagaAura(),
     inv: '', etapa: etapa0, pbien: 0, pmal: 0, gasto: 0, extrae: 0, lat: ult ? numv(ult.lat) : 0, dados: ult ? numv(ult.pifia) : 0 };
@@ -172,15 +176,16 @@ function openCalculoAura(f, guarda, sagaAura) {
     const anio = Math.round(numv(d.a));
     if (!anio) { falta(anioIn, 'Indica el año.'); return; }
     if (faltanAqui(anio).length) { toast('Faltan personajes por pasar el invierno de ' + anio + '.'); return; }
-    if (f.aura.hist.some(x => numv(x.a) === anio) && !confirm('Ya hay una fila del año ' + anio + ' en la historia del aura. ¿Sustituirla?')) return;
+    if (f.aura.hist.some(x => numv(x.a) === anio && !deAsentar(x)) && !confirm('Ya hay una fila del año ' + anio + ' en la historia del aura. ¿Sustituirla?')) return;
     const m = modificador(d), estable = Math.abs(m.mod) <= 3;
     if (!estable && !rolls) { toast('Tira en la tabla antes de guardar.'); return; }
     const row = { a: anio, base: numv(d.base), act: estable ? numv(d.act) : numv(rolls.act), peones: numv(d.gasto) + '/' + numv(d.extrae), mod: m.mod,
       res: estable ? 'Estable' : rolls.res, pifia: estable ? Math.max(0, numv(d.dados) - 1) : numv(rolls.dados) };
     const lat = estable ? 0 : rolls.lat;
     if (lat) row.lat = lat;
+    Object.assign(row, asientoDe(f.aura.hist.filter(x => numv(x.a) <= anio)));
     // (on a copy: the page's sheet only gets the row once it is saved, so a failed save does not leave it in later saves)
-    const hist = f.aura.hist.filter(x => numv(x.a) !== anio).concat([row]);
+    const hist = f.aura.hist.filter(x => numv(x.a) !== anio || deAsentar(x)).concat([row]);
     save.disabled = true;
     const ok = await guarda(Object.assign({}, f, { aura: Object.assign({}, f.aura, { hist: hist }) }), 'Aura de ' + anio + ' calculada');
     if (ok) { f.aura.hist = hist; close(); } else save.disabled = false;
@@ -188,4 +193,4 @@ function openCalculoAura(f, guarda, sagaAura) {
   });
 }
 
-export { auraCalculada, auraPendiente, extraccionesDe, faltan, modificador, openCalculoAura, resultado, stress };
+export { asientoDe, auraCalculada, auraPendiente, extraccionesDe, faltan, modificador, openCalculoAura, resultado, stress };

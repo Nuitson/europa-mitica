@@ -11,7 +11,7 @@ import { castCar, homebrewOn } from './homebrew.js';
 import { reglaOf } from './reglasoficiales.js';
 import { route } from '../main.js';
 import { ajustaMalus, carEf, formaActiva, formasOf, humano } from './virtudesjuego.js';
-import { auraDe, labElegido, labPrestado } from './visitas.js';
+import { AURA_X, auraDe, auraFicha, labConSitio, labElegido, labPrestado, realmMod, sedeDe } from './visitas.js';
 import { conRequisitos, reqDe } from './hechizoregla.js';
 
 /* ---------- small helpers */
@@ -24,29 +24,17 @@ function curSeason() {
   if (e && Number(e.anio) && Number(e.est) >= 1 && Number(e.est) <= 4) return [Number(e.anio), Number(e.est)];
   return [DATA.saga.anio, DATA.saga.est];
 }
-/* the covenant's aura: the last year of the history on the covenant's sheet (saga/aura.js), and, before there is one, the number the master set */
-function sagaAura() {
-  const e = S.estado, H = e && e.ficha && e.ficha.aura && e.ficha.aura.hist;
-  if (Array.isArray(H) && H.length) {
-    const r = H.slice().sort((x, y) => numv(x.a) - numv(y.a))[H.length - 1], v = r.act !== '' && r.act != null ? r.act : r.base;
-    if (v !== '' && v != null && isFinite(Number(v))) return Number(v);
-  }
-  return e && e.aura != null && isFinite(Number(e.aura)) ? Number(e.aura) : DATA.saga.aura; }
-/* Realm Interaction Table (ArM5, ch. 12 «Realms»): AURA_X[aura realm][power realm] multiplies the aura level */
+/* the covenant's aura ({ tipo, nivel, lugar, v }, auraFicha in visitas.js): the last year of the history on the covenant's sheet (saga/aura.js), and,
+   before there is one, the number the master set. sagaAura: what it gives to Hermetic magic */
+function sagaSede() { const e = S.estado; return auraFicha(e && e.ficha, e && e.aura != null && isFinite(Number(e.aura)) ? Number(e.aura) : DATA.saga.aura); }
+const sagaAura = () => sagaSede().v;
 const AURA_TIPOS = [['magica', 'Mágica'], ['feerica', 'Feérica'], ['divina', 'Divina'], ['infernal', 'Infernal']];
 const AURA_ADJ = { magica: 'mágica', feerica: 'feérica', divina: 'divina', infernal: 'infernal' };
 const REALM_POW = { magica: 'Magia (hermética)', feerica: 'Feérico', divina: 'Divino', infernal: 'Infernal' };
-const AURA_X = {
-  magica: { magica: 1, feerica: 0.5, divina: 0, infernal: -1 },
-  feerica: { magica: 0.5, feerica: 1, divina: 0, infernal: -1 },
-  divina: { magica: -3, feerica: -4, divina: 1, infernal: -5 },
-  infernal: { magica: -1, feerica: -2, divina: 0, infernal: 1 }
-};
-function realmMod(tipo, nivel, pow) { const x = (AURA_X[tipo] || AURA_X.magica)[pow || 'magica']; const v = x * numv(nivel); return v > 0 ? Math.ceil(v - 1e-9) : Math.round(v); }
 /* one extra botch die per point of a foreign realm's aura; the Divine is not hampered by other auras */
 function botchDice(tipo, nivel, pow) { pow = pow || 'magica'; return (tipo || 'magica') === pow || pow === 'divina' ? 0 : Math.max(0, numv(nivel)); }
 const auraTxt = (tipo, nivel) => (AURA_ADJ[tipo] || 'mágica') + ' ' + numv(nivel);
-/* where the troupe is now: the master's scene aura, or the covenant's (magic) */
+/* where the troupe is now: the master's scene aura, or the covenant's */
 function auraNow() {
   const e = S.estado && S.estado.escena;
   if (e && AURA_X[e.tipo] && isFinite(Number(e.nivel))) {
@@ -59,7 +47,8 @@ function auraNow() {
     }
     return a;
   }
-  return { tipo: 'magica', nivel: sagaAura(), lugar: '', escena: false };
+  const s = sagaSede();
+  return { tipo: s.tipo, nivel: s.nivel, lugar: '', escena: false };
 }
 /* Which aura it is, only the master knows (finding out takes a spell) until he reveals it in his screen (master.js): saga/estado → auraVista
    { escena: the signature of the scene aura revealed, alianza: true }. Another scene, or the same one with another aura, is hidden again.
@@ -273,7 +262,7 @@ function isRitual(s) { return !!s && (s.ritual === true || /\britual\b/i.test(St
 /* age in the current year from the birth year; '' when it is not a plain year («c. 1190») */
 function edadTxt(ca, nac) { const n = parseInt(nac, 10); return n ? (ca - n) + ' años' : ''; }
 function academic(c) {
-  const one = n => { const x = (c.hab || []).find(a => tkey(a.n) === tkey(n)); return { lv: x ? abLvl(x.xp) + manaHab(c, n) : 0, xp: x ? x.xp : 0 }; };
+  const one = n => { const x = (c.hab || []).find(a => tkey(a.n) === tkey(n)); return { lv: x ? nivelHab(x.n, x.xp, c.hab) + manaHab(c, n) : 0, xp: x ? x.xp : 0 }; };
   const al = one('Artes Liberales'), fi = one('Filosofía');
   return { al: al.lv, fi: fi.lv, sum: al.lv + fi.lv, xp: al.xp + fi.xp };
 }
@@ -343,6 +332,28 @@ const artCost = l => l * (l + 1) / 2;
 const abCost = l => 5 * l * (l + 1) / 2;
 function artLvl(xp) { let l = 0; while (artCost(l + 1) <= xp + 1e-9) l++; return l; }
 function abLvl(xp) { let l = 0; while (abCost(l + 1) <= xp + 1e-9) l++; return l; }
+/* the accelerated Abilities advance as an Art (El Tribunal de Iberia, p. 309; HoH: Societates, p. 145), and so do the runes (HMRE, p. 139) and the easy Arts of the hedge and rival
+   traditions (magiapropiatrad.js, ARTES_TRAD).
+   The Abjuración of the holy Methods (RoP: Divine) has the name of the distaurnanja's one, but it is a normal Ability: L, the character's Abilities, tells them apart */
+const RE_ACEL = /^(sihr|tillasm|tempestiario|ataduras-de-proteccion|abjuracion|desterrar|destierro|(alquimia|astrologia|fisica|narracion|viajes?)-salomonic[ao]s?|runa-.+|elementalista-(invocacion|controlar|adivinacion|refinacion)|gruagach-(bendicion|maldicion|transformacion|vision)|fortunam|magicam|salutem|alala|ma-at|papaios|api|kardia|nux|soma|zoi|cetro|rito-.+|ars-goetia-.+)$/;
+/* the same Art under the names people give it on the sheet («Vocal: Alala», «Forma gruagach: Visión», «Invocar (goético)», «Magia del olíbano»…): the tkey the web uses for it */
+const TRAD_ALIAS = { dar: 'gruagach-dar', tomar: 'gruagach-tomar', 'magia-olibano': 'magia-olibanum', 'llamar-tormenta': 'invocar-tormentas', 'cabalgar-tormenta': 'cabalgar-tormentas', 'luchar-tormenta': 'luchar-con-tormentas', 'nigromancia-cananea': 'necromancia-cananea', curacion: 'sanar', 'curacion-animal': 'sanar-animal' };
+const ELEM_ALIAS = { invocar: 'invocacion', control: 'controlar', adivinar: 'adivinacion', refinar: 'refinacion' }, GOE_ALIAS = { invocacion: 'invocar', ablar: 'ablacion', atar: 'atadura', dominar: 'mando', mandar: 'mando' };
+function claveTrad(n) {
+  let k = tkey(n), m;
+  if ((m = /^(?:forma|tecnica|arte)-gruagach-(.+)$/.exec(k))) return 'gruagach-' + m[1];
+  if ((m = /^(?:forma|tecnica|vocal|consonante)-(succurro|tueor|vulnero|fortunam|magicam|salutem|alala|ma-at|papaios|api|kardia|nux|soma|zoi|cetro)$/.exec(k))) return m[1];
+  if ((m = /^(invocar|invocacion|control|controlar|adivinar|adivinacion|refinar|refinacion)-(?:teurgic|filosofic|medic|elemental)[a-z]*$/.exec(k))) return 'elementalista-' + (ELEM_ALIAS[m[1]] || m[1]);
+  if ((m = /^(invocar|invocacion|ablar|ablacion|atar|atadura|dominar|mandar|mando)-goetic[oa]$/.exec(k))) return 'ars-goetia-' + (GOE_ALIAS[m[1]] || m[1]);
+  if (/^magia-de-?l?-|^(llamar|cabalgar|luchar)-/.test(k)) k = k.replace(/-(del|de|en|con)(?=-)/g, '').replace(/-(la|el)(?=-)/g, '').replace(/-tormentas$/, '-tormenta');
+  return TRAD_ALIAS[k] || k;
+}
+function acelerada(n, L) {
+  const k = claveTrad(n);
+  return RE_ACEL.test(k) && !(k === 'abjuracion' && (L || []).some(x => x && /^(invocacion|pureza)$/.test(tkey(x.n))));
+}
+const costeHab = (n, l, L) => (acelerada(n, L) ? artCost : abCost)(l);
+const nivelHab = (n, xp, L) => (acelerada(n, L) ? artLvl : abLvl)(xp);
 /* the xp a spell's Mastery Ability has (what its sheet level is worth + the seasons') and its level */
 function domXp(c, s) { const k = tkey(s.n || ''); return c && c.dom && k in c.dom ? c.dom[k] : abCost(Math.max(0, Math.round(numv(s.maestria)))); }
 function domLvl(c, s) { return abLvl(domXp(c, s)); }
@@ -362,8 +373,8 @@ function lectoresDe(libro, anio, est, pjId) {
   return !libro ? [] : Object.values(S.av || {}).filter(e => e && e.pj !== pjId && Number(e.anio) === Number(anio) && Number(e.est) === Number(est) && librosUsados(e).includes(libro) && S.pj[e.pj])
     .map(e => S.pj[e.pj].nombre || 'otro personaje');
 }
-/* the same for a lab text, which is taken by whoever learns from it, deciphers it or translates it. textosEst: the ids a season's work uses */
-const textosEst = e => { const l = e && e.lab; return l && /^(aprender|descifrar|traducir)$/.test(l.tipo || '') ? (Array.isArray(l.textos) ? l.textos.map(x => (x && x.id) || x) : l.texto ? [l.texto] : []) : []; };
+/* the same for a lab text, which is taken by whoever learns from it, deciphers it, translates it or enchants an item with it (not while he only prepares the item). textosEst: the ids a season's work uses */
+const textosEst = e => { const l = e && e.lab, o = e && e.obj; return o && o.texto && !o.prep ? [o.texto] : l && /^(aprender|descifrar|traducir)$/.test(l.tipo || '') ? (Array.isArray(l.textos) ? l.textos.map(x => (x && x.id) || x) : l.texto ? [l.texto] : []) : []; };
 function lectoresTexto(id, anio, est, pjId) {
   return !id ? [] : Object.values(S.av || {}).filter(e => e && e.pj !== pjId && Number(e.anio) === Number(anio) && Number(e.est) === Number(est) && S.pj[e.pj] && textosEst(e).includes(id))
     .map(e => S.pj[e.pj].nombre || 'otro personaje');
@@ -456,7 +467,9 @@ const HAB_ALIAS = { 'sabiduria-enigmatica': 'sab-enigmatica', 'sab-enigmatica': 
 const HAB_CANON = { 'conocimiento-del-poder-infernal': 'Con. infernal', 'conocimiento-infernal': 'Con. infernal', 'conocimiento-magico': 'Con. mágico', 'conocimiento-divino': 'Con. divino', 'conocimiento-del-dominio': 'Con. divino',
   'conocimiento-del-poder-divino': 'Con. divino', 'conocimiento-feerico': 'Con. feérico', 'conocimiento-del-poder-feerico': 'Con. feérico', 'derecho-civil-y-canonico': 'Ley civil y canónica', 'philosophiae': 'Filosofía',
   'conocimiento-de-la-iglesia': 'Iglesia', 'conocimiento-de-la-orden-de-hermes': 'Orden de Hermes', 'clarividencia': 'Segunda vista', 'sabiduria-enigmatica': 'Sab. Enigmática', 'parma-magica': 'Parma Mágica',
-  'conocimiento-de-la-casa-merinita': 'Merinita', 'conocimiento-de-organizacion-merinita': 'Merinita', 'con-merinita': 'Merinita' };
+  'conocimiento-de-la-casa-merinita': 'Merinita', 'conocimiento-de-organizacion-merinita': 'Merinita', 'con-merinita': 'Merinita',
+  // (the weapon Abilities, that the combat figures look up by name)
+  'arma-arrojadiza': 'Arrojadiza', 'armas-arrojadizas': 'Arrojadiza', 'thrown-weapon': 'Arrojadiza', 'arcos': 'Arco', 'bows': 'Arco', 'brawl': 'Pelea', 'single-weapon': 'Un arma', 'great-weapon': 'Arma grande' };
 // (the book's «Artes Liberales (corrupta)»: the Flaw «Habilidades corruptas» says it, the name stays the Ability's)
 const habCanon = n => { const t = String(n || '').replace(/\s*\((?:corrupta|corrupto)\)\s*$/i, '').trim(); return HAB_CANON[tkey(t)] || t; };
 // (a trade counts however it is written; with it twice on the sheet, the higher one, not the sum)
@@ -466,14 +479,15 @@ function habLevel(c, name) {
     const L = c.hab.filter(x => tkey(x.n) === tkey(name) || (x.cat !== 'Reputaciones' && claveOficio(x.n) === of));
     return Math.max(0, ...L.map(x => abLvl(x.xp))) + Math.max(manaHab(c, name), ...L.map(x => manaHab(c, x.n)));
   }
-  const k = tkey(name), kc = tkey(habCanon(name)), hb = c.hab.find(x => tkey(x.n) === k) || c.hab.find(x => HAB_ALIAS[k] && tkey(x.n) === HAB_ALIAS[k]) || c.hab.find(x => tkey(habCanon(x.n)) === kc);
-  return (hb ? abLvl(hb.xp) : 0) + manaHab(c, name);
+  const k = tkey(name), kc = tkey(habCanon(name)), hb = c.hab.find(x => tkey(x.n) === k) || c.hab.find(x => HAB_ALIAS[k] && tkey(x.n) === HAB_ALIAS[k]) || c.hab.find(x => tkey(habCanon(x.n)) === kc) || c.hab.find(x => x.cat !== 'Reputaciones' && claveTrad(x.n) === claveTrad(name));
+  return (hb ? nivelHab(hb.n, hb.xp, c.hab) : 0) + manaHab(c, name);
 }
 /* Lab Total (ArM5 p. 102): Technique + Form (with their Puissant Art) + Intelligence + Magic Theory + the covenant's aura.
-   From another magus' lab text, Adept Laboratory Student adds 6 and Weak Scholar takes 6; inventing without a text,
+   hz: the spell invented, for the Heartbeast of Sensory Magic. From another magus' lab text, Adept Laboratory Student adds 6 and Weak Scholar takes 6; inventing without a text,
    Creative Block takes 3 (ArM5 p. 73, 52 and 61). mod: what the player adds (lab, familiar, specialty…); sim: the similar spell the magus knows.
    Returns { total, parts: [[label, value]] } */
-const LAB_VD = { aplicado: ['adept-laboratory-student', 'estudiante-aplicado'], malEst: ['weak-scholar', 'mal-estudiante'], bloqueo: ['creative-block', 'bloqueo-creativo'] };
+const LAB_VD = { aplicado: ['adept-laboratory-student', 'estudiante-aplicado'], malEst: ['weak-scholar', 'mal-estudiante'], bloqueo: ['creative-block', 'bloqueo-creativo'], sensorial: ['sensory-magic', 'magia-sensorial'] };
+const SENSORIALES = ['sabor', 'textura', 'olor', 'sonido', 'espectaculo'];   // (los Objetivos de la Magia Sensorial: rdomisterio.js)
 const hasVd = (pj, keys) => (pj.virtudes || []).concat(pj.defectos || []).some(x => x && (keys.includes(tkey(x.en)) || keys.includes(tkey(x.n))));
 /* the magus' laboratory (laboratorios/{id} with «dueno» = his id; saga/laboratory.js keeps its calculation in «calc») */
 function labDe(pjId) {
@@ -495,9 +509,9 @@ function labBonos(lab, tec, forma, act) {
 }
 /* the laboratory a character works in: the one chosen for the season (c.labEn, invitado.js); else its own or, without one, the best vacant one of a
    covenant it visits with access to the laboratories (visitas.js) */
-const labUsado = (c, pjId) => (!pjId ? null : c.labEn ? (c.labEn.al ? labElegido(c.labEn) : labDe(pjId)) : labDe(pjId) || labPrestado(pjId));
-/* and the aura there: { al: the covenant's document, '' for the saga's own, n: its name, v: the level } */
-function auraLab(c, pjId) { const l = labUsado(c, pjId); return l && l.al ? { al: l.al, n: l.visita, v: auraDe(l.al) } : { al: '', n: '', v: sagaAura() }; }
+const labUsado = (c, pjId) => (!pjId ? null : c.labEn ? (c.labEn.al ? labElegido(c.labEn) : labConSitio(labDe(pjId))) : labConSitio(labDe(pjId)) || labPrestado(pjId));
+/* and the aura there: { al: the covenant's document, '' for the saga's own, n: its name, v: what it gives to Hermetic magic, tipo, nivel: its realm and level } */
+function auraLab(c, pjId) { const l = labUsado(c, pjId); const s = l && l.al ? sedeDe(l.al) : sagaSede(); return { al: (l && l.al) || '', n: l && l.al ? l.visita : '', v: s.v, tipo: s.tipo, nivel: s.nivel }; }
 function labTotal(pj, c, tec, forma, o) {
   o = o || {};
   const parts = [];
@@ -512,6 +526,7 @@ function labTotal(pj, c, tec, forma, o) {
   if (o.ajeno && hasVd(pj, LAB_VD.aplicado)) add('Estudiante Aplicado', 6);
   if (o.ajeno && hasVd(pj, LAB_VD.malEst)) add('Mal estudiante', -6);
   if (o.inventar && hasVd(pj, LAB_VD.bloqueo)) add('Bloqueo Creativo', -3);
+  if (o.inventar && o.hz && SENSORIALES.includes(tkey(o.hz.obj)) && hasVd(pj, LAB_VD.sensorial)) add('Bestia Interior', habLevel(c, 'Bestia Interior'));   // (Magia Sensorial: Cultos Mistéricos, pág. 55)
   if (o.foco) add('Foco mágico', focoBonus(pj, c, tec, forma));
   if (o.sim) add('hechizo similar («' + o.sim.n + '»)', Math.ceil(numv(o.sim.nivel) / 5));   // (ArM5 p. 160: similar.js)
   add('Experimentación', numv(o.exp));   // dado simple + riesgo de la experimentación arcana (labwork.js)
@@ -531,7 +546,8 @@ function traitLevel(c, name) {
   const k = tkey(name);
   if (k === 'informidad') return { lv: abLvl(c.inf), xp: c.inf };
   const of = claveOficio(name), hb = c.hab.find(x => tkey(x.n) === k) || (of && c.hab.find(x => x.cat !== 'Reputaciones' && claveOficio(x.n) === of));
-  return hb ? { lv: abLvl(hb.xp), xp: hb.xp } : { lv: 0, xp: 0, nuevo: true };
+  const acel = acelerada(hb ? hb.n : name, c.hab);
+  return hb ? { lv: (acel ? artLvl : abLvl)(hb.xp), xp: hb.xp, acel } : { lv: 0, xp: 0, nuevo: true, acel };
 }
 
 /* the score that counts to teach, train or write about a subject: a Puissant bonus is not used there (ArM5 p. 82) unless the saga's own rule says
@@ -595,6 +611,26 @@ function reservaVis() {
   const total = ARTS.reduce((t, a) => t + o[a], 0), tec = ARTS_T.reduce((t, a) => t + o[a], 0);
   return { arte: o, total: total, tec: tec, forma: total - tec, archivo: A };
 }
+/* the types of movement of vis: the list to choose from, and the type of any movement as it was written ([type, note]), so that the old
+   ones, written by hand, are grouped without changing them: what is not a type (the name of an object, of a trade…) is its note */
+const VIS_TIPOS = ['Recolección', 'Partida', 'Ritual', 'Comercio'];
+const VIS_TIPO_AUTO = ['Extracción', 'Estudio', 'Laboratorio', 'Reparto de vis', 'Impuesto de vis', 'Pago de vis', 'Puntos de Construcción', 'Reserva', 'Otro'];   // (not chosen by hand: the web writes them, or they are old)
+// [type, what is that type and nothing more, what is of that type but says something else, kept as its note]
+const VIS_TIPO_RE = [['Recolección', /^((recoleccion|recolectar|recoger)(-de)?(-vis)?(-y)?-?)+$/], ['Extracción', /^(extraer|extraccion)(-de|-el)?(-vis)?$/],
+  ['Reparto de vis', /^reparto(-de)?(-la)?(-vis)?$/], ['Reserva', /^reservas?(-de-vis)?$/], ['Ritual', /^rituales$/, /^((consumo-)?aegis$|ritual-)/],
+  ['Comercio', /^(intercambio|acuerdo-comercial|compra|venta|(compra|venta)-por-plata|compra-de-un-libro)$/, /^(intercambio|venta|compras?|deuda)(-|$)/],
+  ['Laboratorio', /^objetos?$/, /^(varitas?|estandarte)-/], ['Otro', /^(movimiento)?$/]];
+function tipoVis(tipo, nota) {
+  const t = String(tipo || '').trim(), k = tkey(t), n = String(nota || '').trim(), igual = VIS_TIPOS.concat(VIS_TIPO_AUTO).find(x => tkey(x) === k);
+  if (igual) return [igual, n];
+  const r = VIS_TIPO_RE.find(x => x[1] && x[1].test(k));
+  if (r) return [r[0], n];
+  const c = VIS_TIPO_RE.find(x => x[2] && x[2].test(k));
+  return [c ? c[0] : 'Otro', t + (n ? ' · ' + n : '')];
+}
+/* the vis a magus studies comes from his own reserve (pj.vis) and, what is missing, from the covenant's. */
+const visPropia = (pj, a) => Math.max(0, Math.round(numv(((pj && pj.vis) || {})[a])) || 0);
+const visSuma = (vis, a, n) => { const o = Object.assign({}, vis || {}), t = Math.max(0, (Math.round(numv(o[a])) || 0) + n); if (t) o[a] = t; else delete o[a]; return o; };
 const visNivelTxt = fin => (VIS_NIVELES.find(v => v[0] === visNivel(fin)) || ['', 'Vis moderada'])[1];
 function visEst(x) { const e = String(x && x.est != null ? x.est : '').trim(); return e === '0' ? 0 : Math.round(numv(e)) || 3; }
 function visDeTabla(x, fin) { return x && String(x.peones == null ? '' : x.peones).trim() === '' && VIS_PROD.moderada[x.prod] ? VIS_PROD[visNivel(fin)][x.prod] : null; }
@@ -634,4 +670,4 @@ const ARM_CLASES = [['armas', 'Armas mágicas y encantadas', ['Arma mágica', 'E
 const quedaArm = x => !!x && (x.cant === '' || x.cant == null || numv(x.cant) > 0);
 const claseArm = x => ARM_CLASES.find(c => c[2] && c[2].includes(x.tipo)) || ARM_CLASES[ARM_CLASES.length - 1];
 
-export { afHab, nivelPermiso, PERMISOS_SERIE, puede, SIN_PERMISO, catHab, auraLab, librosUsados, ARM_CLASES, ARM_MAGICOS, ARM_TIPOS, claseArm, quedaArm, esGrog, esMagico, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, focoBonus, focoOn, focoToggle, focoVd, DOM_ROW, domName, domXp, domLvl, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habCanon, habLevel, labBonos, labDe, labUsado, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraOculta, auraRevelada, auraVistaCon, cifraParte, veloAura, auraTxt, botchDice, calc, esperaSt, pasadaSt, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, lectoresDe, lectoresTexto, textosEst, estadoFisico, estadoTxt, formaActiva, formaButtons, formasOf, setForma, guessCat, HER, isRitual, magnitude, malusOf, humano, manaArt, manaHab, docLevel, manaDocTxt, multNum, multPx, multTxt, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, saveHurt, sgn, skey, sname, snext, spellParts, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva, heridaEspontanea };
+export { claveTrad, acelerada, costeHab, nivelHab, visPropia, visSuma, tipoVis, VIS_TIPOS, afHab, nivelPermiso, PERMISOS_SERIE, puede, SIN_PERMISO, catHab, auraLab, labUsado, librosUsados, ARM_CLASES, ARM_MAGICOS, ARM_TIPOS, claseArm, quedaArm, esGrog, esMagico, esMio, porElegir, seccionPj, fichaCerrada, rutinaEst, focoBonus, focoOn, focoToggle, focoVd, DOM_ROW, domName, domXp, domLvl, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt, reservaVis, calendarioAlianza, TXT_CALENDARIO, ID_TIEMPO, tiempoAlianza, tiempoTxt, fatTrack, habCanon, habLevel, labBonos, labDe, labTotal, labTxt, habAura, impioBonus, impioOn, impioToggle, magiaAura, magiaAuraTxt, edadTxt, abCost, abLvl, academic, afXp, artCost, artLvl, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, esperaSt, pasadaSt, canCeremony, canWrite, castAura, castAuraTxt, ceremonialOn, ceremonyTime, ceremonyToggle, clone, currentRaw, curSeason, entriesOf, lectoresDe, lectoresTexto, textosEst, estadoFisico, estadoTxt, formaActiva, formaButtons, formasOf, setForma, guessCat, HER, isRitual, magnitude, malusOf, humano, manaArt, manaHab, docLevel, manaDocTxt, multNum, multPx, multTxt, newId, numv, pjCar, REALM_POW, realmMod, refocusCer, sagaAura, sagaSede, saveHurt, sgn, skey, sname, snext, spellParts, spellTotal, sprev, traitLevel, vdCards, vdTreeCards, TXT_RESERVA, esReserva, heridaEspontanea, auraOculta, auraRevelada, auraVistaCon, cifraParte, veloAura };

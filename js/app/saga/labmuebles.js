@@ -1,10 +1,10 @@
-/* Los muebles de las casillas básicas del laboratorio (labcasillas.js y labplano.js), cada uno con tres cosas que cambian por separado, solo de aspecto:
+/* Los muebles de las casillas básicas del laboratorio (labcasillas.js y labplanocas.js), cada uno con tres cosas que cambian por separado, solo de aspecto:
    - eq, de qué es el mueble («Equipamiento de…»): 'mala' (tablas viejas y remendadas), '' (el corriente), 'calidad' (nogal con filo de oro) o
      'perfecto' (mármol blanco, oro y piedras preciosas);
    - her, el metal de lo que se usa («Herramientas…»): 'mala' (óxido), '' (cobre), 'calidad' (plata) o 'perfecto' (oro);
    - ing, lo que hay en frascos, tarros y calderos («Ingredientes…»): 'pesimos', '' (los corrientes), 'preciosos' (piedras), 'incalculable' (oro y
      piedras) o 'feericos' (brillan); y falta, si hay tarros vacíos («Ingredientes Faltantes»).
-   muebleDe(clave, estilo) → [medio lado, () => svg], como los dibujos de labplanodibujos.js. */
+   muebleDe(clave, estilo) → [medio lado, () => svg], como los dibujos de labdibujoscas.js. */
 const INK = '#3a1a10', PAPEL = '#f4e6c6', NEG = '#1d1614';
 const EQ = { mala: ['#a08a6c', '#6f5b45'], '': ['#c96a47', '#a94f31'], calidad: ['#7c3f25', '#54260f'], perfecto: ['#f3eee2', '#cdbfa3'] };
 const HER = { mala: ['#96583a', '#5d3a2a'], '': ['#c77b43', '#874a22'], calidad: ['#dfe5ec', '#8894a2'], perfecto: ['#fbd34d', '#a9790f'] };
@@ -65,7 +65,7 @@ function muebleDe(k, est) {
   const e = Object.assign({}, ESTILO, est);
   return [33, () => MUEBLES[k](pincel(e)) + (e.eq === 'perfecto' ? brillo(-27, -27, 5) + brillo(28, 26, 4) : '')];
 }
-/* un dibujo de labplanodibujos.js con la madera del mismo equipamiento */
+/* un dibujo de labdibujoscas.js con la madera del mismo equipamiento */
 const conMadera = ([q, f], est) => { const [A, B] = EQ[(est || ESTILO).eq] || EQ['']; return [q, () => f().replace(/#c96a47/g, A).replace(/#a94f31/g, B)]; };
 
 export { conMadera, muebleDe };

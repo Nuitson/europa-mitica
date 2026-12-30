@@ -7,7 +7,7 @@
      malusSobre(pj, c, n, habs)  null si no lo es; { sabe } si ya la tiene; si no, { don, pen, otras, artes, sumaArtes, filas } */
 import { ARTS } from '../base.js';
 import { CAT_OF, tkey } from './state.js';
-import { abLvl, artLvl, numv } from './rules.js';
+import { nivelHab, artLvl, numv } from './rules.js';
 import { sobGranted, tieneDon } from '../creation/rules.js';
 
 const clave = n => tkey(n).replace(/s$/, '');
@@ -30,7 +30,7 @@ function malusSobre(pj, c, n, habs) {
   if (!esSobre(n, mias.concat(habs || [])) && !sob.has(n)) return null;
   const k = clave(n), suya = mias.find(x => clave(x.n) === k);
   if (sob.has(n) || (suya && numv(suya.xp) > 0)) return { sabe: true, pen: 0, filas: [] };
-  const L = mias.filter(x => clave(x.n) !== k && numv(x.xp) > 0 && (esSobre(x.n, mias) || sob.has(x.n))).map(x => [x.n, abLvl(x.xp)]).filter(x => x[1] > 0);
+  const L = mias.filter(x => clave(x.n) !== k && numv(x.xp) > 0 && (esSobre(x.n, mias) || sob.has(x.n))).map(x => [x.n, nivelHab(x.n, x.xp, mias)]).filter(x => x[1] > 0);
   const otras = L.reduce((s, x) => s + x[1], 0), sumaArtes = ARTS.reduce((s, a) => s + artLvl(numv(c.arts && c.arts[a])), 0);
   // (a magus was introduced to the Arts; an apprentice, once he has some px in one of them)
   const artes = /^(Magus|Maga)$/.test((pj && pj.tipo) || '') || sumaArtes > 0 ? Math.max(15, sumaArtes) : 0;

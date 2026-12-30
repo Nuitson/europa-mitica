@@ -3,7 +3,7 @@
      la saga y los botones para apuntar movimientos y añadir fuentes.
    - Fuentes (#vis--fuentes): las fuentes de vis de la ficha de la alianza (saga/estado → ficha.fin.visf). Las añade cualquiera de la saga
      (anadeFuentesVis, alianza.js); cambiarlas, quitarlas y dejarlas automáticas es del máster.
-   - Movimientos (#vis--movimientos): todos los de vis/{id} (y los del libro del archivo), con sus filtros.
+   - Movimientos (#vis--movimientos): todos los de vis/{id} (y los del libro del archivo), con sus filtros, y «Repartir la vis» entre los magos (repartovis.js), del máster.
    - Hechizos permanentes (#vis--permanentes): el Aegis y los demás, con lo que gastan al año.
    - Balance (#vis--balance): los gráficos (graficasalianza.js).
    La ficha de la alianza («Sobrenatural») enlaza aquí. */
@@ -71,7 +71,7 @@ function fuentes(content, f, vt, guarda) {
 }
 function movimientos(content, V) {
   const A = V.archivo, [ca, ce] = curSeason();
-  acciones(content, [puede('vis') && boton('Añadir movimiento de vis', () => openVisEditor(null, ca, ce), 'btn'), puede('vis') && puede('tesoreria') && boton('Vender o comprar vis por plata', () => openVisPlata(ca, ce))]);
+  acciones(content, [puede('vis') && boton('Añadir movimiento de vis', () => openVisEditor(null, ca, ce), 'btn'), S.owner === true && boton('Repartir la vis', () => import('./repartovis.js').then(m => m.openRepartoVis())), puede('vis') && puede('tesoreria') && boton('Vender o comprar vis por plata', () => openVisPlata(ca, ce))]);
   // the archive's ledger, which the web's movements follow, or only the web's
   content.appendChild(R.visledger(A && A.ledger ? Object.assign({}, A.ledger, { live: true }) : { id: 'vis-alianza', live: true, rows: [] }));
   if (A) content.appendChild(h('p', { class: 'fh' }, ['La hoja del archivo: ', h('a', { href: '#' + A.doc.id + '--' + A.sheet.id, text: A.doc.title + ' · ' + A.sheet.title }), '.']));

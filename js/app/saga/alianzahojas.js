@@ -18,7 +18,7 @@ import { dbWrite, falta, field, inp, localPut, openModal, sel, stamp, toast } fr
 import { calc, canWrite, curSeason, entriesOf, esMagico, guessCat, habLevel, newId, numv, pjCar, puede, skey, sname, VIS_NIVELES, VIS_NIVEL_TXT, VIS_PROD, VIS_PRODS, visAnual, visDeEstacion, visDeTabla, visEst, visEstTxt, visNivel, visNivelTxt } from './rules.js';
 import { contabilidad, extrasEstudio, lsd, openTesEditor, plataCreada, tesMiniTable, writeEstado } from './seasons.js';
 import { labCalc, labData } from './laboratory.js';
-import { auraPendiente, openCalculoAura } from './aura.js';
+import { asientoDe, auraPendiente, openCalculoAura } from './aura.js';
 import { limpiaGob, normalizaGob, viewGobierno } from './gobierno.js';
 import { viewConcilio } from './concilio.js';
 import { retratoDe } from './imagenes.js';
@@ -330,7 +330,7 @@ function limpiaHojas(f) {
       esp: Object.fromEntries(ESP.map(([k]) => [k, fila(f.hab.esp[k] || {}, ['pj', 'n', 'pre', 'hab'])]).filter(([, v]) => Object.keys(v).length)),
       objSirv: (Array.isArray(f.hab.objSirv) ? f.hab.objSirv : []).filter(o => t(o.n) || numv(o.mag)).map(o => ({ n: t(o.n) || 'Objeto encantado', mag: Math.max(0, Math.floor(numv(o.mag))), para: o.para === 'transportistas' ? 'transportistas' : 'sirvientes' })),
       natalidad: t(f.hab.natalidad), ...limpiaSucesos(f.hab) },
-    aura: { area: t(f.aura.area), regio: t(f.aura.regio), tipo: t(f.aura.tipo), enRegio: !!f.aura.enRegio, regiones: (f.aura.regiones || []).filter(x => t(x.aura) !== '' || t(x.n)).map(x => ({ n: t(x.n), aura: t(x.aura), tipo: t(x.tipo) })), hist: f.aura.hist.filter(x => t(x.a)).map(x => fila(x, ['a', 'base', 'act', 'peones', 'mod', 'res', 'pifia', 'lat', 'nota'])) },
+    aura: { area: t(f.aura.area), regio: t(f.aura.regio), tipo: t(f.aura.tipo), enRegio: !!f.aura.enRegio, regiones: (f.aura.regiones || []).filter(x => t(x.aura) !== '' || t(x.n)).map(x => ({ n: t(x.n), aura: t(x.aura), tipo: t(x.tipo) })), hist: f.aura.hist.filter(x => t(x.a)).map(x => fila(x, ['a', 'base', 'act', 'peones', 'mod', 'res', 'pifia', 'lat', 'nota', 'lugar', 'lug'])) },
     fin: { vida: { magi: n(f.fin.vida.magi), comp: n(f.fin.vida.comp), grogs: n(f.fin.vida.grogs) }, fuentes: f.fin.fuentes.filter(x => t(x.n)).map(x => fila(x, ['n', 'tipo', 'clase', 'det', 'libras', 'anioA', 'anioK', 'anioM'])), visf: f.fin.visf.filter(x => t(x.n) || t(x.arte)).map(x => fila(x, ['n', 'arte', 'peones', 'prod', 'est', 'lib', 'pc', 'auto'])), labs: f.fin.labs.filter(x => t(x.n) || x.id).map(x => fila(x, ['n', 'id', 'pts', 'uso'])),
       armas: Object.fromEntries(ARMAS.map(([k]) => [k, [0, 1, 2].map(i => numv((f.fin.armas[k] || [])[i]) || 0)])), inflacion: numv(f.fin.inflacion) || 0,
       escritura: n(f.fin.escritura), visNivel: VIS_PROD[f.fin.visNivel] ? f.fin.visNivel : '', enumerus: n(f.fin.enumerus), sinInfl: !!f.fin.sinInfl, emergencia: !!f.fin.emergencia, inflAnio: numv(f.fin.inflAnio) || '', inflGastos: numv(f.fin.inflGastos) || '', soldados: numv(f.fin.soldados) || 0, fortif: n(f.fin.fortif), desastre: numv(f.fin.desastre) || '', modAnio: numv(f.fin.modAnio) || '',
@@ -1089,7 +1089,7 @@ function editAura(f, guarda) {
   const body = [h('div', { class: 'fld-row' }, [field('Área', inp(a.area, v => { a.area = v; }, { placeholder: 'Normal, Extensa, Inmensa…' })), field('Regio', inp(a.regio, v => { a.regio = v; }, { placeholder: 'Niveles, entradas…' }))]),
     h('p', { class: 'fh', text: 'El nivel de ahora es el de la última fila de la historia (el que usan las fichas y los laboratorios). «Calcular el año» añade la fila con las reglas del libro; aquí puedes corregirla a mano.' }),
     tabla(a.hist, [['a', 'Año', { cls: 'fa-n', n: true }], ['base', 'Base', { cls: 'fa-n', n: true }], ['act', 'Actual', { cls: 'fa-n', n: true }], ['peones', 'Peones', { cls: 'fa-n' }], ['mod', 'Modificador', { cls: 'fa-n' }], ['res', 'Resultado'], ['pifia', 'Pifia', { cls: 'fa-n' }]],
-      () => { const [ca] = curSeason(); return { a: ca, base: sagaAura(), act: sagaAura() }; }, 'Añadir un año')];
+      () => { const [ca] = curSeason(); return Object.assign({ a: ca, base: sagaAura(), act: sagaAura() }, asientoDe(a.hist)); }, 'Añadir un año')];
   modal('Aura', body, () => guarda(f, null), f, nf => editAura(nf, guarda), () => JSON.stringify(f.aura));
 }
 function editFinanzas(f, guarda, vt, parte) {
