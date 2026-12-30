@@ -1,7 +1,8 @@
-/* Las partidas, dentro de la galería de la sesión (partidas/{id}). Cada máster prepara las suyas: sus personajes no
+/* Las partidas, arriba en la pestaña «Sesión» de la pantalla del máster (partidas/{id}). Cada máster prepara las suyas: sus personajes no
    jugadores, lugares, imágenes, mapas, el resumen y sus notas. Solo las ve quien las preparó y los másteres a los que da
    permiso (ver: [usuario…]); el servidor no se las manda a nadie más (api/lib.php, partidasOcultas), tampoco a los jugadores.
    - Se ven como tarjetas con su título, su descripción breve y su estado (en preparación, en curso, terminada).
+     Las terminadas van aparte, plegadas.
    - Lo que el máster muestra de una partida sale a los jugadores en la ventana flotante de la galería (saga/galeria.js), y
      ahí pueden apuntar notas sobre cada personaje o lugar (pnotas/{id}: par, ref, texto, autor, nombre), que el máster lee
      dentro de la partida. Cada nota solo la cambia quien la escribió (o un máster).
@@ -23,7 +24,7 @@ import { defecto, tipoPj } from './imagenes.js';
 import { confirmButton, dbWrite, falta, field, localDel, localPut, openModal, retratoPos, seasonPicker, stamp, toast } from './core.js';
 import { AURA_TIPOS, AURA_X, auraTxt, curSeason, newId, sagaSede, sname } from './rules.js';
 import { writeEstado } from './seasons.js';
-import { botonesPantalla, fotoSrc, galeria, guarda, nuevoId, presAcciones, subirFotos } from './galeria.js';
+import { botonesPantalla, fotoSrc, galeria, guarda, nuevoId, controlesGaleria, subirFotos } from './galeria.js';
 import { openPremios, porRellenar, seccionEscenas, temporada } from './escenas.js';
 import { viewReglas } from './reglas.js';
 import { viewCalendario } from './calendario.js';
@@ -259,21 +260,32 @@ function openNotas(item) {
 }
 
 /* ---------- the cards */
+// the finished ones are always folded on arriving; this keeps them open through a redraw while they are being looked at
+let HECHAS_VER = false;
+window.addEventListener('hashchange', () => { HECHAS_VER = false; }, true);
 function viewPartidas(content) {
   const L = lista(), can = esMaster();
   const sec = h('section', { class: 'm-sec par-sec', 'aria-labelledby': 'par-h' }, [h('h2', { class: 'm-h', id: 'par-h', text: 'Partidas' }),
     h('p', { class: 'fh', text: 'Cada máster ve sus partidas y las que otro le deja ver. Dentro preparas los personajes no jugadores, los lugares, las imágenes, los mapas y el resumen; lo que muestres sale a los jugadores en la ventana flotante, y al terminarla pasa al cronograma de la crónica.' })]);
-  const cards = L.map(p => {
+  const tarjeta = p => {
     const src = portada(p), n = SECC.map(([k, , una]) => p[k].length ? p[k].length + ' ' + (p[k].length === 1 ? una : k === 'pnj' ? 'personajes' : k) : '').filter(Boolean);
     return h('li', null, h('a', { class: 'par-card', href: '#master--galeria--' + p._id }, [
       src ? h('img', { class: 'par-img', src: src, alt: '', loading: 'lazy' }) : h('span', { class: 'par-img vacia', 'aria-hidden': 'true', text: p.n.slice(0, 1).toUpperCase() }),
       h('span', { class: 'par-est ' + p.estado, text: ESTADO_TXT[p.estado] }),
       h('b', { class: 'par-t', text: p.n }), p.desc ? h('span', { class: 'par-desc', text: p.desc }) : null,
       h('small', { class: 'par-meta', text: [mia(p) ? '' : 'de ' + (p.autorN || 'otro máster'), n.join(' · ')].filter(Boolean).join(' · ') })]));
-  });
+  };
+  const vivas = L.filter(p => p.estado !== 'terminada'), hechas = L.filter(p => p.estado === 'terminada');
+  const cards = vivas.map(tarjeta);
   if (can) cards.push(h('li', null, h('button', { type: 'button', class: 'par-card par-nueva', onclick: openNueva }, [h('span', { class: 'par-mas', 'aria-hidden': 'true', text: '+' }), h('b', { text: 'Nueva partida' })])));
-  if (!cards.length) sec.appendChild(h('p', { class: 'note', text: 'Todavía no hay partidas.' }));
+  if (L.length) sec.appendChild(h('h3', { class: 'par-sep', text: 'En curso y en preparación' }));
+  if (!cards.length) sec.appendChild(h('p', { class: 'note', text: hechas.length ? 'No hay partidas en curso.' : 'Todavía no hay partidas.' }));
   else sec.appendChild(h('ul', { class: 'par-cards' }, cards));
+  if (hechas.length) {
+    const det = h('details', { class: 'par-hechas', open: HECHAS_VER ? true : null }, [h('summary', { text: 'Terminadas · ' + hechas.length }), h('ul', { class: 'par-cards' }, hechas.map(tarjeta))]);
+    det.addEventListener('toggle', () => { if (det.isConnected) HECHAS_VER = det.open; });
+    sec.appendChild(det);
+  }
   content.appendChild(sec);
   return sec;
 }
@@ -377,8 +389,8 @@ function viewPartida(content, sub) {
   content.appendChild(seccionEscenas(p, can, save));
   // who else may see it (its author decides): the saga's other masters
   if (can && autor) content.appendChild(permisos(id, p));
-  // the screen of the presentation: each part goes on it with its «Imagen» and «Nombre»
-  if (can) content.appendChild(h('section', { class: 'pres-sec par-pres' }, [h('p', { class: 'fh', text: 'Con «Imagen» y «Nombre» de cada personaje, lugar, imagen o mapa decides qué sale en la pantalla del modo presentación: la imagen, el nombre o las dos cosas.' }), presAcciones()]));
+  // what the players see (the floating window) and the screen of the presentation (saga/galeria.js)
+  if (can) content.appendChild(h('section', { class: 'pres-sec par-pres' }, [h('p', { class: 'fh', text: 'Con «Imagen» y «Nombre» de cada personaje, lugar, imagen o mapa decides qué sale en la pantalla del modo presentación: la imagen, el nombre o las dos cosas.' })].concat(controlesGaleria())));
   // the parts
   SECC.forEach(([k, titulo, una]) => content.appendChild(seccion(id, p, k, titulo, una, can)));
   // the summary (it goes to the chronicle) and the master's notes (only for whoever sees the game)

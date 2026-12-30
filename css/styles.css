@@ -1253,8 +1253,8 @@ h3.est-h small { font: 500 13px/1 var(--f-ui); letter-spacing: .06em; color: var
 .m-fold-btn::after { content: ''; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
 .m-fold-btn[aria-expanded="false"]::after { transform: translateY(1px) rotate(-135deg); }
 .m-sec.folded .m-sec-h h2.m-h { margin-bottom: 0; }
-/* the session's gallery is for the table, not for paper */
-@media print { .m-gal, .par-sec { display: none !important; } }
+/* the games are for the table, not for paper */
+@media print { .par-sec { display: none !important; } }
 @media (max-width: 1100px) { .m-duo { grid-template-columns: minmax(0, 1fr); } }
 .hb-list { display: flex; flex-direction: column; gap: 10px; }
 .hb-rule { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--rule-2); border-radius: 6px; }
@@ -2065,8 +2065,6 @@ button.eq-cell:hover { border-color: var(--gold); }
 /* the session's gallery: the master's window */
 .gal-top { align-items: center; }
 .gal-activa { font: 500 15px/1.3 var(--f-body); }
-.gal-add { display: grid; gap: 8px; padding: 14px 16px; border: 1px solid var(--rule-2); border-radius: 10px; background: var(--card); max-width: 900px; }
-.gal-add h3 { margin: 0; }
 .gal-row { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: flex-end; }
 .gal-row > input[type=text] { flex: 1 1 220px; min-width: 0; }
 .gal-row > select { flex: 1 1 220px; width: auto !important; }
@@ -2083,7 +2081,7 @@ button.eq-cell:hover { border-color: var(--gold); }
 .gal-ctl { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
 .gal-mas { position: relative; overflow: hidden; cursor: pointer; }
 .gal-mas input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-/* the games inside the session gallery (saga/partidas.js): cards, and each game with its parts */
+/* the games (saga/partidas.js): cards, and each game with its parts */
 .par-cards { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 12px; }
 .par-card { position: relative; display: grid; gap: 4px; align-content: start; height: 100%; padding: 0 0 12px; border: 1px solid var(--rule-2); border-radius: 12px;
   background: var(--card); color: inherit; text-decoration: none; overflow: hidden; font: inherit; text-align: left; cursor: pointer; }
@@ -2098,6 +2096,9 @@ button.eq-cell:hover { border-color: var(--gold); }
 .par-t { font: 600 17px/1.25 var(--f-body); margin-top: 8px !important; }
 .par-desc { color: var(--ink-2); font-size: 14px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .par-meta { color: var(--ink-3); font-size: 12px; }
+.par-sep { margin: 12px 0 6px; }
+.par-hechas, .gal-sueltas { margin-top: 14px; }
+.par-hechas summary, .gal-sueltas summary { cursor: pointer; font: 500 12.5px/1.3 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); padding: 8px 0; }
 .par-nueva { place-content: center; justify-items: center; min-height: 200px; padding: 12px; border-style: dashed; background: transparent; color: var(--ink-2); }
 .par-mas { font: 300 40px/1 var(--f-display); color: var(--gold); }
 .par-back { display: inline-block; margin-bottom: 10px; }
@@ -4925,9 +4926,10 @@ html.embed .letra-btn, body.pres-on > .letra-fijo { display: none !important; }
 .ag-ds { font: 500 10.5px/1.6 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); text-align: center; }
 .ag-d { display: flex; align-items: center; justify-content: center; min-height: 38px; padding: 0; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--ink); font: 400 16px/1 var(--f-body); }
 .ag-d.actual { background: color-mix(in srgb, var(--blood) 11%, var(--card)); }
-.ag-d.sesion { cursor: pointer; font-weight: 700; color: #fff8f0; background: var(--blood); }
+.ag-d.sesion { font-weight: 700; color: #fff8f0; background: var(--blood); }
 .ag-d.sesion.pasada { color: var(--ink); background: color-mix(in srgb, var(--ink) 14%, var(--card)); }
-.ag-d.sesion:hover { border-color: var(--ink); }
+button.ag-d.sesion { cursor: pointer; }
+button.ag-d.sesion:hover { border-color: var(--ink); }
 .ag-d.hoy { border: 2px solid var(--focus); font-weight: 700; }
 .ag-pie { display: flex; justify-content: space-between; gap: 8px; min-height: 20px; }
 .ag-pie .lnk { margin-left: auto; }

@@ -1,27 +1,25 @@
-/* La galería de la sesión: el máster pone en ella los personajes (y lugares) que salen en la sesión de juego, cada uno con
-   su nombre y sus fotos, y decide cuáles ven los jugadores. Se guarda en saga/estado → galeria; las fotos, como los
-   retratos (retratos/{id}).
-   - El máster la lleva en su pantalla, en la pestaña «Sesión» (con el aura y la fecha de la escena), que puede abrir en
-     otra ventana del navegador.
+/* La galería de la sesión: lo que ven los jugadores, los personajes, lugares, imágenes y mapas que el máster muestra, cada
+   uno con su nombre y sus fotos. Se guarda en saga/estado → galeria; las fotos, como los retratos (retratos/{id}).
+   - El máster la maneja dentro de cada partida (saga/partidas.js): lo que muestra entra en la galería con su partida y su
+     parte (par, ref). Lo que no es de ninguna partida sale allí mismo, plegado en «Fuera de partidas».
    - Todos la ven en una ventana flotante sobre la página: se mueve arrastrando su cabecera, cambia de tamaño desde la
      esquina y se oculta en una pestañita; cuando el máster cambia algo, la pestañita avisa. El sitio y el tamaño los
-     recuerda cada navegador. Los cambios llegan con la sincronización de la saga (cada pocos segundos).
-   - Dentro están las partidas (saga/partidas.js): tarjetas con lo que cada máster prepara; lo que muestra de ellas entra en
-     esta galería con su partida y su parte (par, ref), y los jugadores pueden apuntar notas sobre ello desde la ventana.
+     recuerda cada navegador. Los cambios llegan con la sincronización de la saga (cada pocos segundos). Los jugadores
+     pueden apuntar notas desde ella sobre lo que es de una partida.
    - El modo presentación (saga/presentacion.js) la enseña en una ventana aparte, para la pantalla o la tele de la mesa. Lo
-     que sale en ella lo decide el máster en cada cosa con los botones «Imagen» y «Nombre» (pi, pn), dentro de la partida o
-     en la lista de la galería; lo de una partida que va a la pantalla entra en la galería, oculto a la ventana de los
-     jugadores mientras no se lo muestre, y sale de ella al apagar los dos. Los personajes de los jugadores que salen a su
-     lado se guardan en galeria.pres. Cuando una ventana cambia la galería, las demás de este navegador la leen al momento. */
+     que sale en ella lo decide el máster en cada cosa con los botones «Imagen» y «Nombre» (pi, pn); lo de una partida que
+     va a la pantalla entra en la galería, oculto a la ventana de los jugadores mientras no se lo muestre, y sale de ella al
+     apagar los dos. Los personajes de los jugadores que salen a su lado se guardan en galeria.pres. Cuando una ventana
+     cambia la galería, las demás de este navegador la leen al momento. */
 import { h, load, store } from '../base.js';
 import { estandarte } from '../estandarte.js';
 import { lightbox, zoomImg } from '../blocks.js';
 import { KEYP, S } from './state.js';
 import { defecto, retratoDe, tipoPj } from './imagenes.js';
-import { confirmButton, dbWrite, falta, field, inp, pjsSorted, shrinkImage, toast } from './core.js';
+import { confirmButton, dbWrite, inp, pjsSorted, shrinkImage, toast } from './core.js';
 import { canWrite } from './rules.js';
 import { writeEstado } from './seasons.js';
-import { notasDe, openNotas, viewPartida } from './partidas.js';
+import { notasDe, openNotas } from './partidas.js';
 import { elegidos } from './mesaquien.js';
 
 const IMG_MAX = 1280;
@@ -128,7 +126,7 @@ function abrePresentacion() {
   const w = window.open(location.href.split('#')[0] + '#presentacion', 'em-presentacion', 'width=1280,height=760');
   if (!w) toast('El navegador no ha dejado abrir otra ventana: permite las ventanas emergentes de esta web.'); else w.focus();
 }
-// «Modo presentación» and «Quitar todo de la pantalla», for the gallery's tab and for a game
+// «Modo presentación» and «Quitar todo de la pantalla»
 function presAcciones() {
   const n = enPantallaN();
   const vacia = h('button', { type: 'button', class: 'btn ghost', disabled: n ? null : true, onclick: async ev => { ev.currentTarget.disabled = true; if (await vaciaPantalla()) toast('La pantalla, vacía'); } },
@@ -183,64 +181,31 @@ async function subirFotos(files, x) {
   return ok.length;
 }
 
-/* ---------- the master's window */
-/* sub: a game's id (#master--galeria--{id}): that game; else the controls and what the gallery shows now (the games' cards, above it: master.js) */
-function viewGaleria(content, sub) {
-  if (sub) { viewPartida(content, sub); return; }
+/* ---------- the master's controls, inside a game (saga/partidas.js) */
+let SUELTAS_ABIERTO = false;
+/* the nodes: whether the players see the gallery, the presentation and its characters, and what is in no game */
+function controlesGaleria() {
   const g = galeria(), can = canWrite() && S.owner === true;
-  content.appendChild(h('p', { class: 'doc-blurb', text: 'Los personajes y lugares de la sesión, con su nombre y sus fotos. Los que marques como visibles les salen a los jugadores en una ventana flotante, que pueden mover, cambiar de tamaño u ocultar.' }));
   const activa = h('input', { type: 'checkbox', checked: g.activa ? true : null, disabled: can ? null : true });
   activa.addEventListener('change', async () => { g.activa = activa.checked; if (!(await guarda(g, g.activa ? 'La galería se ve' : 'Galería oculta a los jugadores'))) activa.checked = !activa.checked; });
-  const otra = h('button', { type: 'button', class: 'btn ghost', onclick: () => {
-    const w = window.open(location.href.split('#')[0] + '#master--galeria', 'em-galeria', 'width=1100,height=820');
-    if (!w) toast('El navegador no ha dejado abrir otra ventana: permite las ventanas emergentes de esta web.');
-  } }, 'Abrir en otra ventana');
   // what the players see: the same floating window, opened here (and, while it is not shown to them, only here)
   const ver = h('button', { type: 'button', class: 'btn ghost', onclick: () => verComoJugador() }, 'Ver como los jugadores');
-  content.appendChild(h('div', { class: 'actions gal-top' }, [h('label', { class: 'chk gal-activa' }, [activa, h('span', { text: 'Mostrar la galería a los jugadores' })]), ver, otra]));
-  if (!can) return;
-  // the presentation mode: a window of its own for the screen the players look at (saga/presentacion.js)
-  content.appendChild(h('section', { class: 'pres-sec' }, [h('h3', { text: 'Modo presentación' }),
-    h('p', { class: 'fh', text: 'Una ventana aparte para la pantalla o la tele que ven los jugadores: a la derecha, siempre, los personajes de los jugadores de la partida; en el resto, lo que actives con los botones «Imagen» y «Nombre» de cada personaje, lugar, imagen o mapa dentro de la partida (o en la lista de abajo): la imagen, el nombre o las dos cosas. Se pone a pantalla completa con su botón, con la tecla F o con un doble clic.' }),
-    presAcciones(), presJugadores()]));
-  // add: one of the saga's characters, or someone (or somewhere) with a name and photos
-  const pjs = pjsSorted(true).filter(p => !g.items.some(x => x.pj === p._id || x.pj === p.id));
-  const pjSel = h('select', { 'aria-label': 'Personaje de la saga' }, [h('option', { value: '', text: 'Personaje de la saga…' })].concat(pjs.map(p => h('option', { value: p._id || p.id, text: p.nombre }))));
-  const addPj = h('button', { type: 'button', class: 'btn ghost', onclick: async () => {
-    const id = pjSel.value, pj = S.pj[id];
-    if (!pj) { falta(pjSel, 'Elige primero el personaje que quieres añadir.'); return; }
-    g.items.push({ id: nuevoId(), n: pj.nombre, pj: id, ver: true, fotos: [] });
-    await guarda(g, pj.nombre + ' en la galería');
-  } }, 'Añadir');
-  const nIn = h('input', { type: 'text', placeholder: 'Nombre: el barón de Jaca, la posada…', 'aria-label': 'Nombre', maxlength: '80' });
-  const subIn = h('input', { type: 'text', placeholder: 'Quién es (opcional)', 'aria-label': 'Quién es', maxlength: '120' });
-  const fotosIn = h('input', { type: 'file', accept: 'image/*', multiple: true, 'aria-label': 'Fotos' });
-  const addNuevo = h('button', { type: 'button', class: 'btn', onclick: async () => {
-    const n = nIn.value.trim();
-    if (!n) { falta(nIn, 'Ponle un nombre.'); return; }
-    addNuevo.disabled = true;
-    const x = { id: nuevoId(), n: n, sub: subIn.value.trim(), ver: true, fotos: [] };
-    await subirFotos([...(fotosIn.files || [])], x);
-    g.items.push(x);
-    const ok = await guarda(g, n + ' en la galería');
-    addNuevo.disabled = false;
-    if (ok) { nIn.value = ''; subIn.value = ''; fotosIn.value = ''; }
-  } }, 'Añadir a la galería');
-  content.appendChild(h('section', { class: 'gal-add' }, [h('h3', { text: 'Añadir a la galería sin partida' }),
-    h('div', { class: 'gal-row' }, [pjSel, addPj]),
-    h('div', { class: 'gal-row' }, [nIn, subIn]),
-    h('div', { class: 'gal-row' }, [field('Fotos', fotosIn), addNuevo])]));
-  // the list
-  if (!g.items.length) { content.appendChild(h('p', { class: 'note', text: 'La galería está vacía.' })); return; }
-  content.appendChild(h('h3', { text: 'En la galería ahora · ' + g.items.length }));
+  const out = [h('div', { class: 'actions gal-top' }, [h('label', { class: 'chk gal-activa' }, [activa, h('span', { text: 'Mostrar la galería a los jugadores' })]), ver])];
+  if (!can) return out;
+  out.push(presAcciones(), presJugadores());
+  const sueltas = g.items.filter(x => !x.par);
+  if (sueltas.length) out.push(galSueltas(g, sueltas));
+  return out;
+}
+// what is in the gallery without a game: still to be seen, changed or taken out
+function galSueltas(g, sueltas) {
   const ul = h('ul', { class: 'gal-list' });
-  g.items.forEach((x, i) => {
+  sueltas.forEach(x => {
     const fotos = fotosDe(x), propias = (x.fotos || []).filter(f => f && f.id);
     const ver = h('input', { type: 'checkbox', checked: x.ver !== false ? true : null });
     ver.addEventListener('change', async () => { x.ver = ver.checked; await guarda(g, x.n + (x.ver ? ': la ven los jugadores' : ': oculto a los jugadores')); });
     const mas = h('input', { type: 'file', accept: 'image/*', multiple: true, 'aria-label': 'Añadir fotos a ' + x.n });
     mas.addEventListener('change', async () => { const n = await subirFotos([...(mas.files || [])], x); mas.value = ''; if (n) await guarda(g, n + (n === 1 ? ' foto añadida' : ' fotos añadidas') + ' a ' + x.n); });
-    const mueve = d => async () => { const j = i + d; if (j < 0 || j >= g.items.length) return; [g.items[i], g.items[j]] = [g.items[j], g.items[i]]; await guarda(g, 'Orden cambiado'); };
     const nombre = inp(x.n, v => { x.n = v; }, { 'aria-label': 'Nombre', class: 'gal-n' });
     const sub = inp(x.sub || '', v => { x.sub = v; }, { 'aria-label': 'Quién es', placeholder: 'Quién es', class: 'gal-sub' });
     [nombre, sub].forEach(el => el.addEventListener('change', () => guarda(g, 'Galería guardada')));
@@ -255,19 +220,18 @@ function viewGaleria(content, sub) {
         } }, '×') : null]);
       }) : [x.pj && S.pj[x.pj] ? retratoDe(x, 'gal-def') : h('span', { class: 'gal-sin', text: 'Sin fotos' })]),   // (a character with no portrait: the figure of its kind)
       h('div', { class: 'gal-b' }, [nombre, sub, x.pj ? h('small', { class: 'fh', text: 'Personaje de la saga: su retrato va primero.' }) : null,
-        x.par && S.par && S.par[x.par] ? h('small', { class: 'fh' }, ['De la partida ', h('a', { href: '#master--galeria--' + x.par, text: S.par[x.par].n || 'sin título' }), '.']) : null,
         botonesPantalla(x, x),
         h('div', { class: 'gal-ctl' }, [h('label', { class: 'chk' }, [ver, h('span', { text: 'Visible' })]),
-          h('button', { type: 'button', class: 'lnk', 'aria-label': 'Subir ' + x.n, disabled: i ? null : true, onclick: mueve(-1) }, '↑'),
-          h('button', { type: 'button', class: 'lnk', 'aria-label': 'Bajar ' + x.n, disabled: i < g.items.length - 1 ? null : true, onclick: mueve(1) }, '↓'),
           h('label', { class: 'lnk gal-mas' }, [document.createTextNode('Añadir fotos'), mas]),
           confirmButton('Quitar', 'Pulsa otra vez para quitarlo', async () => {
-            g.items.splice(i, 1);
+            g.items = g.items.filter(y => y !== x);
             const ok = await guarda(g, x.n + ' fuera de la galería');
             if (ok) propias.forEach(f => { if (fotoLibre(f.id, g)) dbWrite(() => S.db.doc(f.id).delete(), null); });
           })])])]));
   });
-  content.appendChild(ul);
+  const det = h('details', { class: 'gal-sueltas', open: SUELTAS_ABIERTO ? true : null }, [h('summary', { text: 'Fuera de partidas · ' + sueltas.length }), ul]);
+  det.addEventListener('toggle', () => { if (det.isConnected) SUELTAS_ABIERTO = det.open; });
+  return det;
 }
 
 /* ---------- the floating window, for everyone in the saga */
@@ -311,7 +275,7 @@ function galeriaFlotante() {
    not shown to them, it says so, and closing it ends the preview */
 function verComoJugador() {
   const g = galeria();
-  if (!g.items.some(x => x.ver !== false)) { toast('No hay nada visible: marca como «Visible» lo que quieras que vean.'); return; }
+  if (!g.items.some(x => x.ver !== false)) { toast('No hay nada visible: usa «Mostrar a los jugadores» en lo que quieras que vean.'); return; }
   PREVIA = true;
   verGaleria();
 }
@@ -376,4 +340,4 @@ function crear() {
   return { root: root, panel: panel, body: body, titulo: titulo, tab: tab, tabN: tabN, aviso: aviso };
 }
 
-export { botonGaleria, botonesPantalla, fotoSrc, fotosDe, galeria, galeriaFlotante, guarda, jugadoresMesa, jugadoresPres, nuevoId, presAcciones, subirFotos, viewGaleria };
+export { botonGaleria, botonesPantalla, fotoSrc, fotosDe, galeria, galeriaFlotante, guarda, jugadoresMesa, jugadoresPres, nuevoId, presAcciones, subirFotos, controlesGaleria };

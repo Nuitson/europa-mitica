@@ -65,6 +65,8 @@ const enEstacion = (y, m, a, e) => estDe(m) === e && (m <= 2 ? y - 1 : y) === a;
 const inicioEstacion = () => { const [a, e] = curSeason(); return { y: a, m: e * 3, d: 1 }; };
 const juegoDe = s => { const j = s && s.juego; return j && !fechaError(Number(j.y), Number(j.m), Number(j.d)) ? { y: Number(j.y), m: Number(j.m), d: Number(j.d) } : null; };
 const juegoTxt = j => j.d + ' de ' + MESES[j.m - 1] + ' de ' + j.y;
+// a finished game: its game prepared (only the master has it) or one of its own marked as played
+const terminada = id => !!(id && S.par && S.par[id] && S.par[id].estado === 'terminada');
 
 /* ---------- the sessions */
 const sesiones = () => Object.entries(S.ses || {}).map(([id, x]) => Object.assign({}, x, { _id: id, _p: partes(x && x.real) }))
@@ -211,7 +213,10 @@ function edita(s, base) {
   const mIn = sel([['', '—']].concat(MESES.map((m, i) => [i + 1, mayus(m)])), j0 ? j0.m : '', () => { tocado = true; }, { 'aria-label': 'Mes' });
   const yIn = inp(j0 ? j0.y : '', () => { tocado = true; }, { type: 'number', min: '900', max: '1600', inputmode: 'numeric', 'aria-label': 'Año' });
   const juego = h('div', { class: 'ag-juego-f', role: 'group', 'aria-label': 'Día en el juego' }, [dIn, mIn, yIn]);
-  const pars = Object.entries(S.par || {}).map(([id, p]) => [id, (p && p.n) || 'Sin título']).sort((a, b) => a[1].localeCompare(b[1], 'es'));
+  // the finished games are not offered; the one this session already had stays at the end, to be kept as it is
+  const pars = Object.entries(S.par || {}).filter(([id]) => !terminada(id)).map(([id, p]) => [id, (p && p.n) || 'Sin título']).sort((a, b) => a[1].localeCompare(b[1], 'es'));
+  const hecha = terminada(d.par);
+  if (hecha) pars.push([d.par, (S.par[d.par].n || 'Sin título') + ' (terminada)']);
   const parIn = pars.length ? sel([['', 'Ninguna']].concat(pars), d.par, v => {
     d.par = v; tocado = true;
     const p = S.par[v];
@@ -219,6 +224,7 @@ function edita(s, base) {
     if (!d.n) { d.n = nIn.value = p.n || ''; }
     if (p.fecha && p.fecha.y) { dIn.value = p.fecha.d; mIn.value = String(p.fecha.m); yIn.value = p.fecha.y; }
   }) : null;
+  if (parIn && hecha) parIn.options[parIn.options.length - 1].disabled = true;
   const lugarIn = inp(d.lugar, v => { d.lugar = v; tocado = true; }, { maxlength: '90' });
   const notaIn = h('textarea', { rows: '2', maxlength: '500', oninput: e => { d.nota = e.target.value; tocado = true; } });
   notaIn.value = d.nota;
@@ -251,6 +257,7 @@ function edita(s, base) {
 }
 
 /* ---------- a month, in the real world or in the game */
+const acabada = s => s.estado === 'jugada' || terminada(s.par);
 function mes(tipo, L, prox) {
   const juego = tipo === 'juego';
   const fechaS = s => (juego ? juegoDe(s) : s._p);
@@ -267,13 +274,14 @@ function mes(tipo, L, prox) {
       if (juego ? fechaError(y, m, d) : d > new Date(Date.UTC(y, m, 0)).getUTCDate()) continue;
       const col = juego ? jdn(y, m, d) % 7 : (new Date(Date.UTC(y, m - 1, d)).getUTCDay() + 6) % 7;
       const aqui = L.filter(s => { const f = s.estado !== 'anulada' && fechaS(s); return f && f.y === y && f.m === m && f.d === d; });
+      const vivas = aqui.filter(s => !acabada(s));   // only these open from the day
       const esHoy = !juego && hoy.y === y && hoy.m === m && hoy.d === d;
-      const cls = 'ag-d' + (esHoy ? ' hoy' : '') + (juego && enEstacion(y, m, a, e) ? ' actual' : '') + (aqui.length ? (aqui.some(pendiente) ? ' sesion' : ' sesion pasada') : '');
+      const cls = 'ag-d' + (esHoy ? ' hoy' : '') + (juego && enEstacion(y, m, a, e) ? ' actual' : '') + (aqui.length ? (vivas.some(pendiente) ? ' sesion' : ' sesion pasada') : '');
       const style = primero ? 'grid-column-start:' + (col + 1) : null;
       primero = false;
       const et = d + ' de ' + MESES[m - 1] + (esHoy ? ', hoy' : '') + (aqui.length ? ': ' + aqui.map(s => s.n || 'Partida').join(', ') : '');
-      rej.appendChild(aqui.length ? h('button', { type: 'button', class: cls, style: style, title: et, 'aria-label': et, onclick: () => abre(aqui, d + ' de ' + MESES[m - 1]) }, String(d))
-        : h('span', { class: cls, style: style, text: String(d) }));
+      rej.appendChild(vivas.length ? h('button', { type: 'button', class: cls, style: style, title: et, 'aria-label': et, onclick: () => abre(vivas, d + ' de ' + MESES[m - 1]) }, String(d))
+        : h('span', { class: cls, style: style, title: aqui.length ? et : null, text: String(d) }));
     }
     const ini = inicial();
     caja.className = 'ag-mes' + (juego ? ' juego est-' + estDe(m) : '');
