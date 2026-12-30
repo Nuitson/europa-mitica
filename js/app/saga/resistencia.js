@@ -106,7 +106,7 @@ function openResistencia(pjId, re) {
   if (!pj) return;
   const can = canWrite(), c = calc(pj, entriesOf(pjId));
   const feIni = feDe(pj);   // (what the Virtues give is shown, and only kept if it is changed here)
-  const d = { protege: 0, pliegue: Object.assign({ k: 'normal', forma: '' }, pj.pliegue || {}), fe: feIni.propia, reliquia: feIni.reliquia, poder: Object.assign({ reino: 'magica', puntos: '' }, pj.poder || {}), penBono: numv(pj.penBono) };
+  const d = { protege: 0, pliegue: Object.assign({ k: 'normal', forma: '' }, pj.pliegue || {}), fe: feIni.propia, reliquia: feIni.puntos, poder: Object.assign({ reino: 'magica', puntos: '' }, pj.poder || {}), penBono: numv(pj.penBono) };
   // (the players, without the aura until they try one: which it is, the master knows)
   const sinSaber = auraOculta(), aura = sinSaber ? { tipo: '', nivel: 0 } : { tipo: auraNow().tipo, nivel: auraNow().nivel };
   const tabla = h('div', { class: 'res-tab' });
@@ -135,7 +135,7 @@ function openResistencia(pjId, re) {
   }
   if (can) {
     body.push(field('Puntos de Fe Verdadera', inp(String(d.fe || ''), v => { d.fe = numv(v); dibuja(); }, { type: 'number', inputmode: 'numeric', min: '0', placeholder: '0' })));
-    body.push(field('Puntos de Fe de la reliquia que lleva (solo cuenta una)', inp(String(d.reliquia || ''), v => { d.reliquia = numv(v); dibuja(); }, { type: 'number', inputmode: 'numeric', min: '0', placeholder: '0' })));
+    body.push(field('Puntos de Fe de su reliquia (cuenta si va en la mochila; solo una)', inp(String(d.reliquia || ''), v => { d.reliquia = numv(v); dibuja(); }, { type: 'number', inputmode: 'numeric', min: '0', placeholder: '0' })));
     body.push(h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Puntuación de Poder (criaturas) ', inp(String(d.poder.puntos || ''), v => { d.poder.puntos = v === '' ? '' : numv(v); dibuja(); }, { type: 'number', inputmode: 'numeric', min: '0', style: 'width:5.5em' })]),
       h('label', { class: 'fh' }, ['del reino ', sel(AURA_TIPOS, d.poder.reino || 'magica', v => { d.poder.reino = v; dibuja(); })])]));
     body.push(field('Otros bonos de Penetración (Virtudes…)', inp(String(d.penBono || ''), v => { d.penBono = numv(v); dibuja(); }, { type: 'number', inputmode: 'numeric', placeholder: '0' })));
@@ -175,7 +175,7 @@ function openResistencia(pjId, re) {
   body.push(h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Calculadora de Penetración' }), h('div', { class: 'fld-row' }, [modo, la, lb, h('label', { class: 'fh' }, ['contra Resistencia ', r])]), multBox, res]));
   pinta();
   // what is kept in the sheet: saved as it changes (autoguardado.js); the aura, the people protected and the calculator are only tried here
-  const patchDe = () => ({ fe: (d.fe === feIni.propia ? numv(pj.fe) : d.fe) || 0, reliquia: (d.reliquia === feIni.reliquia ? numv(pj.reliquia) : d.reliquia) || 0, poder: numv(d.poder.puntos) > 0 ? { reino: d.poder.reino || 'magica', puntos: numv(d.poder.puntos) } : null, penBono: d.penBono || 0, pliegue: d.pliegue.k && d.pliegue.k !== 'normal' ? { k: d.pliegue.k, forma: d.pliegue.k === 'condensa' ? d.pliegue.forma || 'Animal' : '' } : null });
+  const patchDe = () => ({ fe: (d.fe === feIni.propia ? numv(pj.fe) : d.fe) || 0, reliquia: (d.reliquia === feIni.puntos ? numv(pj.reliquia) : d.reliquia) || 0, poder: numv(d.poder.puntos) > 0 ? { reino: d.poder.reino || 'magica', puntos: numv(d.poder.puntos) } : null, penBono: d.penBono || 0, pliegue: d.pliegue.k && d.pliegue.k !== 'normal' ? { k: d.pliegue.k, forma: d.pliegue.k === 'condensa' ? d.pliegue.forma || 'Animal' : '' } : null });
   let auto = null;
   if (re && re.antes) re.antes();   // (drawn again from what is saved: the old window goes away just now)
   const close = openModal('Resistencia y Penetración · ' + pj.nombre, body, [h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, 'Cerrar')], () => (auto ? auto.alCerrar() : ''));

@@ -12,6 +12,7 @@ import { ARMAS_LOM, ARMADURAS_LOM, SURCOATS_LOM, YELMOS_LOM } from './equipolom.
 import { ICONOS } from './iconos.js';
 import { esMovil } from './vistamovil.js';
 import { reglaOf } from './reglasoficiales.js';
+import { objetoReliquia, puntosVd } from './fe.js';
 import { casillaCombate, enCombate, panelCombate } from './modocombate.js';
 import { grupoCombate } from './grupo.js';
 import { notasCombate } from './criaturavd.js';
@@ -95,13 +96,16 @@ function equipoDe(pj) {
   const ropa = {};
   ROPA.forEach(([k]) => { const r = (e.ropa && e.ropa[k]) || {}; ropa[k] = { p: txt(r.p), m: txt(r.m), c: txt(r.c), e: txt(r.e) }; });
   const mochila = (Array.isArray(e.mochila) ? e.mochila : []).filter(x => x && txt(x.n)).map(x => ({ n: txt(x.n), cant: Math.max(1, Math.round(num(x.cant, 1))), peso: num(x.peso), d: txt(x.d), ars: txt(x.ars) }));
+  const rel = objetoReliquia(pj);   // (the thing of the Relic Virtue, the first time: fe.js)
+  if (rel) mochila.push(rel);
   const di = e.dinero || {};
   const enUso = Math.min(Math.max(0, Math.round(num(e.enUso))), Math.max(0, armas.length - 1));
-  return { armas, enUso, escudo: es, armadura: ar, ropa, mochila, dinero: { l: num(di.l), s: num(di.s), d: num(di.d) } };
+  return { armas, enUso, escudo: es, armadura: ar, ropa, mochila, dinero: { l: num(di.l), s: num(di.s), d: num(di.d) }, rel: !!e.rel || !!puntosVd(pj) };
 }
 // what a cleaned equipment saves: no empty parts
 function limpio(eq) {
   const o = { armas: eq.armas, enUso: eq.enUso, escudo: eq.escudo, armadura: eq.armadura, ropa: {}, mochila: eq.mochila, dinero: eq.dinero };
+  if (eq.rel) o.rel = true;
   ROPA.forEach(([k]) => { const r = eq.ropa[k]; if (r && (r.p || r.m || r.c || r.e)) o.ropa[k] = r; });
   return o;
 }

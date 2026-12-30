@@ -26,7 +26,6 @@ const DIBUJOS = {
   poder: SV('<circle cx="12" cy="12" r="5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'),
   reserva: SV('<path d="M9 3h6M10 3v4c-3 1-5 3.500-5 7a7 7 0 0014 0c0-3.500-2-6-5-7V3"/><path d="M5.500 13c2-1.500 4.500 1.500 6.500 0s4.500-1.500 6.500 0"/>'),
   fe: SV('<ellipse cx="12" cy="5" rx="5" ry="2"/><path d="M12 10v11M8 13.500h8"/>'),
-  milagros: SV('<path d="M12 3v5M5 6l2.500 3.500M19 6l-2.500 3.500M3 13h4M21 13h-4"/><path d="M12 12l-3 9h6z"/>'),
   iniciativa: SV('<circle cx="12" cy="14" r="7"/><path d="M12 14l3-3M10 3h4M12 3v4"/>'),
   ataque: SV('<path d="M20 4l-9.500 9.500M20 4h-4l-.5 2.500L18 9l2.500-.5zM8 11.500l4.500 4.500M10.500 13.500l-5 5M4 20l1.500-1.500"/>'),
   defensa: SV('<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/>'),

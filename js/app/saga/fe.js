@@ -9,10 +9,25 @@ import { feDisponible } from './reinosregla.js';
 // the exact English name, or the Spanish one without what goes in brackets at the end (not the Hyperborean Relic nor the Heir of True Faith)
 const tieneV = (pj, en, es) => (pj && Array.isArray(pj.virtudes) ? pj.virtudes : []).some(x => x && typeof x === 'object' &&
   (x.en === en || tkey(String(x.n || '').replace(/\s*\([^()]*\)\s*$/, '')) === es));
+/* The relic is a thing: its Points and its Resistance only count while it is carried, in the backpack (or as the weapon, shield or armour it is set in). The
+   Virtue gives the thing: it is in the backpack until pj.equipo.rel says it has already been handed out (equipo.js), and then it is what the backpack says */
+const puntosVd = pj => (tieneV(pj, 'Powerful Relic', 'reliquia-poderosa') ? 3 : tieneV(pj, 'Relic', 'reliquia') ? 1 : 0);
+const esReliquia = x => { const t = x ? tkey((x.n || '') + ' ' + (x.d || '')) : ''; return /reliquia(?!-hiperb)|relicario/.test(t); };
+const reliquias = e => (Array.isArray(e.mochila) ? e.mochila : []).concat(Array.isArray(e.armas) ? e.armas : [], e.escudo || [], e.armadura || []).filter(esReliquia);
+const enEquipo = e => reliquias(e).length > 0;
+// what a relic says it is worth, whoever carries it: «Fe 2» in its name or description, or 3 if it is «poderosa»; 0 when it says nothing (1, or its owner's Virtue)
+const puntosObjeto = x => { const t = tkey((x.n || '') + ' ' + (x.d || '')), m = /(?:^|-)fe-(\d+)/.exec(t); return m ? Number(m[1]) : /poderosa/.test(t) ? 3 : 0; };
+// the object the Virtue still has to hand out, or null
+function objetoReliquia(pj) {
+  const e = (pj && pj.equipo) || {}, p = puntosVd(pj);
+  return p && !e.rel && !enEquipo(e) ? { n: p === 3 ? 'Reliquia poderosa' : 'Reliquia', cant: 1, peso: 0, d: '', ars: '' } : null;
+}
+const llevaReliquia = pj => !!objetoReliquia(pj) || enEquipo((pj && pj.equipo) || {});
 function feDe(pj) {
   const propia = Math.max(numv(pj && pj.fe), tieneV(pj, 'True Faith', 'fe-verdadera') ? 1 : 0);
-  const reliquia = Math.max(numv(pj && pj.reliquia), tieneV(pj, 'Powerful Relic', 'reliquia-poderosa') ? 3 : tieneV(pj, 'Relic', 'reliquia') ? 1 : 0);
-  return { v: Math.max(propia, reliquia), propia: propia, reliquia: reliquia, porReliquia: reliquia > propia };
+  const lleva = llevaReliquia(pj), dicho = Math.max(0, ...reliquias((pj && pj.equipo) || {}).map(puntosObjeto));   // (only one relic counts)
+  const puntos = Math.max(numv(pj && pj.reliquia), dicho || puntosVd(pj) || (lleva ? 1 : 0)), reliquia = lleva ? puntos : 0;
+  return { v: Math.max(propia, reliquia), propia: propia, reliquia: reliquia, puntos: puntos, porReliquia: reliquia > propia };
 }
 const fePuntos = pj => feDisponible(feDe(pj).v, pj && pj.feGastada);
 
@@ -63,4 +78,4 @@ function botonComunion(id) {
   return b;
 }
 
-export { botonComunion, botonMenosFe, comulga, comunionDe, feDe, fePuntos, gastaFe };
+export { botonComunion, botonMenosFe, comulga, comunionDe, feDe, fePuntos, gastaFe, objetoReliquia, puntosVd };
