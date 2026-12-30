@@ -23,6 +23,7 @@ import { TABLETAS } from './bibliotecalibro.js';
 import { autoGuardado } from './autoguardado.js';
 import { caras, cajaDado, ceros, dadosDe, dadosVerdad, estresN, lee, nota, num, salida, simple, simpleDe } from './crepcomun.js';
 import { anotaTirada } from './registrotiradas.js';
+import { resultado } from './tirador.js';
 
 const esMaster = () => S.owner === true && canWrite();
 
@@ -32,9 +33,10 @@ const botchAura = (pj, c, a) => numv(magiaAura(pj, c, a).botch);   // a: an aura
 
 /* =================================================================== la tirada de un hechizo de la ficha */
 /* x: el hechizo; punt: su puntuación de lanzamiento con todo (aura, voz, gestos, vis…); ritual: Magia Ritual; calma: sin presión; vis: peones gastados */
+const pifiaHechizo = (pj, c, x, o) => Math.max(1, 1 + botchAura(pj, c, o.aura) + (o.vis || 0) - Math.max(0, numv(pj.familiar && pj.familiar.lazos && pj.familiar.lazos.oro))) - domLvl(c, x);
 function tiraLanzamiento(o) {
   const { pj, id, c, x, punt } = o, nivel = numv(x.nivel), dom = domLvl(c, x);
-  const oro = Math.max(0, numv(pj.familiar && pj.familiar.lazos && pj.familiar.lazos.oro)), bot0 = Math.max(1, 1 + botchAura(pj, c, o.aura) + (o.vis || 0) - oro) - dom, bot = pifiaDoble(bot0, (o.regioExtrana ? 1 : 0) + (o.visInfernal ? 1 : 0));
+  const bot0 = pifiaHechizo(pj, c, x, o), bot = pifiaDoble(bot0, (o.regioExtrana ? 1 : 0) + (o.visInfernal ? 1 : 0));
   let d, plano = false;
   if (o.ritual) d = estresN(bot);
   else if (o.calma && !dom) { d = { v: simple(), caras: [0], pifia: false, dados: [] }; d.caras = [d.v]; plano = true; }
@@ -49,7 +51,7 @@ function tiraLanzamiento(o) {
     + (herida ? ' Como le quedan ' + Math.max(0, quedan) + ', además: ' + M.HERIDA_NOM[herida] + '.' : '')
     + (fx.ok && pen > 0 ? ' Penetración: ' + pen + ' + su bono de Penetración (' + (habLevel(c, 'Penetración') + numv(pj.penBono)) + ').' : fx.ok ? ' Penetración: 0 o menos con la tirada sola: no atraviesa ninguna Resistencia Mágica, ni de 0.' : '');
   anotaTirada({ n: 'Hechizo: ' + (x.n || ''), pj: id, d: d, tipo: plano ? 'simple' : 'estres', total: total, mod: punt, fd: nivel, exito: !d.pifia && fx.ok });
-  const box = h('div', { class: 'mg-res' }, [h('p', { class: 'note', text: txt })]);
+  const box = h('div', { class: 'mg-res' }, [resultado({ total: total, pifia: d.pifia, dado: plano ? 'simple ' + d.v : d.v === 0 ? d.txt : caras(d), exito: !d.pifia && fx.ok, dice: d.pifia ? '' : fx.ok ? 'Sale' : 'No sale' }), h('p', { class: 'note', text: txt })]);
   const acts = h('div', { class: 'actions' });
   if (canWrite() && id && (fx.fat || herida)) {
     const b = h('button', { type: 'button', class: 'btn ghost' }, 'Marcar la Fatiga' + (herida ? ' y la herida' : ''));
@@ -500,4 +502,4 @@ function pRef(ctx) {
 
 const PANEL_FN = { crep: pCrep, cert: pCert, conc: pConc, rap: pRapido, don: pDon, manu: pManu, tab: pTableta };
 
-export { MAGIA_SECC, openMagia, openReglaMagia, tiraLanzamiento, usaMagia };
+export { MAGIA_SECC, openMagia, openReglaMagia, pifiaHechizo, tiraLanzamiento, usaMagia };

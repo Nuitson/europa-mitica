@@ -105,6 +105,7 @@ js/app/               la aplicación, en módulos de JavaScript (ES modules):
   saga/presentacion.js  el modo presentación de la galería: la ventana para la pantalla de la mesa, con los jugadores a la derecha
   saga/mesa.js          la presentación como mesa común mientras hay partida en curso: el panel con Personaje, Tiradas y Máster
   saga/mesacombate.js   el combate compartido de la mesa: bandos, iniciativa, ataque, defensa y heridas
+  saga/tirador.js       el lanzador de dados común (`abreTirada`, `resultado`): se pulsa el total de una Habilidad con su Característica, o el de un movimiento de combate, y se tira; lo usan la ficha, la presentación, el combate y los hechizos
   saga/registrotiradas.js el registro de tiradas de la partida (`anotaTirada`, `panelTiradas`)
   saga/agenda.js        el calendario (#agenda): la próxima partida en la vida real y en el juego
   saga/permisos.js      «Opciones» → «Permisos»: qué puede cambiar cada jugador por sección

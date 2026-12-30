@@ -82,6 +82,7 @@ import { viewPresentacion } from './presentacion.js';
 import { delAnimal, efectosDe, formaAbs, formaTxt, habMagica, humano, rasgosEf, tamEf } from './virtudesjuego.js';
 import { panelEfectos } from './virtudesficha.js';
 import { botonInfo, openGuiaHabilidades } from './habilidades.js';
+import { abreTirada, CAR_INI } from './tirador.js';
 import { cfAviso, cfCtl, formaFlota } from './cambiaformas.js';
 import { panelReglas } from './reglaspanel.js';
 // the portrait of a character; without one, the figure of its kind (a grog, a servant, a house…) and not its initials
@@ -1014,17 +1015,21 @@ function tarjetaLanzamiento(id, pj, c, onChange) {
     const tot = spellTotal(pj, c, xr, aura(), cer(), focoOn(pj));
     if (tot == null) { lanzado.replaceChildren(h('p', { class: 'note', text: 'El hechizo no tiene Técnica y Forma.' })); return; }
     if (estadoFisico(pj).muerto) { lanzado.replaceChildren(h('p', { class: 'note', text: 'Está muerto: no puede lanzar.' })); return; }
-    lanzado.replaceChildren(tiraLanzamiento({ pj: pj, id: id, c: c, x: x, punt: tot + extra(Number(ESP.hz)) + (talSel && talSel.value !== '' ? numv(sint[Number(talSel.value)] && sint[Number(talSel.value)].b) : 0), ritual: isRitual(x), calma: calma.checked, vis: cuenta().n, regioExtrana: regioX.checked, visInfernal: visInf.checked, aura: ESP.aura }));
-    if (conEv && evPlus(Number(ESP.hz))) lanzado.appendChild(h('p', { class: 'fh' }, 'Con Estímulo vital +5×' + ev.gastado + ' (+' + 5 * ev.gastado + ') ya sumado al lanzamiento; los ' + ev.gastado + (ev.gastado === 1 ? ' nivel' : ' niveles') + ' de Fatiga están gastados. El Estímulo vital queda listo para el siguiente lanzamiento.'));
+    // (what comes out, in a window like the other rolls)
+    const sale = h('div', { class: 'tir-hz' });
+    sale.replaceChildren(tiraLanzamiento({ pj: pj, id: id, c: c, x: x, punt: tot + extra(Number(ESP.hz)) + (talSel && talSel.value !== '' ? numv(sint[Number(talSel.value)] && sint[Number(talSel.value)].b) : 0), ritual: isRitual(x), calma: calma.checked, vis: cuenta().n, regioExtrana: regioX.checked, visInfernal: visInf.checked, aura: ESP.aura }));
+    if (conEv && evPlus(Number(ESP.hz))) sale.appendChild(h('p', { class: 'fh' }, 'Con Estímulo vital +5×' + ev.gastado + ' (+' + 5 * ev.gastado + ') ya sumado al lanzamiento; los ' + ev.gastado + (ev.gastado === 1 ? ' nivel' : ' niveles') + ' de Fatiga están gastados. El Estímulo vital queda listo para el siguiente lanzamiento.'));
     if (conEv && ev.gastado) { const antes = ev.extra; Object.assign(ev, { gastado: 0, on: false, extra: 0, dano: ev.dano && !ev.dano.hecho && ev.dano.k ? ev.dano : null }); if (!ev.dano && antes) ev.dano = null; cambia(); if (ev.pinta) ev.pinta(); }
     // what it does stays on whoever it is cast on (efectosmagicos.js)
-    if (puedo(id) && dejaEfecto(x)) lanzado.appendChild(h('p', { class: 'sp-ef' }, h('button', { type: 'button', class: 'btn', onclick: () => openLanzar(id, { s: x }) }, 'Aplicar el efecto a…')));
+    if (puedo(id) && dejaEfecto(x)) sale.appendChild(h('p', { class: 'sp-ef' }, h('button', { type: 'button', class: 'btn', onclick: () => openLanzar(id, { s: x }) }, 'Aplicar el efecto a…')));
     const dn = danoDe(x.desc, x.nota, (spellCat(x) || {}).desc);
     if (dn != null) {
       const tira = h('button', { type: 'button', class: 'btn ghost' }, 'Tirar el daño (dado de estrés +' + dn + ')'), sal = h('p', { class: 'note', 'aria-live': 'polite' });
       tira.addEventListener('click', () => { const d = dadoDano(); anotaTirada({ n: 'Daño: ' + (x.n || 'hechizo'), pj: id, dados: d.tir, total: d.v + dn }); sal.textContent = 'Daño: dado de estrés ' + d.tir.join(' → ') + (d.m > 1 ? ' (×' + d.m + ')' : '') + ' = ' + d.v + ' + ' + dn + ' = ' + (d.v + dn) + ' (menos el Aguante del objetivo; si el hechizo penetra su Resistencia Mágica).'; });
-      lanzado.append(tira, sal);
+      sale.append(tira, sal);
     }
+    lanzado.replaceChildren();
+    const cierra = openModal((x.n || 'Hechizo') + ' · ' + (pj.nombre || ''), [sale], [h('button', { type: 'button', class: 'btn ghost', onclick: () => cierra() }, 'Cerrar')]);
   });
   // the tabs go first, so they stay put whatever each one shows
   const seg = h('div', { class: 'lz-tabs', role: 'tablist', 'aria-label': 'Tipo de lanzamiento' });
@@ -1261,9 +1266,8 @@ function guiaDeCasilla(t, f, v, esp, pj, c, id) {
 }
 const habLv = (c, x) => nivelHab(x.n, x.xp, c.hab) + manaHab(c, x.n);
 /* the floating buttons of the Abilities, one per Characteristic by its initials: pressing one turns each Ability into
-   its roll (level + that Characteristic + the wound and fatigue malus, without the die); pressing it again goes back
-   to the levels. The choice is kept while the page is open, so it survives the redraws of the sheet. */
-const CAR_INI = { Inteligencia: 'In', Percepción: 'Pe', Fuerza: 'Fu', Vitalidad: 'Vi', Presencia: 'Pr', Comunicación: 'Co', Destreza: 'De', Rapidez: 'Ra' };
+   its roll (level + that Characteristic + the wound and fatigue malus, without the die), and pressing that figure opens
+   the dice roller (tirador.js); pressing the button again goes back to the levels. The choice is kept while the page is open, so it survives the redraws of the sheet. */
 let habCar = '';
 function sheetAbil(c, id, pj, fa) {
   const sec = h('section', { class: 'sh-sec s-hab', 'aria-labelledby': 'sh-hab' }, [shHead('sh-hab', 'Habilidades')]);
@@ -1287,7 +1291,7 @@ function sheetAbil(c, id, pj, fa) {
     // Cambiaformas has its animals' button next to the specialty's
     const ce = espCtl(id), cf = cfCtl(id, c, pj);
     const ctl = !cf ? ce : x => { const a = ce ? ce(x) : null, b = cf(x); return a && b ? h('span', null, [a, b]) : a || b; };
-    block.replaceChildren(abilBlock(c, habCar ? cv + e.total : null, sob, ctl, x => botonInfo(x, ctxHab), e.muerto, n => habMagica(pj, n)));
+    block.replaceChildren(abilBlock(c, habCar ? cv + e.total : null, sob, ctl, x => botonInfo(x, ctxHab), e.muerto, n => habMagica(pj, n), habCar && id && S.pj[id] ? n => abreTirada(id, habCar, n) : null));
     bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.car === habCar)));
   };
   CHARS.forEach(n => bar.appendChild(h('button', { type: 'button', class: 'hab-car', 'data-car': n, title: n + ' ' + sgn(numv(car[n])), 'aria-label': 'Sumar ' + n + ' (' + sgn(numv(car[n])) + ')',
@@ -1415,7 +1419,7 @@ function vdTabla(pj, id, l, col) {
 }
 
 // mag: what the spells on the character add to an Ability ({ v, de })
-function abilBlock(c, mod, sob, ctl, info, muerto, mag) {
+function abilBlock(c, mod, sob, ctl, info, muerto, mag, tira) {
   const groups = {};
   c.hab.forEach(x => { if (habLv(c, x) >= 1) (groups[x.cat || 'Otras'] = groups[x.cat || 'Otras'] || []).push(x); });
   const order = ABIL_CATS.filter(g => groups[g]).concat(Object.keys(groups).filter(g => !ABIL_CATS.includes(g)));
@@ -1425,7 +1429,7 @@ function abilBlock(c, mod, sob, ctl, info, muerto, mag) {
     const tags = [b ? 'Maña ' + sgn(b) : '', mg.v ? 'Hechizo ' + sgn(mg.v) : '', x.af ? 'Afinidad' : '', x.mult === 1.25 || x.mult > 1.5 ? 'Lingüista' : '', so ? REINO_POW_TXT[so.reino] + (mod == null ? '' : ' · aura ' + sgn(so.aura)) : ''].filter(Boolean);
     return h('div', { 'data-base': String(L), title: fmt(x.xp) + ' px · faltan ' + fmt(need) + ' para el nivel ' + (L + 1) + (b ? ' · ' + L + ' + ' + b + ' de Maña' : '') + (mg.v ? ' · ' + sgn(mg.v) + ' por ' + mg.de.join(', ') : '') + (so ? ' · reino ' + REINO_POW_TXT[so.reino] + ': el aura le da ' + sgn(so.aura) : '') }, [
       h('span', null, [iconoHab(x.n, x.cat || g), h('span', { html: esc(x.n) + (x.esp ? ' <em>(' + esc(x.esp) + ')</em>' : '') + tags.map(t => ' <small class="vtag">' + esc(t) + '</small>').join('') }), ctl ? ctl(x) : null, info ? info(x) : null]),
-      h('span', { class: 'ab-r' }, [h('small', { text: roll == null ? fmt(x.xp) + ' px' : 'nivel ' + lv }), h('b', { class: roll != null && roll < 0 && !muerto ? 'neg' : null, text: roll == null ? String(lv) : muerto ? '—' : sgn(roll) })])]);
+      h('span', { class: 'ab-r' }, [h('small', { text: roll == null ? fmt(x.xp) + ' px' : 'nivel ' + lv }), (b => (tira && roll != null && !muerto ? h('button', { type: 'button', class: 'ab-tira', title: 'Tirar', 'aria-label': 'Tirar ' + x.n + ' (' + sgn(roll) + ')', onclick: () => tira(x.n) }, b) : b))(h('b', { class: roll != null && roll < 0 && !muerto ? 'neg' : null, text: roll == null ? String(lv) : muerto ? '—' : sgn(roll) }))])]);
   })))));
 }
 function pjAvance(content, id, entries, c) {

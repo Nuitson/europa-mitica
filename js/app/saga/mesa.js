@@ -7,15 +7,15 @@
 import { h } from '../base.js';
 import { CHARS, S } from './state.js';
 import { calc, canCeremony, canWrite, castAura, ceremonialOn, entriesOf, esMio, estadoFisico, focoOn, habLevel, HER, isRitual, numv, pjCar, saveHurt, sgn, spellTotal } from './rules.js';
-import { estres } from './combate.js';
 import { combate as combatePj, equipoDe } from './equipo.js';
 import { panelCombate } from './modocombate.js';
 import { tiraLanzamiento } from './magiaasist.js';
 import { botonesPantalla, galeria, jugadoresPres } from './galeria.js';
 import { creaCombate } from './mesacombate.js';
-import { anotaTirada, panelTiradas, ponOculto, tirandoOculto } from './registrotiradas.js';
+import { panelTiradas, ponOculto, tirandoOculto } from './registrotiradas.js';
+import { abreTirada, CAR_INI, partesHab, sumaDe } from './tirador.js';
 
-const M = { root: null, panel: null, tabs: null, cuerpo: {}, tab: '', limpia: false, escena: false, combate: null, tiradas: null, ojo: null, ver: null, pj: '', firmaPj: '', firmaHur: '', firmaMov: '', firmaMas: '', hur: null, mov: null };
+const M = { root: null, panel: null, tabs: null, cuerpo: {}, tab: '', limpia: false, escena: false, combate: null, tiradas: null, ojo: null, ver: null, pj: '', firmaPj: '', firmaHur: '', firmaMov: '', firmaMas: '', hur: null, mov: null, car: '', tirada: null };
 const master = () => S.owner === true && canWrite();
 const enCurso = () => (S.estado && S.estado.enCurso && S.estado.enCurso.par) || '';
 
@@ -60,7 +60,7 @@ export function desmontaMesa() {
   if (M.panel) M.panel.remove();
   if (M.ver) { M.ver.remove(); M.ojo.remove(); }
   M.root.classList.remove('con-mesa', 'limpia', 'en-combate', 'tab-com');
-  Object.assign(M, { root: null, panel: null, tabs: null, cuerpo: {}, combate: null, tiradas: null, ojo: null, ver: null, pj: '', firmaPj: '', firmaHur: '', firmaMov: '', firmaMas: '', hur: null, mov: null, escena: false });
+  Object.assign(M, { root: null, panel: null, tabs: null, cuerpo: {}, combate: null, tiradas: null, ojo: null, ver: null, pj: '', firmaPj: '', firmaHur: '', firmaMov: '', firmaMas: '', hur: null, mov: null, tirada: null, escena: false });
 }
 function pestana(k) {
   M.tab = k;
@@ -141,6 +141,7 @@ function pintaPersonaje() {
       : h('b', { class: 'ms-quien', text: pj.nombre });
     box.replaceChildren(quien, M.hur, tirada(id), hechizo(id, c) || '', M.mov);
   }
+  if (M.tirada) M.tirada();
   pintaHeridas();
   pintaMovimientos();
 }
@@ -161,22 +162,27 @@ function pintaHeridas() {
     paso('Fatiga · ' + e.tr[e.fl].n, e.fl, () => fat(-1), () => fat(1)),
     h('p', { class: 'fh', text: e.fuera || (e.total ? 'Penalización ' + sgn(e.total) : 'Sin penalización') }));
 }
+/* como en la ficha: se elige la Característica y se pulsa el total de una Habilidad, que abre el lanzador (tirador.js) */
 function tirada(id) {
-  const pj = S.pj[id], c = calc(pj, entriesOf(id)), car = pjCar(pj);
-  const sCar = h('select', { 'aria-label': 'Característica' }, CHARS.map(n => h('option', { value: n, text: n + ' ' + sgn(numv(car[n])) })));
-  const sHab = h('select', { 'aria-label': 'Habilidad' }, [h('option', { value: '', text: 'Sin Habilidad' })].concat((c.hab || []).map(x => x.n).sort((a, b) => a.localeCompare(b, 'es')).map(n => h('option', { value: n, text: n + ' ' + habLevel(c, n) }))));
-  const fd = h('input', { type: 'number', inputmode: 'numeric', class: 'ms-mod', placeholder: 'FD', 'aria-label': 'Factor de Dificultad' });
-  const esp = h('input', { type: 'checkbox' }), out = h('p', { class: 'ms-res', 'aria-live': 'polite' });
-  const go = h('button', { type: 'button', class: 'btn', onclick: () => {
-    const p = S.pj[id], e = estadoFisico(p);
-    if (e.fuera) { out.textContent = e.fuera + '.'; return; }
-    const cc = calc(p, entriesOf(id)), hab = sHab.value, lv = hab ? habLevel(cc, hab) : 0, d = estres(1);
-    const mod = numv(pjCar(p)[sCar.value]) + lv + (esp.checked ? 1 : 0) + e.total, total = d.pifia ? 0 : d.v + mod, ob = fd.value === '' ? null : numv(fd.value);
-    const exito = ob == null ? null : !d.pifia && total >= ob;
-    out.textContent = d.pifia ? '¡Pifia!' : total + (ob == null ? '' : exito ? ' · lo consigue' : ' · no llega');
-    anotaTirada({ n: sCar.value + (hab ? ' + ' + hab : ''), pj: id, d: d, total: total, mod: mod, fd: ob, exito: exito });
-  } }, 'Tirar');
-  return h('section', { class: 'ms-sec' }, [h('h4', { class: 'ms-h', text: 'Tirada' }), h('div', { class: 'ms-fila' }, [sCar, sHab, fd, h('label', { class: 'chk' }, [esp, h('span', { text: 'especialidad' })]), go]), out]);
+  const cars = h('div', { class: 'ms-cars', role: 'group', 'aria-label': 'Característica' }), lista = h('ul', { class: 'ms-habs' });
+  let firma = '';
+  const pinta = () => {
+    const pj = S.pj[id];
+    if (!pj) return;
+    const c = calc(pj, entriesOf(id)), car = pjCar(pj);
+    const L = [''].concat((c.hab || []).filter(x => x.cat !== 'Reputaciones').map(x => x.n).sort((a, b) => a.localeCompare(b, 'es')))
+      .map(n => [n, M.car ? sumaDe(partesHab(pj, c, M.car, n)) : n ? habLevel(c, n) : null]).filter(x => x[1] != null);
+    const f = JSON.stringify([M.car, car, L]);
+    if (f === firma) return;
+    firma = f;
+    cars.replaceChildren(...CHARS.map(n => h('button', { type: 'button', class: 'hab-car', title: n + ' ' + sgn(numv(car[n])), 'aria-label': n + ' ' + sgn(numv(car[n])), 'aria-pressed': String(M.car === n),
+      onclick: () => { M.car = M.car === n ? '' : n; pinta(); const b = [...cars.children][CHARS.indexOf(n)]; if (b) b.focus(); } }, CAR_INI[n])));
+    lista.replaceChildren(...L.map(([n, v]) => h('li', null, M.car ? h('button', { type: 'button', onclick: () => abreTirada(id, M.car, n) }, [h('span', { text: n || 'Solo ' + M.car }), h('b', { text: sgn(v) })])
+      : h('div', null, [h('span', { text: n }), h('b', { text: String(v) })]))));
+  };
+  pinta();
+  M.tirada = pinta;
+  return h('section', { class: 'ms-sec' }, [h('h4', { class: 'ms-h', text: 'Tirada' }), cars, lista]);
 }
 function hechizo(id, c) {
   const hz = S.pj[id].hechizos || [];

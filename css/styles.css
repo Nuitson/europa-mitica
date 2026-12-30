@@ -1766,6 +1766,8 @@ table.mx { width: 100%; table-layout: fixed; border-collapse: separate; border-s
 .sheet .abil .ab-r b { font: 600 19px/1 var(--f-body); min-width: 1.1em; text-align: right; font-variant-numeric: tabular-nums lining-nums; }
 .sheet .abil.abil-tira .ab-r b { color: var(--blood-ink); min-width: 1.6em; }
 .sheet .abil .ab-r b.neg { color: var(--neg); }
+.ab-tira { margin: -4px -6px; padding: 4px 6px; min-width: 34px; border: 1px solid transparent; border-radius: 8px; background: none; text-align: right; cursor: pointer; }
+.ab-tira:hover, .ab-tira:focus-visible { border-color: var(--blood); background: var(--blood-soft); }
 /* the Characteristic buttons of the Abilities: they float at the foot of the screen while the Abilities are in view */
 .hab-cars { position: sticky; bottom: 12px; z-index: 5; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; width: fit-content; max-width: 100%;
   margin: 16px auto 0; padding: 6px; border-radius: 24px; background: color-mix(in srgb, var(--card) 90%, transparent); border: 1px solid var(--rule-2);
@@ -2642,10 +2644,6 @@ body.gate-on > .topbar, body.gate-on > .shell, body.gate-on > .scrim, body.gate-
 .roll-tot { margin: 0; font-size: 15.5px; color: var(--ink-2); }
 .roll-tot b { color: var(--ink); font-weight: 600; }
 .roll-act { display: flex; gap: 8px; }
-.roll-log { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 3px; font-size: 15px; font-variant-numeric: tabular-nums; }
-.roll-log li:first-child { font-weight: 600; }
-.roll-log li.ok { color: var(--pos); }
-.roll-log li.fail, .roll-log li.botch { color: var(--neg); }
 
 /* on paper (or PDF): the page alone, in the light theme, without the index, the tabs, the filters or the buttons */
 @media print {
@@ -4288,14 +4286,17 @@ body:has(.form-bar .auto-desh) .desh-flota { display: none; }   /* (the bar of a
 .mc-panel > .sh-tit { justify-content: space-between; }
 .mc-panel > .sh-tit > .sh-plg { width: 38px; height: 38px; }
 .sh-pulsa { flex: 1; cursor: pointer; }
-.mc-m { position: relative; flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 8px 12px 8px 62px; text-align: left; border: 1px solid var(--rule-2); border-radius: 10px; background: var(--card); color: var(--ink); cursor: pointer; }
-.mc-m:hover:not(:disabled) { border-color: var(--blood); }
-.mc-m:disabled { cursor: not-allowed; border-style: dashed; color: var(--ink-3); }
+.mc-m { position: relative; flex: 1; min-width: 0; display: flex; align-items: stretch; min-height: 60px; border: 1px solid var(--rule-2); border-radius: 10px; background: var(--card); color: var(--ink); }
+.mc-abre { flex: 1; min-width: 0; display: flex; align-items: center; padding: 8px 6px 8px 62px; text-align: left; border: 0; background: none; color: inherit; cursor: pointer; }
+.mc-m:not(.no):hover { border-color: var(--blood); }
+.mc-m.no { border-style: dashed; color: var(--ink-3); }
+.mc-m.no button { cursor: not-allowed; }
 .mc-n { flex: 1; min-width: 0; display: grid; gap: 1px; }
 .mc-n b { font: 600 16.5px/1.2 var(--f-body); overflow-wrap: anywhere; }
 .mc-n small { font: 400 14px/1.25 var(--f-body); color: var(--ink-2); }
 .mc-n .mc-lom { color: var(--gold); }
-.mc-v { flex: none; max-width: 40%; display: grid; justify-items: end; text-align: right; }
+.mc-v { flex: none; min-width: 58px; max-width: 40%; display: grid; align-content: center; justify-items: end; text-align: right; padding: 8px 12px 8px 10px; border: 0; border-left: 1px dotted var(--rule-2); border-radius: 0 9px 9px 0; background: none; color: inherit; cursor: pointer; }
+.mc-m:not(.sin):not(.no) .mc-v:hover { background: var(--blood-soft); }
 .mc-v i { font: 500 10.5px/1.2 var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
 .mc-v strong { font: 600 21px/1.15 var(--f-body); color: var(--blood-ink); }
 .mc-m.sin .mc-v strong { font-size: 14.5px; }
@@ -4966,8 +4967,29 @@ body.pres-on .ms-aviso { display: none; }
 .ms-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .ms-sec { display: grid; gap: 6px; }
 .ms-mod { width: 4.6em; }
-.ms-res { margin: 0; font: 600 22px/1.2 var(--f-body); color: var(--blood-ink); }
-.ms-res:empty { display: none; }
+/* la tirada de la presentación: las Características y cada Habilidad con su total, que abre el lanzador (saga/tirador.js) */
+.ms-cars { display: flex; justify-content: space-between; gap: 3px; max-width: 360px; }
+.ms-cars .hab-car { width: 36px; height: 36px; }
+.ms-habs { list-style: none; margin: 0; padding: 0; max-height: 300px; overflow-y: auto; border: 1px solid var(--rule); border-radius: 8px; }
+.ms-habs li + li { border-top: 1px solid var(--rule); }
+.ms-habs li > * { width: 100%; min-height: 36px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 12px; border: 0; background: none; color: inherit; font: 400 16px/1.25 var(--f-body); text-align: left; }
+.ms-habs button { cursor: pointer; }
+.ms-habs button:hover { background: var(--blood-soft); }
+.ms-habs span { min-width: 0; overflow-wrap: anywhere; }
+.ms-habs button b { font-size: 19px; color: var(--blood-ink); }
+/* el lanzador de dados: lo que suma, lo que sale y, en combate, lo demás plegado */
+.tir-suma { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; color: var(--ink-2); }
+.tir-suma b { font: 600 26px/1 var(--f-body); color: var(--blood-ink); }
+.tir-res { display: flex; align-items: center; gap: 14px; padding: 10px 14px; border: 1px solid var(--rule-2); border-left: 4px solid var(--rule-2); border-radius: 8px; background: var(--card); }
+.tir-res.exito { border-left-color: var(--pos); }
+.tir-res.fallo { border-left-color: var(--neg); }
+.tir-res.pifia { border-color: var(--neg); background: var(--blood-soft); }
+.tir-tot { font: 600 34px/1 var(--f-body); color: var(--blood-ink); font-variant-numeric: lining-nums; }
+.tir-que { display: grid; gap: 2px; min-width: 0; }
+.tir-que small { font: 400 13px/1.3 var(--f-ui); color: var(--ink-3); }
+.tir-hz { display: grid; gap: 10px; justify-items: start; }
+.tir-hz > .mg-res, .tir-hz .tir-res { width: 100%; }
+.tir-mas > div { display: grid; gap: 10px; padding-top: 8px; }
 .ms-quien { font: 600 18px/1.2 var(--f-body); }
 .ms-hur { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 10px; }
 .ms-hur .fh { grid-column: 1 / -1; margin: 0; }

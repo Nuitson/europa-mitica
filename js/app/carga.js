@@ -97,6 +97,7 @@ saga/hbview.js
 generador.js
 saga/presentacion.js
 saga/virtudesficha.js
+saga/tirador.js
 saga/cambiaformas.js
 saga/reglaspanel.js
 guias.js
@@ -138,6 +139,7 @@ saga/correspondenciamaster.js
 saga/permisos.js
 saga/copias.js
 saga/afecta.js
+saga/crepcomun.js
 saga/tradiciones.js
 dudosos.js
 situacion.js
@@ -153,7 +155,6 @@ saga/criaturareglaf.js
 saga/criaturareglai.js
 saga/modocombate.js
 saga/mesacombate.js
-saga/crepcomun.js
 saga/actosoficio.js
 saga/actosmisterio.js
 saga/actosinvestiga.js
