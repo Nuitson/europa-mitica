@@ -5031,11 +5031,11 @@ body.pres-on .ms-aviso { display: none; }
 .ms-c select, .ms-c input:not([type=checkbox]), .ms-accion select, .ms-accion input { max-width: 100%; min-height: 36px; }
 .ms-h { margin: 6px 0 0; font: 600 13px/1.2 var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
 .ms-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.ms-sec { display: grid; gap: 6px; }
+.ms-sec { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
 .ms-mod { width: 4.6em; }
 /* la tirada de la presentación: las Características y cada Habilidad con su total, que abre el lanzador (saga/tirador.js) */
 .ms-cars { display: flex; justify-content: space-between; gap: 3px; max-width: 360px; }
-.ms-cars .hab-car { width: 36px; height: 36px; }
+.ms-cars .hab-car { flex: 0 1 36px; width: 36px; min-width: 0; height: auto; aspect-ratio: 1; padding: 0; }
 .ms-habs { list-style: none; margin: 0; padding: 0; max-height: 300px; overflow-y: auto; border: 1px solid var(--rule); border-radius: 8px; }
 .ms-habs li + li { border-top: 1px solid var(--rule); }
 .ms-habs li > * { width: 100%; min-height: 36px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 12px; border: 0; background: none; color: inherit; font: 400 16px/1.25 var(--f-body); text-align: left; }
@@ -5056,6 +5056,19 @@ body.pres-on .ms-aviso { display: none; }
 .tir-hz { display: grid; gap: 10px; justify-items: start; }
 .tir-hz > .mg-res, .tir-hz .tir-res { width: 100%; }
 .tir-mas > div { display: grid; gap: 10px; padding-top: 8px; }
+/* the roller's toggle buttons: die, speciality and the situational Virtues and Flaws */
+.tir-op { --tc: var(--blood); display: inline-flex; align-items: center; gap: 8px; min-height: 40px; max-width: 100%; padding: 5px 12px; border: 1px solid var(--rule-2); border-radius: 10px; background: var(--card); color: var(--ink); font: 600 15px/1.2 var(--f-body); text-align: left; cursor: pointer; }
+.tir-op:hover { border-color: var(--tc); }
+.tir-op small { font: italic 400 12.5px/1.25 var(--f-body); color: var(--ink-3); }
+.tir-ic { display: grid; place-items: center; flex: none; }
+.tir-op[aria-pressed="true"] { background: var(--tc); border-color: var(--tc); color: var(--card); box-shadow: inset 0 0 0 2px var(--tc), inset 0 0 0 4px var(--card); }
+.tir-op[aria-pressed="true"] small, .tir-op[aria-pressed="true"] > b { color: inherit; }
+.tir-sit { display: grid; gap: 6px; }
+.tir-cond { display: flex; flex-wrap: wrap; gap: 6px; }
+.tir-cond .tir-op { min-width: 0; overflow-wrap: anywhere; }
+.tir-virtud { --tc: var(--pos); }
+.tir-defecto { --tc: var(--neg); }
+.tir-op > b { flex: none; font-size: 19px; color: var(--tc); }
 .ms-quien { font: 600 18px/1.2 var(--f-body); }
 .ms-quien-b { align-self: flex-start; max-width: 100%; min-height: 40px; padding: 6px 12px; border: 1px solid var(--rule-2); border-radius: 8px; background: var(--card); color: var(--ink); text-align: left; overflow-wrap: anywhere; cursor: pointer; }
 .ms-hur { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 10px; }
