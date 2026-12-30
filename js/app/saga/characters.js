@@ -572,7 +572,7 @@ function sheetReglas(pj, c, id) {
     .concat(SECC.map(([t, L]) => h('div', { class: 'reglas-sec' }, [h('h3', { class: 'reglas-h', text: t }),
       h('ul', { class: 'reglas-l' }, L.filter(Boolean).map(([n, f]) => h('li', null, h('button', { type: 'button', class: 'reglas-b', onclick: id ? f : null, disabled: id ? null : true }, n))))]))));
 }
-/* o.soak (the Equipo tab): a box for the damage received, whose excess over the Soak becomes the wound */
+/* with the box for the damage received, whose excess over the Soak becomes the wound (o.soak: the Equipo tab has it worked out already) */
 function sheetHurt(pj, id, o) {
   const fa = formaActiva(pj), tam = tamEf(pj), r = Math.max(1, 5 + tam);
   const can = puedo(id) && !!id;
@@ -588,8 +588,8 @@ function sheetHurt(pj, id, o) {
   paint();
   const ins = {};
   // the damage received: minus the Soak, by ranges of 5 + Size (Tabla de Daño), it adds the wound it makes
-  if (can && o && o.soak != null) {
-    const soak = numv(o.soak);
+  if (can) {
+    const soak = numv(o && o.soak != null ? o.soak : combate(pj).soak);
     const dIn = h('input', { type: 'number', min: '0', step: '1', inputmode: 'numeric', class: 'her-in', id: 'her-dano-' + id, placeholder: '0' });
     const dOut = h('p', { class: 'fh her-dano-r', 'aria-live': 'polite', text: 'Se le resta la Absorción (' + sgn(soak) + '); cada ' + r + ' puntos de más, la herida es un nivel más grave.' });
     const aplicar = () => {
