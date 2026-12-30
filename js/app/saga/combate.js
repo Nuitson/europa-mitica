@@ -160,8 +160,8 @@ function openRecuperacion(id) {
 
 /* what the wounds allow in a season (Actuar cuando se está herido): null if nothing stops it */
 function limiteActividad(pj) {
-  const t = estadoFisico(pj).total;
-  if (t <= -6) return { nivel: 2, txt: 'Penalización por Heridas de –6 o Mayor: El personaje puede hablar, comer y moverse pequeñas distancias con descansos y con ayuda. Es imposible realizar ninguna actividad productiva (incluido el estudio, el trabajo de Laboratorio Hermético y el trabajo profesional).' };
+  const e = estadoFisico(pj), t = e.her;   // (the wounds alone: the Fatigue is gone long before the season ends)
+  if (t <= -6 || e.n('incapacitado')) return { nivel: 2, txt: 'Penalización por Heridas de –6 o Mayor: El personaje puede hablar, comer y moverse pequeñas distancias con descansos y con ayuda. Es imposible realizar ninguna actividad productiva (incluido el estudio, el trabajo de Laboratorio Hermético y el trabajo profesional).' };
   if (t <= -3) return { nivel: 1, txt: 'Penalización por Heridas de –3 a –5: El personaje puede andar siempre que vaya despacio y descanse a menudo. Todas las distancias recorridas en los viajes largos se dividen entre dos. El personaje puede estudiar, pero divide su Total de Estudio entre dos si está en este nivel de penalización durante un mes o más de la estación. No se pueden realizar trabajos de Laboratorio Hermético ni trabajo profesional.' };
   if (t <= -1) return { nivel: 0, txt: 'Penalización por Heridas de –1 a –2: El personaje puede estudiar y viajar con normalidad, pero no puede llevar a cabo actividades extenuantes, incluido lanzar hechizos que impliquen la pérdida de Fatiga. Tanto el trabajo de Laboratorio Hermético como el profesional se pueden llevar a cabo normalmente.' };
   return null;

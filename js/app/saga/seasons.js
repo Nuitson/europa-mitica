@@ -17,7 +17,7 @@ import { allSeen, confirmButton, confirmar, datalist, dbWrite, falta, field, inp
 import { libroAliado, librosAliados } from './bibaliada.js';
 import { puede, SIN_PERMISO, abCost, abLvl, artCost, artLvl, calc, canWrite, clone, curSeason, entriesOf, lectoresDe, lectoresTexto, textosEst, librosUsados, esGrog, esMio, numv, porElegir, sagaAura, sagaSede, auraTxt, skey, sname, snext, sprev, tiempoTxt, multNum, multPx, multTxt, traitLevel, calendarioAlianza, reservaVis, visPropia, visSuma, VIS_TIPOS, visDeEstacion, auraOculta } from './rules.js';
 import { applyLocal, LAB_KIND, labOps, labPanel } from './labwork.js';
-import { aplicaRutinas, rutDibujo, rutGuarda, rutinaBox, rutLinea, rutTxt } from './rutinas.js';
+import { aplicaRutinas, rutDibujo, rutGuarda, rutinaBox, rutErrores, rutLinea, rutTxt } from './rutinas.js';
 import { mejOps, mejoraBox, mejTxt } from './mejoralab.js';
 import { MONTA_TIPO, montaBox, montaOps, monTxt } from './montalab.js';
 import { invitadoBox, invTxt, labEnTxt } from './invitado.js';
@@ -607,10 +607,11 @@ function openXpEditor(pjId, anio, est, pre) {
   // (another Art, or another way to study it, asks for another environment: it has to be confirmed again)
   const temaEst = () => { const b = d.libro && (conFuera('li')[d.libro] || libroAliado(d.libro)); return /^Estudio: (summa|tractatus|textos)$/.test(d.tipo || '') ? 'txt:' + clave((b && b.tema) || '') : d.tipo === 'Estudio: vis' ? 'vis:' + ((d.visEst && d.visEst.arte) || '') : ''; };
   let presTema = null;
+  let visFalta = null;   // (studying vis: what is missing of it, set by its panel)
   const drawEstudio = () => {
     const t = d.tipo || '', kids = [];
     { const k = temaEst(); if (presTema !== null && k !== presTema) ponPresente(false); presTema = k; }
-    estCalc = null; pracPon = null; condRecalcula = () => {}; pintaTope = () => {};
+    estCalc = null; pracPon = null; visFalta = null; condRecalcula = () => {}; pintaTope = () => {};
     if (!/^Estudio: summa$/.test(t)) ponTopeFila(null);
     if (/^Estudio: (summa|tractatus|textos)$/.test(t)) {
       const summa = t === 'Estudio: summa', pend = t === 'Estudio: textos';
@@ -707,6 +708,14 @@ function openXpEditor(pjId, anio, est, pre) {
         }
       };
       condRecalcula = calcVis;
+      visFalta = () => {
+        const a = w.arte;
+        if (!a) return '';
+        const pe = peonesDe(a), pn = n => n + (n === 1 ? ' peón' : ' peones');
+        if (d.signif) { const n = Math.ceil(Math.max(0, Math.round(numv(d.signif.poder))) / 5); return n >= pe ? '' : 'El evento sustituye a ' + pn(n) + ' y ' + a + ' pide ' + pe + '.'; }
+        const hay = suya(a) + Math.max(0, comun(a));
+        return hay >= pe ? '' : 'Estudiar ' + a + ' pide ' + pn(pe) + ' de vis y hay ' + hay + '.';
+      };
       if (!/^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '')) kids.push(h('p', { class: 'note', text: 'Estudiar vis es cosa de magi y aprendices: solo sirve para las Artes.' }));
       const opsArte = [['', '— Elige el Arte —']].concat(ARTS.map(a => [a, (ARTS_T.includes(a) ? 'Técnica · ' : 'Forma · ') + a + ' ' + traitLevel(base, a).lv + ' · tiene ' + suya(a) + ', la alianza ' + comun(a)]));
       kids.push(h('div', { class: 'fld-row' }, [field('Arte que estudia', sel(opsArte, w.arte, v => { w.arte = v; ponPresente(false); presTema = temaEst(); calcVis(); calc3(); ponCond(); }, { 'aria-label': 'Arte que estudia' }), null, 'req'),
@@ -1063,7 +1072,7 @@ function openXpEditor(pjId, anio, est, pre) {
   // (a book written or copied before its exposure counted: its 2 px are proposed when it is opened)
   if (d.tipo && (!existing || (esLib(d.tipo) && !propias().some(r => String(r.r || '').trim())))) { ponExp(); drawRows(); }
   const save = h('button', { type: 'button', class: 'btn' }, 'Guardar');
-  const pieTxt = h('p', { class: 'act-res', 'aria-live': 'polite' }), pieFalta = h('button', { type: 'button', class: 'act-falta', onclick: () => lleva(problema()) });
+  const pieTxt = h('p', { class: 'act-res', 'aria-live': 'polite' }), pieFalta = h('button', { type: 'button', class: 'act-falta', onclick: () => lleva(problema() || problema(true)) });
   const actions = [h('div', { class: 'act-pie' }, [pieTxt, pieFalta]), save, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')];
   // deleting the season also undoes its lab work (spells on the sheet, texts in the library)
   if (existing) actions.push(confirmButton('Borrar', 'Pulsa otra vez para borrar', async () => {
@@ -1093,10 +1102,32 @@ function openXpEditor(pjId, anio, est, pre) {
   let paso = existing || d.tipo || pr ? 2 : 1;
   const cuerpo = tarjeta_.querySelector('.modal-b'), titulo = tarjeta_.querySelector('.modal-h h2');
   titulo.after(h('button', { type: 'button', class: 'lnk act-otra', onclick: () => { cuando_.hidden = !cuando_.hidden; if (!cuando_.hidden) cuando_.querySelector('select').focus(); } }, 'Cambiar la estación'));
+  // a season saved before and already past; intacta: and still of the same type, so what it did not meet then does not block it now
+  const pasada = () => !!existing && skey(Number(existing.anio), Number(existing.est)) < skey(...curSeason());
+  const intacta = () => pasada() && existing.tipo === d.tipo;
+  // (the types a badly wounded or exhausted character can still record)
+  const sinTrabajo = t => !!pr || /^(|Otro|Aventura|Informidad|Reputación)$/.test(t);
+  const esTrabajoMago = t => t === 'Estudio: vis' || esLab(t) || !!(actoDe(t) && actoDe(t).mago);
+  /* the rules the character does not meet for this activity: they block a player; the master sees them and may save anyway */
+  function requisito() {
+    const t = d.tipo || '', mago = /^(Magus|Maga|Aprendiz)$/.test(pj.tipo || '');
+    if (!mago) {
+      if (esTrabajoMago(t)) return { m: 'Es trabajo de magi y aprendices.', c: cabBox };
+      for (const [i, y] of d.otras.entries()) if (esTrabajoMago(y.tipo || '')) return { m: 'Es trabajo de magi y aprendices.', c: otrasBox.querySelectorAll('.otra-row')[i].querySelector('select') };
+    }
+    // (the wounds are those of now: only for the current season, and not when a saved one is edited)
+    if (heridas && skey(Number(d.anio), Number(d.est)) === skey(...curSeason()) && !(existing && existing.tipo === d.tipo)) {
+      if (heridas.nivel === 2 && !sinTrabajo(t)) return { m: 'Con Heridas de −6 o peores no puede hacer nada productivo.', c: avisoHeridas };
+      if (heridas.nivel === 1 && (esLab(t) || /^(Trabajar en su oficio|Mejorar el taller|Crear una obra de arte|Elaborar una fórmula)$/.test(t))) return { m: 'Con Heridas de −3 a −5 no puede trabajar en el laboratorio ni en su oficio.', c: avisoHeridas };
+    }
+    if (esLab(t)) { const err = rutErrores(d.rut || []); if (err.length) return { m: err[0], c: rutina.box }; }
+    if (rutina.lab().nada && !sinTrabajo(t)) return { m: 'Está Extenuado por dejar la rutina Estimulada: no puede hacer ningún trabajo de utilidad.', c: rutina.box };
+    return null;
+  }
   /* what the laboratory does not allow (labveta.js): of the main activity, or of another of the season (o). One already done in a season that has
      passed stays as it was */
   function vetado(o, lb, ac) {
-    const x = o || d, era = existing && skey(Number(existing.anio), Number(existing.est)) < skey(...curSeason()) && (o ? (existing.otras || []).some(y => y.tipo === o.tipo) : existing.tipo === d.tipo);
+    const x = o || d, era = o ? pasada() && (existing.otras || []).some(y => y.tipo === o.tipo) : intacta();
     return era ? '' : o && !esLab(o.tipo) ? vetaElegir(pjId, o.tipo) : vetaEstacion(pjId, base, { tipo: x.tipo || '', actividad: x.actividad, anio: d.anio, est: d.est }, lb, ac);
   }
   function ponPaso() {
@@ -1123,13 +1154,16 @@ function openXpEditor(pjId, anio, est, pre) {
     if (!sinFoco) (n === 1 ? pasoBox : cabBox).focus({ preventScroll: true });
     pinta();
   }
-  /* what keeps the season from being saved: { m: what is missing, c: the field (or the part) where it is } or null */
-  function problema() {
+  /* what keeps the season from being saved: { m: what is missing, c: the field (or the part) where it is } or null. todo: also counts what the
+     master may go past */
+  function problema(todo) {
     if (paso === 1) return { m: 'Elige qué hace esta estación.', c: null };
     const filaI = i => { const f = rows.querySelectorAll('.rep-row')[i]; return f ? f.querySelector('.rep-px') : null; }, t = d.tipo || '', ctl = (b, q) => b.querySelector(q) || b;
     if (pjId + '--' + Number(d.anio) + '-' + Number(d.est) !== origId && S.av[pjId + '--' + Number(d.anio) + '-' + Number(d.est)]) return { m: pj.nombre + ' ya tiene una actividad en ' + sname(d.anio, d.est) + '.', c: cuando_ };
     if (d.serv && !sirve(t)) return { m: '«' + nombreTipo(t) + '» es en beneficio propio: no vale como servicio a ' + d.serv.n + '.', c: serv.box };
     { const v = vetado(); if (v) return { m: v, c: t === 'Laboratorio' ? actI : invi.box.hidden ? cabBox : invi.box }; }
+    const nueva = !intacta() && (todo || S.owner !== true), incumple = (x, b) => (nueva && x.mal && x.mal.length ? { m: x.mal[0], c: b } : null);
+    if (nueva) { const r = requisito(); if (r) return r; }
     if (t === 'Estudio: textos') return { m: 'Elige una summa o un tractatus de la biblioteca.', c: estudio };
     if (/^Estudio: (summa|tractatus)$/.test(t)) { const L = lectoresDe(d.libro, d.anio, d.est, pjId); if (L.length) return { m: ocupadoTxt(L), c: estudio }; }
     const b = d.libro && (conFuera('li')[d.libro] || libroAliado(d.libro));
@@ -1140,17 +1174,21 @@ function openXpEditor(pjId, anio, est, pre) {
     if (d.avent && !deMano()) return { m: 'Escribe el nombre de la aventura, o elige «No».', c: avisoAv.querySelector('input[aria-label="Nombre de la aventura"]') };
     if (d.avent && pr && pr.mano && !numv(d.avent.px)) return { m: 'Di cuántos PX dio la aventura.', c: avisoAv.querySelector('input[aria-label="PX que dio la aventura"]') };
     const e1 = act.collect(); if (e1.error) return { m: e1.error, c: act.box };
+    { const r = incumple(e1, act.box); if (r) return r; }
     const fv = faltaVisServ(d.serv, e1.out || {}, existing); if (fv) return { m: fv, c: serv.box };
     const e2 = lab.collect('', d.anio, d.est); if (e2.error) return { m: e2.error, c: lab.box };
+    { const r = incumple(e2, lab.box); if (r) return r; }
     { const v = vetado(null, e2.lab, e1.out); if (v) return { m: v, c: e2.lab ? lab.box : act.box }; }
     for (const [i, y] of d.otras.entries()) { const v = y.tipo && vetado(y); if (v) return { m: v, c: otrasBox.querySelectorAll('.otra-row')[i].querySelector('select') }; }
     const e3 = mejora.collect(); if (e3.error) return { m: e3.error, c: mejora.box };
+    { const r = incumple(e3, mejora.box); if (r) return r; }
     const e4 = monta.collect(); if (e4.error) return { m: e4.error, c: monta.box };
     const con = d.reparto.map((r, i) => [r, i]).filter(([r]) => String(r.r || '').trim());
     if (t === 'Estudio: vis' && !ajena() && !con.some(([r]) => numv(r._in) > 0)) {
       if (!(d.visEst && d.visEst.arte)) return { m: 'Elige el Arte que estudia.', c: ctl(estudio, 'select') };
       if (String(d.visEst.dado).trim() === '') return { m: 'Tira el dado de estrés y escríbelo.', c: ctl(estudio, 'input[aria-label="Dado de estrés"]') };
     }
+    if (nueva && t === 'Estudio: vis' && visFalta) { const m = visFalta(); if (m) return { m: m, c: estudio }; }
     if (t === 'Práctica' && !ajena() && d.practica === 'hechizo' && !d.hechPrac) return { m: 'Elige el hechizo que domina.', c: estudio.querySelectorAll('select')[1] || estudio };
     if (pideArte && !ajena() && !presente()) {
       const b2 = /^Estudio: (summa|tractatus)$/.test(t) && b, ar = t === 'Estudio: vis' ? d.visEst && d.visEst.arte : b2 ? artOf(b2.tema) : '';
@@ -1158,7 +1196,7 @@ function openXpEditor(pjId, anio, est, pre) {
     }
     const sin = con.find(([r]) => r._in === '' || r._in == null || !isFinite(Number(r._in)));
     if (sin) return { m: 'Faltan los PX de «' + String(sin[0].r).trim() + '».', c: filaI(sin[1]) };
-    { const s = sobreMal(); if (s && (s.dura || S.owner !== true)) return { m: s.m, c: filaI(d.reparto.indexOf(s.r)) }; }
+    { const s = sobreMal(); if (s && (s.dura || todo || S.owner !== true)) return { m: s.m, c: filaI(d.reparto.indexOf(s.r)) }; }
     if (pr && S.owner !== true) {
       const vale = new Set((pr.hab || []).map(tkey)), mal = pr.hab && pr.hab.length ? con.find(([r]) => !r.rgl && !vale.has(tkey(r.r))) : null, suma = con.filter(([r]) => !r.ind && !r.rgl).reduce((s, [r]) => s + numv(r._in), 0);
       if (mal) return { m: 'La partida no deja subir ' + mal[0].r + '.', c: filaI(mal[1]) };
@@ -1195,7 +1233,7 @@ function openXpEditor(pjId, anio, est, pre) {
     if (!save.isConnected) return;
     const tit = pj.nombre + ' · ' + sname(d.anio, d.est);
     if (titulo.textContent !== tit) titulo.textContent = tit;
-    const p = problema(), ac = paso === 2 ? act.collect() : {}, lw = paso === 2 ? lab.collect('', d.anio, d.est) : {}, mo = paso === 2 ? monta.collect() : {};
+    const p = problema(), salta = !p && S.owner === true ? problema(true) : null, ac = paso === 2 ? act.collect() : {}, lw = paso === 2 ? lab.collect('', d.anio, d.est) : {}, mo = paso === 2 ? monta.collect() : {};
     if (paso === 2) ponDesc(ac, lw);
     rutDet.hidden = rutina.box.hidden;
     plegadas.forEach(x => x.pon());
@@ -1204,8 +1242,9 @@ function openXpEditor(pjId, anio, est, pre) {
       vis: d.tipo === 'Estudio: vis' && !d.signif && d.visEst && d.visEst.arte ? { arte: d.visEst.arte, peones: peonesVis(pj, traitLevel(base, d.visEst.arte).lv) } : null });
     if (pieTxt.textContent !== res) pieTxt.textContent = res;
     pieTxt.hidden = !res;
-    pieFalta.hidden = !p;
+    pieFalta.hidden = !p && !salta;
     if (p) pieFalta.textContent = (paso === 1 ? '' : 'Falta algo: ') + p.m;
+    else if (salta) pieFalta.textContent = 'No cumple los requisitos, pero el máster puede guardar: ' + salta.m;
     save.title = p ? p.m : '';
     if (!guardando) save.disabled = !!p;
   }

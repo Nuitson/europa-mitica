@@ -1,6 +1,7 @@
 /* El trabajo de laboratorio de una estación (avance/{id}.lab): aprender hechizos de textos, inventar un hechizo, descifrar
    las notas de otro mago y traducir textos al latín (ArM5 p. 151–161), con los textos de la biblioteca de la saga
-   (library.js). La página calcula el Total de Laboratorio y avisa de lo que no cumple las reglas, sin impedir guardar.
+   (library.js). La página calcula el Total de Laboratorio; lo que no cumple las reglas se avisa y no deja guardar
+   (el máster puede guardar de todos modos lo que es un requisito de la actividad).
    Al guardar, lo aprendido o inventado pasa a la ficha (hechizos con est: la estación); lo que la estación hace en la
    biblioteca (agotar, traducir, el texto de lo inventado) lo calcula library.js a partir de ella. Borrar o cambiar la
    estación lo deshace. */

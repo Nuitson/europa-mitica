@@ -193,6 +193,14 @@ g('Lo que el laboratorio no deja hacer en la estación (Alianzas)', () => {
   es([no([{ n: 'Angosto', sel: ['Textos'] }], 'Laboratorio: inventar un hechizo'), no([], 'Laboratorio: extraer vis'), no([{ n: 'Elemental' }], 'Laboratorio: extraer vis')], [false, false, false], 'Angosto no impide nada; ni un Elemental sin elegir');
 });
 
+const RT = await import('../../js/app/saga/rutinas.js');
+g('Requisitos: rutinas que no se combinan y vis que falta', () => {
+  es([RT.rutErrores([]).length, RT.rutErrores(['Nocturna', 'Prolongada']).length, RT.rutErrores(['Tempranera', 'Nocturna']).length, RT.rutErrores(['Prolongada', 'Doble prolongada']).length], [0, 0, 1, 1], 'una de cada grupo');
+  const antes = S.vis;
+  S.vis = { a: { v: { Vim: 2 } }, 'ca-x': { v: { Vim: -1 } } };
+  es([R.faltaVis({ Vim: 1 }).length, R.faltaVis({ Vim: 2 }).length, R.faltaVis({ Vim: 2 }, 'ca-x').length], [0, 1, 0], 'lo que ya cobró la estación que se edita sigue contando');
+  S.vis = antes;
+});
 const RV = await import('../../js/app/saga/repartovis.js');
 g('Reparto de la vis entre los magos', () => {
   const s = v => Object.values(v).reduce((t, n) => t + n, 0), q = (m, x) => RV.cuotas(m, x, ['a', 'b', 'c']);

@@ -26,7 +26,7 @@ import { vdEntry } from '../creation/rules.js';
 import { ARTS, ARTS_F, ARTS_T, artOf, h } from '../base.js';
 import { conFuera, otraXp, S, tkey } from './state.js';
 import { dbWrite, field, inp, localPut, openModal, sel, stamp } from './core.js';
-import { costeHab, visPropia, visSuma, esMagico, artCost, artLvl, docLevel, habLevel, manaArt, manaDocTxt, calc, clone, curSeason, entriesOf, labTotal, lectoresTexto, multPx, numv, pjCar, skey, sname, traitLevel, cifraParte } from './rules.js';
+import { costeHab, visPropia, visSuma, esMagico, artCost, artLvl, docLevel, habLevel, manaArt, manaDocTxt, calc, clone, curSeason, entriesOf, labTotal, lectoresTexto, multPx, numv, pjCar, skey, sname, traitLevel, cifraParte, faltaVis } from './rules.js';
 import { avanceEnsenado, efectosDe } from './virtudesjuego.js';
 import { llegaSobre, malusSobre } from './sobrenatural.js';
 import * as P from './pasoregla.js';
@@ -166,7 +166,8 @@ function revisaHechizos(tId, sId, a, e, L, sims) {   // sims: the student's simi
   });
   por.forEach((n, k) => { const x = L.find(y => tefo(y) === k), lt = ltT(x); if (n > lt) av.push('En ' + k + ' suman ' + n + ' niveles y el Total de Laboratorio de ' + nombre(tId) + ' es ' + lt + '.'); });
   if (suma > topeT) av.push('Suman ' + suma + ' niveles y en una estación caben ' + topeT + ' (el Total de Laboratorio más alto de ' + nombre(tId) + ').');
-  // the visual part: how much of the teacher's season is used, spell by spell, and the student's matrix with what each takes
+  // the visual part: how much of the teacher's season is used, spell by spell, and the student's matrix with what each takes (drawn only when asked)
+  const dibuja = () => {
   const vis = h('div');
   if (L.length) {
     vis.append(tarjetaCupo({ titulo: 'Niveles que le enseña', uni: NIV, usa: suma, cabe: topeT, tope: ['Niveles que caben en la estación', 'El Total de Laboratorio más alto de ' + nombre(tId)],
@@ -174,7 +175,9 @@ function revisaHechizos(tId, sId, a, e, L, sims) {   // sims: the student's simi
     const usado = new Map(); L.forEach(x => { const k = clave(x.tec, x.forma); usado.set(k, (usado.get(k) || 0) + numv(x.nivel)); });
     vis.append(matrizLab(s, cs, sId, { opts: { act: ['Hechizos'] }, sims: new Map([...usado.keys()].map(k => [k, simComun(L.filter(x => clave(x.tec, x.forma) === k).map(simS))])), usado: usado, marca: new Set(usado.keys()), titulo: 'Matriz de laboratorio de ' + nombre(sId) + ' (quien aprende)' }));
   }
-  return { av: av, lin: lin, vis: vis };
+  return vis;
+  };
+  return { av: av, lin: lin, vis: dibuja };
 }
 
 /* the panel inside the season's editor. d: the draft of the entry (it keeps ense, apr, esc and ca there); hooks: { meses(),
@@ -204,6 +207,16 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
   const a = () => Number(d.anio), e = () => Number(d.est);
   const doma = domaPanel(d, pj, pjId, base, origId, hooks), grupo = grupoPanel(d, pj, pjId, origId), copia = copiaPanel(d, pj, pjId, base, origId, hooks), reglas = actosPanel(d, pj, pjId, base, origId, hooks);   // (reglas: the activities of the new official rules)
 
+  /* what is not met in each class or training: the panel shows it and collect() returns it (mal) */
+  function avEnsenar(w) {
+    const als = alumnosDe(pjId, a(), e()), cl = clase(pjId, a(), e(), w.tema, Math.max(1, als.length)), av = cl.av.slice();
+    if (w.alumno) { const ts = traitLevel(baseDe(w.alumno, eid(w.alumno, a(), e())), w.tema); if (ts.lv >= cl.lv) av.push(nombre(w.alumno) + ' ya tiene ' + w.tema + ' ' + ts.lv + ': el maestro tiene que saber más que el alumno.'); }
+    if (als.length > cl.max) av.push('Hay ' + als.length + ' alumnos y caben ' + cl.max + '.');
+    return { als, cl, av };
+  }
+  /* the vis the reserve lacks for this entry (none if a covenant pays it: faltaVisServ in servicio.js) */
+  const visFalta = (g, pre) => (d.serv && d.serv.pg ? [] : faltaVis(g, origId && pre + origId));
+  const ponVis = (el, L) => el.replaceChildren(...[warn(L)].filter(Boolean));
   function drawEnsenar() {
     const w = d.ense = Object.assign({ que: 'hab', tema: '', hechizos: [], alumno: '' }, d.ense || {});
     const temas = temasDe(base);
@@ -215,20 +228,17 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
       const kids = [];
       if (w.que === 'hab') {
         if (!w.tema) { res.replaceChildren(fh('No sabe nada lo bastante bien para enseñarlo: hace falta 5 en un Arte o 2 en una Habilidad.')); return; }
-        const als = alumnosDe(pjId, a(), e()), n = Math.max(1, als.length), cl = clase(pjId, a(), e(), w.tema, n);
+        const { als, cl, av } = avEnsenar(w), n = Math.max(1, als.length);
         kids.push(tarjetaCuenta({ titulo: 'Calidad de la clase', dato: als.length + ' de ' + cl.max + (cl.max === 1 ? ' alumno' : ' alumnos'), total: ['PX para cada alumno', cl.calidad],
           filas: [['Comunicación', cl.com], ['Enseñanza', cl.ens], ['Siempre', '+3']].concat(cl.bono ? [[n === 1 ? 'Un solo alumno' : 'Dos alumnos', '+' + cl.bono]] : []) }));
         kids.push(fh('Nadie pasa de su puntuación: ' + w.tema + ' ' + cl.lv + '.' + (efectosDe(pj).alumnos ? ' Con Pedagogo, +' + efectosDe(pj).alumnos + ' al Total de cada alumno.' : '')));
         if (cl.mana) kids.push(fh(cl.mana));
         kids.push(fh(als.length ? 'Alumnos apuntados: ' + als.map(([, x]) => nombre(x.pj)).join(', ') + '.' : 'Todavía no se ha apuntado nadie: cada alumno elige «Aprender» y a este maestro en su actividad.'));
-        const av = cl.av.slice();
-        if (w.alumno) { const ts = traitLevel(baseDe(w.alumno, eid(w.alumno, a(), e())), w.tema); if (ts.lv >= cl.lv) av.push(nombre(w.alumno) + ' ya tiene ' + w.tema + ' ' + ts.lv + ': el maestro tiene que saber más que el alumno.'); }
-        if (als.length > cl.max) av.push('Hay ' + als.length + ' alumnos y caben ' + cl.max + '.');
         kids.push(warn(av));
       } else {
         const L = (pj.hechizos || []).filter(s => w.hechizos.some(x => tkey(x.n) === tkey(s.n)));
         if (!L.length) kids.push(fh('Marca los hechizos que enseña.'));
-        else if (w.alumno) { const r = revisaHechizos(pjId, w.alumno, a(), e(), L); kids.push(r.vis); kids.push(warn(r.av) || okLine('Puede enseñarle ' + L.map(s => s.n).join(', ') + '.')); }
+        else if (w.alumno) { const r = revisaHechizos(pjId, w.alumno, a(), e(), L); kids.push(r.vis()); kids.push(warn(r.av) || okLine('Puede enseñarle ' + L.map(s => s.n).join(', ') + '.')); }
         else {
           kids.push(fh('Clase abierta: los Totales de Laboratorio del alumno se miran en su ficha cuando la elija. Un hechizo se enseña a un alumno.'));
           const lt = x => labTotal(pj, base, x.tec, x.forma, { pjId: pjId, act: ['Hechizos'] }).total, tope = Math.max(0, ...L.map(lt)), suma = L.reduce((n, x) => n + numv(x.nivel), 0);
@@ -257,6 +267,13 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
   /* a Supernatural Ability he cannot begin this season */
   const avisoSobre = (r, tema) => (!r.ma || r.ma.sabe || hooks.conAventura() ? [] : !r.ma.don ? [tema + ' es sobrenatural: ' + pj.nombre + ' necesita su Virtud o El Don.']
     : llegaSobre(r.ma, pxFinal(baseDe(pjId, origId), tema, r.raw, hooks.meses()).px) ? [] : ['No llega a 5 PX: así no aprende ' + tema + '.']);
+  function avAprender(m) {
+    const tema = m.ense.tema, n = m.n + 1, r = deLaClase(pjId, origId, m.tId, a(), e(), tema, n), av = r.cl.av.slice();
+    if (r.ts.lv >= r.cl.lv) av.push(pj.nombre + ' ya tiene ' + tema + ' ' + r.ts.lv + ': el maestro tiene que saber más.');
+    av.push(...avisoSobre(r, tema));
+    if (!m.cabe) av.push('La clase de ' + nombre(m.tId) + ' está llena.');
+    return { tema, n, r, av };
+  }
   function drawAprender() {
     const w = d.apr = Object.assign({ maestro: '', hechizos: null }, d.apr || {});
     if (!Array.isArray(w.sims)) w.sims = [];
@@ -281,10 +298,10 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
         res.replaceChildren(...[h('div', { class: 'lab-list' }, sp.map(s => h('label', { class: 'lab-it' }, [h('input', { type: 'checkbox', checked: w.hechizos.some(n => tkey(n) === tkey(s.n)) ? true : null,
           onchange: ev => { w.hechizos = w.hechizos.filter(n => tkey(n) !== tkey(s.n)); if (ev.target.checked) w.hechizos.push(s.n); upd(); } }), h('span', null, h('b', { text: hechTxt(s) }))]))),
         ...elegidos.map((s, i) => selectorSimilar(sabe, s, (w.sims.find(y => tkey(y.n) === tkey(s.n)) || {}).sim, v => { w.sims = w.sims.filter(y => tkey(y.n) !== tkey(s.n)); if (v) w.sims.push({ n: s.n, sim: v }); upd(); }, 'Hechizo similar a «' + s.n + '» que conoce', i < elegidos.length - 1)),
-        r.vis, expo, elegidos.length ? (warn(r.av) || okLine('Aprende ' + elegidos.map(s => s.n).join(', ') + ': pasa' + (elegidos.length > 1 ? 'n' : '') + ' a su ficha' + (skey(a(), e()) < skey(...curSeason()) ? ' al guardar.' : ' al pasar de estación.'))) : fh('Marca los hechizos que aprende.')].filter(Boolean));
+        r.vis(), expo, elegidos.length ? (warn(r.av) || okLine('Aprende ' + elegidos.map(s => s.n).join(', ') + ': pasa' + (elegidos.length > 1 ? 'n' : '') + ' a su ficha' + (skey(a(), e()) < skey(...curSeason()) ? ' al guardar.' : ' al pasar de estación.'))) : fh('Marca los hechizos que aprende.')].filter(Boolean));
         return;
       }
-      const tema = m.ense.tema, n = m.n + 1, r = deLaClase(pjId, origId, m.tId, a(), e(), tema, n);
+      const { tema, n, r, av } = avAprender(m);
       const ef = efectosDe(pj).it.filter(x => /estudiante/i.test(x.n)), pd = efectosDe(S.pj[m.tId]).alumnos;
       const lin = ['Clase de ' + tema + ' de ' + nombre(m.tId) + ' (' + tema + ' ' + r.cl.lv + ') con ' + n + (n === 1 ? ' alumno' : ' alumnos') + '.'];
       const filas = [['Comunicación del maestro', r.cl.com], ['Enseñanza del maestro', r.cl.ens], ['Siempre', '+3']].concat(r.cl.bono ? [[n === 1 ? 'Un solo alumno' : 'Dos alumnos', '+' + r.cl.bono]] : [],
@@ -293,9 +310,6 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
         r.v > r.lim ? [['No pasa de la puntuación del maestro', conSigno(r.lim - r.v), 'Le faltan ' + r.lim + ' px hasta ' + tema + ' ' + r.cl.lv]] : []);
       if (r.cl.mana) lin.push(r.cl.mana);
       lin.push(hooks.conAventura() ? 'La experiencia de esta estación sale de la aventura o de otra actividad: la clase no da PX.' : 'Si entra o sale otro alumno, los PX se recalculan solos.');
-      const av = r.cl.av.slice();
-      if (r.ts.lv >= r.cl.lv) av.push(pj.nombre + ' ya tiene ' + tema + ' ' + r.ts.lv + ': el maestro tiene que saber más.');
-      av.push(...avisoSobre(r, tema));
       if (!hooks.conAventura()) hooks.poner(tema, r.raw, null, filas); else hooks.quitar();
       res.replaceChildren(...lin.map(fh), warn(av) || h('span'));
     };
@@ -304,6 +318,12 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     upd();
   }
 
+  function avEntrenar(w) {
+    const lv = docLevel(base, w.tema), als = entrenadosDe(pjId, a(), e()), av = [];
+    if (w.alumno) { const ts = traitLevel(baseDe(w.alumno, eid(w.alumno, a(), e())), w.tema); if (ts.lv >= lv) av.push(nombre(w.alumno) + ' ya tiene ' + w.tema + ' ' + ts.lv + ': el entrenador tiene que saber más.'); }
+    if (als.length > 1) av.push('Hay ' + als.length + ' entrenados y solo cabe uno.');
+    return { lv, als, av };
+  }
   function drawEntrenar() {
     const w = d.ent = Object.assign({ tema: '', alumno: '' }, d.ent || {});
     const temas = temasEnt(base);
@@ -312,12 +332,10 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     const res = h('div', { 'aria-live': 'polite' });
     const upd = () => {
       if (!w.tema) { res.replaceChildren(fh('No tiene ninguna Habilidad que entrenar.')); hooks.quitar(); return; }
-      const lv = docLevel(base, w.tema), mana = manaDocTxt(base, w.tema), als = entrenadosDe(pjId, a(), e()), av = [];
+      const { lv, als, av } = avEntrenar(w), mana = manaDocTxt(base, w.tema);
       const lin = [tarjetaCuenta({ titulo: 'Calidad del entrenamiento', dato: als.length + ' de 1 entrenado', filas: [[w.tema, lv], ['Siempre', '+3']], total: ['PX para el entrenado', lv + 3] }), fh('Nadie pasa de su puntuación: ' + w.tema + ' ' + lv + '.'),
         fh(als.length ? 'Entrenado: ' + als.map(([, x]) => nombre(x.pj)).join(', ') + '.' : 'Todavía no se ha apuntado nadie: el entrenado elige «Entrenamiento» y a este entrenador en su actividad.')];
       if (mana) lin.push(fh(mana));
-      if (w.alumno) { const ts = traitLevel(baseDe(w.alumno, eid(w.alumno, a(), e())), w.tema); if (ts.lv >= lv) av.push(nombre(w.alumno) + ' ya tiene ' + w.tema + ' ' + ts.lv + ': el entrenador tiene que saber más.'); }
-      if (als.length > 1) av.push('Hay ' + als.length + ' entrenados y solo cabe uno.');
       if (hooks.conAventura()) { hooks.quitar(); lin.push(fh('La experiencia de esta estación sale de la aventura o de otra actividad.')); }
       else { hooks.poner(w.tema, 2); lin.push(fh('Gana exposición: 2 px en ' + w.tema + ' (en el reparto).')); }
       res.replaceChildren(...lin, warn(av) || h('span'));
@@ -330,6 +348,13 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     upd();
   }
 
+  function avEntrenamiento(m) {
+    const tema = m.ent.tema, r = delEntreno(pjId, origId, m.tId, a(), e(), tema), av = [];
+    if (r.ts.lv >= r.lv) av.push(pj.nombre + ' ya tiene ' + tema + ' ' + r.ts.lv + ': el entrenador tiene que saber más.');
+    av.push(...avisoSobre(r, tema));
+    if (!m.cabe) av.push(nombre(m.tId) + ' ya tiene a otro entrenado.');
+    return { tema, r, av };
+  }
   function drawEntrenamiento() {
     const w = d.entr = Object.assign({ maestro: '' }, d.entr || {});
     const L = entrenadores(pjId, a(), e(), origId);
@@ -338,12 +363,10 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     const upd = () => {
       const m = L.find(x => x.tId === w.maestro);
       if (!m) { hooks.quitar(); res.replaceChildren(fh(L.length ? 'Elige al entrenador. Solo salen los que han elegido «Entrenar» en esta estación, para cualquiera o para ti, y no tienen ya a otro.' : 'Para entrenarse con alguien, primero tiene que elegir «Entrenar» en su actividad de esta estación.')); return; }
-      const tema = m.ent.tema, r = delEntreno(pjId, origId, m.tId, a(), e(), tema), av = [];
+      const { tema, r, av } = avEntrenamiento(m);
       const lin = [];
       const filas = [[tema + ' del entrenador', r.lv], ['Siempre', '+3']].concat(r.ma ? r.ma.filas : [], r.ma && r.lv + 3 < r.ma.pen ? [['Mínimo', '0']] : [], r.calidad > r.lim ? [['No pasa de la puntuación del entrenador', conSigno(r.lim - r.calidad), 'Le faltan ' + r.lim + ' px hasta ' + tema + ' ' + r.lv]] : []);
       if (r.mana) lin.push(r.mana);
-      if (r.ts.lv >= r.lv) av.push(pj.nombre + ' ya tiene ' + tema + ' ' + r.ts.lv + ': el entrenador tiene que saber más.');
-      av.push(...avisoSobre(r, tema));
       if (hooks.conAventura()) { hooks.quitar(); lin.push('La experiencia de esta estación sale de la aventura o de otra actividad: el entrenamiento no da PX.'); }
       else hooks.poner(tema, r.raw, null, filas);
       res.replaceChildren(...lin.map(fh), warn(av) || h('span'));
@@ -422,7 +445,10 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
     if (!esMago(pj)) box.appendChild(h('p', { class: 'note', text: 'Fijar una Conexión Arcana es trabajo de laboratorio de un magus.' }));
     box.appendChild(h('div', { class: 'fld-row' }, [field('Con quién o con qué', inp(w.con, v => { w.con = v; }, { placeholder: 'El barón de Ayerbe, la fuente del Moncayo…' }), null, 'w2 req'),
       field('La conexión', inp(w.obj, v => { w.obj = v; }, { placeholder: 'Un mechón de pelo, una piedra del lugar…' }), null, 'w2')]));
-    box.appendChild(h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: w.vis ? true : null, onchange: ev => { w.vis = ev.target.checked; } }), h('span', { text: 'Gastar un peón de vis de Vim de la reserva de ' + (d.serv ? d.serv.pgN : 'la alianza') })]));
+    const visAv = h('div', { 'aria-live': 'polite' }), pinta = () => ponVis(visAv, w.vis ? visFalta({ Vim: 1 }, 'ca-') : []);
+    box.appendChild(h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: w.vis ? true : null, onchange: ev => { w.vis = ev.target.checked; pinta(); } }), h('span', { text: 'Gastar un peón de vis de Vim de la reserva de ' + (d.serv ? d.serv.pgN : 'la alianza') })]));
+    box.appendChild(visAv);
+    pinta();
     const pasada = skey(a(), e()) < skey(...curSeason());
     box.appendChild(fh(pasada ? 'Esta estación ya ha pasado: al guardar, la conexión ' + (d.serv ? 'es para' + deServ().slice(3) : 'entra en la armería') + '.' : 'Cuando la estación termine (al pasar a la siguiente), la conexión ' + (d.serv ? 'es para' + deServ().slice(3) : 'entra en la armería') + ' como imperecedera.'));
     if (w.uso) box.appendChild(field('En la armería', sel(USOS, w.uso, v => { w.uso = v; }), usoTxt(pj.nombre)));
@@ -620,8 +646,11 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
       const g = r && r.gasto, a0 = g && Object.keys(g)[0];
       if (!g || !g[a0]) return;
       const n = g[a0], hay = r.prep ? [] : [artOf(r.x.forma), artOf(r.x.tec)];
-      visBox.appendChild(h('div', { class: 'fld-row ob-vis' }, [h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: w.gastar ? true : null, onchange: ev => { w.gastar = ev.target.checked; } }), h('span', { text: 'Gastar ' + n + (n === 1 ? ' peón' : ' peones') + ' de vis' + (hay.length ? '' : ' de ' + a0) + ' de la reserva de ' + (d.serv ? d.serv.pgN : 'la alianza') })]),
-        hay.length ? sel(hay.map(x => [x, 'de ' + x]), a0, v => { w.visArte = v; }, { 'aria-label': 'De qué Arte es la vis' }) : null].filter(Boolean)));
+      let arte = a0;
+      const av = h('div', { 'aria-live': 'polite' }), pinta = () => ponVis(av, w.gastar ? visFalta({ [arte]: n }, 'obj-') : []);
+      visBox.appendChild(h('div', { class: 'fld-row ob-vis' }, [h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: w.gastar ? true : null, onchange: ev => { w.gastar = ev.target.checked; pinta(); } }), h('span', { text: 'Gastar ' + n + (n === 1 ? ' peón' : ' peones') + ' de vis' + (hay.length ? '' : ' de ' + a0) + ' de la reserva de ' + (d.serv ? d.serv.pgN : 'la alianza') })]),
+        hay.length ? sel(hay.map(x => [x, 'de ' + x]), a0, v => { w.visArte = arte = v; pinta(); }, { 'aria-label': 'De qué Arte es la vis' }) : null].filter(Boolean)), av);
+      pinta();
     }
     let visAntes = null;
     const meses3 = () => Number(hooks.meses()) > 0;
@@ -677,7 +706,8 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
       if (w.que === 'hab' && !w.tema) return { error: 'Elige qué enseña.' };
       const hech = (pj.hechizos || []).filter(s => w.hechizos.some(x => tkey(x.n) === tkey(s.n))).map(spellOf);
       if (w.que === 'hech' && !hech.length) return { error: 'Marca los hechizos que enseña.' };
-      return { out: { ense: w.que === 'hab' ? { que: 'hab', tema: w.tema, alumno: w.alumno || '' } : { que: 'hech', hechizos: hech, alumno: w.alumno || '' } }, add: [] };
+      return { out: { ense: w.que === 'hab' ? { que: 'hab', tema: w.tema, alumno: w.alumno || '' } : { que: 'hech', hechizos: hech, alumno: w.alumno || '' } }, add: [],
+        mal: w.que === 'hab' ? avEnsenar(w).av : w.alumno ? revisaHechizos(pjId, w.alumno, a(), e(), hech).av : [] };
     }
     if (tipo === 'Aprender') {
       const w = d.apr, m = maestros(pjId, a(), e(), origId).find(x => x.tId === w.maestro);
@@ -685,19 +715,19 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
       if (m.ense.que === 'hech') {
         const L = (m.ense.hechizos || []).filter(s => (w.hechizos || []).some(n => tkey(n) === tkey(s.n)));
         if (!L.length) return { error: 'Marca los hechizos que aprende.' };
-        return { out: { apr: { maestro: m.tId, que: 'hech', hechizos: L.map(s => s.n), sims: (w.sims || []).filter(y => L.some(s => tkey(s.n) === tkey(y.n))) } }, add: L.filter(s => !(pj.hechizos || []).some(y => tkey(y.n) === tkey(s.n) && y.est !== origId)).map(spellOf) };
+        return { out: { apr: { maestro: m.tId, que: 'hech', hechizos: L.map(s => s.n), sims: (w.sims || []).filter(y => L.some(s => tkey(s.n) === tkey(y.n))) } }, add: L.filter(s => !(pj.hechizos || []).some(y => tkey(y.n) === tkey(s.n) && y.est !== origId)).map(spellOf), mal: revisaHechizos(m.tId, pjId, a(), e(), L, w.sims || []).av.concat(m.cabe ? [] : ['La clase de ' + nombre(m.tId) + ' está llena.']) };
       }
-      return { out: { apr: { maestro: m.tId, que: 'hab', tema: m.ense.tema } }, add: [] };
+      return { out: { apr: { maestro: m.tId, que: 'hab', tema: m.ense.tema } }, add: [], mal: avAprender(m).av };
     }
     if (tipo === 'Entrenar') {
       if (!d.ent.tema) return { error: 'Elige la Habilidad que entrena.' };
-      return { out: { ent: { tema: d.ent.tema, alumno: d.ent.alumno || '' } }, add: [] };
+      return { out: { ent: { tema: d.ent.tema, alumno: d.ent.alumno || '' } }, add: [], mal: avEntrenar(d.ent).av };
     }
     if (tipo === 'Entrenamiento') {
       const m = entrenadores(pjId, a(), e(), origId).find(x => x.tId === d.entr.maestro);
       // an entry written before trainers were chosen keeps its px as they were
       if (!m) return origId && S.av[origId] && S.av[origId].tipo === 'Entrenamiento' && !S.av[origId].entr ? { out: {}, add: [] } : { error: 'Elige al entrenador.' };
-      return { out: { entr: { maestro: m.tId, tema: m.ent.tema } }, add: [] };
+      return { out: { entr: { maestro: m.tId, tema: m.ent.tema } }, add: [], mal: avEntrenamiento(m).av };
     }
     if (tipo === TIPO_DOMA) return doma.collect();
     if (tipo === TIPO_GRUPO) return grupo.collect();
@@ -722,12 +752,12 @@ function actividadPanel(d, pj, pjId, base, origId, hooks) {
       return { out: { obj: { proyecto: w.proyecto || ('o' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)), n: n, efecto: r.x === r.cur ? r.cur.efecto || '' : String(w.efecto || '').trim(),
         tec: artOf(r.x.tec) || '', forma: artOf(r.x.forma) || '', nivel: r.nivel, total: r.LT, puntos: r.pts, acumulado: r.acc, fin: !!r.fin, clase: w.tipo, enc: r.enc, fym: r.prep ? [] : w.fym,
         ...(r.enc === 'cargas' ? Object.assign({ cargas: r.cargas, piezas: Math.max(1, Math.min(r.cargas, numv(w.piezas) || 1)) }, w.matC == null ? {} : { mat: w.matC }) : Object.assign({ mat: numv(w.mat), tam: numv(w.tam) }, r.prep && w.tal ? { cap: r.vis } : String(w.cap == null ? '' : w.cap).trim() !== '' ? { cap: r.cap } : {})), ...(r.prep ? { prep: true } : {}), ...(tx ? { texto: tx._id, textoN: String(tx.n || ''), cosa: String(w.cosa || '').trim() } : {}), ...(w.dib ? { dib: w.dib } : {}), ...(w.abierto ? { abierto: true } : {}), ...(w.tal && r.enc === 'imbuido' ? { tal: true } : {}),
-        ...(w.sim && !r.prep ? { sim: w.sim } : {}), ...(numv(w.otros) && !r.prep ? { otros: Math.round(numv(w.otros)) } : {}), ...(guardaValores(w) || {}), ...(r.gasto && Object.values(r.gasto)[0] ? { gasto: w.gastar ? r.gasto : null } : {}) } }, add: [], uso: r.fin ? { k: 'obj', que: n, v: w.uso || '' } : null };
+        ...(w.sim && !r.prep ? { sim: w.sim } : {}), ...(numv(w.otros) && !r.prep ? { otros: Math.round(numv(w.otros)) } : {}), ...(guardaValores(w) || {}), ...(r.gasto && Object.values(r.gasto)[0] ? { gasto: w.gastar ? r.gasto : null } : {}) } }, add: [], mal: w.gastar ? visFalta(r.gasto, 'obj-') : [], uso: r.fin ? { k: 'obj', que: n, v: w.uso || '' } : null };
     }
     if (tipo === TIPO_CA) {
       const w = d.ca, con = String(w.con || '').trim();
       if (!con) return { error: 'Escribe con quién o con qué es la Conexión Arcana.' };
-      return { out: { ca: { con: con, obj: String(w.obj || '').trim(), vis: !!w.vis } }, add: [], uso: { k: 'ca', que: 'Conexión Arcana: ' + con, v: w.uso || '' } };
+      return { out: { ca: { con: con, obj: String(w.obj || '').trim(), vis: !!w.vis } }, add: [], mal: w.vis ? visFalta({ Vim: 1 }, 'ca-') : [], uso: { k: 'ca', que: 'Conexión Arcana: ' + con, v: w.uso || '' } };
     }
     return { out: {}, add: [] };
   }

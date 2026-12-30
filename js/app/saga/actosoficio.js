@@ -107,7 +107,7 @@ const mecenas = { t: 'Buscar un mecenas', r: 'aa-mecenas', g: 'Oficio y sociedad
     [oficioCampo(x, 'Su oficio'), repCampo(x, repArte(x))], chk('otra', 'Se lo pidió la estación pasada y falló (+3)'),
     chk('previa', 'Antes tantea a quién pedírselo', 'Percepción + Don de gentes contra 12: +3 si acierta; si pifia, se equivoca de persona.', { re: true }), [x.w.previa ? dado('t0', 'Tanteo: dado de estrés') : null, dado('t', 'Negociación: dado de estrés')]],
   calc: x => {
-    const rep = repDe(x, repArte(x)), R = x.nivel(rep), que = s(x, 'que'), D = 12 + { b: -3, b2: 3, b3: 6, p: 0, bp: 9 }[que] + v(x, 'est_') + v(x, 'suya'), req = [], av = [], lin = [], n = s(x, 'n');
+    const rep = repDe(x, repArte(x)), R = x.nivel(rep), que = s(x, 'que'), D = 12 + { b: -3, b2: 3, b3: 6, p: 0, bp: 9 }[que] + v(x, 'est_') + v(x, 'suya'), req = [], no = [], lin = [], n = s(x, 'n');
     if (!n) req.push('Escribe a quién se lo pide.');
     let mas = 0, mal = false;
     if (x.w.previa) { const t = x.w.t0; if (!t) req.push(falta + 'el tanteo.'); else { const L = suma([['Percepción', x.car('Percepción')], ['Don de gentes', x.hab('Don de gentes')], ['dado', t.v]]); mal = !!t.pifia; if (!mal && L.n >= 12) mas = 3; lin.push('Tanteo: ' + L.t + ' contra 12.' + (mas ? ' Acierta: +3.' : mal ? ' Pifia: se equivoca de persona.' : ' No ayuda.')); } }
@@ -115,11 +115,11 @@ const mecenas = { t: 'Buscar un mecenas', r: 'aa-mecenas', g: 'Oficio y sociedad
     if (!t && !mal) req.push(falta + 'la negociación.');
     if (t && !mal) lin.push('Negociación: ' + L.t + ' contra ' + D + '.');
     const pat = que === 'p' || que === 'bp', bien = !mal && t && !t.pifia && L.n >= D, est = v(x, 'est_'), su = v(x, 'suya');
-    if (R >= 8 && !pat) av.push('Con Reputación de artista 8 o más ya es demasiado caro para un benefactor: necesita un patrono con Virtud Social Mayor y rico, o con Reputación 4.');
-    else if (R >= 6 && !(est >= 6 || (est >= 3 && su >= 3))) av.push('Con Reputación de artista 6 o 7, el mecenas necesita una Virtud Social Mayor, o una Menor y ser rico o tener Reputación 3.');
-    else if (R >= 4 && R < 6 && su < 2) av.push('Con Reputación de artista 4 o 5, el mecenas necesita una Reputación de 2 o más.');
+    if (R >= 8 && !pat) no.push('Con Reputación de artista 8 o más ya es demasiado caro para un benefactor: necesita un patrono con Virtud Social Mayor y rico, o con Reputación 4.');
+    else if (R >= 6 && !(est >= 6 || (est >= 3 && su >= 3))) no.push('Con Reputación de artista 6 o 7, el mecenas necesita una Virtud Social Mayor, o una Menor y ser rico o tener Reputación 3.');
+    else if (R >= 4 && R < 6 && su < 2) no.push('Con Reputación de artista 4 o 5, el mecenas necesita una Reputación de 2 o más.');
     const px = bien ? (pat ? 6 : que === 'b' ? 3 : 0) : 0;
-    return { lin, req, av, extra: px ? [filaRep(x, rep, px)] : [], ok: bien ? (pat ? n + ' es su patrono' : n + ' le encarga una obra') + (px ? ': gana ' + px + ' px de Reputación.' : '.') : mal || (t && t.pifia) ? n + ' lo rechaza del todo: tiene que buscar a otro.' : 'No llegan a un acuerdo. Si lo intenta otra vez la estación que viene, tiene +3.',
+    return { lin, req, mal: no, extra: px ? [filaRep(x, rep, px)] : [], ok: bien ? (pat ? n + ' es su patrono' : n + ' le encarga una obra') + (px ? ': gana ' + px + ' px de Reputación.' : '.') : mal || (t && t.pifia) ? n + ' lo rechaza del todo: tiene que buscar a otro.' : 'No llegan a un acuerdo. Si lo intenta otra vez la estación que viene, tiene +3.',
       desc: 'Buscar mecenas: ' + n, res: bien ? n + (pat ? ' es su patrono' : ' le encarga una obra') : n + ' no lo contrata' };
   },
   txt: ['Encontrar mecenas lleva una estación: Comunicación + Regatear + Reputación de artista + dado de estrés contra 12, con los cambios de la situación. Un benefactor nuevo da 3 px de Reputación de artista y un patrono, 6.'] };
@@ -160,17 +160,17 @@ const concoctar = { t: 'Elaborar una fórmula', r: 'aa-concoctar', g: 'Laborator
   campos: x => { const c = x.cur; return (c ? [] : [[txt('n', 'La fórmula', 'Cemento, theriaca magna…', { req: true }), acadCampo(x), num('nivel', 'Nivel', null, { req: true })], chk('texto', 'Tiene el Texto de Laboratorio', 'La reproduce en una estación, con varias dosis.')])
     .concat([[num('fym', 'Bono por forma y material'), num('lab', 'Bono del laboratorio', null, { min: -10 }), num('riesgo', 'Modificador de riesgo', 'De 0 a 3, si experimenta.')]]); },
   calc: x => {
-    const c = x.cur, w = Object.assign({}, c, x.w), n = c ? c.n : s(x, 'n'), hab = w.hab, H = x.hab(hab), nivel = numv(w.nivel), req = [], av = [], riesgo = Math.min(3, v(x, 'riesgo')), bono = v(x, 'fym') + v(x, 'lab') + riesgo, B = Math.min(H, bono);
+    const c = x.cur, w = Object.assign({}, c, x.w), n = c ? c.n : s(x, 'n'), hab = w.hab, H = x.hab(hab), nivel = numv(w.nivel), req = [], av = [], mal = [], riesgo = Math.min(3, v(x, 'riesgo')), bono = v(x, 'fym') + v(x, 'lab') + riesgo, B = Math.min(H, bono);
     if (!n) req.push('Escribe qué fórmula elabora.'); if (!nivel) req.push('Escribe el nivel de la fórmula.'); if (!H) req.push('Hace falta ' + hab + '.');
-    if (n && !x.nivel('Fórmula: ' + n)) av.push('En su ficha no consta la «Fórmula: ' + n + '»: antes tiene que aprenderla.');
+    if (n && !x.nivel('Fórmula: ' + n)) mal.push('En su ficha no consta la «Fórmula: ' + n + '»: antes tiene que aprenderla.');
     if (bono > H) av.push('Los bonos filosóficos no pueden pasar de su ' + hab + ' (' + H + ').');
     const L = suma([['Inteligencia', x.car('Inteligencia')], [hab, H], ['bonos', B]]), lin = ['Total de Laboratorio: ' + L.t + (nivel ? ' contra nivel ' + nivel : '') + '.'];
     if (riesgo) av.push('Con riesgo hay que tirar en la tabla de Resultados Extraordinarios («Laboratorio»), sin lo sobrenatural.');
-    if (w.texto) { const dosis = Math.ceil(x.mengua(L.n) / 5); if (nivel && L.n < nivel) req.push('Ni con el texto: el Total no llega al nivel.'); return { lin, req, av, puntos: nivel, acumulado: nivel, total: nivel, ok: 'Elabora ' + pl(dosis, 'dosis', 'dosis') + ' de «' + n + '» (Total ÷ 5).', desc: 'Elaborar «' + n + '»', res: 'elabora ' + dosis + ' dosis de «' + n + '»' }; }
+    if (w.texto) { const dosis = Math.ceil(x.mengua(L.n) / 5); if (nivel && L.n < nivel) req.push('Ni con el texto: el Total no llega al nivel.'); return { lin, req, av, mal, puntos: nivel, acumulado: nivel, total: nivel, ok: 'Elabora ' + pl(dosis, 'dosis', 'dosis') + ' de «' + n + '» (Total ÷ 5).', desc: 'Elaborar «' + n + '»', res: 'elabora ' + dosis + ' dosis de «' + n + '»' }; }
     const puntos = x.mengua(Math.max(0, L.n - nivel)), acumulado = (c ? c.acc : 0) + puntos, fin = nivel > 0 && acumulado >= nivel;
     if (nivel && L.n <= nivel) req.push('El Total de Laboratorio (' + L.n + ') tiene que superar el nivel (' + nivel + ').');
     lin.push('Esta estación suma ' + puntos + ' puntos: ' + acumulado + ' de ' + nivel + '.');
-    return { lin, req, av, puntos, acumulado, total: nivel, fin, guarda: { hab, nivel }, ok: fin ? 'Termina «' + n + '», con su Texto de Laboratorio.' : 'Faltan ' + (nivel - acumulado) + ' puntos.', desc: 'Elaborar «' + n + '»', res: fin ? 'termina la fórmula «' + n + '»' : '«' + n + '»: ' + acumulado + ' de ' + nivel + ' puntos' };
+    return { lin, req, av, mal, puntos, acumulado, total: nivel, fin, guarda: { hab, nivel }, ok: fin ? 'Termina «' + n + '», con su Texto de Laboratorio.' : 'Faltan ' + (nivel - acumulado) + ' puntos.', desc: 'Elaborar «' + n + '»', res: fin ? 'termina la fórmula «' + n + '»' : '«' + n + '»: ' + acumulado + ' de ' + nivel + ' puntos' };
   },
   txt: ['Total de Laboratorio: Inteligencia + la Habilidad académica + bonos filosóficos (forma y material, riesgo y laboratorio), que no pueden pasar de esa Habilidad. Ni el aura ni El Don cuentan.',
     'Como al inventar un hechizo, cada estación acumula lo que el Total pasa del nivel. Con el Texto de Laboratorio sale una dosis por cada 5 puntos del Total.'] };

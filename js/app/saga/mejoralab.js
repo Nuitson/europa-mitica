@@ -129,13 +129,19 @@ function mejoraBox(d, pj, pjId, origId, c) {
     box.replaceChildren(...kids);
     pinta();
   }
+  /* lo que no deja guardar: la Teoría Mágica que falta y que lo instalado no quepa (salvo que ya se pasara tanto) */
+  const teoria = p0 => [m.perf && tm < p0 + 4 ? 'Para subir el Perfeccionamiento a ' + (p0 + 1) + ' hace falta Teoría Mágica ' + (p0 + 4) + ' (tiene ' + tm + ').' : '',
+    (m.pon.length || m.quita.length) && tm < p0 + 3 ? 'Para instalar o quitar Virtudes y Defectos hace falta Teoría Mágica ' + (p0 + 3) + ', el Perfeccionamiento + 3 (tiene ' + tm + ').' : ''].filter(Boolean);
+  const sitio = (L, D) => {
+    const exceso = p => (p ? Math.max(0, p.neto - p.limite) : 0), r = aplica(L, m, tm, D);
+    return exceso(r.lab.calc.puntos) > exceso(labCalc(L, D).puntos) ? r.avisos.filter(t => /^Las Virtudes menos los Defectos/.test(t)) : [];
+  };
   /* lo que pasa y lo que falta */
   function pinta() {
     const res = box.querySelector('.mej-res'), D = labData(), L = antes();
     if (!res || !D || !L) return;
     const p0 = Math.round(numv(L.perf)), av = [], hace = [];
-    if (m.perf && tm < p0 + 4) av.push('Para subir el Perfeccionamiento a ' + (p0 + 1) + ' hace falta Teoría Mágica ' + (p0 + 4) + ' (tiene ' + tm + ').');
-    if ((m.pon.length || m.quita.length) && tm < p0 + 3) av.push('Para instalar o quitar Virtudes y Defectos hace falta Teoría Mágica ' + (p0 + 3) + ', el Perfeccionamiento + 3 (tiene ' + tm + ').');
+    av.push(...teoria(p0));
     if (m.perf && p0 > 0) av.push('Tiene que haber trabajado en este laboratorio al menos ' + p0 + (p0 === 1 ? ' año' : ' años') + '.');
     const r = aplica(L, m, tm, D), N = r.lab;
     if (Math.round(numv(N.perf)) !== p0) hace.push('Perfeccionamiento ' + p0 + ' → ' + N.perf + '.');
@@ -163,7 +169,7 @@ function mejoraBox(d, pj, pjId, origId, c) {
     ['tir', 'ord', 'adu'].forEach(k => { if (out[k] && (out[k].tot == null || out[k].tot === '') && k !== 'adu') delete out[k]; });
     out.lab = labId;
     out.antes = { perf: Math.round(numv(L.perf)), vd: clon(L.vd || []), previo: L.previo || '', calc: clon(L.calc || {}) };
-    return { mej: out };
+    return { mej: out, mal: teoria(out.antes.perf).concat(sitio(L, D)) };
   }
   return { box, draw, collect };
 }

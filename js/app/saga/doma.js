@@ -85,7 +85,7 @@ function domaPanel(d, pj, pjId, base, origId, hooks) {
     return { cria: '', n: String(w.n || '').trim(), mund: w.mund !== false, conf: Math.max(0, numv(w.conf)), poder: Math.max(0, numv(w.poder)), forma: FORMAS.includes(w.forma) ? w.forma : 'Animal', leal: 0, av: [] };
   }
   function calcula() {
-    const w = d.dom, c = criatura(), P = c.mund ? 1 + 2 * c.conf : c.poder, lin = [], av = [], req = [], forma = c.mund ? 'Animal' : c.forma;
+    const w = d.dom, c = criatura(), P = c.mund ? 1 + 2 * c.conf : c.poder, lin = [], av = [], req = [], mal = S.owner !== true ? c.av.slice() : [], forma = c.mund ? 'Animal' : c.forma;
     if (!modos().some(m => m[0] === w.modo)) w.modo = esMago(pj) ? 'mago' : modos()[modos().length - 1][0];
     const lom = c.mund && w.modo === 'mundano' && reglaOf('lom-domar'), don = c.mund && !lom ? penDon(pj) : 0, mas = [], otros = numv(w.otros);
     const nv = Math.max(0, numv(w.textoNv));
@@ -104,6 +104,7 @@ function domaPanel(d, pj, pjId, base, origId, hooks) {
       const propio = Math.max(0, numv(w.propio)) * (w.misma ? 2 : 1), cm = habLevel(base, 'Con. mágico');
       mas.push(propio > cm ? ['su Poder' + (w.misma ? ' (doble: misma Forma)' : ''), propio] : ['Conocimiento Mágico', cm], [MA, ma]);
     } else mas.push(['Inteligencia', int], [MA, ma]);
+    if (w.modo === 'mundano' && ma <= 0) mal.push('Hace falta la Habilidad Manejo de animales.');
     if (otros) mas.push(['otros bonos', otros]);
     if (!lom) mas.push([c.mund ? 'Poder efectivo' : 'Poder de la criatura', -P]);
     if (don) mas.push(['El Don', don]);
@@ -125,7 +126,7 @@ function domaPanel(d, pj, pjId, base, origId, hooks) {
     else if (!c.mund && !c.poder) req.unshift('Escribe el Poder de la criatura.');
     if (!c.sigue && c.cria && antes().has('c-' + c.cria)) req.push(c.n + ' ya está domada.');
     const cant = Math.max(1, Math.min(max, numv(w.cant) || 1));
-    return { carta, c, P, pts: Math.max(0, pts), acc, fin, max, cant, lin, av: c.av.concat(av), req, falta: Math.max(0, P + 1 - acc) };
+    return { carta, c, P, pts: Math.max(0, pts), acc, fin, max, cant, lin, av: (S.owner !== true ? [] : c.av).concat(av), mal, req, falta: Math.max(0, P + 1 - acc) };
   }
   function drawDomar(box) {
     const w = d.dom, ab = abierta(), res = h('div', { 'aria-live': 'polite' }), cuantas = h('div');
@@ -133,7 +134,7 @@ function domaPanel(d, pj, pjId, base, origId, hooks) {
     const upd = () => {
       const r = calcula(), n = r.c.n || 'la criatura';
       cuantas.replaceChildren(...(r.max > 1 ? [field('Cuántas doma', sel(Array.from({ length: r.max }, (z, i) => [String(i + 1), i ? (i + 1) + ' de la misma especie' : 'Una']), String(r.cant), v => { w.cant = Number(v); upd(); }), 'Le sobran puntos: caben hasta ' + r.max + '.')] : []));
-      const av = r.req.concat(r.av);
+      const av = r.req.concat(r.mal, r.av);
       res.replaceChildren(...[r.carta].filter(Boolean), ...r.lin.map(fh), ...[av.length ? h('ul', { class: 'lab-warn' }, av.map(t => h('li', { text: t }))) : null,
         r.req.length ? null : h('p', { class: 'lab-ok', text: r.fin ? 'Termina de domar a ' + n + (r.cant > 1 ? ' (' + r.cant + ')' : '') + ': gana el Rasgo Leal ' + sL(r.c.leal) + ' hacia ' + pj.nombre + '.' + (w.modo === 'mago' && w.texto !== 'replica' ? ' La doma deja un Texto de Laboratorio de nivel ' + r.P + '.' : '')
           : 'Tiene que seguir la estación siguiente, o los pierde.' })].filter(Boolean));
@@ -202,7 +203,7 @@ function domaPanel(d, pj, pjId, base, origId, hooks) {
     if (w.modo === 'mago' && numv(w.otros)) o.otros = numv(w.otros);
     if (w.modo === 'maestro' && numv(w.propio)) { o.propio = numv(w.propio); if (w.misma) o.misma = true; }
     if (r.fin && r.cant > 1) o.cant = r.cant;
-    return { out: { dom: o }, add: [] };
+    return { out: { dom: o }, add: [], mal: r.mal };
   }
   /* the card's line (elegiractividad.js) */
   function hay() {

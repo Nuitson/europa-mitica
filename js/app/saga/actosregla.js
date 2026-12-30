@@ -8,7 +8,7 @@
    servicio de una alianza), repite (las casillas que se conservan al repetirla), ini(x) (los valores de entrada), campos(x) (filas de casillas), calc(x),
    txt (la regla, en párrafos), hay(x) ({ hay } o { no }) }.
    Una casilla es { k, l, tipo: 'num' | 'txt' | 'sel' | 'chk' | 'dado' (de estrés) | 'simple' | 'extra' (la tabla de Resultados Extraordinarios), op, hint, re (al cambiar se dibuja todo otra vez) }.
-   calc devuelve { lin (el cálculo), req (lo que falta: no deja guardar), av (avisos), ok (qué pasa), px: { r, n, cat }, extra: [{ r, px, cat, et }] (filas de
+   calc devuelve { lin (el cálculo), req (lo que falta: no deja guardar), mal (requisitos de la regla que no se cumplen: tampoco, salvo en una estación pasada ya guardada), av (avisos), ok (qué pasa), px: { r, n, cat }, extra: [{ r, px, cat, et }] (filas de
    Reputación o de Informidad, aparte de los px de la estación), gasto: { Arte: peones } (en negativo, lo que se saca), libro (entra en la biblioteca),
    puntos, total, fin, guarda, add (hechizos para la ficha), desc (la descripción de la estación) y res (el resultado, en una frase) }.
    Se guarda en avance/{id}.reg = { k, …las casillas, proyecto, puntos, acumulado, total, fin, desc, res }. Nada se escribe en la ficha de otros: lo hecho
@@ -16,7 +16,7 @@
 import { h, load, store } from '../base.js';
 import { ACT_TIPOS, KEYP, S, tkey } from './state.js';
 import { field, inp, sel } from './core.js';
-import { clone, curSeason, entriesOf, habLevel, numv, pjCar, reservaVis, skey, sname, traitLevel } from './rules.js';
+import { clone, curSeason, entriesOf, habLevel, numv, pjCar, faltaVis, skey, sname, traitLevel } from './rules.js';
 import { estres } from './combate.js';
 import { dadosDe, lee, simple, simpleDe } from './crepcomun.js';
 import { tarjetaPuntos } from './tarjetaavance.js';
@@ -64,7 +64,10 @@ function actosPanel(d, pj, pjId, base, origId, hooks) {
   const ctx = a => contexto(a, d, pj, pjId, base, origId, hooks);
   const F = {};   // los dados escritos a mano, sin leer todavía
   function resuelve(a) {
-    const x = ctx(a), r = Object.assign({ lin: [], req: [], av: [], extra: [], ok: '', desc: '', res: '' }, a.calc(x));
+    const x = ctx(a), r = Object.assign({ lin: [], req: [], av: [], mal: [], extra: [], ok: '', desc: '', res: '' }, a.calc(x));
+    if (a.mago && !x.mago) r.mal.unshift('Es trabajo de un magus.');
+    if (a.pide && !r.mal.length && !a.pide(x)) r.mal.push('No cumple lo que pide esta actividad.');
+    if (d.reg.gastar !== false && !(d.serv && d.serv.pg)) r.mal.push(...faltaVis(r.gasto, origId && 'obj-' + origId));
     r.extra = r.req.length ? [] : (r.extra || []).filter(e => e && e.px);
     return { x, r };
   }
@@ -106,7 +109,6 @@ function actosPanel(d, pj, pjId, base, origId, hooks) {
     { const x = ctx(a), ini = a.ini ? a.ini(x) : {}; Object.keys(ini).forEach(k => { if (d.reg[k] == null) d.reg[k] = ini[k]; }); }
     const res = h('div', { 'aria-live': 'polite' }), pinta = () => {
       const x = ctx(a), w = d.reg, nodos = [], P = a.varias ? x.proyectos() : new Map(), abiertos = [...P].filter(([id, p]) => !p.fin || id === w.proyecto);
-      if (a.mago && !x.mago) nodos.push(h('p', { class: 'note', text: 'Es trabajo de un magus.' }));
       if (abiertos.length) nodos.push(field('Trabajo', sel([['', 'Uno nuevo']].concat(abiertos.map(([id, p]) => [id, 'Continuar con «' + (p.n || 'sin nombre') + '»' + (p.acc ? ' · lleva ' + p.acc + (p.total ? ' de ' + p.total : p.acc === 1 ? ' punto' : ' puntos') : '')])), x.cur ? w.proyecto : '', v => {
         d.reg = Object.assign({ k: a.r }, a.ini ? a.ini(ctx(a)) : {}, v ? { proyecto: v } : {}); pinta();
       })));
@@ -119,8 +121,8 @@ function actosPanel(d, pj, pjId, base, origId, hooks) {
       const R = fichaRegla(a.r), Lb = libroDeRegla(a.r);
       box.replaceChildren(...nodos, vis, res, h('details', { class: 'acto-regla' }, [h('summary', { text: 'La regla («' + Lb.libro + '», pág. ' + R.pag + ')' })].concat((a.txt || [R.desc]).map(fh), [h('p', { class: 'fh' }, h('a', { href: '#' + (R.url || Lb.url) + '--' + R.sec, target: '_blank', rel: 'noopener', text: 'Leer la regla entera' }))])));
       function upd() {
-        const { x: y, r } = resuelve(a), G = Object.entries(r.gasto || {}).filter(([, n]) => numv(n) > 0), saca = Object.entries(r.gasto || {}).filter(([, n]) => numv(n) < 0), R0 = G.length && !(d.serv && d.serv.pg) ? reservaVis().arte : null, av = r.req.concat(r.av, R0 && d.reg.gastar !== false ? G.filter(([k, n]) => numv(R0[k]) < n).map(([k, n]) => 'La reserva solo tiene ' + Math.max(0, numv(R0[k])) + ' de vis de ' + k + ', y hacen falta ' + n + '.') : []);
-        vis.replaceChildren(...(G.length ? [h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: d.reg.gastar === false ? null : true, onchange: ev => { d.reg.gastar = ev.target.checked; } }),
+        const { x: y, r } = resuelve(a), G = Object.entries(r.gasto || {}).filter(([, n]) => numv(n) > 0), saca = Object.entries(r.gasto || {}).filter(([, n]) => numv(n) < 0), av = r.req.concat(r.mal, r.av);
+        vis.replaceChildren(...(G.length ? [h('label', { class: 'chk' }, [h('input', { type: 'checkbox', checked: d.reg.gastar === false ? null : true, onchange: ev => { d.reg.gastar = ev.target.checked; upd(); const c2 = vis.querySelector('input'); if (c2) c2.focus(); } }),
           h('span', { text: 'Gastar ' + G.map(([k, n]) => n + (n === 1 ? ' peón' : ' peones') + ' de ' + k).join(' y ') + ' de la reserva' })])] : []));
         const ajena = hooks.conAventura();
         if (a.px) { const n = r.px && !r.req.length ? (r.px.ya ? r.px.n : y.mengua(r.px.n)) : 0; if (n > 0 && r.px.r && !ajena) hooks.poner(r.px.r, n, { cat: r.px.cat }); else hooks.quitar(); }
@@ -151,7 +153,7 @@ function actosPanel(d, pj, pjId, base, origId, hooks) {
     const g = Object.fromEntries(Object.entries(r.gasto || {}).filter(([, n]) => numv(n) && !(n > 0 && d.reg.gastar === false)));
     if (Object.keys(g).length) o.gasto = g;
     if (r.libro) o.libro = r.libro;
-    return { out: { reg: o }, add: (r.add || []).filter(y => !(pj.hechizos || []).some(z => tkey(z.n) === tkey(y.n) && z.est !== origId)) };
+    return { out: { reg: o }, mal: r.mal, add: (r.add || []).filter(y => !(pj.hechizos || []).some(z => tkey(z.n) === tkey(y.n) && z.est !== origId)) };
   }
   /* las líneas de las tarjetas: { tipo: { hay } o { no } } (elegiractividad.js) */
   function hay() {
