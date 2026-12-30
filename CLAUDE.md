@@ -29,3 +29,23 @@ Seguir siempre estas normas. Detalles de la web en `README.md`.
 - Sube la versión de `CACHE` en `sw.js`.
 - Un módulo nuevo se enlaza en `index.html` (`modulepreload`) y en `FILES` de `sw.js`.
 - Si cambia cómo se usa o se instala algo, actualiza `README.md`.
+
+## Normas de estilo
+
+Valen para toda pantalla nueva o que se cambie. Cuando el usuario fije un estilo nuevo, se añade aquí con su propio apartado.
+
+### Desplegables
+
+Todos los desplegables llevan **dibujo y lista propia**, nunca la del navegador. El modelo es el editor de personajes.
+
+- **Un número pequeño no es un desplegable:** el valor de un rasgo, un nivel o un año van con − y + (`pasos()`, `js/app/saga/core.js`), y también se pueden escribir.
+- **Cómo se ponen:** se escribe un `<select>` normal (o un `<input list>` si se puede escribir otra cosa) y se llama a `desplegables(raíz)` (`js/app/saga/desplegable.js`) una vez sobre el formulario o la ventana. Cambia los que hay y los que se añadan después. El `<select>` sigue debajo: `value`, `disabled`, la clase `need`, `focus()` y el aviso `change` funcionan como siempre. No se hace otro desplegable a mano.
+- **Dibujo en cada opción:** lo decide `data-dd` en el control (`casa`, `virtud`, `hab`, `genero`…). Las Artes, los reinos, las Casas y las Características salen solos, sin `data-dd`. Una lista nueva se añade en `DE`, en `js/app/saga/iconosdesplegable.js`, con los dibujos que la web ya tiene (símbolos de las Artes, `ICONOS`, `img/vd`, `img/vt`, `img/defecto`). Si no hay ninguno que valga, se dibuja uno del mismo trazo (24×24, línea de 1,6). El dibujo tiene que decir qué es la opción: nada de barras, medidores ni adornos. Ninguna se queda sin él; el círculo de puntos es solo para «ninguno», «todos» y «sin elegir».
+- **Color:** el del Arte, si es un Arte; en lo demás, el de la web (`--blood`). Nada de colores sueltos: vale en el tema claro y en el oscuro.
+- **Texto:** el nombre en la primera línea y lo que ayuda a elegir (qué da, qué cuesta) en la segunda. Si es de un libro, se copia literal. En el botón, solo el nombre.
+- **Opción que no se puede elegir:** se ve apagada y dice el motivo. Se escribe en la opción: `disabled` y «Nombre — motivo».
+- **Listas largas:** con más de 10 opciones sale el buscador solo; por grupos (`<optgroup>`) si se pueden agrupar.
+- **Falta por elegir:** la clase `need` en el `<select>` pone el borde dorado; el error lo pone `falta(select, mensaje)`, como en los demás campos.
+- **Rótulo:** siempre un `field(…)`, un `cell(…)` o un `aria-label`: el botón lo lee.
+- **Se comprueba** con ratón, con teclado (flechas, Intro, Escape, escribir para buscar) y a 390 px de ancho, sin que la lista se salga de la pantalla.
+- Los de fuera del editor de personajes que aún son del navegador se pasan a este estilo cuando se toque su pantalla.
