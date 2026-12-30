@@ -1,7 +1,7 @@
 /* El editor de personajes: por pestañas (pestanas.js; al crear, por pasos), con los puntos siempre arriba, cada aviso en su pestaña con el
    botón que lo arregla, y las Virtudes, los Defectos y los hechizos plegados en una línea que se abre al pulsarla. */
 import { imgVd } from '../imagenvd.js';
-import { ARTS, ARTS_F, ARTS_T, artVar, avisaEmbed, cancelaEmbed, fmt, h, load, norm, scrollHint, store } from '../base.js';
+import { ABBR, ARTS, ARTS_F, ARTS_T, artOf, artVar, avisaEmbed, cancelaEmbed, fmt, h, load, norm, scrollHint, store } from '../base.js';
 import { page } from '../views.js';
 import { conAvances } from '../saga/avances.js';
 import { gruposMisterio, misteriosDe } from '../saga/rdomisterio.js';
@@ -769,6 +769,33 @@ function viewEditor(id, override, opts) {
   // the Mastery of a spell today: with its seasons and its adjustment
   const maeEst = x => deEst.dom[tkey(x.n || '')] || 0;
   const maeNiv = x => abLvl(Math.max(0, maeIni(x) + maeEst(x) + numv(x.maestriaAj)));
+  /* the boxes of a spell's Mastery. Without seasons there is no adjustment: − and + change the starting px */
+  function maePx(x, luego) {
+    const ponIni = v => { const L = abLvl(v), q = v - abCost(L); if (L) x.maestria = L; else delete x.maestria; if (q) x.maestriaMas = q; else delete x.maestriaMas; };
+    return pxCajas({ n: 'Maestría de ' + (x.n || 'el hechizo'), get est() { return maeEst(x); }, m: 1, mana: 0, nivel: abLvl, coste: abCost, luego: luego, ini: () => maeIni(x), ponIni: ponIni, aj: () => (conEst ? x.maestriaAj : 0),
+      ponAj: v => { if (!conEst) ponIni(Math.max(0, maeIni(x) + v)); else if (v) x.maestriaAj = v; else delete x.maestriaAj; } });
+  }
+  /* the special abilities of a mastered spell, one for each level of its Mastery (Magia Hermética): in its card and under its row in «Habilidades» */
+  function dominio(x, luego) {
+    const tiene = () => (Array.isArray(x.domEsp) ? x.domEsp : []), veces = k => tiene().filter(y => y === k).length;
+    const cnt = h('small', { class: 'fh' });
+    const bots = ESPECIALES.flatMap(e => (e.dos ? [[e, 1, e.n], [e, 2, e.n + ' (2.ª vez)']] : [[e, 1, e.n]])).map(([e, n, rot]) => ({ e, n, el: h('button', { type: 'button', class: 'chip dom-b', onclick: () => {
+      const v = veces(e.k) >= n ? n - 1 : n;
+      x.domEsp = tiene().filter(y => y !== e.k).concat(Array.from({ length: v }, () => e.k)); pinta(); refresh(); if (luego) luego(); } }, rot) }));
+    const lista = h('div', { class: 'dom-l' }, bots.map(b => b.el));
+    const el = h('div', { class: 'dom-esp', role: 'group', 'aria-label': 'Habilidades de dominio de ' + (x.n || 'el hechizo') }, [h('span', { class: 'fl', text: 'Habilidades de dominio' }), cnt, lista]);
+    function pinta() {
+      const m = maeNiv(x), t = tiene().length;
+      cnt.textContent = !m && !t ? 'Con Maestría 1 se elige la primera.' : t + ' de ' + m + (t > m ? ' (más de las que da la Maestría)' : t < m ? ': falta' + (m - t > 1 ? 'n ' : ' ') + (m - t) + ' por elegir' : '');
+      lista.hidden = !m && !t;
+      bots.forEach(b => {
+        const si = veces(b.e.k) >= b.n, no = si ? '' : b.n > 1 && veces(b.e.k) < b.n - 1 ? 'Antes, la primera vez' : t >= m ? 'Ya tiene las ' + m + ' que da su Maestría: quita una o sube de nivel' : '';
+        b.el.setAttribute('aria-pressed', String(si)); b.el.disabled = !!no; b.el.title = b.e.t + (no ? ' — ' + no + '.' : '');
+      });
+    }
+    pinta();
+    return { el, pinta };
+  }
   const seasonXp = n => { const live = filaHab(now.hab, n); return live ? live.xp - live.base : 0; };
   // the bar over them: a search, and only the ones the character has
   let habQ = '', habMias = false;
@@ -857,6 +884,27 @@ function viewEditor(id, override, opts) {
     if (cajas) row.append(cajas.menos, cajas.lv, cajas.mas, ...cajas.cajas, esp); else row.append(menos, lv, mas, fa, px, esp);
     return row;
   }
+  /* the Mastery of the spells is an Ability too: its own section, after the others. The spells without it are folded away */
+  let verSinMae = false;
+  function drawMae() {
+    habGrid.querySelectorAll('[data-mae]').forEach(e => e.remove());
+    const q = norm(habQ).split(/\s+/).filter(Boolean), con = x => maeIni(x) + maeEst(x) > 0 || numv(x.maestriaAj) > 0 || (Array.isArray(x.domEsp) && x.domEsp.length > 0);
+    const todos = d.hechizos.filter(x => String(x.n || '').trim() && q.every(w => norm('Maestría de hechizos: ' + x.n).includes(w)) && (!habMias || con(x)));
+    if (!todos.length) return 0;
+    const pon = (el) => { el.dataset.mae = '1'; habGrid.appendChild(el); }, sin = q.length ? [] : todos.filter(x => !con(x));
+    pon(h('div', { class: 'hg-h' }, [h('span', { class: 'hg-t' }, [iconoCat('Arcanas'), 'Maestría de hechizos']), h('i', { text: 'Nivel' }), ...(conEst ? COLS.map(([t, x]) => h('i', { text: t, title: x })) : [h('i', { text: 'Faltan' }), h('i', { text: 'PX' })])]));
+    todos.filter(x => verSinMae || !sin.includes(x)).sort((a, b) => a.n.localeCompare(b.n, 'es')).forEach(x => {
+      const avisa = () => { const p = spPinta.get(x); if (p) p(); }, dom = dominio(x, avisa), row = h('div', { class: 'hg-row' });
+      let ya = false;
+      const c = maePx(x, eff => { row.classList.toggle('zero', !eff); dom.pinta(); dom.el.hidden = !maeNiv(x) && !(x.domEsp || []).length; if (ya) avisa(); });
+      row.append(h('span', { class: 'hg-n' }, h('span', { class: 'hg-nt' }, [artOf(x.forma) ? h('span', { class: 'ab-ico', 'aria-hidden': 'true' }, h('i', { class: 'er-a art-' + ABBR[artOf(x.forma)].toLowerCase(), style: '--a:' + artVar(artOf(x.forma)) })) : iconoCat('Arcanas'), x.n])),
+        c.menos, c.lv, c.mas, ...(conEst ? c.cajas : [c.cajas[4], c.cajas[0]]), dom.el);
+      c.upd(); ya = true;
+      pon(row);
+    });
+    if (sin.length) pon(h('button', { type: 'button', class: 'btn ghost', 'aria-expanded': String(verSinMae), onclick: () => { verSinMae = !verSinMae; drawMae(); } }, verSinMae ? 'Ocultar los hechizos sin Maestría' : 'Ver los hechizos sin Maestría (' + sin.length + ')'));
+    return todos.length;
+  }
   function drawHab(focusKey) {
     const F = vdEffects(d), cap = abilityCap(ageOf(d)), ax = accessOf(d);
     const sup = (d.virtudes || []).some(x => x && String(x.n || '').trim() && norm(catOf(x, 'virtud')) === 'sobrenatural');
@@ -876,6 +924,7 @@ function viewEditor(id, override, opts) {
       list.filter(a => ver || !vacio(a)).forEach(a => habGrid.appendChild(habCell(a, F, cap, cat)));
       if (n) habGrid.appendChild(h('button', { type: 'button', class: 'btn ghost', 'aria-expanded': ver ? 'true' : 'false', onclick: () => { if (ver) verOficios.delete(cat); else verOficios.add(cat); drawHab(); } }, ver ? 'Ocultar los oficios' : 'Ver los oficios (' + n + ')'));
     });
+    hay += drawMae();
     if (!hay) {
       const q = habQ.trim();
       habGrid.appendChild(h('p', { class: 'fh', text: q ? 'Ninguna habilidad se llama así.' : 'Todavía no tiene ninguna habilidad.' }));
@@ -962,7 +1011,7 @@ function viewEditor(id, override, opts) {
     return true;
   }
 /* each spell in a line; pressed, it opens its fields, made only then. The bar over them searches, sorts and filters (saga/filtros.js) */
-  const spAbre = new WeakSet();
+  const spAbre = new WeakSet(), spPinta = new WeakMap();
   const spLista = lista([{ k: 'Nombre', t: 'texto' }, { k: 'Técnica', t: 'lista' }, { k: 'Forma', t: 'lista' }, { k: 'Nivel', t: 'num' }, { k: 'Maestría', t: 'num' }]);
   function spCampos(x, cuerpo) {
     const nameIn = inp(x.n, v => { x.n = v; if (x.cat && x.cat !== '-') delete x.cat; }, { 'aria-label': 'Hechizo', placeholder: dlHech ? 'Nombre (o elige del catálogo)' : 'Nombre del hechizo', list: dlHech, 'data-dd': 'hechizo' });
@@ -994,23 +1043,13 @@ function viewEditor(id, override, opts) {
       cell('Objetivo', inp(x.obj, v => { x.obj = v; drawDz(); }, { 'aria-label': 'Objetivo', list: dlObj, 'data-dd': 'objetivo' })),
       cell('Notas', inp(x.nota, v => { x.nota = v; }, { 'aria-label': 'Notas' }))].filter(Boolean)));
     // with seasons, its Mastery goes by px, like an Ability
-    const mae = conEst ? pxCajas({ n: 'Maestría', get est() { return maeEst(x); }, m: 1, mana: 0, nivel: abLvl, coste: abCost, luego: () => { espCnt.textContent = cuentaEsp(); },
-      ini: () => maeIni(x), ponIni: v => { const L = abLvl(v), q = v - abCost(L); if (L) x.maestria = L; else delete x.maestria; if (q) x.maestriaMas = q; else delete x.maestriaMas; },
-      aj: () => x.maestriaAj, ponAj: v => { if (v) x.maestriaAj = v; else delete x.maestriaAj; } }) : null;
-    if (mae) { cuerpo.appendChild(pxFicha('Maestría', mae)); nameIn.addEventListener('input', mae.upd); }
+    const mae = conEst ? maePx(x, () => {}) : null;
+    if (mae) { cuerpo.appendChild(pxFicha('Maestría', mae)); nameIn.addEventListener('input', mae.upd); mae.upd(); }
+    const dom = dominio(x);
+    cuerpo.appendChild(dom.el);
+    ['input', 'change', 'click'].forEach(ev => cuerpo.addEventListener(ev, dom.pinta));
     cuerpo.appendChild(h('div', { class: 'sp-dz' }, [h('label', null, [h('span', { text: 'Base' }), bIn]), h('label', null, [h('span', { text: 'Complejidad' }), cIn]), dzOut]));
     drawDz();
-    // the special abilities of a mastered spell: one for each level of the Ability (Magia Hermética)
-    const espN = k => (Array.isArray(x.domEsp) ? x.domEsp : []).filter(y => y === k).length;
-    const espSet = (k, veces) => { x.domEsp = (Array.isArray(x.domEsp) ? x.domEsp : []).filter(y => y !== k).concat(Array.from({ length: veces }, () => k)); espCnt.textContent = cuentaEsp(); };
-    const cuentaEsp = () => { const n = (Array.isArray(x.domEsp) ? x.domEsp.length : 0), m = maeNiv(x); return n + ' de ' + m + (n > m ? ' (más de las que da la Maestría)' : ''); };
-    const espCnt = h('small', { class: 'fh', text: cuentaEsp() });
-    if (mae) mae.upd();
-    const espBox = h('div', { class: 'actions' }, ESPECIALES.map(e => {
-      const mk = (n, rot) => { const c1 = h('input', { type: 'checkbox', checked: espN(e.k) >= n ? true : null, 'aria-label': rot }); c1.addEventListener('change', () => espSet(e.k, c1.checked ? n : n - 1)); return h('label', { class: 'chk', title: e.t }, [c1, h('span', { text: rot })]); };
-      return e.dos ? h('span', null, [mk(1, e.n), mk(2, e.n + ' (2.ª vez)')]) : mk(1, e.n);
-    }));
-    cuerpo.appendChild(h('details', { class: 'sp-desc', open: Array.isArray(x.domEsp) && x.domEsp.length ? true : null }, [h('summary', { text: 'Habilidades especiales del hechizo dominado' }), h('p', { class: 'fh', text: 'Una por cada nivel de la Maestría: ' }), espBox, espCnt]));
     // requirements of the spell (Hermetic Spells): the lowest Art of each kind counts
     const reqLista = () => (Array.isArray(x.req) ? x.req : []);
     const reqBox = h('div', { class: 'actions' });
@@ -1051,6 +1090,8 @@ function viewEditor(id, override, opts) {
     };
     cab.addEventListener('click', () => { if (spAbre.has(x)) spAbre.delete(x); else spAbre.add(x); pinta(); });
     ['input', 'change', 'click'].forEach(ev => cuerpo.addEventListener(ev, pintaCab));
+    ['input', 'change', 'click'].forEach(ev => cuerpo.addEventListener(ev, drawMae));
+    spPinta.set(x, () => { foco = false; pintaCab(); cuerpo.replaceChildren(); pinta(); });   // (its Mastery changed in «Habilidades»)
     pintaCab(); pinta();
     return card;
   }
@@ -1058,6 +1099,7 @@ function viewEditor(id, override, opts) {
     if (focusLast) spLista.limpia();   // (the new one, in sight)
     spLista.pon(d.hechizos.map((x, i) => ({ el: spCard(x, focusLast && i === d.hechizos.length - 1),
       v: { get Nombre() { return x.n; }, get Técnica() { return x.tec; }, get Forma() { return x.forma; }, get Nivel() { return x.nivel; }, get Maestría() { return maeNiv(x) || ''; } } })), 'Todavía no tiene hechizos.');
+    drawMae();
     refresh();
   }
   const spBots = h('div', { class: 'actions' }, [h('button', { type: 'button', class: 'btn', onclick: () => (hechCat().list.length ? openSpells() : aMano()) }, 'Elegir hechizos'),
