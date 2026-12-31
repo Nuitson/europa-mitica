@@ -1,5 +1,6 @@
 """Dibuja las imágenes de las tarjetas de actividad de la estación (img/actividades/*.svg), con el fondo del color de su grupo.
-Uso: python herramientas/dibujos_actividades.py img/actividades
+OJO: los SVG de img/actividades ya son otros, hechos con Copilot. No ejecutar este script sobre esa carpeta: los pisaría.
+Uso: python herramientas/dibujos_actividades.py <otra carpeta>
 Para una actividad nueva: se añade su dibujo a D, el nombre a DIBUJO en js/app/saga/elegiractividad.js y el archivo a FILES en sw.js."""
 import os,sys
 O=sys.argv[1]
