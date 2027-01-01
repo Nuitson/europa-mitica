@@ -8,8 +8,9 @@
      lista de la galería (galeria.js: pi, pn). La foto de la ubicación encendida (o, sin ninguna, la del lugar) es el fondo,
      con su nombre abajo; todo lo demás, ventanitas encima, que cada uno mueve y amplía para sí (saga/ventanitas.js). Si solo
      hay nombres, salen grandes en el centro; lo que no tiene foto no sale con solo «Imagen».
-   - Lo cerrado a miniatura (pm) se queda en las esquinas: los PNJ abajo a la izquierda y lo demás arriba; al pulsarlo, su
-     imagen, su nombre y las notas.
+   - Lo cerrado a miniatura (pm) se queda en filas: los PNJ abajo, de lado a lado de la escena (la barra sube por encima), y
+     lo demás arriba; con el ratón o el teclado encima sale su nombre y, al pulsarlo, su imagen, su nombre y las notas. El
+     icono «Personajes» de la barra abre una ventana con las miniaturas de los PNJ, más grandes.
    - Lo nuevo entra con un fundido; los nombres, despacio, saliendo de un desenfoque y abriéndose desde el centro, con dos
      rayas que crecen a los lados. Un lugar o una imagen que llega habiendo PNJ sale delante de todo y poco a poco pasa detrás.
    - Se pone al día al momento cuando el máster cambia algo en otra ventana de este navegador, y cada pocos segundos si
@@ -33,7 +34,7 @@ import { abierto as eligiendo, cierra as cierraQuien, desmonta as desmontaQuien,
 
 const RAPIDO = 4000;   // how often it reads the saga while open (the changes from this browser arrive at once)
 const FRENTE = 7300;   // how long a new place stays in front of the characters (css: pr-frente)
-const P = { root: null, esc: null, lado: null, barra: null, full: null, aviso: null, fondos: null, vents: null, arriba: null, abajo: null, vacio: null, v: null, fondo: null, frente: null, antes: null, celdas: new Map(), minis: new Map(), lados: new Map(), firmaLado: '', reloj: null, quieto: null, lock: null, ro: null, notas: null };
+const P = { root: null, esc: null, lado: null, barra: null, full: null, aviso: null, fondos: null, vents: null, arriba: null, abajo: null, vacio: null, v: null, fondo: null, frente: null, antes: null, celdas: new Map(), minis: new Map(), lados: new Map(), firmaLado: '', reloj: null, quieto: null, lock: null, ro: null, notas: null, globo: null, globoDe: null, perBot: null, pers: null };
 const fuera = () => location.hash !== '#presentacion';
 const sagaN = () => (window.EM_WEB && window.EM_WEB.saga && window.EM_WEB.saga.nombre) || 'Europa Mítica';
 const inicial = n => String(n || '?').trim().slice(0, 1).toUpperCase();
@@ -133,6 +134,7 @@ function vaciaEsc() {
   quitaFrente();
   [P.fondos, P.vents, P.arriba, P.abajo].forEach(el => el.replaceChildren());
   P.celdas.clear(); P.minis.clear(); P.fondo = null; P.antes = null; P.vacio.hidden = true;
+  ocultaNombre(); cierraPers(); P.perBot.hidden = true; P.root.style.setProperty('--minis', '0px');
 }
 // the picture behind everything, changing with a crossfade, and its name
 function pintaFondo(x) {
@@ -217,16 +219,20 @@ function sube(el) {
   const c = P.celdas.get(el.dataset.id);
   if (c) el.style.zIndex = (c.pnj ? 20000 : 10000) + (++ORDEN % 9000);
 }
-// the thumbnails: the characters from the bottom left corner, the rest from the top one
+// the thumbnails: rows of the characters resting on the bottom edge, of the rest under the top one
 function pintaMinis(L) {
   const nuevos = new Map();
   L.forEach(x => {
     const f = [x.n, x.src, x.k].join('|');
     let m = P.minis.get(x.id);
     if (!m || m.f !== f) {
-      const el = h('button', { type: 'button', class: 'pr-mini' + (m ? '' : ' entra'), title: x.n || 'Imagen', 'aria-label': (x.n || 'Imagen') + ': ver y leer las notas' },
+      const el = h('button', { type: 'button', class: 'pr-mini' + (m ? '' : ' entra'), 'aria-label': (x.n || 'Imagen') + ': ver y leer las notas' },
         x.src ? h('img', { src: x.src, alt: '', draggable: 'false' }) : h('span', { 'aria-hidden': 'true', text: inicial(x.n) }));
-      el.addEventListener('click', () => abreNotas(P.minis.get(x.id).x, el, true));
+      el.addEventListener('click', () => { ocultaNombre(); abreNotas(P.minis.get(x.id).x, el, true); });
+      el.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') muestraNombre(el, x.id); });
+      el.addEventListener('focus', () => { if (el.matches(':focus-visible')) muestraNombre(el, x.id); });
+      el.addEventListener('pointerleave', ocultaNombre);
+      el.addEventListener('blur', ocultaNombre);
       if (m) m.el.replaceWith(el);
       m = { el: el, f: f };
     }
@@ -235,12 +241,84 @@ function pintaMinis(L) {
   });
   [[P.arriba, false], [P.abajo, true]].forEach(([box, pnj]) => coloca(box, L.filter(x => (x.k === 'pnj') === pnj).map(x => nuevos.get(x.id).el)));
   P.minis = nuevos;
+  if (P.globoDe && !P.globoDe.isConnected) ocultaNombre();
+  pintaPers();
+}
+// the name of the thumbnail under the mouse or the keyboard: one label in the scene, so the rows do not clip it
+function muestraNombre(el, id) {
+  const m = P.minis.get(id), g = P.globo;
+  if (!m) return;
+  P.globoDe = el;
+  g.textContent = m.x.n || 'Imagen';
+  g.style.left = '0px';
+  g.hidden = false;
+  const r = P.esc.getBoundingClientRect(), a = el.getBoundingClientRect();
+  g.style.left = Math.round(Math.max(4, Math.min(r.width - g.offsetWidth - 4, a.left - r.left + (a.width - g.offsetWidth) / 2))) + 'px';
+  g.style.top = Math.round(P.arriba.contains(el) ? a.bottom - r.top + 4 : a.top - r.top - g.offsetHeight - 4) + 'px';
+}
+function ocultaNombre() { if (P.globo) { P.globo.hidden = true; P.globoDe = null; } }
+/* ---------- «Personajes»: the characters' thumbnails, bigger and with their names, in a little window by the bar */
+const pnjMinis = () => [...P.minis.values()].filter(m => m.x.k === 'pnj').map(m => m.x);
+function abrePers() {
+  if (P.pers) { cierraPers(); return; }
+  cierraNotas();
+  const lista = h('div', { class: 'pr-pers-l' });
+  const box = h('div', { class: 'pr-notas pr-pers', role: 'dialog', 'aria-label': 'Personajes' }, [
+    h('div', { class: 'pr-notas-cab' }, [h('b', { text: 'Personajes' }), h('button', { type: 'button', class: 'pr-notas-x', 'aria-label': 'Cerrar los personajes', onclick: () => cierraPers(true) }, '×')]),
+    lista]);
+  P.root.appendChild(box);
+  P.pers = { el: box, lista: lista, firma: '' };
+  P.perBot.setAttribute('aria-expanded', 'true');
+  pintaPers();
+  cuenta();
+  situaPers();
+  const uno = lista.querySelector('button');
+  if (uno) uno.focus({ preventScroll: true });
+}
+// (the polling comes by every few seconds: drawn again only when something changes, keeping the focus and the scroll)
+function pintaPers() {
+  const L = pnjMinis();
+  P.perBot.hidden = !L.length;
+  if (!P.pers) return;
+  if (!L.length) { cierraPers(); return; }
+  const firma = JSON.stringify(L.map(x => [x.id, x.n, x.src]));
+  if (firma === P.pers.firma) return;
+  P.pers.firma = firma;
+  const lista = P.pers.lista, y = lista.scrollTop, foco = lista.contains(document.activeElement) ? document.activeElement.dataset.id : null;
+  lista.replaceChildren(...L.map(x => h('button', { type: 'button', class: 'pr-per', 'data-id': x.id, 'aria-label': (x.n || 'Imagen') + ': ver y leer las notas', onclick: () => notasDesdePers(x.id) }, [
+    h('span', { class: 'pr-per-f' }, x.src ? h('img', { src: x.src, alt: '', draggable: 'false' }) : h('span', { 'aria-hidden': 'true', text: inicial(x.n) })),
+    h('span', { class: 'pr-per-n', text: x.n || 'Imagen' })])));
+  lista.scrollTop = y;
+  const el = foco && [...lista.children].find(b => b.dataset.id === foco);
+  if (el) el.focus({ preventScroll: true });
+}
+// the notes open beside the thumbnail of the bottom row, which stays when this window goes
+function notasDesdePers(id) {
+  const m = P.minis.get(id);
+  cierraPers();
+  if (m) abreNotas(m.x, m.el, true);
+}
+// above the bar (under it, when it is at the top), centred on its icon and whole inside the window
+function situaPers() {
+  if (!P.pers) return;
+  const box = P.pers.el, b = P.barra, i = P.perBot.getBoundingClientRect(), W = P.root.clientWidth, H = P.root.clientHeight;
+  const w = Math.min(420, W - 24), enAlto = b.offsetTop < 20, libre = enAlto ? H - b.offsetTop - b.offsetHeight - 20 : b.offsetTop - 20;
+  const cabe = libre >= 180;   // (a very low window: over the bar, from the top)
+  Object.assign(box.style, { width: w + 'px', left: Math.round(Math.max(12, Math.min(W - 12 - w, i.left + (i.width - w) / 2))) + 'px',
+    maxHeight: (cabe ? libre : H - 24) + 'px', top: !cabe ? '12px' : enAlto ? (b.offsetTop + b.offsetHeight + 8) + 'px' : 'auto', bottom: cabe && !enAlto ? (H - b.offsetTop + 8) + 'px' : 'auto' });
+}
+function cierraPers(foco) {
+  if (!P.pers) return;
+  P.pers.el.remove(); P.pers = null;
+  P.perBot.setAttribute('aria-expanded', 'false');
+  if (foco) P.perBot.focus({ preventScroll: true });
 }
 // how many notes each has
 function cuenta() {
   const n = x => String(notasVis(...refDe(x)).length || '');
   P.celdas.forEach(c => { c.el.dataset.notas = c.el.classList.contains('pr-vent') ? n(c.x) : ''; });
   P.minis.forEach(m => { m.el.dataset.notas = n(m.x); });
+  if (P.pers) [...P.pers.lista.children].forEach(b => { const m = P.minis.get(b.dataset.id); if (m) b.firstChild.dataset.notas = n(m.x); });
   if (P.fondo) P.fondo.el.dataset.notas = n(P.fondo.x);
 }
 /* ---------- a new place, in front of the characters until it slowly goes behind them */
@@ -295,24 +373,27 @@ function yaEntro(el) { setTimeout(() => { el.classList.remove('entra'); if (P.ro
 // where everything goes, in the room the bar and the thumbnails leave
 function encaja() {
   if (!P.root) return;
-  const r = P.esc.getBoundingClientRect(), b = P.barra, br = b.getBoundingClientRect();
+  const r = P.esc.getBoundingClientRect(), b = P.barra;
   if (!r.width) return;
+  // the characters' thumbnails rest on the bottom edge: a bar at the bottom goes up above them (with room for a name)
+  P.root.style.setProperty('--minis', (P.abajo.childElementCount ? P.abajo.offsetHeight + 16 : 0) + 'px');
   // what the bar covers, at the top or at the bottom (offsetTop: it does not count its hiding)
+  const br = b.getBoundingClientRect();
   let arriba = 0, abajo = 0;
   if (br.width && br.left < r.right && br.right > r.left && b.offsetTop < r.bottom && b.offsetTop + b.offsetHeight > r.top) {
-    if (b.offsetTop - r.top < r.height / 2) arriba = b.offsetTop + b.offsetHeight - r.top + 6; else abajo = r.bottom - b.offsetTop + 6;
+    if (b.offsetTop - r.top < 20) arriba = b.offsetTop + b.offsetHeight - r.top + 6; else abajo = r.bottom - b.offsetTop + 6;
   }
   P.esc.style.setProperty('--arriba', (arriba || 8) + 'px');
-  // the characters' thumbnails go beside the bar; without room for one there, above it
-  const hueco = abajo ? br.left - r.left - 16 : r.width - 16, encima = hueco < 70;
-  P.abajo.style.maxWidth = (encima ? r.width - 16 : hueco) + 'px';
-  P.abajo.style.bottom = (encima ? abajo : 8) + 'px';
-  const cap = P.fondo && P.fondo.cap;
-  if (cap) cap.style.bottom = (abajo || 10) + 'px';
-  if (P.vents.classList.contains('solo-nom')) { ajustaNombres(); return; }
-  P.v.coloca([...P.celdas.values()], {
-    arriba: Math.max(arriba, P.arriba.childElementCount ? P.arriba.offsetTop + P.arriba.offsetHeight + 6 : 0),
-    abajo: Math.max(cap ? (abajo || 10) + cap.offsetHeight + 4 : abajo, P.abajo.childElementCount ? r.height - P.abajo.offsetTop + 6 : 0) });
+  situaPers();
+  // what the bar and the thumbnails take, on each side
+  const techo = Math.max(arriba, P.arriba.childElementCount ? P.arriba.offsetTop + P.arriba.offsetHeight + 6 : 0);
+  const suelo = Math.max(abajo, P.abajo.childElementCount ? r.height - P.abajo.offsetTop + 6 : 0);
+  const cap = P.fondo && P.fondo.cap, solo = P.vents.classList.contains('solo-nom');
+  if (cap) cap.style.bottom = (suelo || 10) + 'px';
+  P.vents.style.paddingTop = solo && techo ? 'max(5vmin, ' + techo + 'px)' : '';
+  P.vents.style.paddingBottom = solo && suelo ? 'max(5vmin, ' + suelo + 'px)' : '';
+  if (solo) { ajustaNombres(); return; }
+  P.v.coloca([...P.celdas.values()], { arriba: techo, abajo: cap ? (suelo || 10) + cap.offsetHeight + 4 : suelo });
   sigue();
 }
 // the names alone: big, with air around them (a long one takes two lines)
@@ -334,6 +415,7 @@ const notasVis = (par, ref) => notasDe(par, ref).filter(y => !(y.oculta && panta
 function abreNotas(x, ancla, mini) {
   if (P.notas && P.notas.id === x.id && P.notas.mini === !!mini) { cierraNotas(); return; }
   cierraNotas();
+  cierraPers();
   const [par, ref] = refDe(x), n = x.n || 'esta imagen';
   const list = h('ul', { class: 'pn-list' });
   const ta = h('textarea', { rows: 3, maxlength: '1500', 'aria-label': 'Tu nota sobre ' + n, placeholder: 'Lo que sabéis, sospecháis o queréis recordar de ' + n + '…' });
@@ -380,15 +462,19 @@ function cierraNotas() { if (P.notas) { P.notas.el.remove(); P.notas = null; } }
 function crear() {
   const fondos = h('div', { class: 'pr-fondos' }), vents = h('div', { class: 'pr-vents' }), vacio = h('p', { class: 'pr-vacio', hidden: true });
   const arriba = h('div', { class: 'pr-minis arriba' }), abajo = h('div', { class: 'pr-minis abajo' });
-  const esc = h('div', { class: 'pres-esc' }, [fondos, vacio, vents, arriba, abajo]);
+  const globo = h('div', { class: 'pr-globo', 'aria-hidden': 'true', hidden: true });
+  const esc = h('div', { class: 'pres-esc' }, [fondos, vacio, vents, arriba, abajo, globo]);
+  [arriba, abajo].forEach(el => el.addEventListener('scroll', ocultaNombre));
   const lado = h('ul', { class: 'pres-lado', 'aria-label': 'Los jugadores' });
   const aviso = h('p', { class: 'pres-aviso', hidden: true });
   const full = h('button', { type: 'button', class: 'seg', title: 'Tecla F o doble clic', onclick: () => pantallaCompleta() }, 'Pantalla completa');
   const cerrar = h('button', { type: 'button', class: 'seg', onclick: () => { window.close(); setTimeout(() => { if (!window.closed) location.hash = S.owner === true ? '#master--galeria' : '#personajes'; }, 250); } }, 'Cerrar');
-  const barra = h('div', { class: 'pres-barra', role: 'toolbar', 'aria-label': 'Presentación' }, [full, cerrar]);
+  const perBot = h('button', { type: 'button', class: 'seg pres-pers', 'aria-label': 'Personajes', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', hidden: true, onclick: () => abrePers(),
+    html: '<svg viewBox="0 0 480 480" aria-hidden="true" focusable="false"><use href="img/iconos-ui.svg#pnj"/></svg>' });   // (the PNJ one of the side menu, saga/home.js)
+  const barra = h('div', { class: 'pres-barra', role: 'toolbar', 'aria-label': 'Presentación' }, [perBot, full, cerrar]);
   const root = h('div', { class: 'pres', role: 'region', 'aria-label': 'Presentación de la galería' }, [h('div', { class: 'pres-main' }, [esc, aviso]), h('aside', { class: 'pres-der' }, lado), barra]);
   document.body.appendChild(root);
-  Object.assign(P, { root: root, fondos: fondos, vents: vents, arriba: arriba, abajo: abajo, vacio: vacio, esc: esc, lado: lado, barra: barra, full: full, aviso: aviso });
+  Object.assign(P, { root: root, fondos: fondos, vents: vents, arriba: arriba, abajo: abajo, vacio: vacio, esc: esc, lado: lado, barra: barra, full: full, aviso: aviso, globo: globo, perBot: perBot });
   P.v = ventanitas(esc, { abre: c => abreNotas(c.x, c.img || c.el), cierra: cierraNotas, movida: c => { if (P.frente && P.frente.id === c.id) sigue(); } });
   vents.addEventListener('pointerdown', e => { const el = e.target.closest('.pr-vent'); if (el) sube(el); });
   vents.addEventListener('focusin', e => { const el = e.target.closest('.pr-vent'); if (el) sube(el); });
@@ -397,17 +483,20 @@ function crear() {
   fondos.addEventListener('click', e => {
     clearTimeout(espera);
     if (e.detail > 1 || !P.fondo) return;
-    if (P.notas) { cierraNotas(); return; }
+    if (P.notas || P.pers) { cierraNotas(); cierraPers(); return; }
     const p = { left: e.clientX, right: e.clientX, top: e.clientY, bottom: e.clientY };
     espera = setTimeout(() => { if (P.root && P.fondo) abreNotas(P.fondo.x, { getBoundingClientRect: () => p }); }, 280);
   });
   // the bar and the pointer go away when the mouse is still
-  const despierta = () => { root.classList.remove('quieto'); clearTimeout(P.quieto); P.quieto = setTimeout(() => { if (!barra.matches(':hover, :focus-within') && !P.notas) root.classList.add('quieto'); }, 2600); };
+  const despierta = () => { root.classList.remove('quieto'); clearTimeout(P.quieto); P.quieto = setTimeout(() => { if (!barra.matches(':hover, :focus-within') && !P.notas && !P.pers) root.classList.add('quieto'); }, 2600); };
   ['pointermove', 'pointerdown', 'keydown'].forEach(t => root.addEventListener(t, despierta));
   despierta();
   root.addEventListener('dblclick', e => { if (!e.target.closest('.pres-barra, .pr-notas, .pr-quien, .pr-vent, .pr-mini, .ms-panel, .ms-arena') && !eligiendo()) pantallaCompleta(); });
-  // a click outside the notes folds them
-  root.addEventListener('click', e => { if (P.notas && !e.target.closest('.pr-notas, .pr-vent, .pr-mini, .pr-fondo')) cierraNotas(); });
+  // a click outside the notes folds them; outside «Personajes», closes it
+  root.addEventListener('click', e => {
+    if (P.notas && !e.target.closest('.pr-notas, .pr-vent, .pr-mini, .pr-fondo')) cierraNotas();
+    if (P.pers && !e.target.closest('.pr-pers, .pres-pers')) cierraPers();
+  });
   root.addEventListener('em:limpia', () => pinta());
   document.addEventListener('keydown', teclas);
   document.addEventListener('fullscreenchange', rotulo);
@@ -420,9 +509,10 @@ function crear() {
   rotulo();
 }
 function teclas(e) {
-  // Escape: first the selector, then the notes; with the selector open, nothing under it
+  // Escape: first the selector, then the notes, then «Personajes»; with the selector open, nothing under it
   if (!fuera() && eligiendo()) { if (e.key === 'Escape') cierraQuien(true); return; }
   if (!fuera() && e.key === 'Escape' && P.notas) { cierraNotas(); return; }
+  if (!fuera() && e.key === 'Escape' && P.pers) { cierraPers(true); return; }
   if (fuera() || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '')) return;
   const k = e.key.toLowerCase();
   if (k === 'f') { e.preventDefault(); pantallaCompleta(); }
@@ -453,11 +543,12 @@ function salir() {
   document.removeEventListener('visibilitychange', despiertaPantalla);
   window.removeEventListener('hashchange', salir);
   cierraNotas();
+  cierraPers();
   quitaFrente();
   desmontaMesa();
   desmontaQuien();
   P.root.remove();
-  Object.assign(P, { root: null, esc: null, lado: null, barra: null, full: null, aviso: null, fondos: null, vents: null, arriba: null, abajo: null, vacio: null, v: null, fondo: null, frente: null, antes: null, celdas: new Map(), minis: new Map(), lados: new Map(), firmaLado: '', reloj: null, quieto: null, lock: null, ro: null, notas: null });
+  Object.assign(P, { root: null, esc: null, lado: null, barra: null, full: null, aviso: null, fondos: null, vents: null, arriba: null, abajo: null, vacio: null, v: null, fondo: null, frente: null, antes: null, celdas: new Map(), minis: new Map(), lados: new Map(), firmaLado: '', reloj: null, quieto: null, lock: null, ro: null, notas: null, globo: null, globoDe: null, perBot: null, pers: null });
   document.body.classList.remove('pres-on');
 }
 

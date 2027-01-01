@@ -8,11 +8,12 @@
      lugar}) en columnas y los PNJ como tarjetones (pnj → en: id del lugar o de la ubicación; sin él, «PNJ sin lugar»). Las
      tarjetas se mantienen pulsadas y se mueven (arrastrable); su orden es el de los arrays guardados. Cada cosa se abre en una ventana que sigue a la saga (ventanaViva). Quitar un lugar o una
      ubicación nunca borra PNJ.
-   - Lo que el máster muestra de una partida (el ojo) sale a los jugadores en la ventana flotante de la galería
-     (saga/galeria.js), y ahí pueden apuntar notas sobre ello (pnotas/{id}: par, ref, texto, autor, nombre), que el máster
+   - Lo que el máster muestra de una partida («Mostrar a los jugadores», en su ventana) sale a los jugadores en la ventana
+     flotante de la galería (saga/galeria.js), y ahí pueden apuntar notas sobre ello (pnotas/{id}: par, ref, texto, autor, nombre), que el máster
      lee dentro de la partida. Cada nota solo la cambia quien la escribió (o un máster).
    - Cada personaje, lugar, imagen o mapa tiene sus botones «Imagen» y «Nombre» para el modo presentación
-     (saga/presentacion.js): lo que se activa sale en esa pantalla, sin pasar por la ventana flotante de los jugadores.
+     (saga/presentacion.js): lo que se activa sale en esa pantalla, sin pasar por la ventana flotante de los jugadores. El ojo
+     de las tarjetas hace lo mismo por pasos: nada, la imagen, la imagen y el nombre.
    - Un personaje no jugador puede tener ficha (pj: personajes/{id}): «Crear un PNJ» y «Una plantilla» abren el editor
      de PNJ, que al guardarlo lo pone en la partida y vuelve a ella (creation/editor.js); también se añade uno que ya tiene
      la saga. Su retrato va primero entre sus fotos.
@@ -32,7 +33,7 @@ import { CLASES, claseSrc } from './iconosdesplegable.js';
 import { tarjetasSel } from './tarjetasel.js';
 import { AURA_TIPOS, AURA_X, auraTxt, curSeason, newId, sagaSede, sname } from './rules.js';
 import { writeEstado } from './seasons.js';
-import { botonMini, botonesPantalla, fotoSrc, galeria, guarda, nuevoId, controlesGaleria, subirFotos } from './galeria.js';
+import { botonMini, botonesPantalla, fotoSrc, galeria, guarda, nuevoId, controlesGaleria, pasoPantalla, subirFotos } from './galeria.js';
 import { fechaDeHoy, fechaTxt, openPasarDias, openPremios, porRellenar, seccionEscenas, temporada } from './escenas.js';
 import { viewReglas } from './reglas.js';
 import { viewCalendario } from './calendario.js';
@@ -736,13 +737,46 @@ function tarjeta(c, k, e) {
     notas.length ? h('details', { class: 'pn-box' }, [h('summary', { text: 'Notas de los jugadores · ' + notas.length }), h('ul', { class: 'pn-list' }, notas.map(x => notaLi(x, c.can)))]) : null])];
 }
 /* ---------- the board of places */
-const OJOS = on => '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>' + (on ? '' : '<path d="M4 20L20 4"/>') + '</svg>';
-// one touch: the players see it in their window, or no longer
+// the eye of each step: crossed out (nothing), open (its picture) and open over a line, its name (also with the name alone)
+const ojoSvg = d => '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>';
+const OJO_ABIERTO = '<path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>';
+const OJOS = [ojoSvg(OJO_ABIERTO + '<path d="M4 20L20 4"/>'), ojoSvg(OJO_ABIERTO), ojoSvg('<g transform="translate(0 -3)">' + OJO_ABIERTO + '</g><path d="M7 20h10"/>')];
+const PASOS = ['nada', 'imagen', 'imagen y nombre', 'solo el nombre'];
+/* what is on the screen of the presentation (saga/galeria.js, pasoPantalla): right click, or holding a finger or a pen on it,
+   one step more; left click, one less; with the keyboard, the arrows. (The players' window is the button in its own window) */
 function ojo(c, e) {
   if (!c.can) return null;
-  const g = enGaleria(c.id, e), ve = !!g && g.ver !== false;
-  return h('button', { type: 'button', class: 'par-ojo', 'aria-pressed': String(ve), 'aria-label': 'Mostrar a los jugadores: ' + e.n, title: ve ? 'Los jugadores lo ven: quitarlo' : 'Mostrar a los jugadores', 'data-fk': 'ojo-' + e.id, html: OJOS(ve),
-    onclick: ev => { ev.currentTarget.disabled = true; mostrar(c.id, e, !ve); } });
+  const g = enGaleria(c.id, e), n = !g || !(g.pi || g.pn) ? 0 : g.pi && g.pn ? 2 : g.pi ? 1 : 3;
+  const estado = PASOS[n] + (n && g.pm ? ', en miniatura' : ''), gesto = 'Clic derecho: siguiente; clic izquierdo: anterior';
+  const paso = dir => pasoPantalla({ par: c.id, ref: e.id, n: e.n, sub: e.sub, fotos: e.fotos, pj: e.pj }, dir);
+  const b = h('button', { type: 'button', class: 'par-ojo par-paso', 'aria-pressed': String(n > 0), 'aria-label': 'Presentación: ' + e.n + ' (' + estado + '). ' + gesto, title: 'En la presentación: ' + estado + '. ' + gesto, 'data-fk': 'ojo-' + e.id, html: OJOS[Math.min(n, 2)] });
+  // (a held finger: its click, if it comes, does not undo the step; and the long press of Android is not a right click)
+  let reloj = 0, hecho = false, puntero = '', x0 = 0, y0 = 0;
+  const suelta = () => clearTimeout(reloj);
+  b.addEventListener('pointerdown', ev => {
+    suelta(); hecho = false; puntero = ev.pointerType;
+    if (ev.button !== 0 || !ev.isPrimary || puntero === 'mouse') return;
+    x0 = ev.clientX; y0 = ev.clientY;
+    reloj = setTimeout(() => {
+      if (!b.isConnected) return;
+      hecho = true;
+      if (navigator.vibrate) { try { navigator.vibrate(15); } catch (k) { /* not allowed */ } }
+      paso(1);
+    }, 500);
+  });
+  b.addEventListener('pointermove', ev => { if (Math.hypot(ev.clientX - x0, ev.clientY - y0) > 10) suelta(); });
+  b.addEventListener('pointerup', suelta);
+  b.addEventListener('pointercancel', suelta);
+  b.addEventListener('click', ev => { if (hecho && ev.detail) { hecho = false; return; } paso(-1); });
+  b.addEventListener('contextmenu', ev => { ev.preventDefault(); if (puntero !== 'touch' && puntero !== 'pen') paso(1); });
+  b.addEventListener('keydown', ev => {
+    puntero = '';
+    const dir = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[ev.key];
+    if (!dir || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;   // (Alt + arrows move the card)
+    ev.preventDefault(); ev.stopPropagation();
+    paso(dir);
+  });
+  return b;
 }
 // beside the eye, what is on the screen of the presentation: into its thumbnail, or back
 function aMini(c, e) {

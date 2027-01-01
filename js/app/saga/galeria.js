@@ -103,6 +103,13 @@ const mismo = base => x => (!!base.id && x.id === base.id) || (!!base.par && x.p
 const apaga = x => { delete x.pi; delete x.pn; delete x.pm; delete x.t; };
 // what came only for the screen leaves the gallery with it
 const limpia = L => L.filter(x => !(x.par && x.ver === false && !x.pi && !x.pn));
+// a part of a game comes into the gallery, hidden from the players' window
+function traeAGaleria(g, base) {
+  const x = { id: nuevoId(), n: base.n, sub: base.sub, fotos: base.fotos || [], ver: false, par: base.par, ref: base.ref };
+  if (base.pj) x.pj = base.pj;   // a PNJ with a sheet: its portrait goes first
+  g.items.push(x);
+  return x;
+}
 // onto the scene (nueva: it was not on the screen). Only one location is behind all: its picture takes the others out
 function aEscena(g, x, nueva) {
   const ubi = tipoDe(x) === 'ubis';
@@ -115,9 +122,7 @@ function enPantalla(base, k, on) {
     let x = g.items.find(mismo(base));
     if (!x) {
       if (!on || !base.par) return false;
-      x = { id: nuevoId(), n: base.n, sub: base.sub, fotos: base.fotos || [], ver: false, par: base.par, ref: base.ref };
-      if (base.pj) x.pj = base.pj;   // a PNJ with a sheet: its portrait goes first
-      g.items.push(x);
+      x = traeAGaleria(g, base);
     }
     const nueva = !x.pi && !x.pn;
     x[k] = on;
@@ -132,6 +137,27 @@ function enMiniatura(base, on) {
     const x = g.items.find(mismo(base));
     if (!x || !(x.pi || x.pn)) return false;
     if (on) x.pm = true; else aEscena(g, x);
+    g.items = limpia(g.items);
+  });
+}
+/* the eye of a game's cards (saga/partidas.js), one step forwards (dir 1) or back (-1): nothing, its picture, its picture and
+   name. The step is worked out from what is saved, in the queue, so that quick clicks follow one another. A thumbnail comes
+   back to the scene going forwards and stays one going back, while something is left on */
+function pasoPantalla(base, dir) {
+  return enCola(g => {
+    let x = g.items.find(mismo(base));
+    const pi = !!(x && x.pi), pn = !!(x && x.pn), foto = !!(fotosDe(base).length || (x && fotosDe(x).length));
+    if (dir < 0) {
+      if (!pi && !pn) return false;
+      if (pi && pn && foto) delete x.pn; else apaga(x);
+    } else if (x && x.pm) aEscena(g, x);
+    else {
+      const k = !pi && !pn ? (foto ? 'pi' : 'pn') : !pn ? 'pn' : !pi && foto ? 'pi' : '';
+      if (!k || (!x && !base.par)) return false;
+      if (!x) x = traeAGaleria(g, base);
+      x[k] = true;
+      aEscena(g, x, !pi && !pn);
+    }
     g.items = limpia(g.items);
   });
 }
@@ -397,4 +423,4 @@ function crear() {
   return { root: root, panel: panel, body: body, titulo: titulo, tab: tab, tabN: tabN, aviso: aviso };
 }
 
-export { botonGaleria, botonMini, botonesPantalla, fotoSrc, fotosDe, galeria, galeriaFlotante, guarda, jugadoresMesa, jugadoresPres, nuevoId, presAcciones, subirFotos, controlesGaleria, tipoDe };
+export { botonGaleria, botonMini, pasoPantalla, botonesPantalla, fotoSrc, fotosDe, galeria, galeriaFlotante, guarda, jugadoresMesa, jugadoresPres, nuevoId, presAcciones, subirFotos, controlesGaleria, tipoDe };
