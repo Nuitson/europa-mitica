@@ -122,9 +122,10 @@ function scrollHint(el, current) {
 }
 
 /* a dialog on top of the page: everything else is inert (no focus, hidden from screen readers) until it closes,
-   except the status messages (#toast), which must still be announced; returns the function that undoes it */
+   except the status messages (#toast), which must still be announced, and the way back from «Ver como jugador» (gate.js);
+   returns the function that undoes it */
 function inertOthers(top) {
-  const set = [...document.body.children].filter(el => el !== top && el.id !== 'toast' && !el.inert);
+  const set = [...document.body.children].filter(el => el !== top && el.id !== 'toast' && !el.classList.contains('vista-jugador') && !el.inert);
   set.forEach(el => { el.inert = true; });
   return () => set.forEach(el => { el.inert = false; });
 }

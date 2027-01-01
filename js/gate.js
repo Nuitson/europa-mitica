@@ -8,7 +8,7 @@ if (/[?&]embed=/.test(location.search)) document.documentElement.classList.add('
 (function () {
 'use strict';
 const CFG = window.EM_CONFIG || {};
-const K_ED = 'em:ayudas-ediciones', K_SES = 'em:sesion', K_ARC = 'em:archivo:', K_MSG = 'em:aviso', K_ZONA = 'em:zona', K_LAST = 'em:ultima', K_INV = 'em:unirse', K_VISTA = 'em:vista';
+const K_ED = 'em:ayudas-ediciones', K_SES = 'em:sesion', K_ARC = 'em:archivo:', K_MSG = 'em:aviso', K_ZONA = 'em:zona', K_LAST = 'em:ultima', K_INV = 'em:unirse', K_VISTA = 'em:vista', K_VISTA_POS = 'em:vista-pos';
 const POLL_MS = 15000;
 const APP = new URL('app/main.js', document.currentScript.src).href; // the app's modules, next to this script
 const CUENTA = new URL('cuenta.js', document.currentScript.src).href; // the account screens, loaded when needed
@@ -332,11 +332,50 @@ async function startApp(ses) {
   if (ses.vista && !document.documentElement.classList.contains('embed')) avisoVista(ses.vista);
 }
 
-/* the fixed note while a master sees the saga as a player, with the way out (also on the presentation window) */
+/* the floating note while a master sees the saga as a player, with the way back (also on the presentation window). It stays above
+   the dialogs (js/app/base.js leaves it out of inertOthers) and can be dragged out of the way */
 function avisoVista(v) {
   document.body.classList.add('vista-on');
-  document.body.appendChild(el('div', { class: 'vista-jugador', role: 'status' }, [ojo(), el('span', { class: 'vista-t', text: 'Ves la saga como ' + v.nombre }),
-    el('button', { type: 'button', class: 'btn', text: 'Salir', onclick: () => { quitaVista(); location.reload(); } })]));
+  const caja = el('div', { class: 'vista-jugador', role: 'status' }, [ojo(), el('span', { class: 'vista-t', text: 'Ves la saga como ' + v.nombre }),
+    el('button', { type: 'button', class: 'btn', text: 'Volver a máster', onclick: () => { quitaVista(); location.reload(); } })]);
+  document.body.appendChild(caja);
+  arrastrable(caja);
+}
+
+/* dragged from anywhere but its button, never off the screen; where it was left is kept in this tab */
+function arrastrable(caja) {
+  let pos = null, asido = null;
+  try { const p = JSON.parse(lsGet(K_VISTA_POS, true)); if (p && isFinite(p.x) && isFinite(p.y)) pos = p; } catch (e) { pos = null; }
+  const dentro = (n, max) => Math.max(0, Math.min(n, max));
+  const coloca = () => {
+    if (!pos) return;   // (never moved: where the style sheet puts it)
+    const s = caja.style, raiz = document.documentElement;
+    s.transform = 'none'; s.bottom = 'auto';
+    s.left = dentro(pos.x, raiz.clientWidth - caja.offsetWidth) + 'px';
+    s.top = dentro(pos.y, raiz.clientHeight - caja.offsetHeight) + 'px';
+  };
+  caja.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || e.target.closest('button')) return;
+    e.preventDefault();   // (no text selected while dragging)
+    const r = caja.getBoundingClientRect();
+    asido = { id: e.pointerId, x: e.clientX - r.left, y: e.clientY - r.top };
+    caja.setPointerCapture(e.pointerId);
+  });
+  caja.addEventListener('pointermove', e => {
+    if (!asido || e.pointerId !== asido.id) return;
+    pos = { x: e.clientX - asido.x, y: e.clientY - asido.y };
+    coloca();
+  });
+  caja.addEventListener('lostpointercapture', () => {
+    asido = null;
+    if (!pos) return;
+    const r = caja.getBoundingClientRect();
+    pos = { x: Math.round(r.left), y: Math.round(r.top) };
+    lsSet(K_VISTA_POS, JSON.stringify(pos), true);
+  });
+  window.addEventListener('resize', coloca);
+  if (window.ResizeObserver) new ResizeObserver(coloca).observe(caja);   // (its text changes size: the font, the translation)
+  coloca();
 }
 
 /* the master's «Ver como jugador»: with one player, or none, straight in; with more, they unfold underneath to choose */

@@ -2781,10 +2781,11 @@ body.gate-on > .topbar, body.gate-on > .shell, body.gate-on > .scrim, body.gate-
 .sess-vj { display: flex; align-items: center; gap: 7px; min-height: 36px; padding: 5px 8px; text-align: left; font: 400 15.5px/1.2 var(--f-body); color: var(--ink); background: none; border: 1px solid var(--rule-2); border-radius: 6px; cursor: pointer; }
 .sess-vj:hover { border-color: var(--blood-ink); }
 .sess-err { margin: 0; letter-spacing: normal; text-transform: none; font: 400 14.5px/1.35 var(--f-body); color: var(--neg); }
-.vista-jugador { position: fixed; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 56; box-sizing: border-box; display: flex; align-items: center; gap: 9px; width: max-content; max-width: calc(100vw - 16px); padding: 6px 7px 6px 13px; border: 2px solid var(--blood); border-radius: 12px; background: var(--card); color: var(--ink); box-shadow: var(--shadow); font: 500 14px/1.25 var(--f-ui); }
+.vista-jugador { position: fixed; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 2000; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; box-sizing: border-box; display: flex; align-items: center; gap: 9px; width: max-content; max-width: calc(100vw - 16px); padding: 6px 7px 6px 13px; border: 2px solid var(--blood); border-radius: 12px; background: var(--card); color: var(--ink); box-shadow: var(--shadow); font: 500 14px/1.25 var(--f-ui); }
 .vista-jugador .vista-ojo { color: var(--blood-ink); }
 .vista-t { min-width: 0; overflow-wrap: anywhere; }
-.vista-jugador .btn { flex: none; }
+.vista-jugador:active { cursor: grabbing; }
+.vista-jugador .btn { flex: none; cursor: pointer; }
 /* (room for it: under the page and the index, and what else sits at the foot goes above it) */
 body.vista-on { padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
 body.vista-on .side { padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
@@ -5164,8 +5165,8 @@ body.pres-on .ms-aviso { display: none; }
 .pres.con-mesa:not(.limpia) .pres-barra { left: calc((100vw - clamp(280px, 27vw, 400px)) / 2); max-width: calc(100vw - clamp(280px, 27vw, 400px) - 24px); }
 .pres.en-combate .pres-esc { visibility: hidden; }
 .pres.en-combate .pr-notas { display: none; }
-.ms-panel { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--paper); color: var(--ink); border-left: 1px solid var(--rule-2); }
 .pres.en-combate .pres-barra { --minis: 0px; }
+.ms-panel { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--paper); color: var(--ink); border-left: 1px solid var(--rule-2); }
 .ms-tabs { display: flex; flex: none; border-bottom: 1px solid var(--rule-2); }
 .ms-tab { flex: 1; min-height: 44px; padding: 6px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--ink-2); font: 600 14px/1.2 var(--f-ui); cursor: pointer; }
 .ms-tab[aria-selected="true"] { color: var(--blood-ink); border-bottom-color: var(--blood); }
@@ -5665,8 +5666,8 @@ select.dd-oculto { display: none !important; }
 .par-ojo { flex: none; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid var(--rule-2); border-radius: 50%; background: var(--card); color: var(--ink-3); cursor: pointer; }
 .par-ojo svg { width: 19px; height: 19px; }
 .par-ojo[hidden] { display: none; }
-.par-ojo[aria-pressed="true"] { background: var(--blood); border-color: var(--blood); color: #fff; }
 .par-paso { touch-action: manipulation; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.par-ojo[aria-pressed="true"] { background: var(--blood); border-color: var(--blood); color: #fff; }
 /* a card that is held and moved: the button it is held by takes no selection nor the phone's long-press menu */
 .par-arrastra { cursor: grab; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .par-arrastra img { -webkit-user-drag: none; pointer-events: none; }
