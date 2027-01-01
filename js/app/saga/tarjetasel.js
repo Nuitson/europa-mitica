@@ -1,6 +1,6 @@
 /* Elegir una opción con tarjetas y su dibujo, en vez de un desplegable:
    tarjetasSel(rótulo, [{ v, n, ic, da, clic }], valor, onChange(valor), { req, nota }) da el grupo entero, con su rótulo.
-   - ic: la clave del dibujo (iconos.js); da: una línea debajo del nombre.
+   - ic: la clave del dibujo (iconos.js), o img: la dirección de una imagen; da: una línea debajo del nombre.
    - clic: la tarjeta no se elige, hace eso (abrir otra ventana).
    Por dentro son botones de radio: se mueve con las flechas y avisa con «change», como un desplegable. */
 import { h } from '../base.js';
@@ -12,7 +12,7 @@ let n = 0;
 function tarjetasSel(rotulo, ops, valor, onChange, o) {
   o = o || {};
   const id = 'tjs-' + (++n);
-  const dentro = x => [h('span', { class: 'tjs-ic', 'aria-hidden': 'true', html: ICONOS[x.ic] || ICONOS.estrella4 }), h('span', { class: 'tjs-t' }, [h('b', { text: x.n }), x.da ? h('small', { text: x.da }) : null])];
+  const dentro = x => [x.img ? h('img', { class: 'tjs-img', src: x.img, alt: '' }) : h('span', { class: 'tjs-ic', 'aria-hidden': 'true', html: ICONOS[x.ic] || ICONOS.estrella4 }), h('span', { class: 'tjs-t' }, [h('b', { text: x.n }), x.da ? h('small', { text: x.da }) : null])];
   return h('div', { class: 'fld tjs-f', role: 'radiogroup', 'aria-labelledby': id, 'aria-required': o.req ? 'true' : null }, [
     h('span', { class: 'fl', id: id }, [rotulo, o.req ? h('abbr', { class: 'req-m', title: 'Obligatorio' }, ' *') : null]),
     h('div', { class: 'tjs' }, ops.map(x => (x.clic ? h('button', { type: 'button', class: 'tjs-o', onclick: x.clic }, dentro(x))

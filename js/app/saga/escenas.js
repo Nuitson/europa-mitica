@@ -57,10 +57,10 @@ function openPasarDias(p, guarda) {
 /* ---------- the scenes */
 // [the part of the game it goes to, the button, the word for one]
 const COMANDOS = [['pnj', '@', 'Personaje'], ['lugares', '+', 'Lugar'], ['imagenes', '*', 'Imagen'], ['mapas', '$', 'Mapa']];   // [part, sign, word]
-const PALABRA = Object.fromEntries(COMANDOS.map(([k, , w]) => [k, w]));
+const PALABRA = Object.assign(Object.fromEntries(COMANDOS.map(([k, , w]) => [k, w])), { ubis: 'Ubicación' });   // («+» also finds the locations)
 const PARTE = Object.fromEntries(COMANDOS.map(([k, s]) => [s, k]));
 const resumen = t => { const s = String(t || '').replace(/\s+/g, ' ').trim(); return s.length > 140 ? s.slice(0, 137).replace(/\s+\S*$/, '') + '…' : s; };
-const cuantos = esc => COMANDOS.map(([k, , w]) => { const n = (esc.refs || []).filter(r => r.k === k).length; return n ? n + ' ' + (n === 1 ? w : k === 'imagenes' ? 'imágenes' : w + (k === 'lugares' ? 'es' : 's')).toLowerCase() : ''; }).filter(Boolean).join(' · ');
+const cuantos = esc => COMANDOS.map(([k, , w]) => { const n = (esc.refs || []).filter(r => r.k === k || (k === 'lugares' && r.k === 'ubis')).length; return n ? n + ' ' + (n === 1 ? w : k === 'imagenes' ? 'imágenes' : w + (k === 'lugares' ? 'es' : 's')).toLowerCase() : ''; }).filter(Boolean).join(' · ');
 
 // the game's document (p is partidas.js's copy, without its id: found by when it was made)
 const rutaDe = p => { const id = p.creado ? Object.keys(S.par || {}).find(k => S.par[k] && S.par[k].creado === p.creado) : null; return id ? ['partidas/' + id] : []; };
@@ -77,7 +77,9 @@ function openEscena(p, escId, can, guarda) {
   const apunta = (k, nombre) => {
     const n = nombre.replace(/\s+/g, ' ').trim().slice(0, 100);
     if (!n) return false;
-    const ya = p[k].find(e => tkey(e.n) === tkey(n));
+    let ya = p[k].find(e => tkey(e.n) === tkey(n));
+    // a location of the game, noted with «+»
+    if (!ya && k === 'lugares') { const u = p.ubis.find(e => tkey(e.n) === tkey(n)); if (u) { k = 'ubis'; ya = u; } }
     if (!refs.some(r => r.k === k && (ya ? r.id === ya.id : r.n && tkey(r.n) === tkey(n)))) refs.push(ya ? { k: k, id: ya.id } : { k: k, id: newId(n), n: n });
     pintaChips();
     return true;
@@ -88,6 +90,7 @@ function openEscena(p, escId, can, guarda) {
     const pon = (n, nota, elige) => { const nn = norm(n); if (!vistos.has(nn) && nn.includes(q)) { vistos.add(nn); out.push({ t: n, nota: nota, elige: elige }); } };
     const deLaPartida = n => () => { apunta(k, n); return n; };
     p[k].forEach(e => pon(e.n, e.sub || 'En la partida', deLaPartida(e.n)));
+    if (k === 'lugares') p.ubis.forEach(e => pon(e.n, 'Ubicación de ' + ((p.lugares.find(l => l.id === e.lugar) || {}).n || ''), () => { apunta('ubis', e.n); return e.n; }));
     refs.filter(r => r.k === k && r.n).forEach(r => pon(r.n, 'Nuevo en esta escena', deLaPartida(r.n)));
     if (k === 'pnj') {
       const fichas = Object.keys(S.pj).map(id => Object.assign({ _id: id }, S.pj[id])).filter(x => x.nombre && x.activo !== false)
@@ -177,13 +180,10 @@ function openEscena(p, escId, can, guarda) {
   if (can && !vieja) setTimeout(() => tIn.focus(), 30);
 }
 
-/* at the top of a game: its day, «Añadir escena», «Pasar días» and the scenes' cards. guarda(msg) saves the game p */
+/* the «Escenas» tab of a game: «Añadir escena» and the scenes' cards. guarda(msg) saves the game p */
 function seccionEscenas(p, can, guarda) {
-  const sec = h('section', { class: 'esc-sec', 'aria-labelledby': 'esc-h' }, [h('h3', { id: 'esc-h', text: 'Escenas' + (p.escenas.length ? ' · ' + p.escenas.length : '') })]);
-  sec.appendChild(h('div', { class: 'actions esc-bar' }, [
-    can ? h('button', { type: 'button', class: 'btn', onclick: () => openEscena(p, null, can, guarda) }, 'Añadir escena') : null,
-    can ? h('button', { type: 'button', class: 'btn ghost', onclick: () => openPasarDias(p, guarda) }, 'Pasar días') : null,
-    h('span', { class: 'esc-dia', text: 'Día de la partida: ' + fechaTxt(fechaDeHoy(p)) })].filter(Boolean)));
+  const sec = h('section', { class: 'esc-sec', 'aria-label': 'Escenas' });
+  if (can) sec.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn', 'data-fk': 'mas-escena', onclick: () => openEscena(p, null, can, guarda) }, 'Añadir escena')));
   if (p.escenas.length) sec.appendChild(h('ul', { class: 'esc-cards' }, p.escenas.map((e, i) => h('li', null, h('button', { type: 'button', class: 'esc-card', onclick: () => openEscena(p, e.id, can, guarda) }, [
     h('small', { class: 'esc-meta', text: 'Escena ' + (i + 1) + (e.fecha ? ' · ' + fechaTxt(e.fecha) : '') }), h('b', { text: e.t }),
     e.texto ? h('span', { class: 'esc-res', text: resumen(e.texto) }) : null, cuantos(e) ? h('small', { class: 'esc-meta', text: cuantos(e) }) : null])))));
@@ -234,6 +234,7 @@ function openPremios(pid, p, marca) {
   revisa();
   pxTodos.addEventListener('input', () => filas.forEach(f => { if (!f.ya) f.px.value = pxTodos.value; }));
   const est = sel(SEASONS.map((s, i) => [i + 1, s]), d.est, v => { d.est = Number(v); revisa(); });
+  est.dataset.dd = 'estacion';
   const anio = inp(d.anio, v => { const n = parseInt(v, 10); if (n) { d.anio = n; revisa(); } }, { type: 'number', min: '1000', max: '1500', inputmode: 'numeric' });
   const ok = h('button', { type: 'button', class: 'btn' }, 'Repartir');
   const body = [h('details', { class: 'cr-card', open: true }, [h('summary', null, h('b', { text: 'Cómo se reparten' }))].concat(AYUDA.map(([t, x]) => h('p', { class: 'fh' }, [h('b', { text: t + ': ' }), x])))),
@@ -283,4 +284,4 @@ const diasAventura = x => { const p = x && S.par && S.par[x.partida]; return (p 
 const mesesPerdidos = dias => Math.max(0, Math.min(3, Math.floor((Number(dias) || 0) / 30)));
 const premioTxt = pr => 'Partida «' + pr.n + '»: ' + pr.px + ' px' + (pr.hab && pr.hab.length ? ', solo en ' + pr.hab.join(', ') : '') + '.';
 
-export { aventurasDe, diasAventura, diasDe, mesesPerdidos, openPremios, porRellenar, premioTxt, seccionEscenas, temporada };
+export { aventurasDe, diasAventura, diasDe, fechaDeHoy, fechaTxt, mesesPerdidos, openPasarDias, openPremios, porRellenar, premioTxt, seccionEscenas, temporada };

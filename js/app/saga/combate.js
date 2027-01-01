@@ -132,7 +132,7 @@ function openRecuperacion(id) {
     ].forEach(t => body.appendChild(h('p', { class: 'fh', text: t })));
     if (hw.muerto) body.appendChild(h('p', { class: 'warn', text: pj.nombre + ' figura como muerto.' }));
     if (!tiene.length) { body.appendChild(h('p', { class: 'note', text: 'No tiene heridas que recuperar.' })); return; }
-    const med = h('select', { 'aria-label': 'Quien le cuida' }, [h('option', { value: '', text: 'Sin cuidados médicos' })].concat(medicos.map(m => h('option', { value: String(Math.max(m.cir, m.med)), text: m.n + ' (Cirugía ' + m.cir + ', Medicina ' + m.med + ')' }))));
+    const med = h('select', { 'aria-label': 'Quien le cuida', 'data-dd': 'medico' }, [h('option', { value: '', text: 'Sin cuidados médicos' })].concat(medicos.map(m => h('option', { value: String(Math.max(m.cir, m.med)), text: m.n + ' (Cirugía ' + m.cir + ', Medicina ' + m.med + ')' }))));
     const ayuda = inp('0', () => {}, { type: 'number', inputmode: 'numeric', 'aria-label': 'Ayuda mágica', style: 'width:5.5em' });
     body.appendChild(h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Cuidados: ', med]), h('label', { class: 'fh' }, ['Ayuda mágica: ', ayuda])]));
     tiene.forEach(k => {
@@ -326,7 +326,7 @@ function openCombate() {
   function draw() {
     box.replaceChildren();
     // add combatants
-    const pick = h('select', { 'aria-label': 'Añadir personaje' }, [h('option', { value: '', text: 'Añadir un personaje de la saga…' })].concat(pjsSorted(true).concat(Object.keys(S.pj).filter(k => S.pj[k].tipo === 'Criatura').map(k => Object.assign({ _id: k }, S.pj[k]))).map(p => h('option', { value: p._id, text: p.nombre + (p.tipo === 'Criatura' ? ' (criatura)' : '') }))));
+    const pick = h('select', { 'aria-label': 'Añadir personaje', 'data-dd': 'pj' }, [h('option', { value: '', text: 'Añadir un personaje de la saga…' })].concat(pjsSorted(true).concat(Object.keys(S.pj).filter(k => S.pj[k].tipo === 'Criatura').map(k => Object.assign({ _id: k }, S.pj[k]))).map(p => h('option', { value: p._id, text: p.nombre + (p.tipo === 'Criatura' ? ' (criatura)' : '') }))));
     pick.addEventListener('change', () => { if (pick.value) { E.c.push(desdePj(pick.value)); guarda(); draw(); } });
     const add = h('button', { type: 'button', class: 'btn ghost', onclick: () => { E.c.push({ id: nuevoId(), nombre: 'Enemigo ' + E.n, ini: 0, ata: 5, def: 5, dan: 5, agu: 5, tam: 0, hab: 3, esc: 0, lid: 0, heridas: {}, fl: 0 }); guarda(); draw(); } }, '+ Enemigo a mano');
     box.appendChild(h('div', { class: 'fld-row' }, [pick, add, h('button', { type: 'button', class: 'btn ghost', onclick: () => { E.c = []; E.u = []; E.orden = []; E.ronda = 0; E.log = []; guarda(); draw(); } }, 'Vaciar')]));
@@ -339,7 +339,7 @@ function openCombate() {
       lista.appendChild(h('div', { class: 'cbt-row' + (fuera(c) ? ' out' : '') }, [
         h('b', { text: c.nombre + (u ? ' · ' + u.nombre + (u.vang === c.id ? ' (vanguardia)' : '') : '') }),
         h('span', { class: 'fh', text: (defensoresDe(c).length ? 'Defendido por ' + defensoresDe(c).map(d => d.nombre + (fuera(d) ? ' (caído)' : '')).join(', ') + (protegido(c) ? ' · protegido' : '') + ' · ' : '') + (hechas || 'sin heridas') + (nm ? ' · ' + sgn(nm) : '') + (c.presa ? ' · apresado (' + c.presa.f + ')' : '') }),
-        h('div', { class: 'fld-row' }, [sel([['', 'Defendido por…']].concat(E.c.filter(x => x.id !== c.id && !(c.defs || []).includes(x.id) && !(x.defs || []).includes(c.id)).map(x => [x.id, x.nombre])), '', v => { if (!v) return; c.defs = (c.defs || []).concat([v]); guarda(); draw(); }, { 'aria-label': 'Defendido por' })].concat((c.defs || []).map(id => h('button', { type: 'button', class: 'lnk', title: 'Quitar al defensor', onclick: () => { c.defs = c.defs.filter(x => x !== id); guarda(); draw(); } }, '× ' + ((C(id) || {}).nombre || '?')))).concat([num(c, 'ini', 'Ini'), num(c, 'ata', 'Atq'), num(c, 'def', 'Def'), num(c, 'dan', 'Daño'), num(c, 'agu', 'Agu'), num(c, 'tam', 'Tam'), num(c, 'hab', 'Hab. combate'), num(c, 'esc', 'Escudo'), num(c, 'lid', 'Liderazgo'),
+        h('div', { class: 'fld-row' }, [sel([['', 'Defendido por…']].concat(E.c.filter(x => x.id !== c.id && !(c.defs || []).includes(x.id) && !(x.defs || []).includes(c.id)).map(x => [x.id, x.nombre])), '', v => { if (!v) return; c.defs = (c.defs || []).concat([v]); guarda(); draw(); }, { 'aria-label': 'Defendido por', 'data-dd': 'combatiente' })].concat((c.defs || []).map(id => h('button', { type: 'button', class: 'lnk', title: 'Quitar al defensor', onclick: () => { c.defs = c.defs.filter(x => x !== id); guarda(); draw(); } }, '× ' + ((C(id) || {}).nombre || '?')))).concat([num(c, 'ini', 'Ini'), num(c, 'ata', 'Atq'), num(c, 'def', 'Def'), num(c, 'dan', 'Daño'), num(c, 'agu', 'Agu'), num(c, 'tam', 'Tam'), num(c, 'hab', 'Hab. combate'), num(c, 'esc', 'Escudo'), num(c, 'lid', 'Liderazgo'),
           h('button', { type: 'button', class: 'x', 'aria-label': 'Quitar', onclick: () => { E.c = E.c.filter(x => x !== c); E.u.forEach(z => { z.m = z.m.filter(x => x !== c.id); }); E.u = E.u.filter(z => z.m.length > 1); E.orden = E.orden.filter(x => x !== c.id); E.c.forEach(z => { z.defs = (z.defs || []).filter(x => x !== c.id); }); guarda(); draw(); } }, '×')]))]));
     });
     box.appendChild(h('p', { class: 'fh', text: 'Ini · Atq · Def · Daño · Aguante · Tamaño · Habilidad de combate · Escudo (su bono de Defensa) · Liderazgo' }));
@@ -355,10 +355,10 @@ function openCombate() {
       const lid = C(u.lider) || C(u.vang), max = numv(lid && lid.lid);
       const entrenable = u.m.length <= max;
       u.bonoPx = bonoGrupo(u);
-      const vang = sel(miembros.map(x => [x.id, x.nombre]), u.vang, v => { u.vang = v; guarda(); draw(); });
-      const lider = sel(miembros.map(x => [x.id, x.nombre]), u.lider || u.vang, v => { u.lider = v; guarda(); draw(); });
+      const vang = sel(miembros.map(x => [x.id, x.nombre]), u.vang, v => { u.vang = v; guarda(); draw(); }, { 'data-dd': 'combatiente' });
+      const lider = sel(miembros.map(x => [x.id, x.nombre]), u.lider || u.vang, v => { u.lider = v; guarda(); draw(); }, { 'data-dd': 'combatiente' });
       const ent = h('input', { type: 'checkbox', checked: !!u.ent, onchange: ev => { u.ent = ev.target.checked; guarda(); draw(); } });
-      const bonoSel = sel([['ata', 'Bono al ataque'], ['def', 'Bono a la defensa']], (u.bono && u.bono.a) || 'ata', v => { u.bono = { a: v }; guarda(); });
+      const bonoSel = sel([['ata', 'Bono al ataque'], ['def', 'Bono a la defensa']], (u.bono && u.bono.a) || 'ata', v => { u.bono = { a: v }; guarda(); }, { 'data-dd': 'bono' });
       gs.appendChild(h('div', { class: 'cbt-row' }, [h('b', { text: u.nombre + ' (' + u.m.length + ')' }),
         h('span', { class: 'fh', text: dif > 5 ? 'Aviso: los totales difieren en ' + dif + ' puntos. «Para cada Total de Combate, el mejor miembro del grupo no podrá superar por más de cinco puntos al peor miembro del grupo.»' : 'Totales parejos.' }),
         h('div', { class: 'fld-row' }, [h('label', { class: 'fh' }, ['Vanguardia ', vang]), h('label', { class: 'fh' }, ['Líder ', lider]), h('label', { class: 'fh' }, [ent, ' entrenado (máx. ' + max + ' luchadores)']), bonoSel,
@@ -386,11 +386,11 @@ function openCombate() {
       const c = C(actorId), u = unidadDe(c);
       const objetivos = E.c.filter(x => x.id !== c.id && !fuera(x) && !(u && u.m.includes(x.id)) && (!unidadDe(x) || unidadDe(x).vang === x.id) && !protegido(x));
       const amparados = E.c.filter(x => !fuera(x) && protegido(x));
-      const obj = sel(objetivos.map(x => [x.id, unidadDe(x) ? unidadDe(x).nombre : x.nombre]), objetivos[0] && objetivos[0].id, () => {});
+      const obj = sel(objetivos.map(x => [x.id, unidadDe(x) ? unidadDe(x).nombre : x.nombre]), objetivos[0] && objetivos[0].id, () => {}, { 'data-dd': 'combatiente' });
       const o = { sobre: false, dist: 0, mont: 0, refriega: false, presa: false, maniobra: '', fraccionar: false, partes: 2, proy: false };
       const ck = (k, t) => h('label', { class: 'fh' }, [h('input', { type: 'checkbox', onchange: ev => { o[k] = ev.target.checked; } }), ' ' + t]);
       const nIn = (k, t) => h('label', { class: 'fh' }, [t + ' ', inp('0', v => { o[k] = Number(v) || 0; }, { type: 'number', inputmode: 'numeric', style: 'width:4em', min: '0' })]);
-      const man = sel([['', '— ataque normal —']].concat(maniobras().map(m => [m[0], m[0] + ' (Ventaja ' + m[1] + ')'])), '', v => { o.maniobra = v; });
+      const man = sel([['', '— ataque normal —']].concat(maniobras().map(m => [m[0], m[0] + ' (Ventaja ' + m[1] + ')'])), '', v => { o.maniobra = v; }, { 'data-dd': 'maniobra' });
       const atk = h('button', { type: 'button', class: 'btn' }, 'Atacar');
       atk.addEventListener('click', () => { if (!obj.value) { toast('No hay objetivo.'); return; } ataca(statsDe(c) === c ? c : C(u.vang), obj.value, o); });
       if (amparados.length) box.appendChild(h('p', { class: 'fh', text: amparados.map(x => x.nombre + ' está defendido por ' + defensoresDe(x).filter(d => !fuera(d)).map(d => d.nombre).join(' y ') + '. «El personaje defendido solo podrá ser herido si los defensores pifian o quedan incapacitados.»').join('. ') + '.' }));
@@ -417,7 +417,7 @@ function openPeligros(preselect) {
   const body = h('div', { class: 'cbt' });
   const res = h('p', { class: 'note', 'aria-live': 'polite' });
   const pjs = pjsSorted(true);
-  const quien = sel(pjs.map(p => [p._id, p.nombre]), pjs[0] && pjs[0]._id, () => {});
+  const quien = sel(pjs.map(p => [p._id, p.nombre]), pjs[0] && pjs[0]._id, () => {}, { 'data-dd': 'pj' });
   const dif = inp('6', () => {}, { type: 'number', inputmode: 'numeric', style: 'width:5em', 'aria-label': 'Dificultad' });
   const vit = id => numv(pjCar(S.pj[id] || {}).Vitalidad);
   const aplicaHerida = (id, k) => { if (!k || !canWrite()) return; const w = heridasDe(S.pj[id]); w[k] += 1; saveHurt(id, { heridas: w }); };
@@ -442,8 +442,8 @@ function openPeligros(preselect) {
     h('ul', { class: 'fh' }, CARENCIAS.map(c => h('li', { text: c[0] + ': un intervalo cada ' + c[1] + ' (' + c[2] + ').' }))),
     h('p', { class: 'fh', text: 'El Factor de Dificultad para la primera tirada es de 3, e incrementa en uno por cada intervalo de tiempo transcurrido. Cuando el personaje falla una tirada pierde un nivel de Fatiga. Cuando quede inconsciente debido a la pérdida de fatiga, el siguiente fallo le ocasionará una Herida Leve. Esta herida se agrava un nivel cada vez que se vuelva a fallar. Las heridas recibidas por las carencias se tratan con Medicina. Los niveles de Fatiga perdidos debido a la carencia de agua o comida son niveles de Fatiga por Agotamiento, y se recuperan una vez el personaje ha comido o bebido. Los niveles de Fatiga perdidos por carencia de aire son por Fatiga Breve.' })]));
   // injuries
-  const fuente = sel(CALOR.map(c => [c[1], c[0] + ' (+' + c[1] + ')']).concat(IMPACTOS.map(c => [c[1], c[0] + ' (+' + c[1] + ')'])), 5, () => {});
-  const sup = sel(SUPERFICIE.map(s => [s[1], s[0]]), 1, () => {});
+  const fuente = sel(CALOR.map(c => [c[1], c[0] + ' (+' + c[1] + ')']).concat(IMPACTOS.map(c => [c[1], c[0] + ' (+' + c[1] + ')'])), 5, () => {}, { 'data-dd': 'dano' });
+  const sup = sel(SUPERFICIE.map(s => [s[1], s[0]]), 1, () => {}, { 'data-dd': 'superficie' });
   const medio = inp('0', () => {}, { type: 'number', inputmode: 'numeric', min: '0', style: 'width:5em', 'aria-label': 'Medios metros de caída' });
   const tirarLes = h('button', { type: 'button', class: 'btn ghost' }, 'Tirar la lesión');
   tirarLes.addEventListener('click', () => {

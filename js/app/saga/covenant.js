@@ -292,7 +292,7 @@ function masterTribunales() {
   sec.appendChild(h('h2', { class: 'm-h', id: 'm-tr-h', text: 'Tribunales y alianzas' }));
   sec.appendChild(h('p', { class: 'doc-blurb', text: 'Los Tribunales salen en el índice, en la sección del máster, con sus alianzas dentro: las de los libros de Tribunales (con sus magi y sus fichas) y las que añadas. Oculta los que no uses en la saga.' }));
   const hidden = tribHidden(), can = canWrite();
-  sec.appendChild(field('Tribunal de la alianza de la saga', sel(TRIBUNALES, sagaTrib(), v => { writeEstado({ tribunal: v }, sagaCov().n + ': ' + tribTitle(v)); }, { disabled: can ? null : true, style: 'max-width:320px' })));
+  sec.appendChild(field('Tribunal de la alianza de la saga', sel(TRIBUNALES, sagaTrib(), v => { writeEstado({ tribunal: v }, sagaCov().n + ': ' + tribTitle(v)); }, { disabled: can ? null : true, style: 'max-width:320px', 'data-dd': 'tribunal' })));
   const row = h('div', { class: 'hb-row m-trib', role: 'group', 'aria-label': 'Tribunales que salen en el índice' });
   TRIBUNALES.forEach(([k, n]) => {
     const on = !hidden.has(k), cnt = covenantsOf(k).length;

@@ -79,6 +79,9 @@ function allSeen() { return SUBS.every(([, k]) => S.seen[k]); }
 
 let chTimer = null;
 function sagaChanged() { resetIndex(); clearTimeout(chTimer); chTimer = setTimeout(applySagaChange, 60); }
+/* for what is not the page and must follow the saga, such as an open window (partidas.js); returns the function that stops it */
+const OYENTES_SAGA = new Set();
+function alCambiarSaga(fn) { OYENTES_SAGA.add(fn); return () => OYENTES_SAGA.delete(fn); }
 function hasLive(blocks) {
   // the saga library's lab texts also change with the seasons (saga/library.js)
   return (blocks || []).some(b => b.live || b.t === 'dynvis' || b.t === 'dyntes' || b.t === 'pjlink' || (R.tableRows && R.tableRows.is(b)) || (b.t === 'cols' && b.items.some(c => hasLive(c)))
@@ -89,7 +92,10 @@ function applySagaChange() {
   // the light effects follow the aura where the saga is (once its state has come; without a connection, the saga's own)
   if (S.seen.estado || !S.db) ponAura(auraOculta() ? null : auraNow());   // (none while the players do not know which aura it is)
   renderSagaSide();
-  if (modalOpen()) { pendingRerender = true; return; }
+  OYENTES_SAGA.forEach(fn => fn());
+  // (nor under a window of cards, desplegable.js: its control would go from under the finger)
+  // (nor while a card is being moved, partidas.js)
+  if (modalOpen() || document.querySelector('.dd-pop:not([hidden])') || document.body.classList.contains('par-arrastrando')) { pendingRerender = true; return; }
   const raw = currentRaw();
   const parts = raw.split('--');
   const doc = DOCS[parts[0]];
@@ -113,6 +119,8 @@ function applySagaChange() {
   if (box) box.replaceWith(homeSaga());
   document.querySelectorAll('.glance').forEach(el => { if (el._g) el.replaceWith(glanceNode(el._g)); });
 }
+
+['dd-cerrado', 'arrastre-fin'].forEach(t => document.addEventListener(t, () => { if (pendingRerender && !modalOpen()) { pendingRerender = false; sagaChanged(); } }));
 
 /* ---------- writes */
 /* opts.conflicto: when someone saved the document after this page read it (a write with { si: true }), say 'conflicto' instead of
@@ -225,6 +233,10 @@ function toast(msg) {
 }
 
 /* ---------- form bits */
+/* what a screen does to every window opened while it is on (master.js: its drop-downs): each is given the window before it goes into the page.
+   (A «var» and a function: a module of a cycle may register before this one has run.) */
+var alAbrir;
+function alAbrirModal(fn) { (alAbrir || (alAbrir = [])).push(fn); }
 /* guard (optional): a function that says, when closing would lose something, what the player would lose (a text), or '' / null if nothing.
    The ×, Escape and a click outside ask first; the returned close() always closes (after saving), and close.ask() is the asking one (for «Cancelar»). */
 function openModal(title, body, actions, guard) {
@@ -265,6 +277,7 @@ function openModal(title, body, actions, guard) {
   // Back, or a link inside: the dialog belongs to the page it was opened on. What is pending is saved (the guard); what cannot be, is said
   const alHash = () => { const m = guard ? guard() : ''; if (m) setTimeout(() => toast('Se ha cerrado la ventana. ' + m), 0); close(); };
   window.addEventListener('hashchange', alHash);
+  (alAbrir || []).forEach(fn => fn(box));
   document.body.appendChild(box);
   document.body.classList.add('modal-on');
   release = inertOthers(box); // the keyboard stays in the dialog
@@ -370,7 +383,7 @@ function datalist(id, values) {
 }
 function seasonPicker(d) {
   return h('div', { class: 'fld-row' }, [
-    field('Estación', sel(SEASONS.map((s, i) => [i + 1, s]), d.est, v => { d.est = Number(v); })),
+    field('Estación', sel(SEASONS.map((s, i) => [i + 1, s]), d.est, v => { d.est = Number(v); }, { 'data-dd': 'estacion' })),
     field('Año', inp(d.anio, v => { const n = parseInt(v, 10); if (n) d.anio = n; }, { type: 'number', min: '1000', max: '1500', inputmode: 'numeric' }))]);
 }
 function portraitSrc(pj) {
@@ -449,4 +462,4 @@ function pjsSorted(includeInactive) {
     .sort((a, b) => (TIPOS.indexOf(a.tipo) + 9) % 9 - (TIPOS.indexOf(b.tipo) + 9) % 9 || String(a.nombre).localeCompare(String(b.nombre), 'es'));
 }
 
-export { pasos, allSeen, cell, confirmButton, confirmar, datalist, dbWrite, deshaz, falta, fusiona, field, marcaError, inp, localDel, localPut, monogram, openModal, retratoPos, pjLink, pjsSorted, portraitSrc, repChips, sagaChanged, sagaCrumbs, sagaInit, seasonPicker, sel, shrinkImage, stamp, statusNote, sumRep, toast };
+export { alAbrirModal, alCambiarSaga, pasos, allSeen, cell, confirmButton, confirmar, datalist, dbWrite, deshaz, falta, fusiona, field, marcaError, inp, localDel, localPut, monogram, openModal, retratoPos, pjLink, pjsSorted, portraitSrc, repChips, sagaChanged, sagaCrumbs, sagaInit, seasonPicker, sel, shrinkImage, stamp, statusNote, sumRep, toast };

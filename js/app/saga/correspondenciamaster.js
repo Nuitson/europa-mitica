@@ -38,8 +38,8 @@ function openNueva(de) {
   const d = { a: pjs[0], de: de || '', asunto: '', texto: '' };
   const pnjs = pnjsConocidos();
   datalist('dl-remitentes', pnjs.map(p => p.nombre));
-  const aS = sel(pjs.map(k => [k, S.pj[k].nombre]), d.a, v => { d.a = v; });
-  const deI = inp(d.de, v => { d.de = v; }, { list: 'dl-remitentes', placeholder: 'Un PNJ conocido, o cualquier nombre', maxlength: '120', autocomplete: 'off' });
+  const aS = sel(pjs.map(k => [k, S.pj[k].nombre]), d.a, v => { d.a = v; }, { 'data-dd': 'pj' });
+  const deI = inp(d.de, v => { d.de = v; }, { list: 'dl-remitentes', 'data-dd': 'pj', placeholder: 'Un PNJ conocido, o cualquier nombre', maxlength: '120', autocomplete: 'off' });
   const asI = inp('', v => { d.asunto = v; }, { maxlength: '200', placeholder: 'De qué trata' });
   const txI = h('textarea', { class: 'corr-pluma', rows: 9, maxlength: '4000', placeholder: 'El texto de la carta', oninput: ev => { d.texto = ev.target.value; } });
   const envia_ = h('button', { type: 'button', class: 'btn' }, 'Enviar la carta');

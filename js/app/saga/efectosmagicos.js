@@ -120,7 +120,7 @@ function openPerpetuo(id, i) {
     setTimeout(() => (numv(s.nivel) ? elegir : nvIn).focus(), 0);
   } }) }, 'Elegir un ritual');
   { const s = ritualDe(x.n); if (s) hzBox.append(resumenRitual(s)); }
-  const lIn = inp(x.lanzador, v => { x.lanzador = v; calcInf(); }, { placeholder: 'Quién lo lanzó', maxlength: '120', list: listaMagos() });
+  const lIn = inp(x.lanzador, v => { x.lanzador = v; calcInf(); }, { placeholder: 'Quién lo lanzó', maxlength: '120', list: listaMagos(), 'data-dd': 'pj' });
   const vIn = inp(x.vis ? String(x.vis) : '', v => { x.vis = Math.max(0, numv(v)); }, { type: 'number', inputmode: 'numeric', min: '0', style: 'width:5em', placeholder: '0' });
   calcInf();
   const guardar = h('button', { type: 'button', class: 'btn' }, 'Guardar');
@@ -232,7 +232,7 @@ function openLanzar(id, o) {
   const cambiaHechizo = () => {
     forma = 0;
     const F = hechizo() ? formasDe(hechizo()) : [];
-    formaBox.replaceChildren(...(F.length > 1 ? [field('De qué forma lo lanza', sel(F.map((l, k) => [String(k), afectaTxt(l)]), '0', v => { forma = Number(v); ponForma(); }))] : []));
+    formaBox.replaceChildren(...(F.length > 1 ? [field('De qué forma lo lanza', sel(F.map((l, k) => [String(k), afectaTxt(l)]), '0', v => { forma = Number(v); ponForma(); }, { 'data-dd': 'forma' }))] : []));
     ponForma(); ponMas(); pinta();
   };
   // the spell: chosen in its window (eligehechizo.js); already chosen if the caster has only one
@@ -251,9 +251,9 @@ function openLanzar(id, o) {
     cambiaHechizo();
   };
   const ponHechizos = () => { si = lanzables(lan).length === 1 ? 0 : -1; ponHechizo(); };
-  const lanSel = fijo ? null : sel(magos.map(p => [p._id, p.nombre]), lan._id, v => { lan = magos.find(p => p._id === v); ponHechizos(); }, { 'aria-label': 'Lanzador' });
+  const lanSel = fijo ? null : sel(magos.map(p => [p._id, p.nombre]), lan._id, v => { lan = magos.find(p => p._id === v); ponHechizos(); }, { 'aria-label': 'Lanzador', 'data-dd': 'pj' });
   const op = (k, t) => h('option', { value: k, selected: k === obj ? true : null }, t);
-  const objSel = h('select', { 'aria-label': 'Sobre quién' }, [h('optgroup', { label: 'Personajes' }, gente.map(p => op(p._id, p.nombre)))].concat(bestias.length ? [h('optgroup', { label: 'Criaturas y animales' }, bestias.map(p => op(p._id, p.nombre)))] : [],
+  const objSel = h('select', { 'aria-label': 'Sobre quién', 'data-dd': 'pj' }, [h('optgroup', { label: 'Personajes' }, gente.map(p => op(p._id, p.nombre)))].concat(bestias.length ? [h('optgroup', { label: 'Criaturas y animales' }, bestias.map(p => op(p._id, p.nombre)))] : [],
     fams.length ? [h('optgroup', { label: 'Familiares' }, fams.map(p => op('fam:' + p._id, nomDe('fam:' + p._id))))] : []));
   objSel.addEventListener('change', () => { obj = objSel.value; mas = mas.filter(k => k !== obj); ed.pon(ed.piezas(), { armas: armasDe(obj), rasgos: rasgosK(obj) }); ponMas(); pinta(); });
   ponHechizos();

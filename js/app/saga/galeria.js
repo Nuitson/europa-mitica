@@ -168,7 +168,7 @@ async function subir(file) {
 function fotoLibre(id, g) {
   if (g.items.some(x => (x.fotos || []).some(f => f.id === id))) return false;
   if (Object.values(S.cro || {}).some(c => c && c.img && c.img.id === id)) return false;
-  if (Object.values(S.par || {}).some(p => p && ['pnj', 'lugares', 'imagenes', 'mapas'].some(k => (Array.isArray(p[k]) ? p[k] : []).some(e => e && (e.fotos || []).some(f => f && f.id === id))))) return false;
+  if (Object.values(S.par || {}).some(p => p && ['pnj', 'lugares', 'ubis', 'imagenes', 'mapas'].some(k => (Array.isArray(p[k]) ? p[k] : []).some(e => e && (e.fotos || []).some(f => f && f.id === id))))) return false;
   return !Object.values(S.pj || {}).some(p => p && p.retrato && p.retrato.id === id);
 }
 async function subirFotos(files, x) {

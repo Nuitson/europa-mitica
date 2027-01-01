@@ -129,7 +129,7 @@ function viewEditor(id, override, opts) {
     // the sheet of a PNJ the game already had by its name: that name goes in (also over a template's empty one)
     const suNombre = m.nombreDelPnj();
     if (suNombre && !String(d.nombre || '').trim()) { d.nombre = suNombre; const ni = f.querySelector('#pj-nombre'); if (ni) ni.value = suNombre; }
-    const nota = h('p', { class: 'note' }, [(suNombre ? 'Es la ficha de «' + suNombre + '»: al guardarla, queda unida a él' : 'Al guardarlo, entra') + ' en «Personajes no jugadores» de la partida «' + (S.par[par].n || 'Sin título') + '». ',
+    const nota = h('p', { class: 'note' }, [(suNombre ? 'Es la ficha de «' + suNombre + '»: al guardarla, queda unida a él' : 'Al guardarlo, entra') + ' en la partida «' + (S.par[par].n || 'Sin título') + '». ',
       h('button', { type: 'button', class: 'lnk', onclick: () => { m.olvidaPnjPartida(); nota.remove(); } }, 'No añadirlo a la partida')]);
     f.before(nota);
   });

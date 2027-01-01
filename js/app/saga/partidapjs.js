@@ -1,5 +1,5 @@
 /* La pestaña «Personajes» de una partida (saga/partidas.js): quienes la juegan, cada uno con su Confianza, Fe, Resistencia Mágica, heridas, fatiga,
-   rasgos de personalidad y Defectos, solo para leer. Salen los marcados en «Jugadores de la partida» (en la pestaña «Partida»;
+   rasgos de personalidad y Defectos, solo para leer. Salen los marcados en «Jugadores de la partida» (en «Pantalla», arriba de la partida;
    galeria.pres) y los que los jugadores han elegido para esta partida (mesa/j-{cuenta}, saga/mesaquien.js); sin unos
    ni otros, los que tienen jugador en su ficha. */
 import { h } from '../base.js';
@@ -91,7 +91,7 @@ function miembrosPartida(id, docs) {
 function lista(id) {
   const E = elegidosDe(id), L = miembrosPartida(id, DOCS);
   return L.length ? h('div', { class: 'ppj-lista' }, L.map(p => tarjeta(p, E.filter(d => d.pj === p._id).map(d => String(d.quien || '')).filter(Boolean))))
-    : h('p', { class: 'note', text: 'Marca quién juega en «Jugadores de la partida», en la pestaña «Partida».' });
+    : h('p', { class: 'note', text: 'Marca quién juega en «Jugadores de la partida», con el botón «Pantalla».' });
 }
 function viewPjsPartida(content, id) {
   suelta();

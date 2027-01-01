@@ -222,7 +222,7 @@ export function creaCombate() {
     const filas = [];
     const fila = p => {
       const n = h('input', { type: 'number', min: '0', max: '20', value: '0', inputmode: 'numeric', class: 'ms-cuantos', 'aria-label': 'Cuántos: ' + p.nombre });
-      const bando = h('select', { 'aria-label': 'Bando de ' + p.nombre }, [h('option', { value: 'ene', text: 'en contra' }), h('option', { value: 'pj', text: 'con ellos' })]);
+      const bando = h('select', { 'aria-label': 'Bando de ' + p.nombre, 'data-dd': 'bando' }, [h('option', { value: 'ene', text: 'en contra' }), h('option', { value: 'pj', text: 'con ellos' })]);
       const li = h('li', { class: 'ms-elige' }, [h('span', { text: p.nombre + (p.tipo === 'Criatura' ? ' · criatura' : '') }), bando, n]);
       filas.push({ id: p._id, n: n, bando: bando, li: li, t: String(p.nombre || '').toLowerCase() });
       return li;
@@ -311,7 +311,7 @@ export function creaCombate() {
       if (sel.turno !== c.turno) { sel.turno = c.turno; const t = mios.find(x => x.id === c.turno); if (t) o = t; sel.a = ''; }
       o = o || mios.find(x => x.id === c.turno) || mios[0];
       sel.actor = o.id;
-      const quien = mios.length > 1 ? h('select', { 'aria-label': 'Quién actúa', onchange: ev => { sel.actor = ev.target.value; sel.a = ''; sel.arma = 0; firma = ''; pinta(); } }, mios.map(x => h('option', { value: x.id, selected: x.id === o.id ? true : null, text: x.n }))) : h('b', { text: o.n });
+      const quien = mios.length > 1 ? h('select', { 'aria-label': 'Quién actúa', 'data-dd': 'combatiente', onchange: ev => { sel.actor = ev.target.value; sel.a = ''; sel.arma = 0; firma = ''; pinta(); } }, mios.map(x => h('option', { value: x.id, selected: x.id === o.id ? true : null, text: x.n }))) : h('b', { text: o.n });
       const fila = [quien];
       if (caido(o)) fila.push(h('span', { text: 'fuera de combate' }));
       else if (iniVis(miEntrada(o)) == null && iniVis(o) == null) fila.push(h('button', { type: 'button', class: 'btn', onclick: () => tiraIni(o) }, 'Tirar iniciativa'));
@@ -320,8 +320,8 @@ export function creaCombate() {
         const obj = rivales.find(x => x.id === sel.a);
         const armas = armasDe(miEntrada(o));
         if (sel.arma >= armas.length) sel.arma = 0;
-        fila.push(h('select', { 'aria-label': 'Objetivo', onchange: ev => { sel.a = ev.target.value; firma = ''; pinta(); } }, [h('option', { value: '', text: 'Objetivo…' })].concat(rivales.map(x => h('option', { value: x.id, selected: obj === x ? true : null, text: x.n })))),
-          h('select', { 'aria-label': 'Acción', onchange: ev => { sel.arma = Number(ev.target.value); } }, armas.map((a, i) => h('option', { value: String(i), selected: i === sel.arma ? true : null, text: a.n + ' · ataque ' + sgn(a.ata) + ' · daño ' + sgn(a.dan) }))),
+        fila.push(h('select', { 'aria-label': 'Objetivo', 'data-dd': 'combatiente', onchange: ev => { sel.a = ev.target.value; firma = ''; pinta(); } }, [h('option', { value: '', text: 'Objetivo…' })].concat(rivales.map(x => h('option', { value: x.id, selected: obj === x ? true : null, text: x.n })))),
+          h('select', { 'aria-label': 'Acción', 'data-dd': 'arma', onchange: ev => { sel.arma = Number(ev.target.value); } }, armas.map((a, i) => h('option', { value: String(i), selected: i === sel.arma ? true : null, text: a.n + ' · ataque ' + sgn(a.ata) + ' · daño ' + sgn(a.dan) }))),
           h('input', { type: 'number', inputmode: 'numeric', class: 'ms-mod', placeholder: '±', title: 'Modificador', 'aria-label': 'Modificador', value: sel.mod, oninput: ev => { sel.mod = ev.target.value; } }),
           h('button', { type: 'button', class: 'btn', disabled: obj ? null : true, onclick: () => { ataca(o, obj, armas[sel.arma], numv(sel.mod)); sel.mod = ''; } }, 'Atacar'));
       }

@@ -1,11 +1,12 @@
 /* La pantalla del máster. */
 import { ABBR, artOf, DOCS, esc, h, LIBROS, load, R, scrollHint, store, toNum } from './base.js';
 import { estandarte } from './estandarte.js';
+import { desplegables } from './saga/desplegable.js';
 import { castCarTxt, HB_KEY, hbActive, hbGroups, hbOn, HOMEBREW, homebrewOf, homebrewOn } from './saga/homebrew.js';
 import { page } from './views.js';
 import { KEYP, S, TIPOS, TIPOS_PL, tkey } from './saga/state.js';
 import { retratoPj } from './saga/imagenes.js';
-import { confirmButton, falta, field, monogram, openModal, pjsSorted, sagaCrumbs, statusNote, toast } from './saga/core.js';
+import { alAbrirModal, confirmButton, falta, field, monogram, openModal, pjsSorted, sagaCrumbs, statusNote, toast } from './saga/core.js';
 import { delAnimal, formaTxt } from './saga/virtudesjuego.js';
 import { edadTxt, AURA_TIPOS, AURA_X, auraNow, auraTxt, botchDice, calc, canCeremony, canWrite, ceremonialOn, ceremonyToggle, curSeason, domLvl, entriesOf, estadoFisico, estadoTxt, formaActiva, formaButtons, formasOf, isRitual, malusOf, numv, REALM_POW, realmMod, refocusCer, sagaSede, sgn, spellTotal, vdCards, vdTreeCards, impioToggle, magiaAura, magiaAuraTxt, auraRevelada, auraVistaCon } from './saga/rules.js';
 import { iconoReino } from './saga/reinos.js';
@@ -45,6 +46,8 @@ import { botonMenos, conConfianza, openSesionConfianza, puntosDe, puntuacion } f
    La pestaña «Sesión» lo junta todo en una página: las partidas (saga/partidas.js), el aura y la fecha de la escena y
    los personajes. */
 const MST = { tipo: null, nivel: null, lugar: null, redraw: null };
+// every drop-down of the screen opens its window of cards (saga/desplegable.js), also in the windows opened from it
+alAbrirModal(box => { if (/^#master(--|$)/.test(location.hash)) desplegables(box); });
 
 const M_TABS = [['escena', 'Sesión'], ['tribunales', 'Tribunales'], ['formulas', 'Fórmulas'], ['tablas', 'Tablas'], ['correspondencia', 'Correspondencia'], ['viaje', 'Viaje'], ['reglas', 'Nuevas reglas', 'reglas'], ['pendiente', 'Pendiente de mover y asignar'], ['libros', 'Libros', 'dev']];
 /* «dev»: only for the developers of the web (accounts with the administrator level) */
@@ -56,18 +59,20 @@ function viewMaster(tab, sub) {
   page.innerHTML = '';
   MST.redraw = null; MST.drawAura = null;
   page.appendChild(sagaCrumbs([['Pantalla del máster', null]]));
-  page.appendChild(h('h1', { class: 'doc-title', text: 'Pantalla del máster' }));
+  // (inside a game, its own short head takes the place of the title and the screen's tabs)
+  const enPartida = tab === 'galeria' && !!sub && S.owner === true;
+  if (!enPartida) page.appendChild(h('h1', { class: 'doc-title', text: 'Pantalla del máster' }));
   document.title = 'Pantalla del máster — Europa Mítica';
   const gal = tab === 'galeria';
   const cur = gal ? 'escena' : mTabs().some(t => t[0] === tab) ? tab : 'escena';
-  if (S.owner === true) {
+  if (S.owner === true && !enPartida) {
     const tabs = h('div', { class: 'tabs', role: 'navigation', 'aria-label': 'Pestañas de la pantalla del máster' },
       mTabs().map(([k, t]) => h('a', { class: 'tab', href: k === 'escena' ? '#master' : '#master--' + k, 'aria-current': k === cur ? 'page' : null,
         text: t })));
     page.appendChild(h('div', { class: 'tabs-wrap' }, tabs));
     scrollHint(tabs, tabs.querySelector('[aria-current="page"]'));
   }
-  const content = h('div', { class: 'content fx' });
+  const content = desplegables(h('div', { class: 'content fx' }));
   page.appendChild(content);
   const note = statusNote(); if (note) content.appendChild(note);
   if (S.owner !== true) {
@@ -184,7 +189,7 @@ function masterFecha() {
   try { f = JSON.parse(load(KEYP + 'master-fecha') || 'null'); } catch (e) { f = null; }
   if (!f || !f.y) { const [y, est] = curSeason(), md = EST_DIA[est] || [3, 21]; f = { y: y, m: md[0], d: md[1] }; }
   const dia = h('input', { type: 'number', id: 'm-dia', min: '1', max: '31', step: '1', inputmode: 'numeric', value: String(f.d) });
-  const mes = h('select', { id: 'm-mes' }, MESES.map((n, i) => h('option', { value: String(i + 1), selected: i + 1 === f.m ? true : null }, n)));
+  const mes = h('select', { id: 'm-mes', 'data-dd': 'mes' }, MESES.map((n, i) => h('option', { value: String(i + 1), selected: i + 1 === f.m ? true : null }, n)));
   const anio = h('input', { type: 'number', id: 'm-anio', min: '900', max: '1600', step: '1', inputmode: 'numeric', value: String(f.y) });
   sec.appendChild(h('div', { class: 'm-form' }, h('div', { class: 'm-fecha' }, [field('Día', dia), field('Mes', mes), field('Año', anio)])));
   const out = h('div', { class: 'm-astro-out', 'aria-live': 'polite' });
@@ -463,7 +468,7 @@ function masterFormulas() {
   sec.appendChild(h('h2', { class: 'm-h', id: 'm-fo-h', text: 'Fórmulas de los libros' }));
   sec.appendChild(h('p', { class: 'doc-blurb', text: 'Las fórmulas de reglas de todos los libros (los que hay en castellano, en su edición en castellano; el resto, en inglés), por tema. Cada una lleva el libro y la página: pulsa la página para abrir el PDF allí.' }));
   const q = h('input', { type: 'search', class: 'fo-q', placeholder: 'Buscar: penetración, aging, Total de Laboratorio…', 'aria-label': 'Buscar fórmulas' });
-  const idi = h('select', { class: 'fo-idi', 'aria-label': 'Idioma de los libros' }, [['', 'Todos los libros'], ['es', 'En castellano'], ['en', 'En inglés']].map(([v, t]) => h('option', { value: v, text: t })));
+  const idi = h('select', { class: 'fo-idi', 'data-dd': 'idioma', 'aria-label': 'Idioma de los libros' }, [['', 'Todos los libros'], ['es', 'En castellano'], ['en', 'En inglés']].map(([v, t]) => h('option', { value: v, text: t })));
   const n = h('span', { class: 'fo-n', 'aria-live': 'polite' });
   sec.appendChild(h('div', { class: 'fo-bar' }, [q, idi, n]));
   const nav = h('nav', { class: 'fo-nav', 'aria-label': 'Temas' });
@@ -543,7 +548,7 @@ function masterAura() {
   [['', 'Ninguno']].concat(AURA_TIPOS).forEach(([k, t]) => rSegs.appendChild(h('button', { type: 'button', class: 'seg', 'data-r': k, onclick: () => { MST.rTipo = k; draw(); } }, [iconoReino(k), t])));
   const rNivel = h('input', { type: 'number', min: '0', max: '10', step: '1', inputmode: 'numeric', value: String(MST.rNivel), 'aria-label': 'Nivel del segundo reino' });
   rNivel.addEventListener('input', () => { const n = parseInt(rNivel.value, 10); MST.rNivel = isFinite(n) ? Math.max(0, Math.min(10, n)) : 0; draw(); });
-  const prev = h('select', { 'aria-label': 'Cuál prevalece' }, [['auto', 'La más fuerte'], ['a', 'La primera (la de arriba)'], ['b', 'La segunda']].map(([v, t]) => h('option', { value: v, text: t, selected: MST.prev === v ? '' : null })));
+  const prev = h('select', { 'aria-label': 'Cuál prevalece', 'data-dd': 'prevalece' }, [['auto', 'La más fuerte'], ['a', 'La primera (la de arriba)'], ['b', 'La segunda']].map(([v, t]) => h('option', { value: v, text: t, selected: MST.prev === v ? '' : null })));
   prev.addEventListener('change', () => { MST.prev = prev.value; draw(); });
   sec.appendChild(h('div', { class: 'm-form' }, [
     field('Reino del aura', segs),
@@ -623,7 +628,7 @@ function masterPjs() {
   if (!all.length) { sec.appendChild(h('p', { class: 'note', text: 'Todavía no hay personajes en la saga.' })); return sec; }
   let cur = load(KEYP + 'master-pj') || all[0]._id;
   if (cur !== '*' && !S.pj[cur]) cur = all[0]._id;
-  const s = h('select', { id: 'm-pj' });
+  const s = h('select', { id: 'm-pj', 'data-dd': 'pj' });
   s.appendChild(h('option', { value: '*', selected: cur === '*' ? true : null }, 'Todos los personajes'));
   TIPOS.forEach(t => {
     const list = all.filter(p => (TIPOS.includes(p.tipo) ? p.tipo : 'Otro') === t);
@@ -716,7 +721,7 @@ function masterWeb() {
   function pintaMiembros() {
     lista.innerHTML = '';
     miembros.forEach(m => {
-      const rol = h('select', { 'aria-label': 'Rol de ' + m.nombre }, [h('option', { value: 'master', text: 'Máster' }), h('option', { value: 'jugador', text: 'Jugador' })]);
+      const rol = h('select', { 'aria-label': 'Rol de ' + m.nombre, 'data-dd': 'rol' }, [h('option', { value: 'master', text: 'Máster' }), h('option', { value: 'jugador', text: 'Jugador' })]);
       rol.value = m.rol;
       rol.addEventListener('change', async () => {
         try { miembros = (await W.api('cambiarRol', { usuario: m.usuario, rol: rol.value })).miembros; toast(m.nombre + ' ahora es ' + (rol.value === 'master' ? 'máster' : 'jugador') + '.'); }
@@ -734,7 +739,7 @@ function masterWeb() {
     if (!miembros.length) lista.appendChild(h('p', { class: 'note', text: 'Cargando los miembros…' }));
   }
   const nuevo = h('input', { type: 'text', id: 'm-nuevo', autocomplete: 'off', spellcheck: 'false', autocapitalize: 'none', placeholder: 'usuario' });
-  const nuevoRol = h('select', { id: 'm-nuevo-rol', 'aria-label': 'Rol' }, [h('option', { value: 'jugador', text: 'Jugador' }), h('option', { value: 'master', text: 'Máster' })]);
+  const nuevoRol = h('select', { id: 'm-nuevo-rol', 'aria-label': 'Rol', 'data-dd': 'rol' }, [h('option', { value: 'jugador', text: 'Jugador' }), h('option', { value: 'master', text: 'Máster' })]);
   const add = h('button', { type: 'button', class: 'btn' }, 'Añadir a la saga');
   add.addEventListener('click', async () => {
     const u = nuevo.value.trim().replace(/^@/, '');
@@ -790,7 +795,7 @@ function masterWeb() {
     const pjs = pjsSorted(true);
     if (!pjs.length) { asig.appendChild(h('p', { class: 'note', text: 'Todavía no hay personajes.' })); return; }
     pjs.forEach(p => {
-      const s = h('select', { 'aria-label': 'Jugador de ' + p.nombre }, [h('option', { value: '', text: 'De nadie' })].concat(miembros.map(m => h('option', { value: m.usuario, text: m.nombre + ' (@' + m.usuario + ')' }))));
+      const s = h('select', { 'aria-label': 'Jugador de ' + p.nombre, 'data-dd': 'jugador' }, [h('option', { value: '', text: 'De nadie' })].concat(miembros.map(m => h('option', { value: m.usuario, 'data-img': m.avatar || null, text: m.nombre + ' (@' + m.usuario + ')' }))));
       s.value = autores['personajes/' + p._id] || '';
       s.addEventListener('change', async () => {
         try { await W.api('asignar', { ruta: 'personajes/' + p._id, usuario: s.value || null }); autores['personajes/' + p._id] = s.value; toast(s.value ? p.nombre + ' asignado.' : p.nombre + ' ya no es de nadie.'); }

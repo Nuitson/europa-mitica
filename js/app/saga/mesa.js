@@ -146,7 +146,7 @@ function pintaPersonaje() {
     M.mov.addEventListener('toggle', () => pintaMovimientos());
     // the player changes character in the selector (saga/mesaquien.js); the master, in the list
     const quien = varios ? h('button', { type: 'button', class: 'ms-quien ms-quien-b', 'aria-haspopup': 'dialog', title: 'Cambiar de personaje', onclick: () => abreQuien() }, pj.nombre + ' ▾')
-      : master() && L.length > 1 ? h('select', { 'aria-label': 'Mi personaje', class: 'ms-quien', onchange: ev => { M.pj = ev.target.value; try { localStorage.setItem('em:mesa-pj', M.pj); } catch (e) { /* da igual */ } pintaPersonaje(); } }, L.map(p => h('option', { value: p._id, selected: p._id === id ? true : null, text: p.nombre })))
+      : master() && L.length > 1 ? h('select', { 'aria-label': 'Mi personaje', class: 'ms-quien', 'data-dd': 'pj', onchange: ev => { M.pj = ev.target.value; try { localStorage.setItem('em:mesa-pj', M.pj); } catch (e) { /* da igual */ } pintaPersonaje(); } }, L.map(p => h('option', { value: p._id, selected: p._id === id ? true : null, text: p.nombre })))
       : h('b', { class: 'ms-quien', text: pj.nombre });
     box.replaceChildren(quien, M.hur, tirada(id), hechizo(id, c) || '', M.mov);
   }
@@ -196,7 +196,7 @@ function tirada(id) {
 function hechizo(id, c) {
   const hz = S.pj[id].hechizos || [];
   if (!hz.length) return null;
-  const s = h('select', { 'aria-label': 'Hechizo' }, hz.map((x, i) => h('option', { value: String(i), text: x.n + (x.nivel ? ' (' + x.nivel + ')' : '') })));
+  const s = h('select', { 'aria-label': 'Hechizo', 'data-dd': 'hechizo-n' }, hz.map((x, i) => h('option', { value: String(i), text: x.n + (x.nivel ? ' (' + x.nivel + ')' : '') })));
   const calma = h('input', { type: 'checkbox' }), out = h('div', { 'aria-live': 'polite' });
   const go = h('button', { type: 'button', class: 'btn', onclick: () => {
     const p = S.pj[id], cc = calc(p, entriesOf(id)), x = (p.hechizos || [])[Number(s.value)];
