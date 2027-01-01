@@ -32,7 +32,7 @@ import { CLASES, claseSrc } from './iconosdesplegable.js';
 import { tarjetasSel } from './tarjetasel.js';
 import { AURA_TIPOS, AURA_X, auraTxt, curSeason, newId, sagaSede, sname } from './rules.js';
 import { writeEstado } from './seasons.js';
-import { botonesPantalla, fotoSrc, galeria, guarda, nuevoId, controlesGaleria, subirFotos } from './galeria.js';
+import { botonMini, botonesPantalla, fotoSrc, galeria, guarda, nuevoId, controlesGaleria, subirFotos } from './galeria.js';
 import { fechaDeHoy, fechaTxt, openPasarDias, openPremios, porRellenar, seccionEscenas, temporada } from './escenas.js';
 import { viewReglas } from './reglas.js';
 import { viewCalendario } from './calendario.js';
@@ -744,6 +744,11 @@ function ojo(c, e) {
   return h('button', { type: 'button', class: 'par-ojo', 'aria-pressed': String(ve), 'aria-label': 'Mostrar a los jugadores: ' + e.n, title: ve ? 'Los jugadores lo ven: quitarlo' : 'Mostrar a los jugadores', 'data-fk': 'ojo-' + e.id, html: OJOS(ve),
     onclick: ev => { ev.currentTarget.disabled = true; mostrar(c.id, e, !ve); } });
 }
+// beside the eye, what is on the screen of the presentation: into its thumbnail, or back
+function aMini(c, e) {
+  const g = c.can && enGaleria(c.id, e);
+  return g && (g.pi || g.pn) ? botonMini(g, { par: c.id, ref: e.id, n: e.n }, 'mini-' + e.id) : null;
+}
 // the place being looked at in each game, while the browser's tab lasts ('' : the characters without a place)
 const CLAVE_LUGAR = 'em-par-lugar-';
 const ponElegido = (pid, lid) => { try { sessionStorage.setItem(CLAVE_LUGAR + pid, lid); } catch (e) { /* no storage */ } ELEGIDOS[pid] = lid; };
@@ -768,7 +773,7 @@ function ficha(c, e) {
   const li = h('li', { class: 'par-pnj-t' + clasesEnt(c.id, e, 'pnj') }, [
     h('button', { type: 'button', class: 'par-abre', 'data-fk': 'pnj-' + e.id, onclick: () => abreEntrada(c.id, 'pnj', e.id) },
       [mini(e, 'par-ret'), h('span', { class: 'par-tx' }, [h('b', { text: e.n }), e.sub ? h('small', { text: e.sub }) : null, porLlenar(c, e, 'pnj')])]),
-    ojo(c, e)]);
+    aMini(c, e), ojo(c, e)]);
   if (c.can) arrastrable(c, 'pnj', e, li, li.firstChild);
   return li;
 }
@@ -989,7 +994,7 @@ function columnaUbi(c, u) {
   const abre = h('button', { type: 'button', class: 'par-abre', 'data-fk': 'ubi-' + u.id, onclick: () => abreEntrada(c.id, 'ubis', u.id) },
     [h('img', { class: 'par-cl', src: claseSrc(u.clase), alt: CLASE_TXT[u.clase], draggable: 'false' }), h('span', { class: 'par-tx' }, [h('b', { text: u.n }), u.sub ? h('small', { text: u.sub }) : null, u.aura ? h('small', { text: AURA_X[u.aura.tipo] ? 'Aura ' + auraTxt(u.aura.tipo, u.aura.nivel) : 'Sin aura' }) : null,
       aquiEn(c.id, u) ? h('small', { class: 'par-aqui', text: '● Jugadores aquí' }) : null, porLlenar(c, u, 'ubis')])]);
-  const col = columna(c, u.id, h('header', { class: 'par-col-h' + clasesEnt(c.id, u, 'ubis') }, [abre, ojo(c, u)]), 'par-ubi', u.n);
+  const col = columna(c, u.id, h('header', { class: 'par-col-h' + clasesEnt(c.id, u, 'ubis') }, [abre, aMini(c, u), ojo(c, u)]), 'par-ubi', u.n);
   if (c.can) arrastrable(c, 'ubis', u, col, abre);
   return col;
 }
@@ -1004,7 +1009,7 @@ function barraLugar(c, l) {
       aqui ? h('span', { class: 'badge-cur par-aqui', text: 'Los jugadores están aquí' }) : can ? boton('Situar aquí a los jugadores', 'btn', 'situar', () => situar(id, l)) : null,
       aqui && can ? boton('Volver a la alianza', 'btn ghost', 'situar', volverAlianza) : null,
       h('button', { type: 'button', class: 'btn ghost', 'data-fk': 'editar', 'aria-label': (can ? 'Editar ' : 'Ver ') + l.n, onclick: () => abreEntrada(id, 'lugares', l.id) }, can ? 'Editar' : 'Ver'),
-      ojo(c, l)])]);
+      aMini(c, l), ojo(c, l)])]);
 }
 function tablero(c) {
   const { id, p, can } = c;

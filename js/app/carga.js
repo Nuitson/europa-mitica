@@ -216,6 +216,7 @@ saga/fichaalianza.js
 saga/graficasalianza.js
 saga/documentos.js
 fymselector.js
+saga/ventanitas.js
 saga/actosbase.js
 saga/agencia.js
 saga/menciones.js

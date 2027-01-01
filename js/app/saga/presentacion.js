@@ -5,13 +5,16 @@
      que tienen jugador en su ficha). Con la partida en curso, cada jugador dice al entrar a quién lleva (saga/mesaquien.js) y
      su nombre sale debajo del personaje.
    - En el resto, lo que el máster activa con los botones «Imagen» y «Nombre» de cada cosa, dentro de la partida o en la
-     lista de la galería (galeria.js: pi, pn): su imagen, su nombre o las dos cosas. Si solo hay nombres, salen grandes en
-     el centro; lo que no tiene foto no sale con solo «Imagen».
+     lista de la galería (galeria.js: pi, pn). La foto de la ubicación encendida (o, sin ninguna, la del lugar) es el fondo,
+     con su nombre abajo; todo lo demás, ventanitas encima, que cada uno mueve y amplía para sí (saga/ventanitas.js). Si solo
+     hay nombres, salen grandes en el centro; lo que no tiene foto no sale con solo «Imagen».
+   - Lo cerrado a miniatura (pm) se queda en las esquinas: los PNJ abajo a la izquierda y lo demás arriba; al pulsarlo, su
+     imagen, su nombre y las notas.
    - Lo nuevo entra con un fundido; los nombres, despacio, saliendo de un desenfoque y abriéndose desde el centro, con dos
-     rayas que crecen a los lados.
+     rayas que crecen a los lados. Un lugar o una imagen que llega habiendo PNJ sale delante de todo y poco a poco pasa detrás.
    - Se pone al día al momento cuando el máster cambia algo en otra ventana de este navegador, y cada pocos segundos si
      está en otro ordenador. Mientras está abierta, la pantalla no se apaga (si el navegador lo permite).
-   - Con un clic en una imagen se despliega a su lado el panel de notas: las que hay sobre ella y una casilla para añadir
+   - Con un clic en una imagen (o en el fondo, o en una miniatura) se despliega a su lado el panel de notas: las que hay sobre ella y una casilla para añadir
      otra. Son notas de los jugadores (pnotas/{id}, como las de la ventana flotante, saga/partidas.js), firmadas: públicas, que
      ven todos los de la saga y el máster dentro de su partida, u ocultas, que solo ven el máster y quien la escribió (y no
      salen en la pantalla limpia); una parte de una partida usa su par y ref, y una imagen suelta de la galería, la partida en
@@ -22,13 +25,15 @@ import { dbWrite, localPut, retratoPos, stamp } from './core.js';
 import { newId } from './rules.js';
 import { notaLi, notaModo, notasDe } from './partidas.js';
 import { defecto, tipoPj } from './imagenes.js';
-import { fotosDe, galeria, jugadoresMesa } from './galeria.js';
+import { fotosDe, galeria, jugadoresMesa, tipoDe } from './galeria.js';
 import { desmontaMesa, pantallaLimpia, pintaMesa } from './mesa.js';
 import { marcas } from './mesacombate.js';
+import { ventanitas } from './ventanitas.js';
 import { abierto as eligiendo, cierra as cierraQuien, desmonta as desmontaQuien, llevanA, monta as montaQuien, pide as pideQuien } from './mesaquien.js';
 
 const RAPIDO = 4000;   // how often it reads the saga while open (the changes from this browser arrive at once)
-const P = { root: null, esc: null, lado: null, barra: null, full: null, aviso: null, celdas: new Map(), lados: new Map(), firmaLado: '', reloj: null, quieto: null, lock: null, ro: null, notas: null };
+const FRENTE = 7300;   // how long a new place stays in front of the characters (css: pr-frente)
+const P = { root: null, esc: null, lado: null, barra: null, full: null, aviso: null, fondos: null, vents: null, arriba: null, abajo: null, vacio: null, v: null, fondo: null, frente: null, antes: null, celdas: new Map(), minis: new Map(), lados: new Map(), firmaLado: '', reloj: null, quieto: null, lock: null, ro: null, notas: null };
 const fuera = () => location.hash !== '#presentacion';
 const sagaN = () => (window.EM_WEB && window.EM_WEB.saga && window.EM_WEB.saga.nombre) || 'Europa Mítica';
 const inicial = n => String(n || '?').trim().slice(0, 1).toUpperCase();
@@ -51,7 +56,7 @@ function pinta() {
     P.aviso.textContent = window.EM_WEB && window.EM_WEB.offline ? 'Sin conexión: el modo presentación necesita el servidor de la saga.'
       : S.owner == null && S.db ? 'Cargando la saga…' : S.db ? 'Ahora no hay ninguna partida en curso: la presentación se ve mientras se juega.' : 'El modo presentación es del máster: entra en la saga con el código de máster.';
     P.aviso.hidden = false;
-    P.esc.replaceChildren(); P.celdas.clear();
+    vaciaEsc();
     P.lado.replaceChildren(); P.lados.clear(); P.firmaLado = '';
     P.root.classList.add('sin-lado');
     cierraNotas();
@@ -92,45 +97,191 @@ function pintaLado(p) {
   coloca(P.lado, els);
 }
 
-// what the master puts on the screen: one figure each, with its picture and its name as its buttons say
+/* what the master puts on the screen: the location (or the place) behind, the rest in little windows over it, and what is
+   closed into a thumbnail in the corners */
 function pintaEscena(g) {
-  const L = g.items.filter(x => x.pi || x.pn)
-    .map(x => ({ id: x.id, n: x.n || '', sub: x.sub || '', src: x.pi ? fotosDe(x)[0] || (x.pj && S.pj[x.pj] ? defecto(tipoPj(S.pj[x.pj])) : null) : null, nom: !!x.pn, par: x.par || '', ref: x.ref || '' }))
+  const todo = g.items.filter(x => x.pi || x.pn)
+    .map(x => ({ id: x.id, n: x.n || '', sub: x.sub || '', k: tipoDe(x), t: x.t || 0, mini: !!x.pm, src: x.pi ? fotosDe(x)[0] || (x.pj && S.pj[x.pj] ? defecto(tipoPj(S.pj[x.pj])) : null) : null, nom: !!x.pn, par: x.par || '', ref: x.ref || '' }))
     .filter(x => x.nom || x.src);
-  P.esc.classList.toggle('solo-nom', L.length > 0 && L.every(x => !x.src));
+  const L = todo.filter(x => !x.mini);
+  const ultimo = k => L.filter(x => x.k === k && x.src).sort((a, b) => b.t - a.t)[0];
+  const fondo = ultimo('ubis') || ultimo('lugares') || null;
+  const vents = L.filter(x => x !== fondo);
+  const soloNom = L.length > 0 && L.every(x => !x.src);
+  // what arrives now: a place or a picture, with characters already there
+  const antes = P.antes, hayPnj = x => x.k === 'pnj';
+  const nuevo = antes && [...antes.values()].some(hayPnj) && vents.some(x => hayPnj(x) && antes.has(x.id))
+    ? L.filter(x => x.src && !hayPnj(x) && !(antes.get(x.id) || {}).src).sort((a, b) => b.t - a.t)[0] : null;
+  const salen = antes ? todo.filter(x => x.mini && (antes.get(x.id) || {}).src).map(x => ({ x: x, src: antes.get(x.id).src, de: cajaDe(x.id) })) : [];
+  P.antes = new Map(L.map(x => [x.id, x]));
+  pintaFondo(fondo);
+  pintaVentanas(vents, soloNom);
+  pintaMinis(todo.filter(x => x.mini));
+  if (g.items.length) P.v.poda(new Set(g.items.map(x => x.id)));
+  // nothing to show: the saga's name, very faint
+  P.vacio.textContent = sagaN();
+  P.vacio.hidden = L.length > 0;
+  // a note's panel goes away with what it is about
+  if (P.notas && !(P.notas.mini ? todo.some(x => x.mini && x.id === P.notas.id) : L.some(x => x.id === P.notas.id))) cierraNotas();
+  cuenta();
+  encaja();
+  if (P.frente && !L.some(x => x.id === P.frente.id)) quitaFrente();
+  if (nuevo) alFrente(nuevo, nuevo === fondo);
+  salen.forEach(encoge);
+}
+function vaciaEsc() {
+  quitaFrente();
+  [P.fondos, P.vents, P.arriba, P.abajo].forEach(el => el.replaceChildren());
+  P.celdas.clear(); P.minis.clear(); P.fondo = null; P.antes = null; P.vacio.hidden = true;
+}
+// the picture behind everything, changing with a crossfade, and its name
+function pintaFondo(x) {
+  let f = P.fondo;
+  if (f && (!x || f.src !== x.src || f.x.id !== x.id)) {
+    const el = f.el, cap = f.cap;
+    if (cap) cap.remove();
+    el.classList.add(x ? 'debajo' : 'sale');   // (under the one coming in until this one is whole)
+    setTimeout(() => el.remove(), 1500);
+    f = P.fondo = null;
+  }
+  if (!x) return;
+  if (!f) {
+    const el = h('div', { class: 'pr-fondo entra', title: 'Clic: notas sobre ' + (x.n || 'esta imagen') }, h('img', { src: x.src, alt: x.n }));
+    P.fondos.appendChild(el); yaEntro(el);
+    f = P.fondo = { el: el, src: x.src, cap: null, txt: null };
+  }
+  f.x = x;
+  const txt = x.nom ? x.n + '|' + x.sub : null;
+  if (txt !== f.txt) {
+    if (f.cap) f.cap.remove();
+    f.cap = txt ? rotuloDe(x, 'pr-nom pr-rotulo entra') : null;
+    if (f.cap) { P.fondos.appendChild(f.cap); yaEntro(f.cap); }
+    f.txt = txt;
+  }
+}
+// the name, which comes in slowly
+const rotuloDe = (x, cls) => h('figcaption', { class: cls }, [h('span', { class: 'pr-n', text: x.n }), x.sub ? h('span', { class: 'pr-sub', text: x.sub }) : null]);
+// one little window each; with names alone, the names big in the middle
+function pintaVentanas(L, soloNom) {
+  if (P.vents.classList.contains('solo-nom') !== soloNom) { P.vents.replaceChildren(); P.celdas.clear(); }
+  P.vents.classList.toggle('solo-nom', soloNom);
   const nuevos = new Map();
   const els = L.map(x => {
     let c = P.celdas.get(x.id);
-    if (!c) c = { el: h('figure', { class: 'pr-it' }), src: null, img: null, nom: null, txt: null };
-    c.x = x;
-    c.el.classList.toggle('solo', !x.src);   // a name without its picture, among pictures
+    if (!c) {
+      c = { id: x.id, el: h('figure', { class: soloNom ? 'pr-it' : 'pr-it pr-vent', 'data-id': x.id }), src: null, img: null, nom: null, txt: null, ar: .75, g: null };
+      if (!soloNom) {
+        Object.assign(c.el, { tabIndex: 0, title: 'Arrastra para mover; clic: notas' });
+        c.el.setAttribute('role', 'button');
+        c.el.appendChild(h('span', { class: 'pr-tira', 'aria-hidden': 'true' }));
+        P.v.atiende(c);
+      }
+    }
+    c.x = x; c.pnj = x.k === 'pnj'; c.sin = !x.src;
+    c.el.classList.toggle('solo', !x.src);   // a name without its picture
+    if (!soloNom) c.el.setAttribute('aria-label', (x.n || 'Imagen') + ': Intro abre las notas, las flechas la mueven, + y − cambian su tamaño');
     // the picture
     if (x.src !== c.src) {
       if (c.img) c.img.remove();
-      c.img = x.src ? h('div', { class: 'pr-img entra' }, h('span', { class: 'pr-img-in' }, h('img', { src: x.src, alt: x.n, title: 'Clic: notas sobre ' + (x.n || 'esta imagen') }))) : null;
-      if (c.img) c.img.firstChild.addEventListener('click', ev => { ev.stopPropagation(); abreNotas(c.x, c.img.firstChild); });
-      if (c.img) { c.el.prepend(c.img); yaEntro(c.img); }
+      c.img = null;
+      if (x.src) {
+        const img = h('img', { src: x.src, alt: x.n, draggable: 'false' });
+        img.addEventListener('load', () => { if (img.naturalHeight) { c.ar = img.naturalWidth / img.naturalHeight; img.style.aspectRatio = c.ar; encaja(); } });
+        img.style.aspectRatio = c.ar;
+        c.img = h('div', { class: 'pr-img entra' }, img);
+        c.el.prepend(c.img); yaEntro(c.img);
+      }
       c.src = x.src;
     }
-    // the name, which comes in slowly
     const txt = x.nom ? x.n + '|' + x.sub : null;
     if (txt !== c.txt) {
       if (c.nom) c.nom.remove();
-      c.nom = txt ? h('figcaption', { class: 'pr-nom entra' }, [h('span', { class: 'pr-n', text: x.n }), x.sub ? h('span', { class: 'pr-sub', text: x.sub }) : null]) : null;
-      if (c.nom) { c.el.appendChild(c.nom); yaEntro(c.nom); }
+      c.nom = txt ? rotuloDe(x, 'pr-nom entra') : null;
+      if (c.nom) { c.el.insertBefore(c.nom, c.el.querySelector('.pr-tira')); yaEntro(c.nom); }
       c.txt = txt;
     }
     nuevos.set(x.id, c);
     return c.el;
   });
   P.celdas = nuevos;
-  coloca(P.esc, els);
-  // a note's picture that leaves the screen takes its panel with it
-  if (P.notas && ![...nuevos.values()].some(c => c.x.id === P.notas.id && c.src)) cierraNotas();
-  P.esc.querySelectorAll('.pr-img').forEach(el => { const c = [...nuevos.values()].find(y => y.img === el); el.firstChild.dataset.notas = c ? String(notasVis(...refDe(c.x)).length || '') : ''; });
-  // nothing to show: the saga's name, very faint
-  if (!els.length) P.esc.replaceChildren(h('p', { class: 'pr-vacio', text: sagaN() }));
-  encaja();
+  // (a window is not moved in the page: it would lose the focus and play its entrance again)
+  if (soloNom) coloca(P.vents, els);
+  else {
+    [...P.vents.children].forEach(el => { if (!els.includes(el)) el.remove(); });
+    els.forEach(el => { if (!el.isConnected) { P.vents.appendChild(el); sube(el); } });
+  }
+}
+// to the front of its layer: pictures and places under the characters
+let ORDEN = 0;
+function sube(el) {
+  const c = P.celdas.get(el.dataset.id);
+  if (c) el.style.zIndex = (c.pnj ? 20000 : 10000) + (++ORDEN % 9000);
+}
+// the thumbnails: the characters from the bottom left corner, the rest from the top one
+function pintaMinis(L) {
+  const nuevos = new Map();
+  L.forEach(x => {
+    const f = [x.n, x.src, x.k].join('|');
+    let m = P.minis.get(x.id);
+    if (!m || m.f !== f) {
+      const el = h('button', { type: 'button', class: 'pr-mini' + (m ? '' : ' entra'), title: x.n || 'Imagen', 'aria-label': (x.n || 'Imagen') + ': ver y leer las notas' },
+        x.src ? h('img', { src: x.src, alt: '', draggable: 'false' }) : h('span', { 'aria-hidden': 'true', text: inicial(x.n) }));
+      el.addEventListener('click', () => abreNotas(P.minis.get(x.id).x, el, true));
+      if (m) m.el.replaceWith(el);
+      m = { el: el, f: f };
+    }
+    m.x = x;
+    nuevos.set(x.id, m);
+  });
+  [[P.arriba, false], [P.abajo, true]].forEach(([box, pnj]) => coloca(box, L.filter(x => (x.k === 'pnj') === pnj).map(x => nuevos.get(x.id).el)));
+  P.minis = nuevos;
+}
+// how many notes each has
+function cuenta() {
+  const n = x => String(notasVis(...refDe(x)).length || '');
+  P.celdas.forEach(c => { c.el.dataset.notas = c.el.classList.contains('pr-vent') ? n(c.x) : ''; });
+  P.minis.forEach(m => { m.el.dataset.notas = n(m.x); });
+  if (P.fondo) P.fondo.el.dataset.notas = n(P.fondo.x);
+}
+/* ---------- a new place, in front of the characters until it slowly goes behind them */
+function alFrente(x, entero) {
+  retiraFrente();
+  const el = h('div', { class: entero ? 'pr-frente entero' : 'pr-frente', 'aria-hidden': 'true' }, h('img', { src: x.src, alt: '' }));
+  P.esc.appendChild(el);
+  P.frente = { id: x.id, el: el, entero: entero, reloj: setTimeout(quitaFrente, FRENTE) };
+  sigue();
+}
+// over its window, wherever it is now
+function sigue() {
+  const f = P.frente, c = f && !f.entero && P.celdas.get(f.id);
+  if (c && c.img) Object.assign(f.el.style, { left: c.el.style.left, top: c.el.style.top, width: c.el.style.width, aspectRatio: c.ar });
+}
+function quitaFrente() { if (P.frente) { clearTimeout(P.frente.reloj); P.frente.el.remove(); P.frente = null; } }
+// another arrives meanwhile: this one fades from where it is
+function retiraFrente() {
+  if (!P.frente) return;
+  const el = P.frente.el, op = getComputedStyle(el).opacity;
+  clearTimeout(P.frente.reloj); P.frente = null;
+  Object.assign(el.style, { animation: 'none', opacity: op });
+  void el.offsetWidth;
+  Object.assign(el.style, { transition: 'opacity .6s', opacity: 0 });
+  setTimeout(() => el.remove(), 650);
+}
+/* ---------- a picture shrinks into its thumbnail */
+function cajaDe(id) {
+  const c = P.celdas.get(id);
+  if (P.fondo && P.fondo.x.id === id) return P.fondo.el.getBoundingClientRect();
+  return c && c.img ? c.img.getBoundingClientRect() : null;
+}
+function encoge(s) {
+  const m = P.minis.get(s.x.id);
+  if (!m || !s.de || !s.de.width || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const R = P.esc.getBoundingClientRect(), a = m.el.getBoundingClientRect();
+  const el = h('img', { class: 'pr-vuela', src: s.src, alt: '', style: 'left:' + (s.de.left - R.left) + 'px;top:' + (s.de.top - R.top) + 'px;width:' + s.de.width + 'px;height:' + s.de.height + 'px' });
+  P.esc.appendChild(el);
+  void el.offsetWidth;
+  Object.assign(el.style, { left: (a.left - R.left) + 'px', top: (a.top - R.top) + 'px', width: a.width + 'px', height: a.height + 'px', opacity: .2 });
+  setTimeout(() => el.remove(), 750);
 }
 
 // puts the elements in order touching only what changes (an element moved would play its entrance again)
@@ -141,48 +292,47 @@ function coloca(box, els) {
 // the entrance plays once
 function yaEntro(el) { setTimeout(() => { el.classList.remove('entra'); if (P.root) encaja(); }, 3200); }
 
-// the grid that leaves the pictures biggest, and the size of the names
+// where everything goes, in the room the bar and the thumbnails leave
 function encaja() {
-  const n = P.esc.querySelectorAll('.pr-it').length, r = P.esc.getBoundingClientRect();
-  if (!n || !r.width) return;
-  // the names alone: big, with air around them (a long one takes two lines)
-  if (P.esc.classList.contains('solo-nom')) {
-    const its = P.esc.querySelectorAll('.pr-it'), cs = getComputedStyle(P.esc);
-    const libre = (P.esc.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) * 0.84;
-    const usa = () => its[its.length - 1].offsetTop + its[its.length - 1].offsetHeight - its[0].offsetTop;
-    let fs = Math.round(Math.max(20, Math.min(76, r.height / (n * 3.2), r.width / 17)));
-    P.esc.style.setProperty('--fs', fs + 'px');
-    for (let k = 0; k < 16 && fs > 16 && usa() > libre; k++) { fs = Math.floor(fs * 0.92); P.esc.style.setProperty('--fs', fs + 'px'); }
-    return;
+  if (!P.root) return;
+  const r = P.esc.getBoundingClientRect(), b = P.barra, br = b.getBoundingClientRect();
+  if (!r.width) return;
+  // what the bar covers, at the top or at the bottom (offsetTop: it does not count its hiding)
+  let arriba = 0, abajo = 0;
+  if (br.width && br.left < r.right && br.right > r.left && b.offsetTop < r.bottom && b.offsetTop + b.offsetHeight > r.top) {
+    if (b.offsetTop - r.top < r.height / 2) arriba = b.offsetTop + b.offsetHeight - r.top + 6; else abajo = r.bottom - b.offsetTop + 6;
   }
-  const conNom = !!P.esc.querySelector('.pr-nom');
-  let cols = 1, mejor = 0;
-  for (let c = 1; c <= n; c++) {
-    const filas = Math.ceil(n / c), w = r.width / c, alto = r.height / filas * (conNom ? 0.82 : 1);
-    const s = Math.min(w, alto * 0.8);   // a portrait, about 4:5
-    if (s > mejor + 0.5) { mejor = s; cols = c; }
-  }
-  P.esc.style.setProperty('--cols', cols);
-  P.esc.style.setProperty('--filas', Math.ceil(n / cols));
-  let fs = Math.round(Math.max(16, Math.min(52, r.width / cols / 15, r.height / Math.ceil(n / cols) / 9)));
-  P.esc.style.setProperty('--fs', fs + 'px');
-  // a name never takes more than about a third of its place (all of it, a name without its picture)
-  const caps = [...P.esc.querySelectorAll('.pr-nom')];
-  const grande = c => c.offsetHeight > c.parentNode.clientHeight * (c.parentNode.classList.contains('solo') ? 0.9 : 0.36) || c.scrollWidth > c.parentNode.clientWidth + 1;
-  for (let k = 0; k < 10 && fs > 13 && caps.some(grande); k++) { fs = Math.floor(fs * 0.9); P.esc.style.setProperty('--fs', fs + 'px'); }
-  // each picture as tall as its place leaves under the name, so that the name goes right below it
-  P.esc.querySelectorAll('.pr-it').forEach(f => {
-    const cap = f.querySelector('.pr-nom');
-    f.style.setProperty('--alto', Math.max(40, Math.floor(f.clientHeight - (cap ? cap.offsetHeight + (parseFloat(getComputedStyle(f).rowGap) || 0) : 0))) + 'px');
-  });
+  P.esc.style.setProperty('--arriba', (arriba || 8) + 'px');
+  // the characters' thumbnails go beside the bar; without room for one there, above it
+  const hueco = abajo ? br.left - r.left - 16 : r.width - 16, encima = hueco < 70;
+  P.abajo.style.maxWidth = (encima ? r.width - 16 : hueco) + 'px';
+  P.abajo.style.bottom = (encima ? abajo : 8) + 'px';
+  const cap = P.fondo && P.fondo.cap;
+  if (cap) cap.style.bottom = (abajo || 10) + 'px';
+  if (P.vents.classList.contains('solo-nom')) { ajustaNombres(); return; }
+  P.v.coloca([...P.celdas.values()], {
+    arriba: Math.max(arriba, P.arriba.childElementCount ? P.arriba.offsetTop + P.arriba.offsetHeight + 6 : 0),
+    abajo: Math.max(cap ? (abajo || 10) + cap.offsetHeight + 4 : abajo, P.abajo.childElementCount ? r.height - P.abajo.offsetTop + 6 : 0) });
+  sigue();
+}
+// the names alone: big, with air around them (a long one takes two lines)
+function ajustaNombres() {
+  const box = P.vents, its = box.children, n = its.length, r = box.getBoundingClientRect();
+  if (!n) return;
+  const cs = getComputedStyle(box), libre = (box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) * 0.84;
+  const usa = () => its[n - 1].offsetTop + its[n - 1].offsetHeight - its[0].offsetTop;
+  let fs = Math.round(Math.max(20, Math.min(76, r.height / (n * 3.2), r.width / 17)));
+  box.style.setProperty('--fs', fs + 'px');
+  for (let k = 0; k < 16 && fs > 16 && usa() > libre; k++) { fs = Math.floor(fs * 0.92); box.style.setProperty('--fs', fs + 'px'); }
 }
 
 /* ---------- the notes on a picture: a panel unfolds beside it */
 const refDe = x => x.par && x.ref ? [x.par, x.ref] : [(S.estado && S.estado.enCurso && S.estado.enCurso.par) || '', 'gal-' + x.id];
 // on the clean screen (the TV) the hidden ones are neither seen nor counted, as with the hidden rolls
 const notasVis = (par, ref) => notasDe(par, ref).filter(y => !(y.oculta && pantallaLimpia()));
-function abreNotas(x, ancla) {
-  if (P.notas && P.notas.id === x.id) { cierraNotas(); return; }
+// mini: from its thumbnail, with its picture on top
+function abreNotas(x, ancla, mini) {
+  if (P.notas && P.notas.id === x.id && P.notas.mini === !!mini) { cierraNotas(); return; }
   cierraNotas();
   const [par, ref] = refDe(x), n = x.n || 'esta imagen';
   const list = h('ul', { class: 'pn-list' });
@@ -190,12 +340,17 @@ function abreNotas(x, ancla) {
   const go = h('button', { type: 'button', class: 'seg' }, 'Guardar la nota');
   const modo = notaModo();
   const box = h('div', { class: 'pr-notas', role: 'dialog', 'aria-label': 'Notas sobre ' + n }, [
-    h('div', { class: 'pr-notas-cab' }, [h('b', { text: 'Notas · ' + n }), h('button', { type: 'button', class: 'pr-notas-x', 'aria-label': 'Cerrar las notas', onclick: () => cierraNotas() }, '×')]),
+    h('div', { class: 'pr-notas-cab' }, [h('b', { text: mini ? x.n || 'Imagen' : 'Notas · ' + n }), h('button', { type: 'button', class: 'pr-notas-x', 'aria-label': 'Cerrar las notas', onclick: () => cierraNotas() }, '×')]),
+    mini && x.src ? h('img', { class: 'pr-notas-img', src: x.src, alt: x.n }) : null,
     list, ta, h('div', { class: 'pr-notas-pie' }, [modo.el, go])]);
+  const situa = () => {
+    if (box.isConnected) box.style.top = Math.round(Math.max(12, Math.min(ancla.getBoundingClientRect().top, P.root.clientHeight - box.offsetHeight - 12))) + 'px';
+  };
   const pinta = () => {
     const L = notasVis(par, ref);
     list.replaceChildren(...(L.length ? L.map(y => notaLi(y, y.autor === S.uid || S.owner === true, pinta))
       : [h('li', { class: 'pn-vacia', text: 'Todavía no hay notas sobre ' + n + '.' })]));
+    situa();
   };
   go.addEventListener('click', async () => {
     const t = ta.value.trim();
@@ -209,22 +364,23 @@ function abreNotas(x, ancla) {
   });
   ta.addEventListener('keydown', ev => { if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) go.click(); });
   P.root.appendChild(box);
-  // beside the picture, on the side with more room
+  // beside the picture, on the side with more room, and whole inside the window (also as notes are added)
   const r = ancla.getBoundingClientRect(), R = P.root.getBoundingClientRect(), dcha = R.width - r.right - 26, izqL = r.left - 26;
   const w = Math.min(380, R.width - 24, Math.max(260, dcha, izqL));
   const izq = dcha >= izqL ? Math.min(r.right + 14, R.width - 12 - w) : Math.max(12, r.left - 14 - w);
   box.style.left = Math.round(izq) + 'px';
-  box.style.top = Math.round(Math.max(12, Math.min(r.top, R.height - box.offsetHeight - 12))) + 'px';
   box.style.width = w + 'px';
-  P.notas = { id: x.id, el: box, pinta: pinta };
+  P.notas = { id: x.id, mini: !!mini, el: box, pinta: pinta };
   pinta();
-  setTimeout(() => ta.focus(), 30);
+  if (!(mini && matchMedia('(pointer: coarse)').matches)) setTimeout(() => ta.focus(), 30);
 }
 function cierraNotas() { if (P.notas) { P.notas.el.remove(); P.notas = null; } }
 
 /* ---------- the window */
 function crear() {
-  const esc = h('div', { class: 'pres-esc' });
+  const fondos = h('div', { class: 'pr-fondos' }), vents = h('div', { class: 'pr-vents' }), vacio = h('p', { class: 'pr-vacio', hidden: true });
+  const arriba = h('div', { class: 'pr-minis arriba' }), abajo = h('div', { class: 'pr-minis abajo' });
+  const esc = h('div', { class: 'pres-esc' }, [fondos, vacio, vents, arriba, abajo]);
   const lado = h('ul', { class: 'pres-lado', 'aria-label': 'Los jugadores' });
   const aviso = h('p', { class: 'pres-aviso', hidden: true });
   const full = h('button', { type: 'button', class: 'seg', title: 'Tecla F o doble clic', onclick: () => pantallaCompleta() }, 'Pantalla completa');
@@ -232,14 +388,26 @@ function crear() {
   const barra = h('div', { class: 'pres-barra', role: 'toolbar', 'aria-label': 'Presentación' }, [full, cerrar]);
   const root = h('div', { class: 'pres', role: 'region', 'aria-label': 'Presentación de la galería' }, [h('div', { class: 'pres-main' }, [esc, aviso]), h('aside', { class: 'pres-der' }, lado), barra]);
   document.body.appendChild(root);
-  Object.assign(P, { root: root, esc: esc, lado: lado, barra: barra, full: full, aviso: aviso });
+  Object.assign(P, { root: root, fondos: fondos, vents: vents, arriba: arriba, abajo: abajo, vacio: vacio, esc: esc, lado: lado, barra: barra, full: full, aviso: aviso });
+  P.v = ventanitas(esc, { abre: c => abreNotas(c.x, c.img || c.el), cierra: cierraNotas, movida: c => { if (P.frente && P.frente.id === c.id) sigue(); } });
+  vents.addEventListener('pointerdown', e => { const el = e.target.closest('.pr-vent'); if (el) sube(el); });
+  vents.addEventListener('focusin', e => { const el = e.target.closest('.pr-vent'); if (el) sube(el); });
+  // a click on the picture behind: its notes (the second of a double click is for the full screen)
+  let espera = null;
+  fondos.addEventListener('click', e => {
+    clearTimeout(espera);
+    if (e.detail > 1 || !P.fondo) return;
+    if (P.notas) { cierraNotas(); return; }
+    const p = { left: e.clientX, right: e.clientX, top: e.clientY, bottom: e.clientY };
+    espera = setTimeout(() => { if (P.root && P.fondo) abreNotas(P.fondo.x, { getBoundingClientRect: () => p }); }, 280);
+  });
   // the bar and the pointer go away when the mouse is still
   const despierta = () => { root.classList.remove('quieto'); clearTimeout(P.quieto); P.quieto = setTimeout(() => { if (!barra.matches(':hover, :focus-within') && !P.notas) root.classList.add('quieto'); }, 2600); };
   ['pointermove', 'pointerdown', 'keydown'].forEach(t => root.addEventListener(t, despierta));
   despierta();
-  root.addEventListener('dblclick', e => { if (!e.target.closest('.pres-barra, .pr-notas, .pr-quien, .pr-img, .ms-panel, .ms-arena') && !eligiendo()) pantallaCompleta(); });
+  root.addEventListener('dblclick', e => { if (!e.target.closest('.pres-barra, .pr-notas, .pr-quien, .pr-vent, .pr-mini, .ms-panel, .ms-arena') && !eligiendo()) pantallaCompleta(); });
   // a click outside the notes folds them
-  root.addEventListener('click', e => { if (P.notas && !e.target.closest('.pr-notas, .pr-img')) cierraNotas(); });
+  root.addEventListener('click', e => { if (P.notas && !e.target.closest('.pr-notas, .pr-vent, .pr-mini, .pr-fondo')) cierraNotas(); });
   root.addEventListener('em:limpia', () => pinta());
   document.addEventListener('keydown', teclas);
   document.addEventListener('fullscreenchange', rotulo);
@@ -285,10 +453,11 @@ function salir() {
   document.removeEventListener('visibilitychange', despiertaPantalla);
   window.removeEventListener('hashchange', salir);
   cierraNotas();
+  quitaFrente();
   desmontaMesa();
   desmontaQuien();
   P.root.remove();
-  Object.assign(P, { root: null, esc: null, lado: null, barra: null, full: null, aviso: null, celdas: new Map(), lados: new Map(), firmaLado: '', reloj: null, quieto: null, lock: null, ro: null, notas: null });
+  Object.assign(P, { root: null, esc: null, lado: null, barra: null, full: null, aviso: null, fondos: null, vents: null, arriba: null, abajo: null, vacio: null, v: null, fondo: null, frente: null, antes: null, celdas: new Map(), minis: new Map(), lados: new Map(), firmaLado: '', reloj: null, quieto: null, lock: null, ro: null, notas: null });
   document.body.classList.remove('pres-on');
 }
 

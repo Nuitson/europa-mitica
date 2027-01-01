@@ -112,7 +112,7 @@ function pintaPanel() {
 /* ---------- Máster */
 function pintaMaster() {
   const g = galeria(), com = M.combate.activo();
-  const f = JSON.stringify([com, tirandoOculto(), g.items.map(x => [x.id, x.n, x.pi, x.pn, (x.fotos || []).length])]);
+  const f = JSON.stringify([com, tirandoOculto(), g.items.map(x => [x.id, x.n, x.pi, x.pn, x.pm, (x.fotos || []).length])]);
   if (f === M.firmaMas) return;
   M.firmaMas = f;
   const oculto = h('input', { type: 'checkbox', checked: tirandoOculto() ? true : null, onchange: ev => { ponOculto(ev.target.checked); M.firmaMas = ''; } });

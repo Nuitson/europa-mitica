@@ -9,7 +9,8 @@
    - El modo presentación (saga/presentacion.js) la enseña en una ventana aparte, para la pantalla o la tele de la mesa. Lo
      que sale en ella lo decide el máster en cada cosa con los botones «Imagen» y «Nombre» (pi, pn); lo de una partida que
      va a la pantalla entra en la galería, oculto a la ventana de los jugadores mientras no se lo muestre, y sale de ella al
-     apagar los dos. Los personajes de los jugadores que salen a su lado se guardan en galeria.pres. Cuando una ventana
+     apagar los dos. Cada cosa lleva su tipo (k) y cuándo salió (t), para que la presentación sepa qué va de fondo; con pm está
+     cerrada en miniatura: conserva pi y pn para volver igual. Los personajes de los jugadores que salen a su lado se guardan en galeria.pres. Cuando una ventana
      cambia la galería, las demás de este navegador la leen al momento. */
 import { h, load, store } from '../base.js';
 import { estandarte } from '../estandarte.js';
@@ -31,6 +32,14 @@ const fotoSrc = id => {
   return SUBIDAS[id] || null;
 };
 const nuevoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const PARTES = ['pnj', 'lugares', 'ubis', 'imagenes', 'mapas'];
+// what a thing of the gallery is (a list of a game); an old one without k is looked up in its game (only the master has them)
+function tipoDe(x) {
+  if (x.k) return x.k;
+  if (x.pj) return 'pnj';
+  const p = x.par && S.par && S.par[x.par];
+  return p ? PARTES.find(k => (Array.isArray(p[k]) ? p[k] : []).some(e => e && e.id === x.ref)) : undefined;
+}
 // the presentation mode: which characters go at its side (pjs: null, those with a player in their sheet); what of each thing
 // goes on its screen is in the thing (pi: its picture, pn: its name)
 const presDe = p => { p = p || {}; return { pjs: Array.isArray(p.pjs) ? p.pjs.map(String) : null }; };
@@ -65,6 +74,9 @@ async function guarda(g, msg, quieto) {
     if (x.par && x.ref) { o.par = x.par; o.ref = x.ref; }   // shown from a game: its game and its part (saga/partidas.js)
     if (x.pi) o.pi = true;   // on the screen of the presentation: its picture,
     if (x.pn) o.pn = true;   // its name
+    if (tipoDe(x)) o.k = tipoDe(x);
+    if (x.t && (x.pi || x.pn)) o.t = x.t;   // since when
+    if (x.pm && (x.pi || x.pn)) o.pm = true;   // closed into a thumbnail
     return o;
   }) } }, msg);
   if (ok && CANAL) CANAL.postMessage('galeria');
@@ -88,6 +100,16 @@ const guardaPres = cambio => enCola(g => { Object.assign(g.pres, cambio); });
    n, sub, fotos }), which comes into the gallery when it goes on the screen (hidden from the players' window) and leaves it
    when both go off, unless the players see it */
 const mismo = base => x => (!!base.id && x.id === base.id) || (!!base.par && x.par === base.par && x.ref === base.ref);
+const apaga = x => { delete x.pi; delete x.pn; delete x.pm; delete x.t; };
+// what came only for the screen leaves the gallery with it
+const limpia = L => L.filter(x => !(x.par && x.ver === false && !x.pi && !x.pn));
+// onto the scene (nueva: it was not on the screen). Only one location is behind all: its picture takes the others out
+function aEscena(g, x, nueva) {
+  const ubi = tipoDe(x) === 'ubis';
+  if (nueva || !x.t || (x.pm && ubi)) x.t = Date.now();
+  delete x.pm;
+  if (ubi && x.pi) g.items.forEach(y => { if (y !== x && !y.pm && tipoDe(y) === 'ubis') apaga(y); });
+}
 function enPantalla(base, k, on) {
   return enCola(g => {
     let x = g.items.find(mismo(base));
@@ -97,29 +119,64 @@ function enPantalla(base, k, on) {
       if (base.pj) x.pj = base.pj;   // a PNJ with a sheet: its portrait goes first
       g.items.push(x);
     }
+    const nueva = !x.pi && !x.pn;
     x[k] = on;
-    if (x.par && x.ver === false && !x.pi && !x.pn) g.items = g.items.filter(y => y !== x);
+    if (on) aEscena(g, x, nueva);
+    if (!x.pi && !x.pn) apaga(x);
+    g.items = limpia(g.items);
+  });
+}
+// closes one thing of the screen into its thumbnail, or brings it back to the scene
+function enMiniatura(base, on) {
+  return enCola(g => {
+    const x = g.items.find(mismo(base));
+    if (!x || !(x.pi || x.pn)) return false;
+    if (on) x.pm = true; else aEscena(g, x);
+    g.items = limpia(g.items);
   });
 }
 const enPantallaN = () => galeria().items.filter(x => x.pi || x.pn).length;
-// nothing on the screen: everything off
+// nothing on the screen: everything off, the thumbnails too
 const vaciaPantalla = () => enCola(g => {
   if (!g.items.some(x => x.pi || x.pn)) return false;
-  g.items.forEach(x => { delete x.pi; delete x.pn; });
-  g.items = g.items.filter(x => !(x.par && x.ver === false));
+  g.items.forEach(apaga);
+  g.items = limpia(g.items);
 });
-// the two buttons of one thing (x: its item in the gallery, if it is there; base: as for enPantalla). Without a photo there
-// is no picture to show
+const MINI = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="5.5" y="13" width="5.5" height="4.5" rx="1"/><path d="M17.5 7.5L13 12M13 8.5V12h3.5"/></svg>';
+// «a miniatura» of one thing (x: its item in the gallery): there only while it is on the screen
+function botonMini(x, base, fk) {
+  const on = !!(x && x.pm), t = on ? 'En miniatura: devolverlo a la escena' : 'Cerrar a miniatura en la presentación';
+  return h('button', { type: 'button', class: 'par-ojo pres-min', 'aria-pressed': String(on), 'aria-label': 'En miniatura: ' + (base.n || (x && x.n) || ''), title: t, 'data-fk': fk || null, hidden: x && (x.pi || x.pn) ? null : true, html: MINI,
+    onclick: async ev => {
+      const b = ev.currentTarget;
+      b.disabled = true;
+      if (await enMiniatura(base, b.getAttribute('aria-pressed') !== 'true')) b.dispatchEvent(new CustomEvent('em:pres', { bubbles: true }));
+      b.disabled = false;
+    } });
+}
+// the buttons of one thing (x: its item in the gallery, if it is there; base: as for enPantalla). Without a photo there
+// is no picture to show. One closed into a thumbnail is not on the scene: either of the two brings it back
 function botonesPantalla(x, base) {
   const fotos = (x && fotosDe(x).length) || fotosDe(base).length;
-  const tog = (k, t, title) => h('button', { type: 'button', class: 'seg', 'aria-pressed': String(!!(x && x[k])), disabled: k === 'pi' && !fotos && !(x && x.pi) ? true : null,
+  const puesto = (y, k) => !!(y && y[k] && !y.pm);
+  const tog = (k, t, title) => h('button', { type: 'button', class: 'seg', 'data-k': k, 'aria-pressed': String(puesto(x, k)), disabled: k === 'pi' && !fotos && !(x && x.pi) ? true : null,
     title: k === 'pi' && !fotos ? 'No tiene fotos' : title, onclick: async ev => {
       const b = ev.currentTarget, on = b.getAttribute('aria-pressed') !== 'true';
       b.setAttribute('aria-pressed', String(on));
       if (!(await enPantalla(base, k, on))) b.setAttribute('aria-pressed', String(!on));
+      else b.dispatchEvent(new CustomEvent('em:pres', { bubbles: true }));
     } }, t);
-  return h('div', { class: 'pres-tog', role: 'group', 'aria-label': 'En la presentación: ' + (base.n || (x && x.n) || '') }, [h('span', { class: 'pres-se', text: 'Pantalla' }),
-    tog('pi', 'Imagen', 'Su imagen en la presentación'), tog('pn', 'Nombre', 'Su nombre en la presentación')]);
+  const grupo = h('div', { class: 'pres-tog', role: 'group', 'aria-label': 'En la presentación: ' + (base.n || (x && x.n) || '') }, [h('span', { class: 'pres-se', text: 'Pantalla' }),
+    tog('pi', 'Imagen', 'Su imagen en la presentación'), tog('pn', 'Nombre', 'Su nombre en la presentación'), botonMini(x, base)]);
+  // (a window that does not draw itself again: the buttons follow what has been saved)
+  grupo.addEventListener('em:pres', () => {
+    const y = galeria().items.find(mismo(base));
+    grupo.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', String(puesto(y, b.dataset.k))));
+    const m = grupo.querySelector('.pres-min');
+    m.hidden = !(y && (y.pi || y.pn));
+    m.setAttribute('aria-pressed', String(!!(y && y.pm)));
+  });
+  return grupo;
 }
 // opens the presentation in a window of its own (saga/presentacion.js)
 function abrePresentacion() {
@@ -340,4 +397,4 @@ function crear() {
   return { root: root, panel: panel, body: body, titulo: titulo, tab: tab, tabN: tabN, aviso: aviso };
 }
 
-export { botonGaleria, botonesPantalla, fotoSrc, fotosDe, galeria, galeriaFlotante, guarda, jugadoresMesa, jugadoresPres, nuevoId, presAcciones, subirFotos, controlesGaleria };
+export { botonGaleria, botonMini, botonesPantalla, fotoSrc, fotosDe, galeria, galeriaFlotante, guarda, jugadoresMesa, jugadoresPres, nuevoId, presAcciones, subirFotos, controlesGaleria, tipoDe };
