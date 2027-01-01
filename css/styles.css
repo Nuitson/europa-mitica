@@ -956,6 +956,7 @@ h3.est-h small { font: 500 13px/1 var(--f-ui); letter-spacing: .06em; color: var
 /* side panel + cards */
 #sagaside .t-doc small { font: 400 12.5px var(--f-body); color: var(--ink-3); margin-left: 4px; font-style: italic; }
 #sagaside .t-folder svg { color: var(--blood); }
+#sagaside .t-folder svg, #sagaside .t-doc svg { width: 18px; height: 18px; }   /* los grabados (img/iconos-ui.svg) no se leen a 14 px */
 .t-pj { padding: 4px 8px; font-size: 15px; }
 .mono { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: 50% 22%; border: 1px solid var(--rule-2); background: var(--card); flex: none; display: block; }
 .mono.ini, .pj-portrait.ini { display: flex; align-items: center; justify-content: center; background: var(--blood-soft); color: var(--blood-ink); font: 400 18px/1 var(--f-head); }
@@ -5423,8 +5424,6 @@ select.dd-oculto { display: none !important; }
 /* the Size (saga/tamanos.js): wide drawings, as in the laboratories */
 .dd-ic:has(> .dd-tam), .dd-o .dd-ic:has(> .dd-tam) { width: 64px; height: 40px; }
 .dd-ic > .dd-tam, .dd-o .dd-ic > .dd-tam, .dd-ic .dd-tam svg, .dd-o .dd-ic .dd-tam svg { width: 64px; height: 40px; }
-.dd-tam .r { fill: color-mix(in srgb, var(--gold) 24%, transparent); }
-.dd-tam .f { fill: var(--card); }
 .fld-tam { max-width: 26em; }
 .dd-tag { flex: none; font: 500 11.5px/1 var(--f-ui); color: var(--ink-3); }
 .dd-o:hover, .dd-o:focus, .dd-o.foco { outline: none; background: color-mix(in srgb, var(--a, var(--blood)) 14%, var(--card)); }

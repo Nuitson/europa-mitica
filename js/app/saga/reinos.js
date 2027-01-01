@@ -6,16 +6,11 @@ import { selDibujo } from './seldibujo.js';
 
 const SV = d => '<svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>';
 const DIBUJOS = {
-  // una estrella de poder en su círculo de rombos
-  magica: SV('<path d="M24 6q2 12 14 14-12 2-14 14-2-12-14-14 12-2 14-14z"/><circle cx="24" cy="20" r="2.500" fill="currentColor"/><path d="M37 7l2 3-2 3-2-3zM11 27l2 3-2 3-2-3z"/>'),
-  // una flor con su hoja
-  feerica: SV('<circle cx="24" cy="16" r="3"/><path d="M24 13c-4-9 4-11 4-4M27 15c8-6 12 2 4 4M26 19c7 6 0 12-3 4M22 19c-7 6-12-1-4-4M21 15c-8-5-2-12 3-3M24 24v14M24 34c4-7 9-6 11-5-1 5-6 7-11 5"/>'),
-  // una cruz con su halo y sus rayos
-  divina: SV('<ellipse cx="24" cy="7" rx="8" ry="3"/><path d="M24 13v24M16 21h16M12 13l-4-3M36 13l4-3M10 24H5M38 24h5"/>'),
-  // una llama con cuernos
-  infernal: SV('<path d="M24 37c-8 0-11-6-9-12 1-3 3-4 4-7 1 3 2 4 3 4-1-6 2-10 5-13 0 6 3 8 5 12 1-1 2-2 2-4 3 4 3 9 1 13-2 5-6 7-11 7z"/><path d="M12 14Q6 11 7 3q3 7 9 7M36 14q6-3 5-11-3 7-9 7"/>'),
   '': SV('<circle cx="24" cy="20" r="12" stroke-dasharray="3 4"/>')
 };
+'magica feerica divina infernal'.split(' ').forEach(k => {
+  DIBUJOS[k] = '<svg viewBox="0 0 480 480" aria-hidden="true" focusable="false"><use href="img/iconos-ui.svg#' + 'r-' + k + '"/></svg>';
+});
 const COLOR = { magica: '#5b8be0', feerica: '#3fae72', divina: '#c79a1d', infernal: '#d0493d', '': 'var(--ink-3)' };
 
 function iconoReino(k) {

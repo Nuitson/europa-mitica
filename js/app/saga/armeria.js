@@ -38,17 +38,11 @@ const objetos = agotados => Object.keys(S.arm).filter(id => quedaArm(S.arm[id]) 
 /* ---------- the card of an object */
 // (fixed, so that the emblem reads the same on a light or a dark page)
 const COLOR = { 'Arma mágica': '#7a1a3a', 'Escudo mágico': '#7a1a3a', 'Armadura mágica': '#1f4d63', 'Objeto singular': '#7a5a12', Arma: '#7d1f14', Armadura: '#4d5560', Escudo: '#6b5320', 'Munición': '#5c4a2a', 'Objeto mágico': '#3f3b78', 'Conexión Arcana': '#4a3568', Equipo: '#4c6135' };
-const DIBUJO = {
-  Arma: '<path d="M54 100V52l6-13 6 13v48z"/><path d="M60 52v44M43 101h34M60 102v17"/><circle cx="60" cy="123" r="4"/>',
-  Armadura: '<path d="M42 50l10-6c4 7 12 7 16 0l10 6 5 17-7 4v37c-10 8-22 8-32 0V71l-7-4z"/><path d="M60 56v56M46 84h28"/>',
-  Escudo: '<path d="M60 42c8 6 18 8 27 8 0 34-9 54-27 67-18-13-27-33-27-67 9 0 19-2 27-8z"/><path d="M60 43v73M35 72h50"/>',
-  'Munición': '<path d="M42 118l28-66M70 52l-11 7M70 52l3 13M42 118l-2-12M42 118l10-7M78 118L50 52M50 52l11 7M50 52l-3 13M78 118l2-12M78 118l-10-7"/>',
-  'Objeto mágico': '<circle cx="60" cy="96" r="22"/><circle cx="60" cy="96" r="16"/><path d="M48 66l12-17 12 17-12 9zM48 66h24M60 34v7M38 42l5 5M82 42l-5 5"/>',
-  'Conexión Arcana': '<circle cx="47" cy="80" r="19"/><circle cx="73" cy="80" r="19"/>',
-  Equipo: '<path d="M44 62h32l8 45c0 8-9 11-24 11s-24-3-24-11z"/><path d="M50 62c0-17 20-17 20 0M41 86h38M55 86v10h10V86"/>',
-  'Objeto singular': '<path d="M46 48h28v22c0 20-28 20-28 0zM46 54H36c0 14 4 18 12 19M74 54h10c0 14-4 18-12 19M60 85v18M46 112h28M50 112c0-9 20-9 20 0"/><path d="M60 55l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z"/>',
-  Otro: '<path d="M36 72c0-17 48-17 48 0v38H36zM36 80h48"/><rect x="55" y="75" width="10" height="13" rx="2"/>'
-};
+const DIBUJO = {};   // img/iconos-ui.svg
+[['Arma', 'arma'], ['Armadura', 'armadura'], ['Escudo', 'escudo'], ['Munición', 'municion'], ['Objeto mágico', 'magico'],
+  ['Conexión Arcana', 'conexion'], ['Equipo', 'equipo'], ['Objeto singular', 'singular'], ['Otro', 'otro']].forEach(([tipo, k]) => {
+  DIBUJO[tipo] = '<use href="img/iconos-ui.svg#a-' + k + '" x="25" y="45" width="70" height="70" color="#f6e7b4"/>';
+});
 DIBUJO['Arma mágica'] = DIBUJO.Arma; DIBUJO['Escudo mágico'] = DIBUJO.Escudo; DIBUJO['Armadura mágica'] = DIBUJO.Armadura;
 /* a plate with its emblem, as the drawn cover of a book: in the colour of its kind */
 function dibujoObjeto(color, tipo) {

@@ -85,28 +85,11 @@ function pintaLanzar(b, tec, forma) {
   if (k[0] && k[1]) em.appendChild(h('span', { class: 'std-art' }, k.map(a => h('i', { class: 'art-ic art-' + a, style: 'color:' + ARTE[a] }))));
 }
 
-/* ---------------------------------------------------------------- los iconos de los botones normales (24 × 24, del color del texto) */
-const SV = d => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + d + '</svg>';
-const ICO = {
-  lacre: SV('<path d="M12 3c1.500 0 2.200 1.300 3.600 1.600 1.500.3 2.900-.2 3.800.9.900 1.200.1 2.500.5 3.900.4 1.300 1.600 2 1.600 3.500s-1.500 2.100-2 3.400c-.4 1.300.1 2.700-1.100 3.500-1.200.9-2.500-.1-3.900.1-1.200.2-1.900 1.300-3.200 1.300-1.400 0-2-1.400-3.400-1.700-1.300-.3-2.700.4-3.700-.7-.9-1.100 0-2.500-.4-3.800C3.300 13.700 2.500 13 2.500 11.700c0-1.500 1.500-2 1.900-3.300.4-1.200-.2-2.600.9-3.500 1.100-1 2.400-.1 3.700-.4C10.200 4.200 10.700 3 12 3z"/><circle cx="12" cy="12" r="5.200"/><path d="M12 9v6M9.500 12h5"/>'),
-  pluma: SV('<path d="M20 3C11 4 6 9 5.500 17.500 13 17.500 19 12 20 3z"/><path d="M4 21c2-6 6-10 11-13M9.500 13h4M12 10h4"/>'),
-  anillo: SV('<circle cx="12" cy="15" r="6.500"/><circle cx="12" cy="15" r="4"/><path d="M9 6l1.500-3h3L15 6l-3 3.500zM9 6h6"/>'),
-  gota: SV('<path d="M12 3c3.500 5 6 8 6 11.500a6 6 0 01-12 0C6 11 8.500 8 12 3z"/><path d="M9.200 15a3 3 0 002.300 2.800"/>'),
-  hoguera: SV('<path d="M12 3c.5 3.500 4.500 5 4.500 9a4.500 4.500 0 01-9 0c0-1.800.8-3 2-4 .2 1.300.8 2 1.500 2.300C10.700 7.800 11 5.300 12 3z"/><path d="M4 21l16-4M4 17l16 4"/>'),
-  // the animals of a Cambiaformas
-  huella: SV('<path d="M12 12c-3 0-5 3-5 5 0 2 2 2.500 5 2.500s5-.5 5-2.500c0-2-2-5-5-5z"/><circle cx="6.500" cy="9" r="1.500"/><circle cx="10" cy="5.500" r="1.500"/><circle cx="14" cy="5.500" r="1.500"/><circle cx="17.500" cy="9" r="1.500"/>'),
-  ave: SV('<path d="M3 14c4 0 5-7 9.500-7 3 0 4.500 1.500 4.500 3.500l3.500 1-3.500 1.500c-.5 4-4 6-8 5.500L5 20z"/><path d="M13.500 10v.1M10 18.500V21"/>'),
-  vibora: SV('<path d="M4 19c4 2 8 1 8-2s-6-3-6-6.500S10 6 14 6.500"/><path d="M14 4.500c3 0 5 1 5.500 2.700C19 9 17 10 14.500 9.500 13 9 13 5 14 4.500z"/><path d="M19.500 7.200l2.500-.7M16.300 6.500v.1"/>'),
-  gato: SV('<path d="M5 4l4 4h6l4-4v9c0 4-3.500 7-7 7s-7-3-7-7z"/><path d="M9 12v1M15 12v1M11 15.500h2l-1 1zM2.500 14l4 .5M21.500 14l-4 .5M3 17.500l4-1M21 17.500l-4-1"/>'),
-  lobo: SV('<path d="M4 4l4 3h8l4-3v8l-4 5-2.500 3.500h-3L8 17l-4-5z"/><path d="M8.500 11.500l1.500 1M15.500 11.500l-1.500 1M11 17h2"/>'),
-  jabali: SV('<path d="M5 5l3.500 2.500h7L19 5l-.5 6c0 5-2.500 9-6.500 9s-6.500-4-6.500-9z"/><ellipse cx="12" cy="15.500" rx="3" ry="2.200"/><path d="M11 15.500v.1M13 15.500v.1M8.500 11v.1M15.500 11v.1M8 18c-1.500 0-2-1.500-1.800-3M16 18c1.500 0 2-1.500 1.800-3"/>'),
-  perro: SV('<path d="M7 6c-3-1-4.500 1-4 5 .2 2 1.500 3 3 2.500M17 6c3-1 4.500 1 4 5-.2 2-1.500 3-3 2.500"/><path d="M7 6c3-2 7-2 10 0 1.500 4 1 8-1 11-1.500 3-6.500 3-8 0-2-3-2.500-7-1-11z"/><path d="M9.500 11v.1M14.500 11v.1M10.500 14.500h3L12 16z"/>'),
-  caballo: SV('<path d="M9 21c.5-4 0-6-1.500-7.500L4 15.500 2.500 13 8 6.500 9 3l2.500 2.500C17 6 20.500 11 20 21"/><path d="M8.500 9.500v.1M13 8c3 2.500 4 6 3.500 10"/>'),
-  ciervo: SV('<path d="M8.500 10h7c.5 5-1 11-3.500 11s-4-6-3.500-11z"/><path d="M9 10C5 9 4 6 4.500 3M5 6.500L2.500 5M6.500 8.500L8 5M15 10c4-1 5-4 4.500-7M19 6.500L21.500 5M17.500 8.500L16 5M10.500 14v.1M13.500 14v.1M11 18.500h2"/>'),
-  leon: SV('<path d="M12 2.500l2.500 1.700 3-.2 1 2.800 2.500 1.700-.8 2.900.8 2.900-2.500 1.700-1 2.800-3-.2L12 21l-2.500-2.400-3 .2-1-2.800L3 14.300l.8-2.900L3 8.500l2.500-1.700 1-2.800 3 .2z"/><path d="M7.500 9.500c2-2 7-2 9 0 .5 4-1.500 7.500-4.500 7.500s-5-3.500-4.500-7.500zM10 11v.1M14 11v.1M11 13.500h2l-1 1z"/>'),
-  oso: SV('<circle cx="6" cy="6.500" r="2.700"/><circle cx="18" cy="6.500" r="2.700"/><path d="M12 4.500c5 0 8 3.500 8 8s-3.500 7.500-8 7.500-8-3-8-7.500 3-8 8-8z"/><ellipse cx="12" cy="15" rx="3.200" ry="2.500"/><path d="M8.500 11v.1M15.500 11v.1M11.300 14.300h1.400"/>'),
-  toro: SV('<path d="M7.500 8C4 8 2.500 6 3 3M16.500 8c3.500 0 5-2 4.500-5"/><path d="M7.500 8h9l-.8 7c-.5 3-2 5-3.700 5s-3.200-2-3.700-5zM7.500 9.500L4 11M16.500 9.500L20 11"/><path d="M10 11.500v.1M14 11.500v.1M10.500 17a1.500 1.500 0 003 0"/>')
-};
+/* ---------------------------------------------------------------- los iconos de los botones normales (img/iconos-ui.svg, del color del texto) */
+const ICO = {};
+'lacre pluma anillo gota hoguera huella ave vibora gato lobo jabali perro caballo ciervo leon oso toro'.split(' ').forEach(k => {
+  ICO[k] = '<svg viewBox="0 0 480 480" aria-hidden="true" focusable="false"><use href="img/iconos-ui.svg#' + k + '"/></svg>';
+});
 const ANIMAL = [[/petirrojo|halcon|aguila|cuervo|buho|lechuza|ave|pajaro|gorrion|paloma|cisne/, 'ave'], [/vibora|serpiente|culebra/, 'vibora'], [/gato|lince|gata/, 'gato'], [/lobo|loba|zorr/, 'lobo'], [/jabali|cerdo/, 'jabali'], [/perr|mastin|galgo/, 'perro'],
   [/caballo|yegua|poni|asno|mula/, 'caballo'], [/cierv|corzo|gamo/, 'ciervo'], [/leon/, 'leon'], [/\boso|\bosa/, 'oso'], [/toro|vaca|buey/, 'toro']];
 const iconoAnimal = n => { const t = String(n || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); return (ANIMAL.find(([re]) => re.test(t)) || [0, 'huella'])[1]; };

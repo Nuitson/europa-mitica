@@ -22,21 +22,10 @@ import { tarjetaProxima } from './agenda.js';
 import { avisoPartida } from './mesa.js';
 
 /* ---------- side panel, home and live figures on the Excel pages */
-const SVG = {
-  cal: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 3.5h11v10h-11zM2.5 6.5h11M5.5 1.8v3M10.5 1.8v3"/></svg>',
-  saga: '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.2 9.6 6h5l-4 3 1.5 4.8L8 10.9l-4.1 2.9L5.4 9l-4-3h5z"/></svg>',
-  est: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.5 1.5"/></svg>',
-  pj: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="5.5" r="2.8"/><path d="M2.8 14c.6-3 2.7-4.6 5.2-4.6s4.6 1.6 5.2 4.6"/></svg>',
-  master: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 13.5h11M4 13.5V7l4-3.5L12 7v6.5"/><path d="M6.5 13.5v-3h3v3"/></svg>',
-  opc: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/><circle cx="5.5" cy="4.5" r="1.4" fill="var(--paper)"/><circle cx="10.5" cy="8" r="1.4" fill="var(--paper)"/><circle cx="6.5" cy="11.5" r="1.4" fill="var(--paper)"/></svg>',
-  hb: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 2.5h7.5L13 5v8.5H3z"/><path d="M5.5 7h5M5.5 9.5h5M5.5 12h3"/></svg>',
-  arm: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 13 11.5 4.5M10 3l3 3M4.5 9.5l2 2M2.5 13.5l1-1"/></svg>',
-  cro: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 2.5h8v11H4z"/><path d="M6 5.5h4M6 8h4M6 10.5h2.5"/></svg>',
-  grog: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 8.6a4 4 0 0 1 8 0z"/><path d="M1.8 8.6h10.4" stroke-linecap="round"/><path d="M3 14.5v-1.2c0-1.1 1.7-2 4-2s4 .9 4 2v1.2"/><path d="M13.8 14.5V3.6M13.8 1.2l1 2.4h-2z" stroke-linecap="round"/></svg>',
-  pnj: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4.6 8.2V6.9a3.4 3.4 0 0 1 6.8 0v1.3"/><path d="M4.6 8.2c0 1.6 1.5 2.7 3.4 2.7s3.4-1.1 3.4-2.7"/><path d="M6.3 7.6h.01M9.7 7.6h.01" stroke-width="2" stroke-linecap="round"/><path d="M2.8 14.5c.6-2 2.7-3.3 5.2-3.3s4.6 1.3 5.2 3.3"/></svg>',
-  vis: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8c2.6 3.3 4.2 5.7 4.2 7.9a4.2 4.2 0 0 1-8.4 0c0-2.2 1.6-4.6 4.2-7.9z"/><path d="M6.2 10.2a1.9 1.9 0 0 0 1.8 1.6"/></svg>',
-  trib: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 6 8 2.5 13.5 6M3.5 6v6M6.5 6v6M9.5 6v6M12.5 6v6M2 13.5h12"/></svg>'
-};
+const SVG = {};   // los dibujos del menú (img/iconos-ui.svg)
+'cal saga est pj master opc hb arm cro grog pnj vis trib'.split(' ').forEach(k => {
+  SVG[k] = '<svg viewBox="0 0 480 480" aria-hidden="true" focusable="false"><use href="img/iconos-ui.svg#' + k + '"/></svg>';
+});
 // the characters by kind, as the side panel groups them (an «Otro» goes with the companions)
 const PJ_GRUPOS = [['magi', 'Magi', ['Magus', 'Aprendiz']], ['comp', 'Compañeros', ['Compañero', 'Otro']]];
 const docLink = (href, icon, text, on, small) => h('a', { class: 't-doc', href: href, 'aria-current': on ? 'page' : null, html: icon + '<span>' + esc(text) + (small ? ' <small>' + esc(small) + '</small>' : '') + '</span>' });
