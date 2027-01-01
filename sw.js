@@ -17,7 +17,7 @@
    The hosting tells browsers to keep .js and .css for a month, so every request that goes to the network asks the server
    (cache: 'no-cache', a short 304 when nothing changed).
    Keep FILES in step with the repository: a new module, image or data file goes here too. */
-const CACHE = 'europa-mitica-v729';
+const CACHE = 'europa-mitica-v732';
 const FILES = [
   './',
   'index.html',
@@ -542,7 +542,7 @@ const FILES = [
   'data/homebrew/index.json', // each group's file is kept the first time it is opened
   // data/astro.json (600 KB, only the master's screen uses it) is kept the first time it is opened
   'img/iconos-magia.svg',
-  'img/iconos-hab.svg', 'img/iconos-ui.svg',
+  'img/iconos-hab.svg', 'img/iconos-ui.svg', 'img/emblemas/espada.webp', 'img/emblemas/escudo.webp', 'img/emblemas/reloj.webp', 'img/emblemas/rueda.webp', 'img/emblemas/escenario.webp', 'img/emblemas/telon.webp', 'img/emblemas/cenefa.webp', 'img/emblemas/corona.webp', 'img/emblemas/luna.webp', 'img/emblemas/circulo.svg',
   'img/lab/iconos.webp',
   'img/lab/objetos.webp',
   'img/lab/planta.webp',

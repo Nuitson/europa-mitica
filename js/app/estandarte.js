@@ -12,11 +12,11 @@ import { ABBR, h } from './base.js';
 const svg = (d, vb) => '<svg viewBox="' + (vb || '0 0 64 64') + '" aria-hidden="true" focusable="false">' + d + '</svg>';
 
 /* ---------------------------------------------------------------- los emblemas (64 × 64) */
-const ESPADA = '<path class="ac1" d="M32 3l3.200 5V41H32z"/><path class="ac2" d="M32 3l-3.200 5V41H32z"/><path class="or" d="M23.500 40.500h17l1.500 2-1.500 2h-17l-1.500-2z"/><path class="cu" d="M30.200 44.500h3.600v9h-3.600z"/><circle class="or" cx="32" cy="55.500" r="2.800"/>';
+/* pintados por piezas (img/emblemas/), para que cada una se pueda mover por su lado */
+const pieza = (n, x, y, w, h, extra) => '<image href="img/emblemas/' + n + '.webp" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '"' + (extra || '') + '/>';
+const ESPADA = pieza('espada', 20.5, 2, 23, 56);
 /* two swords behind a shield; out of combat they stand almost together and, in it, they cross */
-const EMBLEMA_COMBATE = svg('<g class="es es-i">' + ESPADA + '</g><g class="es es-d">' + ESPADA + '</g>'
-  + '<path class="bo" d="M32 18c4.500 2.600 9 3.600 14 3.600 0 13-3.500 22.400-14 28.400-10.500-6-14-15.400-14-28.400 5 0 9.500-1 14-3.600z"/><path class="ca" d="M32 21.200c3.700 2 7.300 2.900 11.200 3.100-.4 10.300-3.400 17.500-11.200 22.500z"/><path class="ca2" d="M32 21.200c-3.700 2-7.300 2.900-11.200 3.100.4 10.300 3.400 17.500 11.200 22.500z"/>'
-  + '<path class="or" d="M30.500 25.500h3v6h6v3h-6v8h-3v-8h-6v-3h6z"/>', '7 8 50 50');
+const EMBLEMA_COMBATE = svg('<g class="es es-i">' + ESPADA + '</g><g class="es es-d">' + ESPADA + '</g>' + pieza('escudo', 18, 17, 28, 34), '7 8 50 50');
 
 // the sign of each season, about (32, 14)
 const SIGNO = [
@@ -26,25 +26,24 @@ const SIGNO = [
   '<path d="M32 5.500v17M24.600 9.800l14.800 8.400M39.400 9.800l-14.800 8.400M30 7.300l2 1.700 2-1.700M30 20.700l2-1.700 2 1.700" stroke="#f2fbff" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
 ];
 const COLOR_EST = ['#4f8a3c', '#c8891c', '#a8481c', '#3f78a8'];
-/* the wheel of the year: the current season at the top, under the pointer; about to be pressed, it turns to the next one */
-const RUEDA = svg('<circle cx="32" cy="33" r="30" fill="#e2b55a"/><g class="rueda" style="transform-origin:32px 33px">' + SIGNO.map((s, i) => '<g transform="translate(0 1) rotate(' + 90 * i + ' 32 32)"><path d="M32 32L12.200 12.200A28 28 0 0 1 51.800 12.200z" fill="' + COLOR_EST[i] + '" stroke="#e2b55a" stroke-width="1.200"/>' + s + '</g>').join('')
-  + '<circle cx="32" cy="33" r="5.500" fill="#e2b55a"/><circle cx="32" cy="33" r="2.500" fill="#5b3a14"/></g><path d="M28 0h8l-4 7z" fill="#fff3d6" stroke="#5b3a14" stroke-width=".8"/>');
+/* the wheel of the year: the current season at the top, under the pointer; about to be pressed, it turns to the next one
+   (the drawing has spring at the top and goes on clockwise: summer, autumn, winter) */
+const RUEDA = svg('<g class="rueda" style="transform-origin:32px 33px">' + pieza('rueda', 1, 2, 62, 62) + '</g><path d="M27 0h10l-5 9z" fill="#fff3d6" stroke="#5b3a14" stroke-width="1.2"/>');
 const tejaEstacion = e => h('span', { class: 'std-teja', 'aria-hidden': 'true', style: 'background:' + COLOR_EST[e - 1], html: svg(SIGNO[e - 1], '21 3 22 22') });
 
-const RUNAS = Array.from({ length: 12 }, (x, i) => '<path transform="rotate(' + 30 * i + ' 32 32)" d="' + ['M32 3.500v4M30.500 5l3 1', 'M30.500 3.500l3 4M33.500 3.500l-3 4', 'M30.500 7.500l1.500-4 1.500 4'][i % 3] + '"/>').join('');
-const CIRCULO = svg('<g fill="none" stroke-linecap="round" stroke-linejoin="round"><g class="gira" stroke="var(--ta)" stroke-width="1.300"><circle cx="32" cy="32" r="30.500"/><circle cx="32" cy="32" r="24"/>' + RUNAS + '</g>'
-  + '<g class="gira-r" stroke="var(--tf)" stroke-width="1.300"><path d="M32 8.500L52.300 43.700H11.700z"/><path d="M32 55.500L11.700 20.300h40.600z"/></g></g><circle cx="32" cy="32" r="17" fill="#0d0a18" stroke="var(--tf)" stroke-width="1.300"/>');
+/* the magic circle and the star are line drawings (img/emblemas/circulo.svg), so that they take the colours of the spell's Arts */
+const trazo = (id, lado, color) => '<use href="img/emblemas/circulo.svg#' + id + '" x="' + (32 - lado / 2) + '" y="' + (32 - lado / 2) + '" width="' + lado + '" height="' + lado + '" style="color:var(' + color + ')"/>';
+const CIRCULO = svg('<circle cx="32" cy="32" r="30.5" fill="#0d0a18" opacity=".55"/><g class="gira">' + trazo('circulo', 63, '--ta') + '</g><g class="gira-r">' + trazo('estrella', 45, '--tf') + '</g>'
+  + '<circle cx="32" cy="32" r="14.5" fill="#0d0a18" stroke="var(--tf)" stroke-width="1.3"/>');
 
-const TELON = svg('<path d="M4 12h56v46H4z" fill="#160a12"/><path d="M32 16L50 58H14z" fill="#ffe9a8" opacity=".5"/><ellipse cx="32" cy="55" rx="17" ry="3.500" fill="#ffe9a8" opacity=".75"/><path d="M29 38a3 3 0 116 0 3 3 0 01-6 0zM26.500 55c0-9 2-13 5.500-13s5.500 4 5.500 13z" fill="#2a1420"/>'
-  + '<g class="tl tl-i"><path d="M4 12h28v46H4z" fill="#8e1f2c"/><path d="M9 12v46M16 12v46M23 12v46M30 12v46" stroke="#5e101c" stroke-width="2.600"/><path d="M12.500 12v46M26.500 12v46" stroke="#b93a45" stroke-width="1.600"/><path d="M4 55h28v3H4z" fill="#e0b050"/></g>'
-  + '<g class="tl tl-d"><path d="M32 12h28v46H32z" fill="#8e1f2c"/><path d="M34 12v46M41 12v46M48 12v46M55 12v46" stroke="#5e101c" stroke-width="2.600"/><path d="M37.500 12v46M51.500 12v46" stroke="#b93a45" stroke-width="1.600"/><path d="M32 55h28v3H32z" fill="#e0b050"/></g>'
-  + '<path d="M2 6h60v8c-3.300 5-8.700 5-12 0-3.300 5-8.700 5-12 0-3.300 5-8.700 5-12 0-3.300 5-8.700 5-12 0-3.300 5-8.700 5-12 0z" fill="#a62735" stroke="#e0b050" stroke-width="1.400"/><path d="M1 4h62v4H1z" fill="#e0b050"/>');
+const TELON = svg(pieza('escenario', 4, 12, 56, 46, ' preserveAspectRatio="xMidYMid slice"')
+  + '<g class="tl tl-i">' + pieza('telon', 4, 12, 28.5, 46, ' preserveAspectRatio="none"') + '</g>'
+  + '<g class="tl tl-d"><g transform="matrix(-1 0 0 1 64 0)">' + pieza('telon', 4, 12, 28.5, 46, ' preserveAspectRatio="none"') + '</g></g>'
+  + pieza('cenefa', 0, 2, 64, 20, ' preserveAspectRatio="none"'));
 
-const ECLIPSE = svg('<g class="gira" fill="#c79bff">' + Array.from({ length: 12 }, (x, i) => '<path transform="rotate(' + 30 * i + ' 32 32)" d="M30.300 12L32 ' + (i % 2 ? 6 : 1) + 'l1.700 ' + (i % 2 ? 6 : 11) + 'z" opacity="' + (i % 2 ? '.6' : '.95') + '"/>').join('') + '</g>'
-  + '<circle cx="32" cy="32" r="19" fill="#8b55d6"/><circle cx="32" cy="32" r="17.500" fill="#f6e4ff"/><circle class="luna" cx="32" cy="32" r="15.500" fill="#160b28"/>');
+const ECLIPSE = svg('<g class="gira" style="transform-origin:32px 32px">' + pieza('corona', -2, -2, 68, 68) + '</g>' + pieza('luna', 17, 17, 30, 30, ' class="luna"'));
 
-const RELOJ = svg('<g class="vuelta" style="transform-origin:32px 32px"><path d="M17 9h30c0 13-9 16-12 23 3 7 12 10 12 23H17c0-13 9-16 12-23-3-7-12-10-12-23z" fill="#dcebe6" opacity=".28" stroke="#e9e2cc" stroke-width="1.400"/><path d="M21 17h22c-2 6-8 9-11 14.500C29 26 23 23 21 17z" fill="#e8bd62"/><path d="M32 31v14" stroke="#e8bd62" stroke-width="1.500"/><path d="M19.500 54c.8-6 7-9 12.500-9s11.700 3 12.500 9z" fill="#e8bd62"/>'
-  + '<path d="M13 4h38v5H13zM13 55h38v5H13z" fill="#b98436" stroke="#6b4518" stroke-width="1"/><path d="M15.500 9v46M48.500 9v46" stroke="#b98436" stroke-width="2.400"/></g>');
+const RELOJ = svg('<g class="vuelta" style="transform-origin:32px 32px">' + pieza('reloj', 11, 0, 42, 64) + '</g>');
 
 const EMBLEMA = { combate: EMBLEMA_COMBATE, lanzar: CIRCULO, presentacion: TELON, crepusculo: ECLIPSE, envejecimiento: RELOJ };
 
