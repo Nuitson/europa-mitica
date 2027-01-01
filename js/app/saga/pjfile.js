@@ -3,8 +3,10 @@
    lo decide la página desde la que se importa («Personajes» o «Grogs», o «PNJ»). Al reemplazar, sigue siendo lo que era.
    Reemplazar (solo el máster) cambia por completo un personaje que ya está: su ficha y sus estaciones pasan a ser las del archivo. */
 import { h } from '../base.js';
+import { desplegables } from './desplegable.js';
+import { alianzas, nombrePrincipal, selAlianza } from './pnjlugar.js';
 import { S, SEASONS, tkey } from './state.js';
-import { dbWrite, localDel, localPut, openModal, stamp, toast } from './core.js';
+import { dbWrite, field, localDel, localPut, openModal, stamp, toast } from './core.js';
 import { canWrite, clone, entriesOf, newId, sname } from './rules.js';
 import { leeFichas, leeJson, revisa } from './traspaso.js';
 
@@ -83,12 +85,15 @@ function leerArchivo(d) {
 const idAv = (pid, e) => pid + '--' + (e.paquete ? e.paquete.key : e.anio + '-' + e.est);
 function rid(n) { const a = 'abcdefghijklmnopqrstuvwxyz0123456789'; const r = new Uint32Array(n); crypto.getRandomValues(r); return Array.from(r, x => a[x % 36]).join(''); }
 
-// callado: without the message of each one (several at once: saga/traspaso.js)
-async function crearPj(x, pnj, callado) {
+// callado: without the message of each one (several at once: saga/traspaso.js); lugar: the covenant chosen ('' = none). Without
+// it, the file's place stays only if it is a covenant of this saga
+async function crearPj(x, pnj, callado, lugar) {
   const pid = newId(x.p.nombre);
   const pj = clone(x.p);
   // like a new one: a player's starts unpublished, for them and the master only (api/lib.php, leer)
   delete pj.porElegir;
+  const al = lugar !== undefined ? lugar : alianzas().some(a => tkey(a.n) === tkey(pj.lugar || '')) ? pj.lugar : '';
+  if (al || (lugar === '' && !pnj)) pj.lugar = al; else delete pj.lugar;
   if (S.owner !== true || pnj) pj.publicado = false; else delete pj.publicado;
   // PJ or PNJ: by the page it is imported from, whatever it was where it was exported (a PNJ is the master's: no player)
   if (pnj) { pj.pnj = true; delete pj.jugador; delete pj.reserva; } else delete pj.pnj;
@@ -154,11 +159,13 @@ function importDialog(x, pnj) {
     h('p', { class: 'fh', text: (pnj ? 'Se crea como un PNJ nuevo, sin publicar: solo lo ves tú hasta que lo publiques; no cambia' : 'Se crea como un ' + (p.tipo === 'Grog' ? 'grog' : 'personaje') + ' nuevo, a tu nombre; no cambia') + ' ningún personaje que ya esté en la saga.' + desde }),
     repe ? h('p', { class: 'note warn', text: 'Ya hay ' + (repe === 1 ? 'un personaje' : repe + ' personajes') + ' con ese nombre en la saga: tendrás los dos.' }) : null,
     x.malas ? h('p', { class: 'note warn', text: (x.malas === 1 ? 'Una estación' : x.malas + ' estaciones') + ' del archivo no se importan: sin año o estación válidos, o repetidas.' }) : null];
+  let lugar = nombrePrincipal();
+  body.push(desplegables(h('div', null, field('Alianza', selAlianza(lugar, v => { lugar = v; })))));
   const go = h('button', { type: 'button', class: 'btn' }, 'Importar');
   const close = openModal(pnj ? 'Importar PNJ' : 'Importar personaje', body, [go, h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cancelar')]);
   go.addEventListener('click', async () => {
     go.disabled = true;
-    const pid = await crearPj(x, pnj);
+    const pid = await crearPj(x, pnj, false, lugar);
     go.disabled = false;
     if (!pid) return;
     close();
@@ -187,7 +194,7 @@ function importButton(o) {
     }
     const r = await leeFichas(textos, leerArchivo);
     if (!r.fichas.length) { toast(r.errores[0] || 'Ese archivo no trae ningún personaje.'); return; }
-    const close = openModal(pnj ? 'Importar PNJ' : 'Importar personajes', revisa(r, { pnj: pnj, crear: (x, n) => crearPj(x, n, true), hecho: (ids, todas) => { if (todas && ids.length === 1) { close(); location.hash = '#pj--' + ids[0]; } } }),
+    const close = openModal(pnj ? 'Importar PNJ' : 'Importar personajes', revisa(r, { pnj: pnj, crear: (x, n, lugar) => crearPj(x, n, true, lugar), hecho: (ids, todas) => { if (todas && ids.length === 1) { close(); location.hash = '#pj--' + ids[0]; } } }),
       [h('button', { type: 'button', class: 'btn ghost', onclick: () => close() }, 'Cerrar')]);
   });
   return [h('button', { type: 'button', class: 'btn ghost', onclick: () => file.click() }, pnj ? 'Importar PNJ' : 'Importar personaje'), file, h('a', { class: 'btn ghost', href: '#traspaso', title: 'PDF, foto, Excel, Drive… con una IA' }, 'Traer de otro formato')];
@@ -210,6 +217,8 @@ async function reemplazarPj(id, x) {
   const pj = clone(x.p);
   // what ties the sheet to this saga stays if the file does not say otherwise
   ['jugador', 'publicado', 'porElegir'].forEach(k => { if (!(k in pj) && k in viejo) pj[k] = viejo[k]; });
+  // its covenant, the one it has here
+  if (viejo.lugar != null) pj.lugar = viejo.lugar; else delete pj.lugar;
   // PJ or PNJ, the one it already was here; a PNJ is not shown to the players because the file says so
   if (viejo.pnj) { pj.pnj = true; if ('publicado' in viejo) pj.publicado = viejo.publicado; else delete pj.publicado; } else delete pj.pnj;
   const ops = [];

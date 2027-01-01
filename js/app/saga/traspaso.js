@@ -13,6 +13,9 @@ import { costeHab, nivelHab, abCost, artCost, artLvl, calc, catHab, curSeason, h
 import { cargar as cargaHab } from './habilidades.js';
 import { equipoDeLibro } from './equipo.js';
 import { nombreCanon } from './hechizoregla.js';
+import { desplegables } from './desplegable.js';
+import { field } from './core.js';
+import { nombrePrincipal, selAlianza } from './pnjlugar.js';
 
 export const FORMATO_IA = 'europa-mitica/traspaso/1';
 const FORMATO_PJ = 'europa-mitica/personaje/1';
@@ -503,7 +506,7 @@ export async function leeFichas(textos, leer) {
 }
 
 /* ---------- la revisión: qué trae cada ficha, qué no ha casado y qué mirar; y crear las elegidas.
-   o: { pnj: true|false|undefined (se pregunta, si es el máster), crear(x, pnj) → id, hecho(ids) } */
+   o: { pnj: true|false|undefined (se pregunta, si es el máster), crear(x, pnj, lugar: la alianza elegida) → id, hecho(ids) } */
 const chip = (n, uno, varios) => (n ? h('span', { class: 'tr-chip', text: n + ' ' + (n === 1 ? uno : varios) }) : null);
 const pliego = (tit, L, abierto, clase) => (L.length ? h('details', { class: 'tr-d ' + (clase || ''), open: abierto ? true : null }, [h('summary', { text: tit }), h('ul', null, L)]) : null);
 export function revisa(r, o) {
@@ -546,12 +549,15 @@ export function revisa(r, o) {
     const b = h('button', { type: 'button', class: 'seg', 'aria-pressed': String(pnj === v), onclick: () => { pnj = v; b.parentNode.querySelectorAll('.seg').forEach(z => z.setAttribute('aria-pressed', String(z === b))); } }, t);
     return b;
   })) : null;
+  // una alianza para todos los que se importen
+  let lugar = nombrePrincipal();
+  const alianza = desplegables(h('div', null, field('Alianza', selAlianza(lugar, v => { lugar = v; }))));
   go.addEventListener('click', async () => {
     go.disabled = true;
     const ids = [];
     for (const F of [...sel]) {
       go.textContent = 'Importando ' + F.nombre + '…';
-      const pid = await o.crear(F.x, pnj);
+      const pid = await o.crear(F.x, pnj, lugar);
       if (!pid) break;
       ids.push(pid); sel.delete(F);
       const li = hechas.get(F);
@@ -559,10 +565,10 @@ export function revisa(r, o) {
       li.replaceChildren(h('a', { href: '#pj--' + pid, class: 'tr-ok' }, [h('b', { text: '✓ ' + F.nombre }), h('small', { text: 'Abrir su ficha' })]));
     }
     pinta();
-    if (!sel.size) go.hidden = true;
+    if (!sel.size) go.hidden = alianza.hidden = true;
     if (ids.length && o.hecho) o.hecho(ids, !sel.size);
   });
   pinta();
-  caja.appendChild(h('div', { class: 'tr-pie' }, [eligePnj, go].filter(Boolean)));
+  caja.appendChild(h('div', { class: 'tr-pie' }, [eligePnj, alianza, go].filter(Boolean)));
   return caja;
 }

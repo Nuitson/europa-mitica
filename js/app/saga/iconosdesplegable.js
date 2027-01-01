@@ -86,7 +86,7 @@ const DE = {
   alcance: tabla(ALC, '', () => ico('estrella4')), duracion: tabla(DUR, '', () => ico('estrella4')), objetivo: tabla(OBJ, '', () => ico('estrella4')),
   hechizo: v => { const e = hechizo(v); return e ? Object.assign(arte(e.forma), { sub: [e.tec + ' ' + e.forma, String(e.nivel) === 'Gen' ? 'nivel general' : 'nivel ' + e.nivel].join(' · ') }) : { ico: ico('pergamino') }; },
   tam: v => opcionTamano(v),
-  lugar: () => ({ ico: img('vt', 'castillo') }), orden: () => ({ ico: ico('orden') }), nivel: () => ({ ico: ico('nivel') }),
+  lugar: (v, t) => Object.assign({ ico: img('vt', 'castillo') }, v === '' ? {} : parte(t)), orden: () => ({ ico: ico('orden') }), nivel: () => ({ ico: ico('nivel') }),
   clase: v => ({ ico: imgVd({ n: '' }, v, v === 'defecto' ? 'maldicion' : 'laurel') }),
   uso: v => ({ ico: ico((USO.find(([r]) => r.test(norm(v))) || [0, 'estrella4'])[1]) }),
   // the months (1–12), the seasons (1–4), a game's state, and what the saga keeps: characters, photographs, places

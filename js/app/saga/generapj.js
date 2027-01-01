@@ -26,6 +26,8 @@ const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 /* how it is saved: a PNJ, unpublished; a grog of the saga's covenant, hidden until a player chooses it (grogselegir.js); anyone else, in sight */
 const estadoDe = (doc, ctx) => (ctx.pnj ? { publicado: false, pnj: true } : doc.tipo === 'Grog' && S.owner === true ? { publicado: false, porElegir: true } : { publicado: S.owner === true });
 const pick = L => L[Math.floor(Math.random() * L.length)];
+// the covenant it is made for (ctx.alianza, its name): the field «Alianza» of its sheet
+const deAlianza = ctx => (ctx.alianza ? { lugar: ctx.alianza } : null);
 const shuffle = L => L.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
 
 /* Latin names for the magi, and those of the animals (the people of the covenant, by the languages of its place: nombreslengua.js) */
@@ -282,7 +284,7 @@ async function animales() {
 }
 const encajaPoder = (e, p) => { const n = numv(e.c.poder); return !p || (p === 'bajo' ? n <= 10 : p === 'medio' ? n > 10 && n <= 25 : n > 25); };
 
-/* k: the group of the inhabitants (consejo, companeros, turba, animales); ctx: { pnj, para: the covenant's name, alCrear(pid, doc), and for a magus
+/* k: the group of the inhabitants (consejo, companeros, turba, animales); ctx: { pnj, alianza: its name in the sheet, para: the covenant's name, alCrear(pid, doc), and for a magus
    already in the census, pref: { nombre, casa, edad, artes, hab, g, d, libro }, what his Tribunal book says of him, chosen beforehand } */
 async function openGenerarPj(k, ctx) {
   const titulo = { consejo: 'un mago', companeros: 'un compañero', turba: 'un grog', animales: 'un ser mágico' }[k];
@@ -366,9 +368,10 @@ async function openGenerarPj(k, ctx) {
       const m = await import('./bestiarioasist.js');
       pid = await m.añadeCriatura(Object.assign({}, e.x, { concepto: e.x.nombre }), { pnj: ctx.pnj, nombre: nombre });
       doc = pid ? S.pj[pid] : null;
-      if (pid && doc && retrato && await dbWrite(() => S.db.doc('personajes/' + pid).update(stamp(Object.assign({}, retrato))), null)) { doc = Object.assign({}, doc, retrato); localPut('pj', pid, doc); }
+      const mas = Object.assign({}, deAlianza(ctx), retrato);
+      if (pid && doc && Object.keys(mas).length && await dbWrite(() => S.db.doc('personajes/' + pid).update(stamp(Object.assign({}, mas))), null)) { doc = Object.assign({}, doc, mas); localPut('pj', pid, doc); }
     } else {
-      doc = Object.assign(d, { nombre: nombre, activo: true }, estadoDe(d, ctx), retrato || {});
+      doc = Object.assign(d, { nombre: nombre, activo: true }, estadoDe(d, ctx), deAlianza(ctx), retrato || {});
       pid = newId(nombre);
       if (!await dbWrite(() => S.db.doc('personajes/' + pid).set(stamp(doc, true)), (ctx.pnj ? 'PNJ creado: ' : 'Personaje creado: ') + nombre)) pid = null;
       else localPut('pj', pid, doc);
@@ -391,7 +394,7 @@ async function grogsAlAzar(esps, ctx) {
     const k = typeof it === 'string' ? 'turba' : it.k, esp = typeof it === 'string' ? it : it.esp;
     // (at random: half men and half women, with a template that fits each)
     const d = humano(T, { k: k, esp: esp, artes: [], casa: '', edad: '', hab: '', g: pick(['m', 'f']), nombre: '', d: '', libro: '', gente: gente, trib: lugar.trib, usados: usados });
-    const doc = Object.assign(d, { activo: true }, estadoDe(d, ctx));
+    const doc = Object.assign(d, { activo: true }, estadoDe(d, ctx), deAlianza(ctx));
     return [newId(doc.nombre), doc, k === 'companeros' ? 'companeros' : ROL_DE[esp] || 'turba'];
   });
   for (let i = 0; i < L.length; i += 300) {   // (the server takes at most 300 changes per request)

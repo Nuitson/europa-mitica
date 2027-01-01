@@ -92,7 +92,7 @@ function importa() {
     if (!textos.length) return;
     rev.replaceChildren(h('p', { class: 'note', text: 'Leyendo…' }));
     const r = await leeFichas(textos, leerArchivo);
-    rev.replaceChildren(revisa(r, { crear: (x, pnj) => crearPj(x, pnj, true) }));
+    rev.replaceChildren(revisa(r, { crear: (x, pnj, lugar) => crearPj(x, pnj, true, lugar) }));
     rev.scrollIntoView({ block: 'nearest' });
   };
   const file = h('input', { type: 'file', accept: 'application/json,.json,.txt,text/plain', multiple: true, hidden: true, 'aria-label': 'Archivos JSON de la IA' });

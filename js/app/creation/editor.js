@@ -27,7 +27,7 @@ import { dejaEn, montaPestanas } from './pestanas.js';
 import { desplegables } from '../saga/desplegable.js';
 import { eligeTamano } from '../saga/tamanos.js';
 import { iconoCat, iconoHab } from '../saga/iconos.js';
-import { ESTATUS, nombresLugares, sitioDe } from '../saga/pnjlugar.js';
+import { alEmbebida, alianzas, ESTATUS, nombrePrincipal, nombresLugares, selAlianza, sitioDe } from '../saga/pnjlugar.js';
 import { feDe } from '../saga/fe.js';
 
 /* ---------- editor */
@@ -77,6 +77,11 @@ function viewEditor(id, override, opts) {
   if (!d && !orig && !esPnj) { d = loadDraft(); restored = !!(d && draftHasContent(d)) && !(elec && grupoDe(d.tipo) !== elec.papel); if (!restored) d = null; }
   if (!d) d = orig ? clone(orig) : blankPj(elec && elec.tipo);
   if (esPnj) d.pnj = true;
+  // a new one starts in the covenant of the frame that asked for it (&al=) or in the saga's own ('' = none); a draft keeps its own, and
+  // a PNJ waits to know whether a game asked for it (below)
+  const alMarco = orig ? null : alEmbebida();
+  if (alMarco != null) d.lugar = alMarco;
+  else if (!orig && !esPnj && (d.lugar === undefined || dePlantilla)) d.lugar = nombrePrincipal();
   ['virtudes', 'defectos', 'hab', 'hechizos', 'personalidad'].forEach(k => { d[k] = Array.isArray(d[k]) ? d[k].filter(x => x && typeof x === 'object') : []; });
   d.virtudes = d.virtudes.map(vdNormalize);
   // El Don is always free, and its row is locked for magi: one saved without a value gets it here
@@ -125,7 +130,13 @@ function viewEditor(id, override, opts) {
   // a PNJ asked for from a game goes into it when it is saved (saga/partidas.js)
   if (!orig && esPnj) import('../saga/partidas.js').then(m => {
     const par = m.partidaDelPnj();
-    if (!par || !f.isConnected) return;
+    if (!f.isConnected) return;
+    if (!par) {
+      if (d.lugar !== undefined) return;
+      d.lugar = nombrePrincipal();
+      const li = f.querySelector('#pj-lugar'); if (li) li.value = d.lugar;
+      return;
+    }
     // the sheet of a PNJ the game already had by its name: that name goes in (also over a template's empty one)
     const suNombre = m.nombreDelPnj();
     if (suNombre && !String(d.nombre || '').trim()) { d.nombre = suNombre; const ni = f.querySelector('#pj-nombre'); if (ni) ni.value = suNombre; }
@@ -179,11 +190,31 @@ function viewEditor(id, override, opts) {
   };
   syncCasa();
   // where the PNJ goes by itself (its covenant's «Habitantes»), and its standing there
-  const sitioAuto = esPnj ? { n: sitioDe(id, { tipo: d.tipo }).n, est: sitioDe(id, { tipo: d.tipo, lugar: d.lugar }).est } : null;
+  const sitioAuto = esPnj ? { n: sitioDe(id, { tipo: d.tipo, pnj: true }).n, est: sitioDe(id, { tipo: d.tipo, lugar: d.lugar, pnj: true }).est } : null;
   // «Alianzas», pág. 58: a grog of the covenant that any player may take (Personajes de Reserva, ArM5 pág. 320)
   const resFld = field('De reserva', h('span', { class: 'chk' }, [h('input', { type: 'checkbox', id: 'pj-reserva', checked: d.reserva ? true : null, onchange: ev => { if (ev.target.checked) d.reserva = true; else delete d.reserva; } }), h('span', { text: 'Grog de reserva: lo puede llevar cualquier jugador' })]), 'Personajes de Reserva (ArM5, pág. 320; «Alianzas», pág. 58). «Jugador» queda como quien suele llevarlo.');
   resFld.title = TXT_RESERVA;
   resFld.hidden = d.tipo !== 'Grog';
+  // «Alianza»: which covenant a PJ belongs to, or the place or covenant of a PNJ. Of one that exists nothing is written until it is
+  // changed; changing it takes it out of the «Habitantes» of the one it leaves (asignaroles.js)
+  let alAntes = esPnj || !orig ? d.lugar || '' : (sitioDe(id, d).al || {}).n || '';
+  const dejaAlianza = async v => !orig || (await import('../saga/asignaroles.js')).cambiaDeAlianza(id, v);
+  let campoAl = null;
+  if (!esPnj) {
+    const s = selAlianza(alAntes, async v => {
+      if (await dejaAlianza(v)) d.lugar = alAntes = v; else s.value = alAntes;
+    }, Object.assign({ id: 'pj-alianza' }, alMarco != null ? { disabled: true } : {}));
+    campoAl = field('Alianza', s);
+  } else {
+    const inpAl = inp(d.lugar || '', v => { const t = String(v).trim(); if (t) d.lugar = t; else delete d.lugar; }, { id: 'pj-lugar', 'data-dd': 'lugar', list: datalist('dl-lugares', nombresLugares()), autocomplete: 'off', placeholder: sitioAuto.n || 'Arazas, Zaragoza…', readonly: alMarco != null ? true : null });
+    inpAl.addEventListener('change', async () => {
+      const t = inpAl.value.trim(), otra = alianzas().some(a => tkey(a.n) === tkey(t)) && tkey(t) !== tkey(alAntes);
+      if (!otra || await dejaAlianza(t)) { alAntes = t; return; }
+      inpAl.value = alAntes;
+      if (alAntes) d.lugar = alAntes; else delete d.lugar;
+    });
+    campoAl = field('Lugar o alianza', inpAl, sitioAuto.n ? 'Vacío, sale en ' + sitioAuto.n + ', que lo tiene en su hoja de Habitantes.' : 'El índice y la página de PNJ los agrupan por lugar o alianza.');
+  }
   f.appendChild(sec('Datos', [h('p', { class: 'fh' }, ['Los campos con ', h('span', { class: 'req-m', text: '*' }), ' son obligatorios.']), h('div', { class: 'fgrid' }, [
     field('Nombre', inp(d.nombre, v => { d.nombre = v; }, { required: true, placeholder: 'Nombre ex Casa', id: 'pj-nombre', autocomplete: 'off' }), null, 'w2 req'),
     field('Epíteto o apodo', inp(d.sub, v => { d.sub = v; }, { placeholder: 'fili de…' })),
@@ -194,11 +225,12 @@ function viewEditor(id, override, opts) {
     casaFld,
     linFld,
     field('Jugador', inp(d.jugador, v => { d.jugador = v; })),
+    esPnj ? null : campoAl,
     resFld,
     h('label', { class: 'fld req' }, [h('span', { class: 'fl' }, ['Año de nacimiento', h('abbr', { class: 'req-m', title: 'Obligatorio' }, ' *')]), inp(d.nacimiento, v => { d.nacimiento = parseInt(v, 10) || ''; drawAge(); drawHab(); }, { type: 'number', inputmode: 'numeric', id: 'pj-nac', 'aria-required': 'true' }), ageNote]),
     field('En juego', h('span', { class: 'chk' }, [h('input', { type: 'checkbox', checked: d.activo !== false ? true : null, onchange: ev => { d.activo = ev.target.checked; } }), h('span', { text: 'Activo en la saga' })])),
     // a PNJ belongs to a place or covenant, with a standing there: the side panel and the PNJ page group them by both (pnjlugar.js)
-    esPnj ? field('Lugar o alianza', inp(d.lugar || '', v => { const t = String(v).trim(); if (t) d.lugar = t; else delete d.lugar; }, { 'data-dd': 'lugar', list: datalist('dl-lugares', nombresLugares()), autocomplete: 'off', placeholder: sitioAuto.n || 'Arazas, Zaragoza…' }), sitioAuto.n ? 'Vacío, sale en ' + sitioAuto.n + ', que lo tiene en su hoja de Habitantes.' : 'El índice y la página de PNJ los agrupan por lugar o alianza.') : null,
+    esPnj ? campoAl : null,
     esPnj ? field('Estatus', sel([['', 'Automático (' + ESTATUS.find(x => x[0] === sitioAuto.est)[1] + ')']].concat(ESTATUS), d.estatus || '', v => { if (v) d.estatus = v; else delete d.estatus; }, { 'data-dd': 'estatus' }), 'Su grupo dentro de ese lugar. En automático, el de la hoja de Habitantes de su alianza o, si no está en ella, el de su tipo.') : null,
     field('Concepto', h('textarea', { rows: 2, oninput: ev => { d.concepto = ev.target.value; } }, d.concepto || ''), null, 'w3')])], 'datos'));
   // creation rules
@@ -1253,6 +1285,7 @@ function viewEditor(id, override, opts) {
   function salida(pid, name) {
     const out = clone(d);
     delete out._retUrl;
+    if (!out.lugar && esPnj) delete out.lugar;   // (a PJ's '' is «Sin alianza», chosen)
     out.nombre = name;
     // abilities without px or specialty are not stored when the sheet lists them anyway (standard ones, or learnt in a season)
     out.hab = out.hab.filter(x => String(x.n || '').trim()).map(x => ({ n: String(x.n).trim(), cat: catHab(x.n, x.cat), esp: String(x.esp || '').trim(), base: numv(x.base), ...(numv(x.aj) ? { aj: numv(x.aj) } : {}) }))

@@ -207,4 +207,10 @@ const CON_DUENO = ['vis', 'tes', 'li', 'tx', 'arm', 'con'];
 const conFuera = key => Object.assign({}, S.fuera[key], S[key]);
 const archivoDe = que => ((S.estado && S.estado.archivoDe) || {})[que] || '';
 
-export { otraXp, otrasTxt, archivoDe, CON_DUENO, conFuera, CHAR_DESC, TAM_DESC, ABIL_CATS, ABIL_STD, ACT_OCULTOS, ACT_TIPOS,CASAS, CAT_OF, catLengua, catOficio, claveHab, claveOficio, filaHab, usoOficio, CHARS, KEYP, S, SEASONS, SUBS, TIPOS, TIPOS_PL, tkey, VD_CATS };
+// the groups of a covenant's sheet of inhabitants (here, a leaf module: pnjlugar.js reads them as it loads)
+// [key, name, kind for the points table]
+const GRUPOS = [['consejo', 'Miembros del Consejo', 'magus'], ['companeros', 'Compañeros', 'comp'], ['aprendices', 'Aprendices', 'esp'],
+  ['especialistas', 'Especialistas', 'esp'], ['artesanos', 'Artesanos', 'esp'], ['turba', 'Turba', 'otro'], ['jornaleros', 'Jornaleros', 'otro'],
+  ['sirvientes', 'Sirvientes', 'otro'], ['transportistas', 'Transportistas', 'otro'], ['dependientes', 'Dependientes', 'otro'],
+  ['fuentes', 'Trabajadores de las Fuentes de Ingresos', 'nada'], ['nodep', 'No Dependientes', 'nada'], ['animales', 'Animales', 'caballo']];
+export { otraXp, otrasTxt, archivoDe, CON_DUENO, conFuera, CHAR_DESC, TAM_DESC, ABIL_CATS, ABIL_STD, ACT_OCULTOS, ACT_TIPOS,CASAS, CAT_OF, catLengua, catOficio, claveHab, claveOficio, filaHab, usoOficio, CHARS, GRUPOS, KEYP, S, SEASONS, SUBS, TIPOS, TIPOS_PL, tkey, VD_CATS };

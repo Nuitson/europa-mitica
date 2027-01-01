@@ -11,7 +11,7 @@
    Todo va en saga/estado → ficha (hab, aura, fin, tes). «Generar» lo rellena a partir de la creación: los personajes
    de la saga, las Ventajas y Trabas elegidas y los Puntos de Construcción. */
 import { ABBR, ARTS, ARTS_F, ARTS_T, artVar, esc, fmt, h, norm, R, tipOn } from '../base.js';
-import { CASAS, S, SEASONS } from './state.js';
+import { CASAS, GRUPOS, S, SEASONS } from './state.js';
 import { auraCtx as sagaAura, auraTapada, regioTxt, ctxId, DS, esAjena, fichaCruda } from './alianzactx.js';
 import { autoGuardado, restaura } from './autoguardado.js';
 import { dbWrite, falta, field, inp, localPut, openModal, sel, stamp, toast } from './core.js';
@@ -28,11 +28,6 @@ import { calcDisciplina, TXT_DISCIPLINA, calcSucesos, editSucesos, filasSucesos,
 import { anotaTirada } from './registrotiradas.js';
 
 /* ---------- the inhabitants */
-// [key, name, kind for the points table]
-const GRUPOS = [['consejo', 'Miembros del Consejo', 'magus'], ['companeros', 'Compañeros', 'comp'], ['aprendices', 'Aprendices', 'esp'],
-  ['especialistas', 'Especialistas', 'esp'], ['artesanos', 'Artesanos', 'esp'], ['turba', 'Turba', 'otro'], ['jornaleros', 'Jornaleros', 'otro'],
-  ['sirvientes', 'Sirvientes', 'otro'], ['transportistas', 'Transportistas', 'otro'], ['dependientes', 'Dependientes', 'otro'],
-  ['fuentes', 'Trabajadores de las Fuentes de Ingresos', 'nada'], ['nodep', 'No Dependientes', 'nada'], ['animales', 'Animales', 'caballo']];
 const GRUPO = Object.fromEntries(GRUPOS.map(g => [g[0], g]));
 // «Puntos de Habitantes»: a Spring or Winter covenant, and a Summer or Autumn one (points, Living Conditions modifier).
 // Those who keep themselves and the workers of an income source do not count
@@ -1352,7 +1347,7 @@ function viewResumen(content, f, vt) {
 }
 function viewHoja(tab, content, f, can, vt, guarda, alianza) {
   const acts = [];
-  if (tab === 'habitantes') { if (can) { acts.push(['Editar habitantes', () => editHabitantes(f, guarda)]); acts.push(['Sucesos de la lealtad', () => editSucesos(f, guarda)]); } }
+  if (tab === 'habitantes') { if (can) { const cid = ctxId(); acts.push(['Asignar personajes', () => import('./asignaroles.js').then(m => m.openAsignar({ cid: cid }))]); acts.push(['Editar habitantes', () => editHabitantes(f, guarda)]); acts.push(['Sucesos de la lealtad', () => editSucesos(f, guarda)]); } }
   if (tab === 'aura') { if (can && !auraTapada()) { acts.push(['Calcular el año', () => openCalculoAura(f, guarda, sagaAura)]); acts.push(['Editar el aura', () => editAura(f, guarda)]); } }
   if (can && !esAjena() && tab !== 'resumen' && tab !== 'gobierno' && tab !== 'concilio' && tab !== 'vis') acts.push(['Generar desde la creación', () => openGenerar(f, vt, guarda)]);
   if (acts.length) content.appendChild(h('div', { class: 'actions' }, acts.map(([t, fn], i) => h('button', { type: 'button', class: i ? 'btn ghost' : 'btn', onclick: fn }, t))));

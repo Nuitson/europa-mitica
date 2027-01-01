@@ -32,6 +32,7 @@ import { LISTAS_D, nuevaD } from './criaturareglad.js';
 import { reinoD } from './criaturaasistd.js';
 import { nuevaA, reinoA } from './criaturaasista.js';
 import { puedeSer } from './nuevo.js';
+import { alianzaDeNueva } from './pnjlugar.js';
 import { AYUDA_HZ, AYUDA_VD, bloqueHab, bloqueVD, botonesPoderHz, cabeceraPoder, comoPj, cuadroReglas, descFicha, disenoP, efectosHab, eligeVdCualidad, filaPoder, fichaPoder, lineaDato, lineaPuntos, lineaVD, nombreVD, VD_DE_CUAL } from './criaturaelige.js';
 
 const ABR = { Inteligencia: 'Int', Percepción: 'Per', Presencia: 'Pre', Comunicación: 'Com', Fuerza: 'Fue', Vitalidad: 'Vit', Destreza: 'Des', Rapidez: 'Rap' };
@@ -408,6 +409,9 @@ function viewCreacion(reino, o) {
     h('span', { class: 'fh', text: reino === 'animal' ? 'Una de las bestias del Bestiario del libro, con su ficha ya rellena.' : 'Una de las criaturas de su reino del Bestiario del libro, con su ficha ya rellena.' })]));
   const form = h('form', { class: 'pj-form fx', novalidate: true });
   form.addEventListener('submit', ev => ev.preventDefault());
+  // its covenant, for a new one (one that exists keeps its own)
+  const alz = {};
+  if (!orig) form.appendChild(alianzaDeNueva(alz, esPnj));
   PAN.forEach(([k, t], i) => {
     const meta = h('span', { class: 'sec-meta' }), body = h('div');
     secs[k] = { meta: meta, body: body };
@@ -428,7 +432,7 @@ function viewCreacion(reino, o) {
     // lo que la creación no hace (el equipo, las reputaciones de la ficha…) se queda como estaba
     const c = Object.assign(orig ? datosDe(S.pj[id] || orig) : datosDe({}), res.c);
     if (papel) c.papel = papel;
-    return guardaCriatura(id, { nombre: res.nombre, concepto: res.concepto, tam: res.tam, car: res.car }, c, { pnj: esPnj }, callado);
+    return guardaCriatura(id, { nombre: res.nombre, concepto: res.concepto, tam: res.tam, car: res.car, lugar: alz.lugar }, c, { pnj: esPnj }, callado);
   };
   if (save) save.addEventListener('click', async () => {
     if (!limpio(cr.nombre)) { ir(PAN[0][0]); falta(campoNombre(), 'Ponle un nombre.'); return; }

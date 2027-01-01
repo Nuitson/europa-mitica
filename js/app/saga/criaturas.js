@@ -9,6 +9,7 @@ import { ARTS_F, avisaEmbed, cancelaEmbed, fmt, h } from '../base.js';
 import { page } from '../views.js';
 import { ABIL_CATS, CAT_OF, catOficio, CHARS, S, tkey } from './state.js';
 import { desplegables } from './desplegable.js';
+import { alianzaDeNueva, selAlianza, sitioDe } from './pnjlugar.js';
 import { eligeTamano } from './tamanos.js';
 import { allSeen, cell, dbWrite, falta, field, inp, localPut, openModal, sagaCrumbs, sel, stamp, statusNote, toast } from './core.js';
 import { auraNow, auraTxt, canWrite, domaDeCria, domasAhora, duenoDe, esMio, newId, numv, realmMod, saveHurt, seccionPj, sgn, auraOculta } from './rules.js';
@@ -334,8 +335,17 @@ function viewCriatura(id, base, opts) {
   const ret = {}, fotoBox = h('div', { class: 'w3' });
   const pintaFoto = () => { const p = S.pj[id] || orig; fotoBox.replaceChildren(h('div', { class: 'fld' }, [h('span', { class: 'fl', text: 'Foto' }), conFoto(retratoDe(p, 'img-l'), p.nombre, p.retrato, tipoPj(p), async img => { const ok = await guardaRetrato(id)(img); if (ok) pintaFoto(); return ok; })])); };
   if (id) pintaFoto(); else fotoBox.appendChild(campoImg(ret, 'animal', 'Foto'));
+  // its covenant: of one that exists, nothing is written until it is chosen
+  const campoAl = () => {
+    if (!id) return alianzaDeNueva(d, opts.pnj);
+    let antes = orig.lugar || (sitioDe(id, orig).al || {}).n || '';
+    const s = selAlianza(antes, async v => {
+      if (await (await import('./asignaroles.js')).cambiaDeAlianza(id, v)) d.lugar = antes = v; else s.value = antes;
+    });
+    return desplegables(h('div', null, field('Alianza', s)));
+  };
   seccionF('concepto', 'Concepto', rejilla(field('Nombre', nIn, null, 'req'),
-    field('En una frase', txt(d, 'concepto', 'Qué es y qué papel juega'), null, 'w2'), field('Edad', txt(c, 'edad', 'n/a')), fotoBox));
+    field('En una frase', txt(d, 'concepto', 'Qué es y qué papel juega'), null, 'w2'), field('Edad', txt(c, 'edad', 'n/a')), campoAl(), fotoBox));
   seccionF('poder', 'Poder', rejilla(field('Reino', sel(REINOS, c.reino || '', v => { c.reino = v; })), field('Puntuación de Poder', num(() => c.poder, v => { c.poder = v; })),
     field('Forma', sel([['', '—']].concat(ARTS_F.map(x => [x, x])), c.forma || '', v => { c.forma = v; })), field('Bono de Penetración', cero(c, 'penBono'))));
   seccionF('car', 'Características', h('div', { class: 'fgrid chars-in' }, CHARS.map(k => field(k, cero(car, k)))), desplegables(h('div', { class: 'fld-tam' }, field('Tamaño', eligeTamano(d.tam, v => { d.tam = v; })))),
@@ -443,7 +453,7 @@ function convertirEnPersonaje(id, antes) {
   });
 }
 
-/* the creature as it is saved, and saving it: d { nombre, concepto, tam, car }, c its data (as datosDe gives it), opts for a new one
+/* the creature as it is saved, and saving it: d { nombre, concepto, tam, car, lugar }, c its data (as datosDe gives it), opts for a new one
    { pnj }. Also the creation pages with the rules of each realm (criaturaasist.js). Gives the id, or null if it could not be saved.
    callado: with no message (an editor that saves as it changes) */
 async function guardaCriatura(id, d, c, opts, callado) {
@@ -459,6 +469,7 @@ async function guardaCriatura(id, d, c, opts, callado) {
   const doc = Object.assign({}, orig || (opts.pnj ? { activo: true, publicado: false, pnj: true } : { activo: true, publicado: S.owner === true }), { nombre: nombre, tipo: 'Criatura', concepto: String(d.concepto || '').trim(), car: d.car, tam: numv(d.tam), criatura: crit, poder: crit.reino && poder > 0 ? { reino: crit.reino, puntos: poder } : null, penBono: crit.penBono });
   if (!orig && opts.retrato) doc.retrato = opts.retrato;
   if (!orig && d.notas) doc.notas = d.notas;   // (of the book's creature it starts from)
+  if (d.lugar !== undefined) { if (d.lugar || !doc.pnj) doc.lugar = d.lugar; else delete doc.lugar; }   // (its covenant, only if chosen)
   const pid = id || newId(nombre);
   const ok = await dbWrite(() => S.db.doc('personajes/' + pid).set(stamp(doc, !orig)), callado ? null : id ? 'Criatura guardada' : opts.pnj ? 'PNJ creado: solo lo ves tú hasta que lo publiques' : 'Criatura creada');
   if (!ok) return null;
