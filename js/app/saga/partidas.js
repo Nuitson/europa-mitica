@@ -61,7 +61,7 @@ function partidaDe(x) {
   const entrada = e => ({ id: e.id, n: txt(e.n) || 'Sin nombre', sub: txt(e.sub), d: txt(e.d), fotos: fotosIds(e) });
   const de = k => (Array.isArray(x[k]) ? x[k] : []).filter(e => e && e.id);
   o.lugares = de('lugares').map(e => Object.assign(entrada(e), AURA_X[e.tipo] ? { tipo: e.tipo, nivel: nivelDe(e.nivel) } : {}, txt(e.lug) ? { lug: txt(e.lug) } : {}));
-  o.ubis = de('ubis').filter(e => o.lugares.some(l => l.id === e.lugar)).map(e => Object.assign(entrada(e), { clase: claseDe(e.clase), lugar: e.lugar }));
+  o.ubis = de('ubis').filter(e => o.lugares.some(l => l.id === e.lugar)).map(e => Object.assign(entrada(e), { clase: claseDe(e.clase), lugar: e.lugar }, auraPropia(e)));
   // (a character whose place or location is no longer there is «without a place»)
   const sitios = new Set(o.lugares.concat(o.ubis).map(e => e.id));
   o.pnj = de('pnj').map(e => Object.assign(entrada(e), txt(e.pj) ? { pj: txt(e.pj) } : {}, sitios.has(e.en) ? { en: e.en } : {}));
@@ -76,6 +76,13 @@ function partidaDe(x) {
   return o;
 }
 const nivelDe = v => Math.max(0, Math.min(10, Math.round(Number(v) || 0)));
+/* a location has its place's aura, unless it has its own (aura: {tipo, nivel}, or {tipo: 'ninguna'} for none) */
+const auraPropia = e => { const a = e.aura; return a && AURA_X[a.tipo] ? { aura: { tipo: a.tipo, nivel: nivelDe(a.nivel) } } : a && a.tipo === 'ninguna' ? { aura: { tipo: 'ninguna' } } : {}; };
+// the aura in force in a place or location of the game p (tipo '': none)
+function auraDe(p, e) {
+  const a = e.lugar ? e.aura || p.lugares.find(l => l.id === e.lugar) || {} : e;
+  return AURA_X[a.tipo] ? { tipo: a.tipo, nivel: nivelDe(a.nivel) } : { tipo: '', nivel: 0 };
+}
 // a non-player character with a sheet: its portrait, if it has one
 const retratoDe = e => { const pj = e.pj && S.pj[e.pj]; return pj && pj.retrato && pj.retrato.id ? W().blobUrl(pj.retrato.id) : null; };
 const ORD = { curso: 0, preparacion: 1, terminada: 2 };
@@ -103,8 +110,13 @@ async function cambiaPar(id, p, pon, msg) {
   if (!S.par || !S.par[id]) { toast('Otra persona ha borrado esta partida.'); return false; }
   const cur = partidaDe(S.par[id]);
   pon(p);
+  // (players in a location: the scene follows its aura, also when its place's changes or it goes to another place)
+  const ahi = () => { const s = S.estado && S.estado.escena; return s && s.par === id ? cur.ubis.find(u => u.id === s.ref) : null; };
+  const u0 = ahi(), a0 = u0 && JSON.stringify(auraDe(cur, u0));
   if (pon(cur) === false) return false;
   const ok = await guardaPar(id, cur, msg);
+  const u = ok && u0 && ahi();
+  if (u && JSON.stringify(auraDe(cur, u)) !== a0) await situar(id, u, auraDe(cur, u));
   // (a place it has just kept among the saga's places: the page's copy keeps the same one)
   if (ok) (p.lugares || []).forEach(e => { if (!e.lug) { const x = cur.lugares.find(y => y.id === e.id); if (x && x.lug) e.lug = x.lug; } });
   return ok;
@@ -112,7 +124,7 @@ async function cambiaPar(id, p, pon, msg) {
 
 /* ---------- the saga's places (lugares/{id}): what a game's place is, without the game, with its locations (without ids nor
    characters). They are kept up to date with the game's copy, and a new game takes one of them from «Un lugar guardado» */
-const ubiDe = u => ({ n: txt(u.n) || 'Sin nombre', sub: txt(u.sub), d: txt(u.d), fotos: fotosIds(u), clase: claseDe(u.clase) });
+const ubiDe = u => Object.assign({ n: txt(u.n) || 'Sin nombre', sub: txt(u.sub), d: txt(u.d), fotos: fotosIds(u), clase: claseDe(u.clase) }, auraPropia(u));
 // ubis: the locations of that place in its game; a saved place brings its own
 function lugarDe(e, ubis) {
   const U = (ubis || (Array.isArray(e.ubis) ? e.ubis : [])).filter(Boolean).map(ubiDe);
@@ -228,9 +240,10 @@ function elegirPartida(nombre, mete) {
    aura 0), and the game and the place it comes from (par, ref) */
 const aquiEn = (pid, e) => { const x = S.estado && S.estado.escena; return !!x && x.par === pid && x.ref === e.id; };
 const auraLugarTxt = e => (AURA_X[e.tipo] ? 'aura ' + auraTxt(e.tipo, e.nivel) : 'sin aura');
-function situar(pid, e) {
-  const a = AURA_X[e.tipo] ? { tipo: e.tipo, nivel: e.nivel } : { tipo: 'magica', nivel: 0 };
-  return writeEstado({ escena: { tipo: a.tipo, nivel: a.nivel, lugar: e.n, par: pid, ref: e.id } }, 'Los jugadores, en ' + e.n + ': ' + auraLugarTxt(e));
+// au: the aura in force there (a location's: auraDe)
+function situar(pid, e, au = e) {
+  const a = AURA_X[au.tipo] ? { tipo: au.tipo, nivel: au.nivel } : { tipo: 'magica', nivel: 0 };
+  return writeEstado({ escena: { tipo: a.tipo, nivel: a.nivel, lugar: e.n, par: pid, ref: e.id } }, 'Los jugadores, en ' + e.n + ': ' + auraLugarTxt(au));
 }
 /* the game being played (saga/estado → enCurso: {par, n}): every character sheet shows «Ver la presentación» while it lasts */
 const enCursoId = () => (S.estado && S.estado.enCurso && S.estado.enCurso.par) || '';
@@ -584,7 +597,7 @@ const cambiaEnt = (id, p, k, eid, fn, msg) => cambiaPar(id, p, x => {
 }, msg);
 const clasesEnt = (id, e, k) => {
   const g = enGaleria(id, e);
-  return (g && g.ver !== false ? ' visible' : '') + (g && (g.pi || g.pn) ? ' en-pantalla' : '') + (k === 'lugares' && aquiEn(id, e) ? ' aqui' : '');
+  return (g && g.ver !== false ? ' visible' : '') + (g && (g.pi || g.pn) ? ' en-pantalla' : '') + ((k === 'lugares' || k === 'ubis') && aquiEn(id, e) ? ' aqui' : '');
 };
 const pnjEn = (p, sitio) => p.pnj.filter(x => x.en === sitio);
 const nombreSitio = (p, sitio) => { const u = p.ubis.find(x => x.id === sitio), l = p.lugares.find(x => x.id === (u ? u.lugar : sitio)); return u && l ? u.n + ', ' + l.n : l ? l.n : 'Sin lugar'; };
@@ -666,6 +679,28 @@ function tarjeta(c, k, e) {
     s.addEventListener('change', () => { const v = s.value; cambia(y => { y.clase = v; }, e.n + ': ' + CLASE_TXT[v].toLowerCase()); });
     clase = field('Clase', s);
   }
+  // a location's aura: its place's, its own or none; and the players in it
+  let auraUbi = null;
+  if (k === 'ubis') {
+    const ef = auraDe(p, e), l = p.lugares.find(x => x.id === e.lugar), del = auraDe(p, l), aqui = aquiEn(id, e);
+    const boton = (t, cls, fn) => h('button', { type: 'button', class: cls, onclick: async ev => { const b = ev.currentTarget; b.disabled = true; if (!(await fn())) b.disabled = false; } }, t);
+    if (can) {
+      const propia = e.aura ? e.aura.tipo : '';
+      const rSel = h('select', { 'aria-label': 'Reino del aura de ' + e.n, 'data-dd': 'aura-ubi' }, [['', 'La del lugar'], ['ninguna', 'Sin aura']].concat(AURA_TIPOS).map(([v, t]) =>
+        h('option', { value: v, selected: v === propia ? true : null, 'data-tipo': v ? null : del.tipo || null, 'data-sub': v ? null : l.n + ': ' + auraLugarTxt(del) }, t)));
+      const nv = nivelIn(ef.nivel, 'Nivel del aura de ' + e.n, !AURA_X[propia]);
+      const ponAura = () => {
+        nv.disabled = !AURA_X[rSel.value];
+        const tipo = rSel.value, aura = !tipo ? null : AURA_X[tipo] ? { tipo: tipo, nivel: nivelDe(nv.value) } : { tipo: tipo };
+        cambia(y => { if (aura) y.aura = aura; else delete y.aura; }, e.n + ': ' + (aura ? auraLugarTxt(aura) : 'el aura del lugar'));
+      };
+      rSel.addEventListener('change', ponAura);
+      nv.addEventListener('change', ponAura);
+      auraUbi = h('div', { class: 'par-aura' }, [field('Reino del aura', rSel), field('Nivel', nv),
+        aqui ? h('span', { class: 'badge-cur par-aqui', text: 'Los jugadores están aquí' }) : boton('Situar aquí a los jugadores', 'btn', () => situar(id, e, ef)),
+        aqui ? boton('Volver a la alianza', 'btn ghost', volverAlianza) : null]);
+    } else auraUbi = h('p', { class: 'fh', text: auraLugarTxt(ef) + (aqui ? ' · los jugadores están aquí' : '') });
+  }
   // a place: the realm and level of its aura, and the players in it (the saga's scene)
   const aqui = k === 'lugares' && aquiEn(id, e);
   let aura = null;
@@ -692,7 +727,7 @@ function tarjeta(c, k, e) {
     k === 'pnj' && p.lugares.length ? sitioSel(c, e) : null,
     e.pj ? (S.pj[e.pj] ? h('a', { class: 'lnk par-ficha', href: '#pj--' + e.pj, text: 'Ver su ficha' }) : h('small', { class: 'fh', text: 'Su ficha ya no está en la saga.' })) : null,
     k === 'pnj' && can && (!e.pj || !S.pj[e.pj]) ? darFicha(id, p, e) : null,
-    aura,
+    aura, auraUbi,
     can ? botonesPantalla(enGal, { par: id, ref: e.id, n: e.n, sub: e.sub, fotos: e.fotos, pj: e.pj }) : null,
     can ? h('div', { class: 'gal-ctl' }, [
       h('button', { type: 'button', class: gal ? 'btn ghost' : 'btn', onclick: ev => { ev.currentTarget.disabled = true; mostrar(id, e, !gal); } }, gal ? 'Quitar de la galería' : 'Mostrar a los jugadores'),
@@ -719,10 +754,12 @@ function elegidoDe(c) {
   if (x == null) { try { x = sessionStorage.getItem(CLAVE_LUGAR + id); } catch (e) { x = null; } }
   if (x === '' && (pnjEn(p, undefined).length || !p.lugares.length)) return '';
   if (x && p.lugares.some(l => l.id === x)) return x;
-  const aqui = p.lugares.find(l => aquiEn(id, l));
+  const aqui = p.lugares.find(l => jugadoresEn(c, l));
   return (aqui || p.lugares[0] || { id: '' }).id;
 }
 const fotoLugarSrc = e => (e.fotos[0] && fotoSrc(e.fotos[0].id)) || 'img/vt/ciudad.svg';
+// the players are in that place or in one of its locations
+const jugadoresEn = (c, l) => aquiEn(c.id, l) || ubisDe(c.p, l.id).some(u => aquiEn(c.id, u));
 const nPnj = (p, l) => pnjEn(p, l.id).length + ubisDe(p, l.id).reduce((n, u) => n + pnjEn(p, u.id).length, 0);
 // an entry noted from a scene and still to be filled in
 const porLlenar = (c, e, k) => (porRellenar(c.p, k, e) ? h('span', { class: 'badge-cur esc-falta', text: 'Por rellenar' }) : null);
@@ -950,7 +987,8 @@ function columna(c, sitio, cabeza, cls, nombre) {
 }
 function columnaUbi(c, u) {
   const abre = h('button', { type: 'button', class: 'par-abre', 'data-fk': 'ubi-' + u.id, onclick: () => abreEntrada(c.id, 'ubis', u.id) },
-    [h('img', { class: 'par-cl', src: claseSrc(u.clase), alt: CLASE_TXT[u.clase], draggable: 'false' }), h('span', { class: 'par-tx' }, [h('b', { text: u.n }), u.sub ? h('small', { text: u.sub }) : null, porLlenar(c, u, 'ubis')])]);
+    [h('img', { class: 'par-cl', src: claseSrc(u.clase), alt: CLASE_TXT[u.clase], draggable: 'false' }), h('span', { class: 'par-tx' }, [h('b', { text: u.n }), u.sub ? h('small', { text: u.sub }) : null, u.aura ? h('small', { text: AURA_X[u.aura.tipo] ? 'Aura ' + auraTxt(u.aura.tipo, u.aura.nivel) : 'Sin aura' }) : null,
+      aquiEn(c.id, u) ? h('small', { class: 'par-aqui', text: '● Jugadores aquí' }) : null, porLlenar(c, u, 'ubis')])]);
   const col = columna(c, u.id, h('header', { class: 'par-col-h' + clasesEnt(c.id, u, 'ubis') }, [abre, ojo(c, u)]), 'par-ubi', u.n);
   if (c.can) arrastrable(c, 'ubis', u, col, abre);
   return col;
@@ -978,7 +1016,7 @@ function tablero(c) {
     h('span', { class: 'par-tx' }, [h('b', { text: titulo }), datos ? h('small', { text: datos }) : null, marca ? h('small', { class: 'par-aqui', text: marca }) : null])]));
   const chips = p.lugares.map(l => {
     const li = chip(l.id, fotoLugarSrc(l), l.n, [AURA_X[l.tipo] ? 'aura ' + auraTxt(l.tipo, l.nivel) : '', nPnj(p, l) + ' PNJ'].filter(Boolean).join(' · '),
-      aquiEn(id, l) ? '● Jugadores aquí' : '', clasesEnt(id, l, 'lugares'));
+      jugadoresEn(c, l) ? '● Jugadores aquí' : '', clasesEnt(id, l, 'lugares') + (!aquiEn(id, l) && jugadoresEn(c, l) ? ' aqui' : ''));
     if (can) arrastrable(c, 'lugares', l, li, li.firstChild);
     return li;
   });

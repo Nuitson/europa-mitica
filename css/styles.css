@@ -5593,6 +5593,7 @@ select.dd-oculto { display: none !important; }
 .par-col-h { display: flex; align-items: center; gap: 6px; min-height: 44px; }
 .par-col-h h4 { margin: 0 0 0 4px; font: 600 12.5px/1.3 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
 .par-col-h.visible .par-cl { box-shadow: 0 0 0 2px var(--gold); }
+.par-col-h.aqui .par-cl { box-shadow: 0 0 0 2px var(--blood-ink); }
 .par-abre { display: flex; align-items: center; gap: 9px; min-width: 0; padding: 4px; border: 0; border-radius: 8px; background: none; color: var(--ink); text-align: left; text-transform: none; letter-spacing: 0; cursor: pointer; }
 .par-col-h .par-abre { flex: 1; }
 .par-abre:hover { background: color-mix(in srgb, var(--blood) 7%, transparent); }

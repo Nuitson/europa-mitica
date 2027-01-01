@@ -149,6 +149,8 @@ function dibujoDe(ctl, v, t, g, apagada) {
   const k = ctl.dataset.dd || '';
   let base = { n: t.trim() }, motivo = '';
   if (apagada) { const i = t.lastIndexOf(' — '); if (i > 0) { base.n = t.slice(0, i); motivo = t.slice(i + 3); } }
+  // a location's aura that is its place's (saga/partidas.js): the place's realm, and which aura that is
+  if (v === '' && k === 'aura-ubi') { const d = ([...ctl.options].find(x => x.value === '') || {}).dataset || {}; return { n: base.n, sub: d.sub, ico: d.tipo ? iconoReino(d.tipo) : ico('nada') }; }
   if (v === '' && k === 'maniobra') return { n: base.n.replace(/^—\s*(.+?)\s*—$/, '$1'), ico: ico('espada') };
   if (v === '') return { n: base.n.replace(/^—\s*(.+?)\s*—$/, '$1'), ico: ico(k === 'estatus' ? 'auto' : k === 'requisito' ? 'mas' : k === 'orden' || ROTULO[norm(ctl.getAttribute('aria-label') || '')] === 'orden' ? 'orden' : 'nada') };
   const a = artOf(v), r = DE[k] || DE[ROTULO[norm(ctl.getAttribute('aria-label') || '')]];
