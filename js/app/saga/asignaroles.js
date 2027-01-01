@@ -5,7 +5,7 @@ import { h, norm } from '../base.js';
 import { S } from './state.js';
 import { confirmar, dbWrite, openModal, toast } from './core.js';
 import { numv, porElegir, puede } from './rules.js';
-import { GRUPOS, personaDe } from './alianzahojas.js';
+import { calcHab, GRUPOS, personaDe } from './alianzahojas.js';
 import { cargar, fichaDe, guarda } from './alianza.js';
 import { alianzas, perteneceA, personas } from './pnjlugar.js';
 import { retratoDe } from './imagenes.js';
@@ -44,6 +44,29 @@ const opciones = (cat, pj) => (cat === 'turba' ? ROL_GROG.map(([g, t]) => [g, ''
     : cat === 'consejo' ? [pj.tipo === 'Aprendiz' ? ['aprendices', '', 'Aprendiz', DIBUJO.aprendices] : ['consejo', '', 'Magus', DIBUJO.consejo]]
       : [['animales', '', 'Ser mágico', DIBUJO.animales]]);
 
+/* the roles chosen ([id, { g, rol }], the Map of the window) written in the sheet «g», which it changes: the line of each character (new,
+   or the one it had, linked if it only had the name), its group and the role of a companion. The window counts with it on a copy what the
+   save then writes (the Build Points are only the save's). → [{ id, pj, p: its line, nuevo, era: it was a specialist, antes: the name of a
+   line without a link }] */
+function aplicaRoles(g, cambios) {
+  const filas = g.hab.personas, hechos = [];
+  for (const [id, c] of cambios) {
+    const pj = S.pj[id];
+    if (!pj) continue;
+    let p = filaDe(filas, id, pj);
+    const nuevo = !p, era = !!p && esEsp(p), antes = p && !p.pj ? p.n : '';
+    if (nuevo) { p = personaDe(c.g, id, pj); filas.push(p); }
+    else { p.pj = id; p.g = c.g; }
+    if (c.g === 'companeros' && c.rol) p.rol = c.rol; else delete p.rol;
+    hechos.push({ id: id, pj: pj, p: p, nuevo: nuevo, era: era, antes: antes });
+  }
+  return hechos;
+}
+
+// the grogs the covenant needs, as counted by calcHab: [group, label, how many are needed, where that number comes from]
+const FALTAN = [['turba', 'Guerreros', 'grogReq', 'Uno por cada magus'], ['sirvientes', 'Sirvientes', 'sirvReq', 'Según los puntos de habitantes'],
+  ['transportistas', 'Transportistas', 'transReq', 'Según los puntos de habitantes']];
+
 /* cid: the covenant (null: the saga's own); n: its name; grupo: the group to open on (consejo, companeros, turba, animales);
    ponPc(persona, pts | '', oldName): the creator's Build Points of a specialist (without it, they are written with the sheet);
    hecho({ magos }): after saving (magos: a new magus came in) */
@@ -75,7 +98,7 @@ async function openAsignar({ cid, n, grupo, ponPc, hecho }) {
       // (the one the sheet has, or pressing again one not saved of a character without a line: nothing to change)
       if ((x.actual && x.actual.g === g && x.actual.rol === rol) || (!x.actual && ya && ya.g === g && ya.rol === rol)) cambios.delete(x.id);
       else cambios.set(x.id, { g: g, rol: rol });
-      pinta(); pintaOk();
+      pinta(); pintaOk(); pintaFaltan();
     } }, [h('img', { src: 'img/defecto/' + d + '.svg', alt: '' }), t]));
     const pinta = () => {
       const c = cambios.get(x.id) || x.actual;
@@ -86,6 +109,28 @@ async function openAsignar({ cid, n, grupo, ponPc, hecho }) {
     x.el = h('div', { class: 'asig-t' }, [h('div', { class: 'asig-cab' }, [retratoDe(pj, 'asig-ret'), h('span', null, [h('b', { text: pj.nombre }), h('span', { class: 'fh', text: linea })]), marca].filter(Boolean)),
       h('div', { class: 'seg-g', role: 'group', 'aria-label': 'Rol de ' + pj.nombre }, botones)]);
     return x.el;
+  };
+
+  // what the covenant has of what it needs, with the roles chosen and not yet saved
+  const inds = FALTAN.map(([k, t, req, de]) => {
+    const texto = h('span'), marca = h('span', { class: 'asig-ok', 'aria-hidden': 'true', text: '✓' });
+    return { k: k, t: t, req: req, texto: texto, marca: marca,
+      el: h('span', { class: 'asig-ind', title: de + ' (hoja de Habitantes); cuentan también los compañeros con ese rol.' }, [h('img', { src: 'img/defecto/' + DIBUJO[k] + '.svg', alt: '' }), texto, marca]) };
+  });
+  const faltan = h('div', { class: 'asig-faltan', 'aria-live': 'polite' }, inds.map(i => i.el));
+  const pintaFaltan = () => {
+    const copia = JSON.parse(JSON.stringify(fichaDe(cid)));
+    aplicaRoles(copia, cambios);
+    const c = calcHab(copia);
+    inds.forEach(i => {
+      const hay = c.por[i.k].n, piden = c[i.req], texto = i.t + ': ' + hay + ' de ' + piden;
+      // (only what changes is rewritten: it is what a screen reader says)
+      if (i.texto.textContent !== texto) i.texto.textContent = texto;
+      i.el.hidden = !hay && !piden;
+      i.el.classList.toggle('falta', hay < piden);
+      i.marca.hidden = hay < piden;
+    });
+    faltan.hidden = inds.every(i => i.el.hidden);
   };
 
   const cats = CATS.filter(([k]) => gente.some(x => x.cat === k));
@@ -107,9 +152,9 @@ async function openAsignar({ cid, n, grupo, ponPc, hecho }) {
   const barra = h('div', { class: 'seg-g asig-f', role: 'group', 'aria-label': 'Mostrar' }, [['', 'Todos']].concat(cats).map(([k, t]) => h('button', { type: 'button', class: 'seg', 'aria-pressed': String(filtro === k),
     onclick: ev => { filtro = k; barra.querySelectorAll('.seg').forEach(b => b.setAttribute('aria-pressed', String(b === ev.currentTarget))); filtra(); } }, t + ' ' + (k ? gente.filter(x => x.cat === k).length : gente.length))));
   const q = gente.length > 10 ? h('input', { type: 'search', class: 'asig-q', placeholder: 'Buscar por nombre…', 'aria-label': 'Buscar por nombre', autocomplete: 'off', oninput: ev => { busca = ev.target.value; filtra(); } }) : null;
-  const body = gente.length ? [barra, q, ...secciones.map(s => s.el), nada].filter(Boolean)
+  const body = gente.length ? [h('div', { class: 'asig-top' }, [faltan, barra]), q, ...secciones.map(s => s.el), nada].filter(Boolean)
     : [h('p', { class: 'note', text: 'No hay personajes de esta alianza. Se eligen en «Alianza», en la ficha de cada uno.' })];
-  if (gente.length) filtra();
+  if (gente.length) { pintaFaltan(); filtra(); }
   const close = openModal('Asignar personajes · ' + n, body, [gente.length ? ok : null, h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, gente.length ? 'Cancelar' : 'Cerrar')].filter(Boolean),
     () => (cambios.size ? 'Hay roles elegidos sin guardar.' : ''));
   const caja = [...document.querySelectorAll('.modal')].pop();
@@ -121,18 +166,12 @@ async function openAsignar({ cid, n, grupo, ponPc, hecho }) {
     let pcDe = null;
     try { pcDe = (await import('./generapj.js')).pcEspecialista; } catch (e) { toast('No se ha podido guardar. Inténtalo de nuevo.'); pintaOk(); return; }
     // a fresh copy of the sheet: it may have changed while the window was open
-    const g = fichaDe(cid), filas = g.hab.personas, rec = cid ? (S.al[cid] || {}).rec : null;
+    const g = fichaDe(cid), rec = cid ? (S.al[cid] || {}).rec : null;
     const pc = cid ? (rec ? (rec.pc || []).slice() : null) : g.pc;
     const costes = [], nombres = [];
     let magos = false, tocado = false;
-    lista.forEach(([id, c]) => {
-      const pj = S.pj[id];
-      if (!pj) return;
-      let p = filaDe(filas, id, pj);
-      const era = !!p && esEsp(p), antes = p && !p.pj ? p.n : '';
-      if (!p) { p = personaDe(c.g, id, pj); filas.push(p); if (c.g === 'consejo') magos = true; }
-      else { p.pj = id; p.g = c.g; }
-      if (c.g === 'companeros' && c.rol) p.rol = c.rol; else delete p.rol;
+    aplicaRoles(g, lista).forEach(({ id, pj, p, nuevo, era, antes }) => {
+      if (nuevo && p.g === 'consejo') magos = true;
       nombres.push(pj.nombre);
       const es = esEsp(p), pts = es ? numv((pcDe(pj) || {}).pts) : 0;
       if (ponPc) { if (pts > 0 || (era && !es) || (antes && es)) costes.push([p, es ? pts || '' : '', antes]); return; }
