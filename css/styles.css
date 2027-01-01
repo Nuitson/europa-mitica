@@ -304,6 +304,10 @@ thead th { font: 500 12px/1.3 var(--f-ui); letter-spacing: .06em; text-transform
 thead th small { display: block; font: italic 400 13.5px/1.3 var(--f-body); letter-spacing: 0; text-transform: none; margin-top: 3px; }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
 td.fcl, th.fcl { font-weight: 600; }
+/* la tabla de las herramientas de lanzamiento: la cifra estrecha a un lado y el texto ancho, con filas alternas como en el libro */
+table.herr td:first-child { width: 1%; text-align: center; font-weight: 600; white-space: nowrap; }
+table.herr th:first-child { width: 1%; text-align: center; }
+table.herr tbody tr:nth-child(even) { background: var(--paper-2); }
 .grid.total tbody tr:last-child td { font-weight: 600; border-top: 1px solid var(--rule-2); background: color-mix(in srgb, var(--lav) 40%, transparent); }
 .grid.muted td { color: var(--ink-3); }
 .grid.calc td:nth-child(2), .grid.calc td:nth-child(4) { text-align: right; font-variant-numeric: tabular-nums; }
