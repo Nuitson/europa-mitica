@@ -470,13 +470,28 @@ function rolEn(string $saga, string $uid): ?string {
     return $r === false ? null : (string) $r;
 }
 
-/* [la saga, el rol de esta cuenta en ella, la cuenta] o falla */
+/* «Ver como jugador»: con «vista» (el id de un jugador de la saga, o «-»: uno cualquiera, sin personajes), un máster recibe lo
+   mismo que ese jugador, y solo puede pedir estas acciones, que no cambian nada */
+const ACCIONES_VISTA = ['info', 'leer', 'mios', 'miembros', 'archivo', 'historial', 'version'];
+function conVista(array $p): bool { return is_string($p['vista'] ?? null) && $p['vista'] !== ''; }
+
+/* [la saga, el rol de esta cuenta en ella, la cuenta] o falla; con «vista», el rol y la cuenta son los del jugador visto */
 function acceso(array $p, ?string $rolMinimo = null): array {
     $u = sesion($p['token'] ?? '');
     $saga = sagaPorId((string) ($p['saga'] ?? ''));
     $rol = $saga ? rolEn($saga['id'], $u['id']) : null;
     if ($saga && !$rol && $u['admin']) $rol = 'master';   // el administrador entra en cualquier saga como máster
     if (!$saga || !$rol) throw new Fallo('saga', 'No tienes acceso a esa saga.');
+    if (conVista($p)) {
+        if ($rol !== 'master') throw new Fallo('permiso', 'Solo el máster puede ver la saga como un jugador.');
+        if (!in_array($p['accion'] ?? '', ACCIONES_VISTA, true)) throw new Fallo('vista', 'Estás viendo la saga como un jugador: no se guarda nada.');
+        if ($p['vista'] === '-') $u = ['id' => '-', 'usuario' => '', 'nombre' => 'Jugador', 'avatar' => null, 'admin' => 0];
+        else {
+            $u = rolEn($saga['id'], $p['vista']) === 'jugador' ? usuarioPorId($p['vista']) : null;
+            if (!$u) throw new Fallo('vista_fuera', 'Esa cuenta ya no es jugadora de la saga.');
+        }
+        $rol = 'jugador';
+    }
     if ($rolMinimo === 'master' && $rol !== 'master') throw new Fallo('permiso', 'Solo el máster puede hacer esto.');
     return [$saga, $rol, $u];
 }
@@ -1914,7 +1929,9 @@ function atender(array $p) {
             case 'ayudasLeer': return ayudasLeer();
             case 'ayudasEscribir': return ayudasEscribir(sesion($p['token'] ?? ''), $p);
             // una saga
-            case 'info': [$s, $rol] = acceso($p); return ['saga' => publica($s), 'rol' => $rol];
+            case 'info':
+                [$s, $rol, $u] = acceso($p);
+                return ['saga' => publica($s), 'rol' => $rol] + (conVista($p) ? ['vista' => ['id' => $u['id'], 'usuario' => $u['usuario'], 'nombre' => $u['nombre'], 'avatar' => $u['avatar'] ?: null]] : []);
             case 'leer': [$s, $rol, $u] = acceso($p); return leer($s, $p, $rol, $u['id']);
             case 'escribir': [$s, $rol, $u] = acceso($p); return escribir($s, $u, $p['ops'] ?? null, $rol);
             case 'archivo': [$s] = acceso($p); return archivo($s);

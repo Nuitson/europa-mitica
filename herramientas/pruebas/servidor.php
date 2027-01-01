@@ -451,6 +451,47 @@ grupo('doma', function () {
     comprueba(!$toca('ana') && !$toca('beto'), 'sin domas directas (lista vacía), nadie');
 });
 
+/* ---------- «Ver como jugador» */
+grupo('vista', function () {
+    global $SAGA;
+    escribe('ana', poner('personajes/voculto', ['nombre' => 'Sin publicar de Ana', 'publicado' => false]), poner('pnotas/vana', ['oculta' => true]));
+    escribe('beto', poner('personajes/voculto2', ['nombre' => 'Sin publicar de Beto', 'publicado' => false]), poner('tiradas/vbeto', ['n' => 'x', 'oculta' => true]));
+    escribe('master', poner('secretos/vana', ['para' => 'anax']), poner('secretos/vbeto', ['para' => 'betox']), poner('partidas/vp', ['n' => 'x']), poner('lugares/vl', []), poner('personajes/vpnj', ['publicado' => false]));
+    $como = fn(string $quien, string $accion, string $vista, array $p = []) => llama($quien, $accion, $p + ['vista' => $vista]);
+    $sin = function (array $r) { unset($r['ahora']); return $r; };
+    $ana = uid('ana');
+
+    $i = $como('master', 'info', $ana);
+    comprueba(($i['rol'] ?? '') === 'jugador' && ($i['vista'] ?? null) === ['id' => $ana, 'usuario' => 'anax', 'nombre' => 'Ana', 'avatar' => null], 'info: rol de jugador y de quién, sin correo ni contraseña');
+    comprueba(!isset(llama('master', 'info')['vista']) && llama('master', 'info')['rol'] === 'master' && !isset(llama('ana', 'info')['vista']), 'sin vista, como siempre');
+    foreach ([[], ['desde' => 1]] as $p) comprueba($sin($como('master', 'leer', $ana, $p)) === $sin(llama('ana', 'leer', $p)), 'leer: lo mismo que el jugador ' . json_encode($p));
+    comprueba($como('master', 'mios', $ana) === llama('ana', 'mios'), 'mios: lo mismo que el jugador');
+    $d = $como('master', 'leer', $ana)['docs'];
+    comprueba(isset($d['personajes/voculto'], $d['secretos/vana'], $d['pnotas/vana']), 've lo suyo');
+    comprueba(!array_intersect(array_keys($d), ['secretos/vbeto', 'partidas/vp', 'lugares/vl', 'personajes/vpnj', 'personajes/voculto2', 'tiradas/vbeto']), 'ni secretos ajenos, partidas, lugares ni lo oculto');
+    comprueba($como('master', 'miembros', $ana) === llama('ana', 'miembros') && $como('master', 'archivo', $ana) === llama('ana', 'archivo'), 'miembros y archivo');
+    comprueba(falla($como('master', 'historial', $ana, ['ruta' => 'personajes/voculto2'])) && falla($como('master', 'historial', $ana)), 'historial: como el jugador');
+
+    $estado = fn() => [consulta('SELECT ruta, autor, datos FROM docs WHERE saga = ? ORDER BY ruta', [$SAGA])->fetchAll(PDO::FETCH_ASSOC), consulta('SELECT usuario, rol FROM miembros WHERE saga = ? ORDER BY usuario', [$SAGA])->fetchAll(PDO::FETCH_ASSOC)];
+    $antes = $estado();
+    comprueba(falla($como('master', 'escribir', $ana, ['ops' => [poner('cronica/vista', [])]]), 'vista'), 'no escribe');
+    comprueba(falla($como('master', 'exportar', $ana), 'vista'), 'no exporta');
+    comprueba(falla($como('master', 'quitarMiembro', $ana, ['usuario' => 'betox']), 'vista'), 'no quita miembros');
+    comprueba(falla($como('master', 'inventada', $ana), 'accion'), 'una acción que no existe sigue sin existir');
+    comprueba($estado() === $antes, 'y nada ha cambiado');
+
+    comprueba(falla($como('ana', 'leer', uid('beto'))) && falla($como('ana', 'info', uid('beto'))) && falla($como('ana', 'leer', '-')), 'un jugador no ve como otro');
+    comprueba(falla($como('fuera', 'leer', $ana), 'saga'), 'quien no es miembro, tampoco');
+    comprueba(falla($como('master', 'info', uid('master')), 'vista_fuera'), 'no como un máster');
+    comprueba(falla($como('master', 'leer', uid('fuera')), 'vista_fuera') && falla($como('master', 'leer', 'no-existe'), 'vista_fuera'), 'ni como alguien de fuera');
+
+    $i = $como('master', 'info', '-');
+    comprueba(($i['rol'] ?? '') === 'jugador' && ($i['vista']['id'] ?? '') === '-' && $i['vista']['nombre'] === 'Jugador', '«-»: un jugador cualquiera');
+    $d = $como('master', 'leer', '-')['docs'] ?? [];
+    comprueba(isset($d['saga/estado']) && !array_intersect(array_keys($d), ['secretos/vana', 'secretos/vbeto', 'partidas/vp', 'personajes/voculto', 'personajes/voculto2', 'pnotas/vana', 'tiradas/vbeto']), '«-»: solo lo de todos');
+    comprueba(($como('master', 'mios', '-')['mios'] ?? null) === [], '«-»: sin personajes');
+});
+
 /* ---------- eliminar */
 grupo('eliminar', function () {
     global $SAGA;

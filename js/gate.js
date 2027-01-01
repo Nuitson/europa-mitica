@@ -8,7 +8,7 @@ if (/[?&]embed=/.test(location.search)) document.documentElement.classList.add('
 (function () {
 'use strict';
 const CFG = window.EM_CONFIG || {};
-const K_ED = 'em:ayudas-ediciones', K_SES = 'em:sesion', K_ARC = 'em:archivo:', K_MSG = 'em:aviso', K_ZONA = 'em:zona', K_LAST = 'em:ultima', K_INV = 'em:unirse';
+const K_ED = 'em:ayudas-ediciones', K_SES = 'em:sesion', K_ARC = 'em:archivo:', K_MSG = 'em:aviso', K_ZONA = 'em:zona', K_LAST = 'em:ultima', K_INV = 'em:unirse', K_VISTA = 'em:vista';
 const POLL_MS = 15000;
 const APP = new URL('app/main.js', document.currentScript.src).href; // the app's modules, next to this script
 const CUENTA = new URL('cuenta.js', document.currentScript.src).href; // the account screens, loaded when needed
@@ -42,6 +42,16 @@ function el(tag, attrs, kids) {
 }
 const clone = o => (o === undefined ? undefined : JSON.parse(JSON.stringify(o)));
 function rid(n) { const a = 'abcdefghijklmnopqrstuvwxyz0123456789'; let s = ''; const r = new Uint32Array(n || 20); crypto.getRandomValues(r); r.forEach(x => { s += a[x % 36]; }); return s; }
+/* ---------- «Ver como jugador»: a master sees a saga as one of its players does, read only. Kept for this tab: { saga, id } (the
+   account's id, or '-': a player with no characters); every request for that saga carries it, and the server (lib.php, acceso) answers
+   as to that player */
+function leeVista() { try { const v = JSON.parse(lsGet(K_VISTA, true) || 'null'); return v && v.saga && v.id ? v : null; } catch (e) { return null; } }
+function vistaDe(sagaId) { const v = leeVista(); return v && v.saga === sagaId ? v.id : null; }
+function quitaVista() { lsSet(K_VISTA, null, true); }
+const SOLO_VER = 'Estás viendo la saga como un jugador: no se guarda nada.';
+const OJO = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const ojo = () => el('span', { class: 'vista-ojo', 'aria-hidden': 'true', html: OJO });
+
 /* ---------- the server */
 class ApiError extends Error { constructor(code, msg) { super(msg); this.code = code; } }
 // (the page is going away: a request sent now must outlive it, if it is small enough for the browser to let it)
@@ -51,7 +61,8 @@ window.addEventListener('pageshow', () => { saliendo = false; });
 async function api(accion, datos) {
   if (!CFG.backend) throw new ApiError('config', 'Falta la dirección del servidor: ponla en config.js (está explicado en el README).');
   let res;
-  const body = JSON.stringify(Object.assign({ accion: accion }, datos || {}));
+  const vista = datos && datos.saga ? vistaDe(datos.saga) : null;
+  const body = JSON.stringify(Object.assign({ accion: accion }, datos || {}, vista ? { vista: vista } : {}));
   try { res = await fetch(CFG.backend, { method: 'POST', body: body, redirect: 'follow', keepalive: saliendo && body.length < 60000 }); }
   catch (e) { throw new ApiError('unavailable', 'No hay conexión con el servidor de la saga.'); }
   if (!res.ok) throw new ApiError('unavailable', 'El servidor de la saga ha respondido con un error (' + res.status + ').');
@@ -120,10 +131,11 @@ function getSession() {
 function putSession(s, remember) {
   lsSet(K_SES, null); lsSet(K_SES, null, true);
   if (s) lsSet(K_SES, JSON.stringify({ token: s.token }), !remember);
+  else quitaVista();   // signed out, or the session lost: «salir», «sessionLost»…
 }
 // sign out, or go back to «Mi zona» (the page reloads: the next start shows what was asked for)
 function salir(msg) { putSession(null); try { if (window.caches) caches.delete('em-imagenes'); } catch (e) { /* no cache: nothing to drop */ } if (msg) lsSet(K_MSG, msg, true); location.hash = ''; location.reload(); }
-function aZona(msg) { if (msg) lsSet(K_MSG, msg, true); lsSet(K_ZONA, '1', true); location.hash = ''; location.reload(); }
+function aZona(msg) { quitaVista(); if (msg) lsSet(K_MSG, msg, true); lsSet(K_ZONA, '1', true); location.hash = ''; location.reload(); }
 function sessionLost(msg) { putSession(null); lsSet(K_MSG, msg || 'Tu sesión ha caducado. Vuelve a entrar.', true); location.hash = '#entrar'; location.reload(); }
 // guests browse the public part; «Entrar» (or the sign-in link) asks for the account
 function aEntrar() { location.hash = '#entrar'; location.reload(); }
@@ -192,7 +204,8 @@ async function gateStart() {
 async function continuar(ses) {
   if (lsGet(K_INV, true)) return unirse(ses);
   const sagas = ses.perfil.sagas;
-  const last = lsGet(K_LAST);
+  const v = leeVista();   // (seeing a saga as a player: back to it after the reload, whatever another tab opened meanwhile)
+  const last = v ? v.saga : lsGet(K_LAST);
   const id = sagas.some(s => s.id === last) ? last : sagas.length === 1 ? sagas[0].id : null;
   if (id) openSaga(ses, id); else (await cuenta()).zona(ses);
 }
@@ -245,25 +258,31 @@ async function openSaga(ses, sagaId) {
   try {
     // the saga may have changed since this session began (members, archive): ask the server, which also says the role here
     const info = await api('info', { token: ses.token, saga: sagaId });
-    ses.saga = info.saga; ses.rol = info.rol;
+    if (vistaDe(sagaId) && !info.vista) quitaVista();   // (a server without this: it answered as to the master)
+    ses.saga = info.saga; ses.rol = info.rol; ses.vista = info.vista || null;
     lsSet(K_LAST, sagaId);
     if (ses.saga.archivo) arc = await loadArchive(ses);
     st = await statics;
   } catch (e) {
     if (e.code === 'sesion') return sessionLost(e.message);
     if (e.code === 'saga') return aZona(e.message);
+    // the player seen is no longer one, or this account is not the saga's master: back to seeing it as oneself
+    if (vistaDe(sagaId) && (e.code === 'vista_fuera' || e.code === 'permiso')) { quitaVista(); location.reload(); return; }
     const retry = el('button', { type: 'button', class: 'gbtn', text: 'Reintentar', onclick: () => openSaga(ses, sagaId) });
     const out = el('button', { type: 'button', class: 'glink', text: 'Mi zona', onclick: () => aZona() });
-    showGate([el('p', { class: 'gate-err', role: 'alert', text: e.message }), el('div', { class: 'gate-act' }, [retry, offlineButton(e), out])]);
+    showGate([el('p', { class: 'gate-err', role: 'alert', text: e.message }), el('div', { class: 'gate-act' }, [retry, vistaDe(sagaId) ? null : offlineButton(e), out])]);
     return;
   }
-  lsSet(K_OFF, JSON.stringify({ saga: offlineSaga(ses.saga), rol: ses.rol }));
+  if (!ses.vista) lsSet(K_OFF, JSON.stringify({ saga: offlineSaga(ses.saga), rol: ses.rol }));
   window.EM_DATA = merge(ses, arc, st);
   const db = makeDb(ses);
   const assets = { upload: (blob, opts) => db._upload(blob, opts) };
   window.EM_WEB = { saga: ses.saga, rol: ses.rol, uid: ses.perfil.id, user: ses.perfil, db: db, assets: assets,
     api: (a, d) => api(a, Object.assign({ token: ses.token, saga: ses.saga.id }, d || {})), blobUrl: id => db._blob(id),
     salir: salir, zona: aZona, session: () => ses, setToken: t => { ses.token = t; putSession(ses, !!lsGet(K_SES)); }, refresh: () => db._poll(true) };
+  // seen as a player: the page takes that player for the account (ses.perfil stays the real one)
+  const v = ses.vista;
+  if (v) Object.assign(window.EM_WEB, { vista: v, uid: v.id, rol: 'jugador', user: { id: v.id, usuario: v.usuario, nombre: v.nombre, avatar: v.avatar, admin: false, sagas: [] } });
   startApp(ses);
 }
 
@@ -310,6 +329,43 @@ async function startApp(ses) {
     return;
   }
   sessionStrip(ses);
+  if (ses.vista && !document.documentElement.classList.contains('embed')) avisoVista(ses.vista);
+}
+
+/* the fixed note while a master sees the saga as a player, with the way out (also on the presentation window) */
+function avisoVista(v) {
+  document.body.classList.add('vista-on');
+  document.body.appendChild(el('div', { class: 'vista-jugador', role: 'status' }, [ojo(), el('span', { class: 'vista-t', text: 'Ves la saga como ' + v.nombre }),
+    el('button', { type: 'button', class: 'btn', text: 'Salir', onclick: () => { quitaVista(); location.reload(); } })]));
+}
+
+/* the master's «Ver como jugador»: with one player, or none, straight in; with more, they unfold underneath to choose */
+function botonVista(ses) {
+  const lista = el('div', { class: 'sess-vl', hidden: true }), err = el('p', { class: 'sess-err', role: 'alert', hidden: true });
+  const entra = id => {
+    lsSet(K_VISTA, JSON.stringify({ saga: ses.saga.id, id: id }), true);
+    if (vistaDe(ses.saga.id) !== id) return showErr(err, 'Este navegador no deja guardar la vista.');
+    location.reload();
+  };
+  const abre = v => { lista.hidden = !v; b.setAttribute('aria-expanded', String(v)); };
+  const b = el('button', { type: 'button', class: 'sess-out sess-ver', 'aria-expanded': 'false', onclick: async () => {
+    showErr(err, '');
+    if (!lista.hidden) return abre(false);
+    b.disabled = true;
+    try {
+      const J = (await api('miembros', { token: ses.token, saga: ses.saga.id })).miembros.filter(m => m.rol === 'jugador');
+      if (J.length < 2) entra(J.length ? J[0].id : '-');
+      else {
+        lista.replaceChildren(...J.map(m => el('button', { type: 'button', class: 'sess-vj', onclick: () => entra(m.id) }, [avatar(m, 22), el('span', { text: m.nombre })])));
+        abre(true);
+      }
+    } catch (e) {
+      if (e.code === 'sesion') return sessionLost(e.message);
+      showErr(err, e.message);
+    }
+    b.disabled = false;
+  } }, [ojo(), el('span', { text: 'Ver como jugador' })]);
+  return el('div', { class: 'sess-v' }, [b, lista, err]);
 }
 
 async function loadArchive(ses) {
@@ -365,7 +421,7 @@ function sessionStrip(ses) {
   const side = document.getElementById('side');
   const brand = side && side.querySelector('.brand');
   if (!brand) return;
-  const p = ses.perfil;
+  const p = ses.vista || ses.perfil;
   if (ses.guest) {
     brand.insertAdjacentElement('afterend', el('div', { class: 'sess' }, [el('div', { class: 'sess-s', text: 'Invitado' }),
       el('div', { class: 'sess-r' }, [el('span', { text: 'Solo ayudas públicas' }), el('button', { type: 'button', class: 'sess-out', text: 'Entrar', onclick: aEntrar })])]));
@@ -375,7 +431,8 @@ function sessionStrip(ses) {
     el('div', { class: 'sess-s', text: ses.saga.nombre }),
     p ? el('div', { class: 'sess-u' }, [avatar(p, 22), el('span', { text: p.nombre })]) : null,
     el('div', { class: 'sess-r' }, [el('span', { text: (p && p.admin ? 'Administrador' : ses.rol === 'master' ? 'Máster' : 'Jugador') + (ses.offline ? ' · sin conexión' : '') }),
-      el('button', { type: 'button', class: 'sess-out', text: 'Mi zona', onclick: () => aZona() })])]);
+      el('button', { type: 'button', class: 'sess-out', text: 'Mi zona', onclick: () => aZona() })]),
+    ses.rol === 'master' && !ses.offline && !ses.vista ? botonVista(ses) : null]);
   brand.insertAdjacentElement('afterend', box);
 }
 
@@ -405,7 +462,14 @@ function makeDb(ses) {
   }
   const colOf = p => p.slice(0, p.lastIndexOf('/'));
   // the session expired (back to the sign-in) or this account is no longer in the saga (back to «Mi zona»)
-  const call = (a, d) => api(a, Object.assign({ token: ses.token, saga: ses.saga.id }, d)).catch(e => { if (e.code === 'sesion') sessionLost(e.message); else if (e.code === 'saga') aZona(e.message); throw e; });
+  const call = (a, d) => api(a, Object.assign({ token: ses.token, saga: ses.saga.id }, d)).catch(e => {
+    if (e.code === 'sesion') sessionLost(e.message);
+    else if (e.code === 'saga') aZona(e.message);
+    else if (ses.vista && (e.code === 'vista_fuera' || (a === 'leer' && e.code === 'permiso'))) { quitaVista(); location.reload(); }
+    throw e;
+  });
+  // seeing the saga as a player, nothing is saved: refused here, without asking the server
+  const soloVer = () => Object.assign(new Error(SOLO_VER), { code: 'vista' });
   function deliver(s) {
     if (s.kind === 'doc') {
       const d = docs.get(s.path);
@@ -482,7 +546,7 @@ function makeDb(ses) {
   window.addEventListener('online', () => poll());
   window.addEventListener('offline', () => setOnline(false));
   const mapErr = e => {
-    const code = { conflicto: 'aborted', ocupado: 'ocupado', unavailable: 'unavailable', sesion: 'revoked', permiso: 'permission_denied', ruta: 'invalid_argument', peticion: 'invalid_argument', grande: 'invalid_argument', no_encontrado: 'not_found' }[e.code] || 'internal';
+    const code = { conflicto: 'aborted', ocupado: 'ocupado', unavailable: 'unavailable', sesion: 'revoked', permiso: 'permission_denied', ruta: 'invalid_argument', peticion: 'invalid_argument', grande: 'invalid_argument', no_encontrado: 'not_found', vista: 'vista' }[e.code] || 'internal';
     return Object.assign(new Error(e.message), { code: code });
   };
   /* three versions of a document (what this page had, what this page makes of it, what someone else saved meanwhile): the merge, part
@@ -567,6 +631,7 @@ function makeDb(ses) {
   }
   // (o.callado: a cleanup of the page's own, not a change of the user's: nobody is told, so «Deshacer» does not see it)
   async function write(ops, o) {
+    if (ses.vista) throw soloVer();
     let r, extra = [];
     // (what each document was before: the base of a merge, and for whoever listens)
     const clashes = [];
@@ -659,6 +724,7 @@ function makeDb(ses) {
     onConnection: cb => { connSubs.add(cb); return () => connSubs.delete(cb); },
     // an object handed from one character to another (lib.php, dar: a player cannot write another's sheet); then read again, so this page shows it
     dar: async datos => {
+      if (ses.vista) throw soloVer();
       let r;
       wseq++;
       try { r = await call('dar', datos); }

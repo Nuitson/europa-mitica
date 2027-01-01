@@ -149,13 +149,18 @@
   "Por página": "Per page",
   "Todas": "All",
   "Páginas de la tabla": "Table pages",
-  "Calendario": "Calendar"
+  "Calendario": "Calendar",
+  "Ver como jugador": "View as a player",
+  "Salir": "Leave",
+  "Estás viendo la saga como un jugador: no se guarda nada.": "You are viewing the saga as a player: nothing is saved.",
+  "Este navegador no deja guardar la vista.": "This browser does not let the view be kept."
  },
  "re": [
   ["^Alianza (.+)$", "Covenant $1"],
   ["^La alianza de (.+)$", "The covenant of $1"],
   ["^Mapa de (.+)$", "Map of $1"],
   ["^Saga de (.+)$", "Saga of $1"],
+  ["^Ves la saga como (.+)$", "You see the saga as $1"],
   ["^Vis · (.+)$", "Vis · $1"],
   ["^(\\d+) hojas?$", "$1 sheet(s)"],
   ["^(\\d+) miembros?$", "$1 member(s)"],

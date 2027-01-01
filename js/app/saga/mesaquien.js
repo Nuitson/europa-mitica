@@ -51,6 +51,7 @@ export async function elige(pjId) {
   const datos = { pj: pjId, par: par, quien: (W.user && (W.user.nombre || W.user.usuario)) || '', uid: S.uid, t: Date.now() };
   Q.docs = Object.assign({}, Q.docs, { [S.uid]: datos });
   avisa();
+  if (W.vista) return true;   // (a master seeing the saga as this player: chosen only here, nothing is saved)
   const ok = await dbWrite(() => S.db.doc('mesa/j-' + S.uid).set(datos, { callado: true }));
   if (!ok) {
     Q.fallado = par;

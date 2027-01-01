@@ -21,6 +21,8 @@ const master = () => S.owner === true && canWrite();
 const enCurso = () => (S.estado && S.estado.enCurso && S.estado.enCurso.par) || '';
 
 /* ---------- el aviso fijo en el resto de la saga */
+// (viendo la saga como un jugador, otra ventana: una ya abierta como máster guarda su propia sesión y no cambiaría)
+const ventana = () => { const v = window.EM_WEB && window.EM_WEB.vista; return 'em-presentacion' + (v ? '-' + v.id : ''); };
 export function avisoPartida() {
   let a = document.getElementById('em-aviso-partida');
   const e = (S.estado && S.estado.enCurso) || null;
@@ -28,8 +30,8 @@ export function avisoPartida() {
   const n = (S.par && S.par[e.par] && S.par[e.par].n) || e.n || '';
   if (!a) {
     // in a window of its own: the page stays where it was (with the windows blocked, the link opens a tab)
-    a = h('a', { id: 'em-aviso-partida', class: 'ms-aviso', href: '#presentacion', target: 'em-presentacion', rel: 'opener', onclick: ev => {
-      const w = window.open(location.href.split('#')[0] + '#presentacion', 'em-presentacion', 'width=1280,height=760');
+    a = h('a', { id: 'em-aviso-partida', class: 'ms-aviso', href: '#presentacion', target: ventana(), rel: 'opener', onclick: ev => {
+      const w = window.open(location.href.split('#')[0] + '#presentacion', ventana(), 'width=1280,height=760');
       if (w) { ev.preventDefault(); w.focus(); }
     } });
     document.body.appendChild(a);
