@@ -244,6 +244,7 @@ saga/labplanodibujos.js
 saga/sanctumlibro.js
 saga/labdibujoscas.js
 saga/labmuebles.js
+saga/viajeespia.js
 saga/agencias.js
 /* precarga:fin */
 `;

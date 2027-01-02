@@ -11,12 +11,13 @@ let MARCO = null, AHORA = null;   // the map's frame now on the page, and what i
 let LIBRO = null, LIBRO_P = null; // where the books' covenants are (viaje/iberia.json and viaje/alianzas.json)
 
 const json = u => fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null);
-function sitiosLibro() {
+/* resolves to LIBRO (also for the trips of the spies, viajeespia.js) */
+export function sitiosLibro() {
   if (!LIBRO_P) LIBRO_P = Promise.all([json('viaje/iberia.json'), json('viaje/alianzas.json')]).then(([ib, otras]) => {
     LIBRO = {};
     Object.keys(otras || {}).forEach(id => { const o = otras[id]; if (o && o.p) LIBRO[id] = { p: o.p, pais: o.c || '', aprox: !!o.a }; });
     ((ib && ib.puntos) || []).forEach(o => { if (o.f && (o.c === 'viva' || o.c === 'ruina')) LIBRO[o.f] = { p: o.p, pais: '', aprox: false }; });
-  });
+  }).then(() => LIBRO);
   return LIBRO_P;
 }
 

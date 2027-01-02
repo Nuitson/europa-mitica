@@ -25,7 +25,8 @@ const OTROS = {
   orden: SV('<path d="M8 4v16M4.500 16.500L8 20l3.500-3.500M14 6h7M14 11h5M14 16h3"/>'), nivel: SV('<path d="M4 20h4v-5h4v-5h4V5h4"/>'), pulso: SV('<path d="M2.500 12H8l2-6 4 12 2-6h5.500"/>'), diametro: SV('<circle cx="12" cy="12" r="8"/><path d="M12 12V6.500M12 12l3 2"/>'),
   anillo: SV('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="5"/>'), circulo: SV('<circle cx="12" cy="12" r="8"/><path d="M12 7v10M7.700 14.500l8.600-5M7.700 9.500l8.600 5"/>'), persona: SV('<circle cx="12" cy="7" r="3.500"/><path d="M5.500 21c0-5 2.500-7.500 6.500-7.500s6.500 2.500 6.500 7.500"/>'),
   jugar: SV('<circle cx="12" cy="12" r="8"/><path d="M10 8.500l5.500 3.500-5.500 3.500z"/>'), hecho: SV('<circle cx="12" cy="12" r="8"/><path d="M8.500 12.300l2.500 2.500 4.800-5.300"/>'),
-  parte: SV('<circle cx="12" cy="12" r="8" stroke-dasharray="2.500 3"/><path d="M12 12V4a8 8 0 018 8z" fill="currentColor"/>'), puerta: SV('<path d="M6 21V4h12v17M3 21h18"/><path d="M14.500 12.500v1"/>'), edificio: SV('<path d="M4 21V10l8-6 8 6v11zM10 21v-6h4v6"/>')
+  parte: SV('<circle cx="12" cy="12" r="8" stroke-dasharray="2.500 3"/><path d="M12 12V4a8 8 0 018 8z" fill="currentColor"/>'), puerta: SV('<path d="M6 21V4h12v17M3 21h18"/><path d="M14.500 12.500v1"/>'), edificio: SV('<path d="M4 21V10l8-6 8 6v11zM10 21v-6h4v6"/>'),
+  bota: SV('<path d="M7 3h7v9c0 1.500 1.500 2 3.500 2.800S21 17 21 19v2H7z"/><path d="M7 17.500h14M14 7h-3M14 10h-3"/>')
 };
 const puntos = n => svg(SV([[12], [7.500, 16.500], [5, 12, 19]][n - 1].map(x => '<path d="M' + x + ' 8l3 4-3 4-3-4z" fill="currentColor"/>').join('')));
 
@@ -78,6 +79,7 @@ const DE = {
   'esp-clase': v => ({ ico: ico({ 3: 'corona', 1: 'medalla', 0: 'persona', '-1': 'capucha', '-3': 'cadena' }[v] || 'persona') }), 'esp-sub': v => ({ ico: ico(v === '0' ? 'nada' : 'personas') }),
   'esp-agente': (v, t) => Object.assign({ ico: ico('capucha') }, parte(t)), 'esp-tiempo': (v, t) => Object.assign({ ico: ico({ 0: 'luna', 1: 'sol', 3: 'llama' }[v] || 'vela') }, parte(t)),
   'esp-riesgo': (v, t) => Object.assign({ ico: ico({ 0: 'escudo', 1: 'mascara', 3: 'cadena', 6: 'espada' }[v] || 'escudo') }, parte(t)),
+  'esp-viaje': (v, t) => Object.assign({ ico: ico(v === 'caballo' ? 'herradura' : 'bota') }, parte(t)),
   'esp-ef': (v, t) => Object.assign({ ico: ico('diana') }, parte(t)), 'esp-obj': (v, t) => Object.assign({ ico: ico(v === '9' ? 'pergamino' : 'ojo') }, parte(t)),
   genero: v => ({ ico: ico({ m: 'hombre', f: 'mujer', n: 'neutro' }[v] || 'nada') }),
   // «Rama: Virtud»: the drawing is that of the virtue it gives

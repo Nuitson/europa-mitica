@@ -5914,3 +5914,6 @@ div.vis-b { cursor: default; }
 .esp-carta.lleva { position: relative; z-index: 5; box-shadow: var(--shadow); }
 .esp-voz { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (max-width: 600px) { .esp-carta { flex-direction: column; text-align: center; font-size: 12px; } }
+/* (the trip of the spies, Homebrew: its summary, and the calculator's frame, out of sight but with a size) */
+.esp-viaje-r p + p { margin-top: 2px; }
+.esp-viaje-marco { position: fixed; left: 0; top: 0; width: 300px; height: 300px; border: 0; visibility: hidden; pointer-events: none; }

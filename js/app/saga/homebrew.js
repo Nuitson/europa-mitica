@@ -22,7 +22,10 @@ const HOMEBREW = [
     fuente: 'Homebrew de la saga' },
   { k: 'tamano-magico', n: 'El Tamaño por magia cambia Fuerza y Rapidez',
     desc: 'Cuando un hechizo cambia el Tamaño de alguien (Crecimiento y encogimiento sobrenaturales y los que diseñéis), con +1 o −1 no se tocan sus Características. Desde +2 o −2, cada punto de más da +2 de Fuerza y −1 de Rapidez, y cada punto de menos, −2 de Fuerza y +1 de Rapidez (con +2, Fuerza +2 y Rapidez −1; con +3, Fuerza +4 y Rapidez −2). Repetir el hechizo, o lanzar otro de Tamaño, no suma más: cuenta el más fuerte. Los hechizos de animales «Bestia de tamaño descomunal» y «Bestia de proporciones minúsculas» siguen su propio texto, desde el primer punto. Sin esta regla, solo cambian el Tamaño y el intervalo de las heridas. El Tamaño propio del personaje (Grande, Pequeño…) no cambia nada.',
-    fuente: 'Homebrew de la saga' }
+    fuente: 'Homebrew de la saga' },
+  { k: 'viaje-espias', n: 'Desplazamiento de los espías',
+    desc: 'Cuando mandas a un agente a otra alianza, el viaje de ida y vuelta cuesta días y libras según la ruta (a pie, 30 km por jornada; a caballo, 45; cambian con la estación, el terreno y el mar). Las libras se suman al pago. Si el viaje pasa de una estación (91 días), la información no llega hasta la estación en que vuelve. Apagada, nada cambia.',
+    fuente: 'Homebrew de la saga; distancias, velocidades y precios, de la calculadora de viaje' }
 ];
 
 const homebrewOf = () => { const o = S.estado && S.estado.homebrew; return o && typeof o === 'object' ? o : {}; };

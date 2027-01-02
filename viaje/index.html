@@ -505,6 +505,7 @@ function calc(fitIt){
     ['Pasaje por río',rivDays*(np_+nb_)*cr,`${pl(rd,'día','días')} × ${pl(np_+nb_,'plaza','plazas')} × ${cr} d`],['Peajes',jd*ct,`${pl(jd,'jornada','jornadas')} de camino × ${ct} d`],['Alquiler de bestias',ddc*nb_*ch,`${pl(ddc,'día','días')} × ${pl(nb_,'bestia','bestias')} × ${ch} d`]].filter(x=>x[1]>0);
   const tl=ebroToll(pieces,gi);if(tl)C.push(['Peaje fluvial del Ebro',tl.tot*gq,`${pl(gq,'unidad','unidades')} × ${tl.hit.length} puestos (${tl.hit.map(x=>x[0]).join(', ')}) = ${fmt(tl.tot,1)} d por unidad`]);
   const ctot=C.reduce((s,x)=>s+x[1],0);
+  route.libras=ctot/Math.max(1,+$('clib').value||1500);
   const costHtml=`<h2>Coste estimado</h2><table class="cost">${C.map(([l,v,d])=>`<tr><td>${l} <span class="muted">${d}</span></td><td>${lsd(v)}</td></tr>`).join('')}<tr class="tot"><td>Total</td><td>${lsd(ctot)}</td></tr></table><p><b>En moneda del juego: ${fmt(Math.round(ctot/Math.max(1,+$("clib").value||1500)*1000)/1000)} libras de plata</b> <span class="muted">(1 libra = ${+$('clib').value||1500} d; ajustable. 1 libra = salario anual de un campesino: 5 d/día × 300 jornales.)</span></p><p class="muted">≈ ${fmt(Math.max(1,Math.round(ctot/5)))} jornal${Math.round(ctot/5)>1?'es':''} de peón (5 d/día, Zaragoza, 1301). Precios editables en «Costes del viaje».</p>`;
   const pilNames=R.pg.filter(g=>g.y.includes(yr)).map(g=>{const set=new Set(g.e);return[g.n,pieces.filter(p=>p.t<2&&set.has(p.ei)).reduce((s,p)=>s+p.km,0)]}).filter(x=>x[1]>=25).sort((a,b)=>b[1]-a[1]).map(([n,k])=>`${n} (${fmt(k)} km)`);
   // places far from any road of the map: the stretch is a straight line, and south of the Strait there are no roads at all
@@ -690,6 +691,14 @@ if(modoAl)modoAlianzas();else(async()=>{
   const ix=n=>String(towns.findIndex(t=>t.n===n));
   $('a').value=ix('Barcelona');$('b').value=ix('Santiago');setPick('a');
   fitAll();calc(false);
+  // ?modo=ruta: the web frames the page, hidden, to ask for a trip (js/app/saga/viajeespia.js). a, b: [lon,lat]; est: 1 spring … 4 winter
+  if(new URLSearchParams(location.search).get('modo')!=='ruta')return;
+  window.calculaViaje=(a,b,{kmd,nb,est})=>{
+    $('kmd').value=kmd;$('np').value=1;$('nb').value=nb;$('season').selectedIndex=[1,0,2,3][est-1];$('v').value='';
+    pts.a=snap(a);pts.b=snap(b);pts.v=null;$('a').value=$('b').value='map';route=null;calc(false);
+    return route&&{km:route.km,dias:route.days,libras:route.libras,aprox:pts.a.off>25||pts.b.off>25};
+  };
+  if(parent!==window)parent.postMessage({em:'viaje-listo'},location.origin);
 })();
 }
 </script>

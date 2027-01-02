@@ -2,23 +2,28 @@
    de jugador (magi y compañeros): espias/{personaje} = { agentes: [...], intentos: [...] }.
    - agentes: { k, n, oficio, ata, res (Resistencia), com (Compromiso), rec, otro (también sirve a…), px (puntos de agencia sobrantes) }.
    - intentos: { k, al, alN, parte (clave de VISION), modo ('agente'|'preguntar'|'colarse'|'magia'), ag, agN, anio, est, tiempo, riesgo, hab,
-     obj (colarse), hechizo (magia), dado, pifia, total, nota, pub, y lo que solo pone el máster: ef, cent {total, mas}, tarea {fd, total},
-     res ('si'|'no') }. El servidor (api/lib.php, espiasIntactas) no deja que un jugador toque lo del máster.
+     obj (colarse), hechizo (magia), dado, pifia, total, nota, pub, viaje (solo 'agente'), y lo que solo pone el máster: ef, cent {total, mas},
+     tarea {fd, total}, res ('si'|'no') }. El servidor (api/lib.php, espiasIntactas) no deja que un jugador toque lo del máster.
    Cada parte tiene un nivel (común 3, sensible 6, secreta 9: los Factores de Dificultad de Societates 197), que los másteres cambian
    arrastrando: saga/estado.espiar = { parte: 3|6|9 }, uno para toda la saga (lo que falta, como en INICIAL).
    Lo desvelado abre esa parte de la alianza al jugador, y a todos si es público (alianzaVe, en el servidor).
    Reglas: «Casas de Hermes: Societates», pp. 193-198 (agentes; las tablas, en agencias.js); «Casas de Hermes: Castas», p. 27 (preguntar);
-   «Lords of Men», p. 13 (colarse); ArM5, pp. 18 y 235 (espiar con magia). Nada se desvela solo: los números informan y decide el máster. */
+   «Lords of Men», p. 13 (colarse); ArM5, pp. 18 y 235 (espiar con magia). Nada se desvela solo: los números informan y decide el máster.
+   Homebrew, no de los libros («Desplazamiento de los espías», homebrew.js): viaje = { medio ('pie'|'caballo'), km (si lo calculó el mapa),
+   dias, libras, pago, llega: [anio, est], tes (id del gasto en tesoreria/), antes { com, px, queda } (lo que el pago cambió en el agente) }.
+   El recorrido y su coste, en viajeespia.js. Hasta la estación «llega», el intento va de camino y el agente no se puede volver a mandar. */
 import { h } from '../base.js';
 import { S, tkey } from './state.js';
-import { confirmar, dbWrite, falta, field, inp, localPut, openModal, pasos, sel, stamp } from './core.js';
-import { calc, canWrite, clone, curSeason, entriesOf, esMio, habLevel, numv, pjCar, sname } from './rules.js';
+import { confirmar, dbWrite, falta, field, inp, localDel, localPut, openModal, pasos, sel, stamp, toast } from './core.js';
+import { calc, canWrite, clone, curSeason, entriesOf, esMio, habLevel, numv, pjCar, puede, sname } from './rules.js';
 import { desplegables } from './desplegable.js';
 import { retratoDe } from './imagenes.js';
 import { ICONOS } from './iconos.js';
 import { DON } from './magiaregla.js';
 import { veAl, verDe, VISION } from './visitas.js';
-import { writeEstado } from './seasons.js';
+import { contabilidad, writeEstado } from './seasons.js';
+import { homebrewOn } from './homebrew.js';
+import { calcula, llegada, MEDIOS } from './viajeespia.js';
 import { bajaResistencia, CAMPOS_RESISTENCIA, ENCARGOS, resistenciaDe, RIESGOS, subeCompromiso, TIEMPOS } from './agencias.js';
 
 const MODOS = [['agente', 'Un agente', 'capucha', 'Societates 195-197'], ['preguntar', 'Preguntar', 'charla', 'Castas 27'], ['colarse', 'Colarse', 'llave', 'Lords of Men 13'], ['magia', 'Magia', 'varita', 'Libro básico 18 y 235']];
@@ -38,6 +43,15 @@ const sg = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
 const dib = k => h('span', { class: 'esp-ic', 'aria-hidden': 'true', html: ICONOS[k] || '' });
 let voz = null, enfoca = '';   // (what is announced, and the card to focus again once the page is redrawn)
 const parteDe = k => VISION.find(x => x[0] === k) || [k, k, 'ojo'];
+/* trips (Homebrew): money in pounds, and whether what was found is still on its way */
+const r2 = x => Math.round(x * 100) / 100;
+const num = x => x.toLocaleString('es-ES', { maximumFractionDigits: 2 });
+const libras = x => num(x) + (x === 1 ? ' libra' : ' libras');
+const orden = (a, e) => numv(a) * 4 + numv(e);
+const enCamino = i => { const l = i.viaje && i.viaje.llega; return !!l && orden(l[0], l[1]) > orden(...curSeason()); };
+/* the season the agent k comes back, while they are away; null if they are here */
+const deViaje = (pid, k) => redDe(pid).intentos.filter(i => i.ag === k && enCamino(i)).map(i => i.viaje.llega).sort((a, b) => orden(...b) - orden(...a))[0] || null;
+const fuera = l => 'de viaje hasta ' + sname(...l);
 const escribe = pid => canWrite() && esMio(pid);
 const lista = x => (Array.isArray(x) ? x.filter(Boolean) : []);
 const redDe = pid => { const d = (S.esp || {})[pid] || {}; return { agentes: lista(d.agentes), intentos: lista(d.intentos) }; };
@@ -62,12 +76,23 @@ function hoja(pid) {
 }
 const maxAgentes = H => Math.max(1, 2 * (H.car('Presencia') + Math.max(H.hab('Intriga'), H.hab('Liderazgo')) - H.don));
 
-/* one change to a network, over what there is now (if someone saved it meanwhile, gate.js joins both by id) */
-async function guarda(pid, cambia, msg) {
+/* one change to a network, over what there is now (if someone saved it meanwhile, gate.js joins both by id).
+   tes: { id, doc }, a movement of the treasury that goes in the same batch (no doc: it is deleted) */
+async function guarda(pid, cambia, msg, tes) {
   const x = (S.esp || {})[pid], d = clone(redDe(pid));
   if (cambia(d) === false) return false;
-  const ok = await dbWrite(() => { const r = S.db.doc('espias/' + pid); return x ? r.update(stamp(d)) : r.set(stamp(d, true), { si: true }); }, msg);
-  if (ok) localPut('esp', pid, Object.assign({}, x, d));
+  const doc = stamp(d, !x);
+  const ok = await dbWrite(() => {
+    if (!tes) { const r = S.db.doc('espias/' + pid); return x ? r.update(doc) : r.set(doc, { si: true }); }
+    const b = S.db.batch();
+    if (x) b.update('espias/' + pid, doc); else b.set('espias/' + pid, doc, { si: true });
+    if (tes.doc) b.set('tesoreria/' + tes.id, tes.doc); else b.delete('tesoreria/' + tes.id);
+    return b.commit();
+  }, msg);
+  if (ok) {
+    localPut('esp', pid, Object.assign({}, x, d));
+    if (tes && tes.doc) localPut('tes', tes.id, tes.doc); else if (tes) localDel('tes', tes.id);
+  }
   return ok;
 }
 const enIntento = (pid, k, fn, msg) => guarda(pid, d => { const i = d.intentos.find(x => x.k === k); if (!i) return false; fn(i); return true; }, msg);
@@ -81,10 +106,10 @@ function tablero(c, pid, master) {
   const arriba = k => (master ? !!verDe(((S.al || {})[c.id] || {}).ver)[k] || Object.keys(S.esp || {}).some(p => S.pj[p] && redDe(p).intentos.some(i => i.al === c.id && i.parte === k && i.res === 'si' && i.pub))
     : veAl(c.id, k)) || mios.some(i => i.parte === k && i.res === 'si');
   return h('div', { class: 'vis-g esp-tab' }, VISION.map(([k, t, ico]) => {
-    const up = arriba(k), pend = mios.some(i => i.parte === k && !i.res), suyo = mios.filter(i => i.parte === k && i.res === 'si');
-    const niv = nivelDe(k), cara = [dib(ico), h('span', null, [h('b', { text: t }), h('small', { text: up ? 'Descubierto' : pend ? '● Intento pendiente' : 'Sin descubrir' }), h('small', { class: 'esp-niv', text: nivelTxt(niv) })])];
+    const up = arriba(k), esperan = mios.filter(i => i.parte === k && !i.res), pend = esperan.length > 0, camino = pend && esperan.every(enCamino), suyo = mios.filter(i => i.parte === k && i.res === 'si');
+    const niv = nivelDe(k), cara = [dib(ico), h('span', null, [h('b', { text: t }), h('small', { text: up ? 'Descubierto' : camino ? '● En camino' : pend ? '● Intento pendiente' : 'Sin descubrir' }), h('small', { class: 'esp-niv', text: nivelTxt(niv) })])];
     const carta = !up && pid && escribe(pid)
-      ? h('button', { type: 'button', class: 'vis-b niv-' + niv, 'aria-label': 'Espiar: ' + t + ', ' + nivelTxt(niv) + (pend ? ' (intento pendiente)' : ''), onclick: () => intentoModal(c, pid, k) }, cara)
+      ? h('button', { type: 'button', class: 'vis-b niv-' + niv, 'aria-label': 'Espiar: ' + t + ', ' + nivelTxt(niv) + (camino ? ' (en camino)' : pend ? ' (intento pendiente)' : ''), onclick: () => intentoModal(c, pid, k) }, cara)
       : h('div', { class: 'vis-b niv-' + niv + (up ? ' esp-up' : '') }, cara);
     const pub = suyo.some(i => i.pub);
     return h('div', { class: 'esp-t' }, [carta, !suyo.length ? null : libro ? h('small', { class: 'fh', text: 'Te lo cuenta el máster' })
@@ -174,6 +199,7 @@ function agenteCarta(pid, a) {
   return h('div', { class: 'esp-ag' + (com < 0 ? ' fuera' : '') }, [
     h('div', { class: 'esp-ag-h' }, [retratoDe({ ocu: a.oficio, g: 'companeros' }, 'img-xs'), h('span', null, [h('b', { text: a.n }), h('small', { text: a.oficio || '' })])]),
     com < 0 ? h('p', { class: 'warn', text: 'Ya no trabaja para ti' }) : null,
+    deViaje(pid, a.k) ? h('p', { class: 'warn', text: 'De viaje hasta ' + sname(...deViaje(pid, a.k)) }) : null,
     a.ata ? h('p', { class: 'fh', text: 'Le ata: ' + a.ata }) : null,
     numv(a.res) > 0 ? h('p', null, ['Resistencia ', h('b', { text: String(numv(a.res)) })]) : null,
     h('div', { class: 'esp-num' }, [h('span', { text: 'Compromiso' }), comp]),
@@ -198,7 +224,7 @@ function red(pid) {
 /* ---------- a new attempt */
 function intentoModal(c, pid, parte) {
   const H = hoja(pid), A = redDe(pid).agentes, [anio, est] = curSeason(), P = parteDe(parte);
-  const motivo = a => (numv(a.com) < 0 ? 'ya no trabaja para ti' : numv(a.res) > 0 ? 'Resistencia ' + numv(a.res) : numv(a.com) < 1 ? 'necesita Compromiso +1' : '');
+  const motivo = a => (numv(a.com) < 0 ? 'ya no trabaja para ti' : deViaje(pid, a.k) ? fuera(deViaje(pid, a.k)) : numv(a.res) > 0 ? 'Resistencia ' + numv(a.res) : numv(a.com) < 1 ? 'necesita Compromiso +1' : '');
   const listos = A.filter(a => !motivo(a));
   const mejor = HABS.slice().sort((x, y) => H.hab(y) - H.hab(x))[0];
   const d = { modo: listos.length ? 'agente' : 'preguntar', ag: listos.length ? listos[0].k : '', tiempo: '0', riesgo: '0', hab: mejor, obj: '3', hechizo: '', dado: '', pifia: false, nota: '', pub: false };
@@ -214,6 +240,52 @@ function intentoModal(c, pid, parte) {
     base.textContent = d.modo === 'agente' ? 'Dificultad base ' + niv + ' (' + nivelTxt(niv) + ') + tiempo ' + d.tiempo + ' + riesgo ' + d.riesgo + ' = ' + (niv + Number(d.tiempo) + Number(d.riesgo)) : '';
     suma.textContent = d.modo === 'magia' ? '' : partes().map(x => x[0] + ' ' + sg(x[1])).join(' · ') + (d.dado === '' ? ' · falta el dado' : ' · dado ' + numv(d.dado) + ' = ' + total() + (d.pifia ? ' (pifia)' : ''));
     aviso.textContent = d.modo === 'agente' && d.ag && redDe(pid).intentos.some(i => i.ag === d.ag && i.anio === anio && i.est === est) ? 'Ya ha tenido un intento esta estación: «Información importante, una vez por estación como mucho» (Societates 195).' : '';
+  };
+  /* the trip (Homebrew): V is what the map says (null while it works it out), turno drops an answer that comes late */
+  const viaja = homebrewOn('viaje-espias');
+  Object.assign(d, { medio: 'pie', pago: '', dias: '', libras: '' });
+  let V = null, turno = 0, viajeBox = null, diasIn = null, librasIn = null, pagoIn = null, medioSel = null;
+  const resumen = h('div', { class: 'esp-viaje-r', 'aria-live': 'polite' }), aMano = h('div');
+  /* what the trip is: from the map or, if it cannot, as written; null if something is missing */
+  const trayecto = () => {
+    if (!V) return null;
+    if (!V.falta) return { km: V.km, dias: V.dias, libras: V.libras };
+    return d.dias !== '' && d.libras !== '' && numv(d.dias) >= 0 && numv(d.libras) >= 0 ? { dias: Math.ceil(numv(d.dias)), libras: r2(numv(d.libras)) } : null;
+  };
+  const pintaViaje = () => {
+    const L = [], t = trayecto();
+    if (!V) L.push('Calculando el viaje…');
+    else if (V.falta) L.push({ propia: 'No se sabe dónde está la alianza de la saga', destino: 'No se sabe dónde está', ruta: 'No hay ruta hasta allí', mapa: 'No se ha podido abrir el mapa' }[V.falta] + ': escribe los días y las libras que diga el máster.');
+    else L.push(num(V.km) + ' km ida y vuelta · ' + V.dias + (V.dias === 1 ? ' día · ' : ' días · ') + libras(V.libras) + (V.aprox ? ' (orientativo)' : ''));
+    if (t) {
+      const pago = r2(Math.max(0, numv(d.pago))), l = llegada(anio, est, t.dias);
+      L.push('Pago ' + num(pago) + ' + viaje ' + num(t.libras) + ' = ' + libras(r2(pago + t.libras)),
+        orden(...l) > orden(anio, est) ? 'Tarda más de una estación: la información llega en ' + sname(...l) : 'Vuelve en ' + sname(...l));
+    }
+    resumen.replaceChildren(...L.map(x => h('p', { text: x })));
+  };
+  const pideViaje = () => {
+    const n = ++turno;
+    V = null; aMano.replaceChildren(); pintaViaje();
+    calcula(c, d.medio, est).then(r => {
+      if (n !== turno || !body.isConnected) return;
+      V = r;
+      if (r.falta) {
+        diasIn = inp(d.dias, v => { d.dias = v; pintaViaje(); }, { type: 'number', min: '0', step: '1', inputmode: 'numeric' });
+        librasIn = inp(d.libras, v => { d.libras = v; pintaViaje(); }, { type: 'number', min: '0', step: '0.01', inputmode: 'decimal' });
+        aMano.replaceChildren(h('div', { class: 'esp-fila' }, [field('Días de viaje', diasIn, null, 'req'), field('Libras de viaje', librasIn, null, 'req')]));
+      }
+      pintaViaje();
+    });
+  };
+  const viaje = () => {
+    if (!viajeBox) {
+      medioSel = h('select', { 'data-dd': 'esp-viaje', onchange: e => { d.medio = e.target.value; pideViaje(); } }, Object.keys(MEDIOS).map(k => h('option', { value: k }, MEDIOS[k].n + ' · ' + MEDIOS[k].kmd + ' km por jornada')));
+      pagoIn = inp('', v => { d.pago = v; pintaViaje(); }, { type: 'number', min: '0', step: '0.1', inputmode: 'decimal' });
+      viajeBox = h('div', { class: 'esp-form' }, [field('Viaje', medioSel), field('Pago al agente (libras)', pagoIn), resumen, aMano]);
+      pideViaje();
+    }
+    return viajeBox;
   };
   const lis = (l, opciones, k, dd) => {
     const s = h('select', { 'data-dd': dd, onchange: e => { d[k] = e.target.value; pinta(); } }, opciones.map(([v, t, no]) => h('option', { value: v, disabled: no ? true : null }, no ? t + ' — ' + no : t)));
@@ -233,7 +305,7 @@ function intentoModal(c, pid, parte) {
       const ag = A.length ? lis('Agente', A.map(a => [a.k, a.n, motivo(a)]), 'ag', 'esp-agente') : h('p', { class: 'note', text: 'No tienes agentes: recluta en «Mi red».' });
       agSel = ag.querySelector && ag.querySelector('select');
       cuerpo = [ag, lis('Tiempo', TIEMPOS.map(x => [x[0], x[1] + ' · +' + x[0]]), 'tiempo', 'esp-tiempo'), lis('Riesgo', RIESGOS.map(x => [x[0], x[1] + ' · +' + x[0]]), 'riesgo', 'esp-riesgo'),
-        lis('Habilidad', HABS.map(x => [x, x + ' · ' + H.hab(x)]), 'hab', 'hab'), dado()];
+        lis('Habilidad', HABS.map(x => [x, x + ' · ' + H.hab(x)]), 'hab', 'hab'), viaja && A.length ? viaje() : null, dado()].filter(Boolean);
     } else if (d.modo === 'preguntar') cuerpo = [detalle('preg', 'Qué se consigue', [h('ul', { class: 'fh' }, PREGUNTAR.map(([n, t]) => h('li', { text: n + '+: ' + t })))], false), dado()];
     else if (d.modo === 'colarse') cuerpo = [lis('Para qué', OBJS.map(x => [x[0], x[1] + ' · +' + x[0] + ' al centinela']), 'obj', 'esp-obj'),
       h('p', { class: 'fh', text: 'Contra Percepción + Atención + dado del mejor centinela, +1 por cada centinela más.' }), dado()];
@@ -254,18 +326,54 @@ function intentoModal(c, pid, parte) {
     const a = A.find(x => x.k === d.ag);
     if (d.modo === 'agente' && (!a || motivo(a))) { if (agSel) falta(agSel, 'Elige un agente que pueda.'); return; }
     if (d.modo === 'magia' ? !d.hechizo.trim() : d.dado === '') { falta(d.modo === 'magia' ? hechIn : dadoIn, d.modo === 'magia' ? 'Di qué hechizo usas.' : 'Tira el dado y escribe el resultado.'); return; }
+    const anda = viaja && d.modo === 'agente', t = anda ? trayecto() : null;
+    if (anda && !V) { toast('Espera: se está calculando el viaje.'); return; }
+    if (anda && numv(d.pago) < 0) { falta(pagoIn, 'El pago no puede ser negativo.'); return; }
+    if (anda && !t) { const sinDias = d.dias === '' || numv(d.dias) < 0; falta(sinDias ? diasIn : librasIn, sinDias ? 'Escribe los días de viaje.' : 'Escribe las libras del viaje.'); return; }
     go.disabled = true;
     const k = nuevaClave(), i = { id: k, k: k, al: c.id, alN: c.n, parte: parte, modo: d.modo, anio: anio, est: est, nota: d.nota.trim(), pub: d.pub };
     if (d.modo === 'magia') i.hechizo = d.hechizo.trim();
     else Object.assign(i, { dado: numv(d.dado), pifia: d.pifia, total: total() });
     if (d.modo === 'agente') Object.assign(i, { ag: a.k, agN: a.n, tiempo: Number(d.tiempo), riesgo: Number(d.riesgo), hab: d.hab });
     if (d.modo === 'colarse') i.obj = Number(d.obj);
-    const ok = await guarda(pid, x => { x.intentos.push(i); }, 'Intento apuntado: decide el máster');
+    let msg = 'Intento apuntado: decide el máster', tes = null, pago = 0;
+    if (anda) {
+      pago = r2(Math.max(0, numv(d.pago)));
+      const total = r2(pago + t.libras);
+      i.viaje = { medio: d.medio, dias: t.dias, libras: t.libras, pago: pago, llega: llegada(anio, est, t.dias) };
+      if (t.km != null) i.viaje.km = t.km;
+      if (total > 0 && puede('tesoreria')) {
+        const mov = stamp({ anio: anio, est: est, concepto: 'Espionaje: ' + a.n + ' a ' + c.n + ' (pago ' + num(pago) + ' + viaje ' + num(t.libras) + ')', libras: -total }, true);
+        if (contabilidad() === 'compleja') mov.cat = 'Viajes';
+        tes = { id: S.db.collection('tesoreria').doc().id, doc: mov };
+        i.viaje.tes = tes.id;
+        msg += '. ' + libras(total) + ' a la tesorería';
+      } else if (total > 0) msg += '. El gasto son ' + libras(total) + ': apúntalo en la tesorería';
+    }
+    const ok = await guarda(pid, x => {
+      x.intentos.push(i);
+      // (the pay raises Loyalty, once the roll's total is in: 5 points a pound, up to +3 and without Resistance; Societates 198)
+      const g = x.agentes.find(y => y.k === i.ag), puntos = Math.floor(pago * 5 + 1e-9);
+      if (!g || !puntos || numv(g.res) !== 0 || numv(g.com) < 0 || numv(g.com) >= 3) return;
+      const com = numv(g.com), px = numv(g.px), y = subeCompromiso(com, px + puntos, 3);
+      g.com = y.c; g.px = y.x;
+      i.viaje.antes = { com: com, px: px, queda: [y.c, y.x] };
+    }, msg, tes);
     if (ok) close(); else go.disabled = false;
   });
 }
 
 /* ---------- the attempts */
+/* the player takes back a pending one: its expense goes with it, and what the pay changed in the agent, if nothing else has since */
+function quita(pid, i) {
+  const v = i.viaje || {}, mov = v.tes && (S.tes || {})[v.tes], borra = !!mov && puede('tesoreria', mov);
+  guarda(pid, d => {
+    d.intentos = d.intentos.filter(x => x.k !== i.k);
+    const q = v.antes, g = q && d.agentes.find(a => a.k === i.ag);
+    if (g && numv(g.com) === q.queda[0] && numv(g.px) === q.queda[1]) { g.com = q.com; g.px = q.px; }
+  }, mov && !borra ? 'Intento quitado. El gasto sigue en la tesorería' : 'Intento quitado', borra ? { id: v.tes } : null);
+}
+const viajeTxt = v => 'Viaje ' + ((MEDIOS[v.medio] || MEDIOS.pie).n.toLowerCase()) + ': ' + numv(v.dias) + (numv(v.dias) === 1 ? ' día, ' : ' días, ') + libras(numv(v.libras)) + (numv(v.pago) ? ' · pago ' + num(numv(v.pago)) : '');
 const contra = (total, df) => total + ' contra ' + df + ': ' + (total >= df ? 'lo alcanza' : 'no llega');
 const dfAgente = (i, ef) => numv(ef) + numv(i.tiempo) + numv(i.riesgo);
 /* the difficulty the master gave it, said in a line */
@@ -316,16 +424,18 @@ function intentos(c, pid, master) {
   L.sort(([, a], [, b]) => (!!a.res - !!b.res) || (numv(b.anio) * 10 + numv(b.est)) - (numv(a.anio) * 10 + numv(a.est)));
   const pend = L.filter(([, i]) => !i.res).length;
   return detalle('int', 'Intentos · ' + L.length + (pend ? ' (' + pend + (pend === 1 ? ' pendiente)' : ' pendientes)') : ''), L.length ? L.map(([p, i]) => {
-    const P = parteDe(i.parte), m = MODOS.find(x => x[0] === i.modo) || ['', i.modo];
+    const P = parteDe(i.parte), m = MODOS.find(x => x[0] === i.modo) || ['', i.modo], camino = !i.res && enCamino(i);
     return h('div', { class: 'esp-in' + (i.res ? ' ' + i.res : '') }, [
       h('div', { class: 'esp-in-h' }, [dib(P[2]), h('span', null, [h('b', { text: P[1] }),
         h('small', { text: [(S.pj[p] || {}).nombre, m[1] + (i.agN ? ': ' + i.agN : ''), i.anio ? sname(numv(i.anio), numv(i.est)) : ''].filter(Boolean).join(' · ') })]),
-        h('b', { class: 'esp-res', text: i.res === 'si' ? 'Desvelado' : i.res === 'no' ? 'No' : 'Pendiente' })]),
+        h('b', { class: 'esp-res', text: i.res === 'si' ? 'Desvelado' : i.res === 'no' ? 'No' : camino ? 'En camino' : 'Pendiente' })]),
       i.modo === 'magia' ? h('p', { text: i.hechizo || '' }) : h('p', { text: 'Total ' + numv(i.total) + ' (dado ' + numv(i.dado) + (i.pifia ? ', pifia' : '') + ')' }),
       i.nota ? h('p', { class: 'fh', text: i.nota }) : null,
+      i.viaje ? h('p', { class: 'fh', text: viajeTxt(i.viaje) }) : null,
+      camino ? h('p', { class: 'fh', text: 'Llega en ' + sname(...i.viaje.llega) }) : null,
       i.res && dificultad(i) ? h('p', { class: 'fh', text: dificultad(i) }) : null,
-      !i.res && !master && escribe(p) ? h('button', { type: 'button', class: 'lnk', onclick: () => guarda(p, d => { d.intentos = d.intentos.filter(x => x.k !== i.k); }, 'Intento quitado') }, 'Quitar') : null,
-      !master || !canWrite() ? null : !i.res ? decide(p, i)
+      !i.res && !master && escribe(p) ? h('button', { type: 'button', class: 'lnk', onclick: () => quita(p, i) }, 'Quitar') : null,
+      !master || !canWrite() || camino ? null : !i.res ? decide(p, i)
         : h('button', { type: 'button', class: 'lnk', onclick: () => enIntento(p, i.k, x => { delete x.res; }, 'Vuelve a estar pendiente') }, 'Cambiar')
     ]);
   }) : [h('p', { class: 'note', text: 'Ningún intento todavía.' })], true);
