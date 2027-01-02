@@ -3784,6 +3784,9 @@ span.bk-artes i::before { content: ""; width: 74%; height: 74%; background: var(
 .asig-ind { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 4px; border: 1px solid var(--rule); border-radius: 99px; font: 400 13px/1.3 var(--f-ui); color: var(--ink-2); }
 .asig-ind.falta { border: 1px dashed var(--gold); color: var(--gold); font-weight: 600; background: color-mix(in srgb, var(--gold) 10%, var(--card)); }
 .asig-ind img { width: 20px; height: 20px; border-radius: 50%; }
+.asig-cargos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 10px; }
+.asig-fn { gap: 3px; }
+.asig-fn .dd-b { min-height: 34px; font-size: 14.5px; }
 .asig-q { font: 400 16px/1.3 var(--f-body); color: var(--ink); background: var(--card); border: 1px solid var(--rule-2); border-radius: 8px; padding: 8px 12px; }
 .asig h3 { margin: 0 0 8px; font: 500 13px/1.3 var(--f-ui); letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); }
 .asig-l { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 10px; }

@@ -1360,4 +1360,4 @@ function viewHoja(tab, content, f, can, vt, guarda, alianza) {
   else if (tab === 'concilio') viewConcilio(content, f, can);
 }
 
-export { editFinanzas, fuentesVis, openVisLibro, genDe, nacDe, basico, reservaPorArte, graficoHabitantes, personaDe, hojasDe, ARMAS, CALIDAD, DONES, GRUPOS, movimientos, resumenDe, nivelVida, ptsDe, vidaDePj, calcFin, calcHab, contabilidadSec, estudioSec, generar, visSec, HOJAS, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja };
+export { ESP, habDePj, editFinanzas, fuentesVis, openVisLibro, genDe, nacDe, basico, reservaPorArte, graficoHabitantes, personaDe, hojasDe, ARMAS, CALIDAD, DONES, GRUPOS, movimientos, resumenDe, nivelVida, ptsDe, vidaDePj, calcFin, calcHab, contabilidadSec, estudioSec, generar, visSec, HOJAS, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja };
