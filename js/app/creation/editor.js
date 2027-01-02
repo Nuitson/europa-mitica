@@ -1302,7 +1302,7 @@ function viewEditor(id, override, opts) {
   }
   const bar = h('div', { class: 'form-bar' }, [...tabs.botones, save, motivo, h('a', { class: 'btn ghost', href: orig ? '#pj--' + id : seccion[1], text: orig ? 'Cerrar' : 'Cancelar', onclick: salir })]);
   // (deleting, away from the bar: at the end of the last part)
-  if (orig) f.querySelector('#fs-otros').appendChild(h('div', { class: 'pj-borrar' }, confirmButton('Borrar personaje', entries.length ? 'Pulsa otra vez: se borra con sus ' + entries.length + ' estaciones' : 'Pulsa otra vez para borrar', async () => {
+  if (orig) f.querySelector('#fs-otros').appendChild(h('div', { class: 'pj-borrar' }, confirmButton('Borrar personaje', entries.length ? 'Pulsa otra vez: se borra con ' + (entries.length === 1 ? 'su estación' : 'sus ' + entries.length + ' estaciones') : 'Pulsa otra vez para borrar', async () => {
     // (no saving in the middle: a save after the delete would bring the sheet back)
     if (auto) { await auto.ya(); await auto.apaga(); auto.estado.remove(); auto.deshacer.remove(); auto = null; }
     if (await borrarPj(id)) location.hash = seccion[1];
