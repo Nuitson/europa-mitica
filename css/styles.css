@@ -682,7 +682,19 @@ details.det h5 { font: 400 22px/1.2 var(--f-head); margin: 8px 0 0; color: var(-
 }
 .topbar .bus-tb { padding: 8px 10px; }
 .topbar .tb-t { white-space: nowrap; }
-@media (max-width: 420px) { body .topbar { gap: 8px; } body .topbar .tb-t { font-size: 17px; } }
+/* phones: «Índice» keeps only its icon (the word is still read aloud) and the title gives way, so every button fits from 320px */
+@media (max-width: 540px) {
+  body .topbar { gap: 6px; }
+  body .topbar button:is(#navbtn, .bus-tb, .letra-tb, .fav-btn, .fx-btn) { justify-content: center; min-width: 32px; min-height: 36px; }
+  body .topbar button#navbtn { gap: 0; padding-inline: 11px; font-size: 0; }
+  body .topbar button.fx-btn { margin-left: 0; }
+}
+@media (max-width: 460px) { body .topbar .tb-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 17px; line-height: 1.4; } }
+@media (max-width: 389px) {
+  body .topbar { gap: 5px; }
+  body .topbar button:is(#navbtn, .bus-tb, .letra-tb, .fav-btn, .fx-btn) { padding-inline: 7px; }
+}
+@media (max-width: 339px) { body .topbar .tb-t { display: none; } }
 .topbar .bus-tb { order: 1; margin-left: auto; }
 .topbar .bus-tb ~ .fx-btn, .topbar .fx-btn { order: 2; }
 .topbar .bus-tb + .fx-btn { margin-left: 0; }
