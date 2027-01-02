@@ -13,6 +13,7 @@ import { detalleSituacion } from '../situacion.js';
 import { TRIBUNALES } from '../tribunales.js';
 import { PESTANAS_RECURSOS, viewRecursos } from './alianzarecursos.js';
 import { miniatura } from './imagenes.js';
+import { mapaAlianzas } from './mapaalianzas.js';
 import { viewInteracciones } from './interacciones.js';
 
 const tribName = k => { const t = TRIBUNALES.find(x => x[0] === k); return t ? t[1] : k; };
@@ -99,6 +100,7 @@ function viewOtras() {
   page.appendChild(h('p', { class: 'doc-blurb', text: 'Las alianzas que importan para la saga, además de la propia. Cada una se abre con su ficha, sus magi y sus notas.' }));
   const content = h('div', { class: 'content', style: 'margin-top:18px' });
   const note = statusNote(); if (note) content.appendChild(note);
+  content.appendChild(mapaAlianzas({ bookCovs, imgAlianzaDe, sagaCov, tribHidden, otrasOcultas, normName }));
   const can = canWrite() && S.owner === true;
   const L = otrasList();
   const guardar = (ids, msg) => writeEstado({ otrasAlianzas: ids }, msg);

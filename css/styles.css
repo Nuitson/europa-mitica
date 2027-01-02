@@ -5845,3 +5845,19 @@ body.gate-on > .fav-btn, body.gate-on > .topbar .fav-btn, html.embed .fav-btn, b
 .idx-b:hover:not(:disabled) { color: var(--blood-ink); border-color: var(--blood); }
 .idx-b:disabled { opacity: .35; cursor: default; }
 body.idx-arrastrando { user-select: none; cursor: grabbing; }
+
+/* ---------- the map of «Otras alianzas» and its window (saga/mapaalianzas.js) */
+.mapa-al { margin: 0 0 18px; }
+.mapa-al-f { display: block; width: 100%; height: 70vh; min-height: 420px; border: 1px solid var(--rule-2); border-radius: 8px; background: var(--paper); }
+.mapa-al-sin { margin-top: 8px; }
+.mapa-al-sin summary { cursor: pointer; font: 600 14px/2.4 var(--f-ui); color: var(--ink-2); }
+.mapa-al-sin ul { columns: 220px; margin: 4px 0 0; padding-left: 18px; }
+.modal.mapa-al-modal .modal-card { width: min(1100px, 94vw); height: 88vh; }
+.modal.mapa-al-modal .modal-b { flex: 1; min-height: 0; padding: 0; }
+.modal.mapa-al-modal .modal-f { display: none; }
+html.en-mapa .fx-fijo { display: none !important; }
+.mapa-al-v { flex: 1; width: 100%; min-height: 0; border: 0; background: var(--paper); }
+@media (max-width: 600px) {
+  .modal.mapa-al-modal { padding: 6px; }
+  .modal.mapa-al-modal .modal-card { width: 100%; height: 100%; }
+}

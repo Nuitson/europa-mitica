@@ -155,6 +155,7 @@ dudosos.js
 situacion.js
 tribunales.js
 saga/alianzarecursos.js
+saga/mapaalianzas.js
 saga/interacciones.js
 saga/efectosdur.js
 saga/imagenlibro.js
