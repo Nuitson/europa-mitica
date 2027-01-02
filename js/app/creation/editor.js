@@ -28,7 +28,7 @@ import { desplegables } from '../saga/desplegable.js';
 import { eligeTamano } from '../saga/tamanos.js';
 import { iconoCat, iconoHab } from '../saga/iconos.js';
 import { alEmbebida, alianzaDe, alianzas, ESTATUS, nombrePrincipal, nombresLugares, selAlianza, sitioDe } from '../saga/pnjlugar.js';
-import { catDe, claveRol, DIBUJO, enAlianza, ES_GROG, guardaRoles, opciones, rolTxt } from '../saga/asignaroles.js';
+import { catDe, claveRol, DIBUJO, enAlianza, ES_GROG, guardaRoles, opciones, rolSugerido, rolTxt } from '../saga/asignaroles.js';
 import { feDe } from '../saga/fe.js';
 
 /* ---------- editor */
@@ -236,6 +236,13 @@ function viewEditor(id, override, opts) {
   };
   // (an unpublished PNJ: the players read the sheet of inhabitants)
   const pintaAyuda = () => { rolAyuda.hidden = !(esPnj && rolSel.value && (!orig || (S.pj[id] || orig).publicado === false)); };
+  // with «Sin asignar», the role suggested says so in the list (never chosen by itself)
+  let pcEsp = null;
+  const pintaSugerido = () => {
+    const s = rolSel.value ? null : rolSugerido(d, pcEsp), v = s ? claveRol(s.g, s.rol) : '';
+    [...rolSel.options].forEach(o => { if (v && o.value === v) o.dataset.sub = 'Sugerido'; else delete o.dataset.sub; });
+  };
+  import('../saga/generapj.js').then(m => { pcEsp = m.pcEspecialista; pintaSugerido(); }).catch(() => null);
   function pintaRol() {
     const a = alDelRol();
     rolFld.hidden = !a;
@@ -250,11 +257,12 @@ function viewEditor(id, override, opts) {
       ...ops.map(o => h('option', { value: o.v, 'data-dib': o.dib }, o.t)));
     rolSel.value = orig ? actual : rolNuevo;
     pintaAyuda();
+    pintaSugerido();
   }
   const ponRol = (a, pid, v) => { const [g, rol] = v.split(':'); return guardaRoles({ cid: a.id, roles: [[pid, { g: g, rol: rol || '' }]] }); };
   rolSel.addEventListener('change', () => {
     const v = rolSel.value, a = alDelRol();
-    if (!orig) { rolNuevo = v; pintaAyuda(); return; }
+    if (!orig) { rolNuevo = v; pintaAyuda(); pintaSugerido(); return; }
     if (!a || !v) return;
     // (one after another; drawn again from the sheet: if it was not saved, the field goes back)
     cola = cola.then(() => ponRol(a, id, v)).catch(e => console.error(e)).then(() => { if (f.isConnected) { pintaRol(); pintaEstatus(); } });
@@ -1307,6 +1315,7 @@ function viewEditor(id, override, opts) {
   function doRefresh() {
     if (!f.isConnected) return;
     syncCasa();
+    pintaSugerido();   // (it follows the concept and the Abilities)
     ponMisterios();
     tabs.pinta();
     pintaCrear();

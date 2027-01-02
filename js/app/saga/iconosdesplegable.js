@@ -98,7 +98,7 @@ const DE = {
   'estado-partida': v => ({ ico: ico({ preparacion: 'lapiz', curso: 'jugar', terminada: 'hecho' }[v] || 'lapiz') }),
   pj: persona,
   // the role in the covenant (editor.js): the drawing each option brings
-  'rol-al': (v, t, no, ctl) => { const o = [...ctl.options].find(x => x.value === v); return { ico: figura((o && o.dataset.dib) || 'otros') }; },
+  'rol-al': (v, t, no, ctl) => { const o = [...ctl.options].find(x => x.value === v); return { ico: figura((o && o.dataset.dib) || 'otros'), sub: o && o.dataset.sub }; },
   // the function of an inhabitant that a Boon or Hook asks for (reglasalianza.js, ROLES_VT)
   funcion: v => ({ ico: deVd(({ 'ballesteros-v1': 'arco', 'guerreros-veteranos-v1': 'espada', 'jinetes-v1': 'herradura', 'caballeria-pesada-v3': 'herradura', 'criminales-v1': 'capucha', 'soldados-magicos-v3': 'varita',
     'campesinos-g0': 'hoz', 'cazadores-o-marineros-g0': 'arco', 'habitante-de-renombre-v1': 'estrella4', 'informadores-v1': 'ojo', 'refugiado-t1': 'corona', 'residentes-no-humanos-v1': 'huella', 'tradicion-chamanica-v3': 'hierbas', 'espias-t1': 'mascara', 'aliado-local-v1': 'escudo' })[v] || 'persona') }),

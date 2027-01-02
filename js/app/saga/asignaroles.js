@@ -3,9 +3,10 @@
    (creadoralianza.js), y el cambio de alianza de un personaje, que saca su fila de la anterior. La misma ventana pone los cargos
    (ficha.hab.esp) y las funciones que piden las Ventajas y Trabas (vtRol). */
 import { h, norm } from '../base.js';
-import { S } from './state.js';
+import { catOficio, claveOficio, S } from './state.js';
 import { confirmar, dbWrite, field, openModal, sel, toast } from './core.js';
-import { numv, porElegir, puede } from './rules.js';
+import { catHab, nivelHab, numv, porElegir, puede } from './rules.js';
+import { ICONOS } from './iconos.js';
 import { calcHab, ESP, GRUPOS, habDePj, personaDe } from './alianzahojas.js';
 import { enCtx } from './alianzactx.js';
 import { ROLES_VT, rolesFaltan } from './reglasalianza.js';
@@ -47,6 +48,51 @@ const opciones = (cat, pj) => (cat === 'turba' ? ROL_GROG.map(([g, t]) => [g, ''
   : cat === 'companeros' ? ROL_COMP.map(([r, t]) => ['companeros', r, r ? t : 'Compañero', DIBUJO[r || 'comp']])
     : cat === 'consejo' ? [pj.tipo === 'Aprendiz' ? ['aprendices', '', 'Aprendiz', DIBUJO.aprendices] : ['consejo', '', 'Magus', DIBUJO.consejo]]
       : [['animales', '', 'Ser mágico', DIBUJO.animales]]);
+
+/* ---------- the role suggested for a character without a line: by what its concept says and, if it says nothing, by what it does best.
+   Only shown: nothing is written until the user chooses it */
+// the words of a concept (without accents), with more of them than the ones porLabor groups by (pnjlugar.js)
+const PALABRAS = [
+  ['turba', /^(guerrer[oa]|soldad[oa]|guardia|guardian[a]?|caballero|arquer[oa]|ballester[oa]|mercenari[oa]|escuder[oa]|lancer[oa]|centinela|vigia|jinete|sargento|almogavar|combatiente|guardaespaldas)s?$/],
+  ['transportistas', /^(transportista|carreter[oa]|arrier[oa]|muler[oa]|barquer[oa]|porteador[a]?|cocher[oa]|acemiler[oa]|boyer[oa]|balser[oa])s?$/],
+  ['sirvientes', /^(sirvient[ae]|criad[oa]|cociner[oa]|lavander[oa]|moz[oa]|doncella|paje|camarer[oa]|mayordom[oa]|pinche|fregona|aguador[a]?|limpiador[a]?|ninera|lacay[oa])s?$/],
+  ['jornaleros', /^(jornaler[oa]|labrador[a]?|labrieg[oa]|campesin[oa]|pastor[a]?|lenador[a]?|segador[a]?|peon|porqueriz[oa]|vaquer[oa]|pescador[a]?|agricultor[a]?|hortelan[oa]|carboner[oa])(es|s)?$/],
+  ['especialistas', /^(especialista|artesan[oa]|medic[oa]|sanador[a]?|ciruj[a]?n[oa]|partera|comadrona|herbolari[oa]|cazador[a]?|panader[oa]|moliner[oa]|cronista|interprete|traductor[a]?)s?$/]];
+// «hijo de un herrero» is not a smith: what goes after a relative is left out, up to the next punctuation
+const PARIENTE = /\b(hij[oa]|viud[oa]|herman[oa]|niet[oa]|sobrin[oa]|espos[oa]|marido|ahijad[oa]|huerfan[oa]|prim[oa])s? (de|del)\b[^,;.:()]*/g;
+/* the grog group the first telling word of a text names, or '' */
+function rolDeTexto(t) {
+  const L = norm(String(t || '')).replace(PARIENTE, ' ').match(/[a-z]+/g) || [];
+  for (let i = 0; i < L.length; i++) {
+    const w = L[i];
+    if (w === 'maestro' && L[i + 1] === 'de' && L[i + 2] === 'armas') return 'turba';
+    const m = PALABRAS.find(x => x[1].test(w));
+    if (m) return m[0];
+    if (claveOficio(w) || catOficio(w)) return 'especialistas';   // (a trade the web knows)
+  }
+  return '';
+}
+const corto = t => { const s = String(t || '').trim(); return s.length > 60 ? s.slice(0, 59) + '…' : s; };
+/* → { g, rol, por: why, for the title } or null. pcEsp: pcEspecialista (generapj.js, loaded when needed); without it the Abilities do not count */
+function rolSugerido(pj, pcEsp) {
+  const cat = catDe(null, pj);
+  if (cat === 'consejo' || cat === 'animales') { const [g, rol] = opciones(cat, pj)[0]; return { g: g, rol: rol, por: pj.tipo }; }
+  // (a companion's usual role is none: only what is said clearly, or a high Ability)
+  const comp = cat === 'companeros';
+  const da = (k, por) => (!comp ? { g: k, rol: '', por: por } : ROL_COMP.some(r => r[0] === k) ? { g: 'companeros', rol: k, por: por } : null);
+  const dicho = rolDeTexto(pj.concepto);
+  if (dicho) return da(dicho, corto(pj.concepto));
+  if (!pcEsp) return null;
+  const hab = (pj.hab || []).filter(x => x && x.n);
+  const arma = hab.filter(x => catHab(x.n, x.cat) === 'Marciales').map(x => ({ n: x.n, v: nivelHab(x.n, numv(x.base), hab) })).sort((a, b) => b.v - a.v)[0] || { n: '', v: 0 };
+  // (only a trade counts: without one, pcEspecialista gives the best of the other Abilities)
+  const e = pcEsp(pj), n = e.hab.replace(/ \d+$/, ''), fila = hab.find(x => x.n === n);
+  const oficio = n && (claveOficio(n) || /^(Manufacturas|Profesiones)$/.test(catHab(n, fila && fila.cat)) || /^oficio/i.test(n)) ? e.pts : 0;
+  const v = Math.max(arma.v, oficio);
+  if (arma.v === oficio || v < (comp ? 5 : 3)) return null;
+  if (arma.v > oficio) return da('turba', arma.n + ' ' + arma.v);
+  return da(rolDeTexto(n.replace(/^(profesi[oó]n|manufactura|oficio)\b/i, '')) || 'especialistas', e.hab);
+}
 
 /* the line a character without one gets with an office (a specialist, bought with Build Points: ArM5) or with a function */
 const porCargo = pj => (catDe(null, pj) === 'turba' ? { g: 'especialistas', rol: '' } : { g: 'companeros', rol: 'especialistas' });
@@ -149,6 +195,9 @@ async function guardaRoles({ cid, roles, cargos, fns, ponPc }) {
 async function openAsignar({ cid, n, grupo, pj: deQuien, ponPc, hecho }) {
   cid = cid || null;
   try { await cargar(); } catch (e) { toast('No se han podido cargar los datos de «Alianzas»: prueba otra vez.'); return; }
+  // (the suggestions by Abilities; without it, only by the concept)
+  let pcEsp = null;
+  try { pcEsp = (await import('./generapj.js')).pcEspecialista; } catch (e) { /* the window works without them */ }
   const als = alianzas(), al = als.find(a => a.id === cid);
   if (!al) { toast('Esta alianza ya no está en la saga.'); return; }
   al.ficha = fichaDe(cid);
@@ -169,7 +218,8 @@ async function openAsignar({ cid, n, grupo, pj: deQuien, ponPc, hecho }) {
   const pedidas = [...new Set(rolesFaltan(Object.assign({}, al.ficha, { hab: { personas: [] } })))];
   // the line a character would have with what is chosen: its role, the one it has, or the one an office or a function gives it
   const comoQueda = x => cambios.get(x.id) || x.actual || ([...cargos.values()].some(c => c.id === x.id) ? porCargo(x.pj) : fns.get(x.id) ? porFuncion(x.pj) : null);
-  const pintaTodo = () => { gente.forEach(x => x.pinta()); pintaOk(); pintaFaltan(); };
+  const pintaTodo = () => { gente.forEach(x => x.pinta()); pintaOk(); pintaFaltan(); pintaAcepta(); };
+  gente.forEach(x => { x.sug = x.actual ? null : rolSugerido(x.pj, pcEsp); });
 
   const tarjeta = x => {
     const pj = x.pj, L = opciones(x.cat, pj);
@@ -182,10 +232,17 @@ async function openAsignar({ cid, n, grupo, pj: deQuien, ponPc, hecho }) {
       if ((x.actual && x.actual.g === g && x.actual.rol === rol) || (!x.actual && ya && ya.g === g && ya.rol === rol)) cambios.delete(x.id);
       else cambios.set(x.id, { g: g, rol: rol });
       pintaTodo();
-    } }, [h('img', { src: 'img/defecto/' + d + '.svg', alt: '' }), t]));
+    } }, [h('img', { src: 'img/defecto/' + d + '.svg', alt: '' }), t, h('span', { class: 'asig-sug', 'aria-hidden': 'true', html: ICONOS.estrella4 })]));
     x.pinta = () => {
       const c = comoQueda(x);
-      botones.forEach((b, i) => b.setAttribute('aria-pressed', String(!!c && c.g === L[i][0] && c.rol === L[i][1])));
+      const s = c ? null : x.sug;
+      botones.forEach((b, i) => {
+        b.setAttribute('aria-pressed', String(!!c && c.g === L[i][0] && c.rol === L[i][1]));
+        const si = !!s && s.g === L[i][0] && s.rol === L[i][1], por = si ? 'Sugerido: ' + s.por : '';
+        b.classList.toggle('sug', si);
+        b.lastChild.hidden = !si;
+        if (si) { b.title = por; b.setAttribute('aria-label', L[i][2] + '. ' + por); } else { b.removeAttribute('title'); b.removeAttribute('aria-label'); }
+      });
       if (marca) marca.hidden = !!c;
     };
     x.pinta();
@@ -279,6 +336,14 @@ async function openAsignar({ cid, n, grupo, pj: deQuien, ponPc, hecho }) {
   let filtro = suyo ? suyo.cat : cats.some(c => c[0] === grupo) ? grupo : '', busca = '';
   const secciones = cats.map(([k, t]) => ({ k: k, el: h('section', null, [h('h3', { text: t }), h('div', { class: 'asig-l' }, gente.filter(x => x.cat === k).map(tarjeta))]) }));
   const nada = h('p', { class: 'note', text: 'Ningún nombre coincide.', hidden: true });
+  // one button for the suggestions of the cards in sight: they are left chosen, to be saved
+  const aLaVista = () => gente.filter(x => x.sug && !comoQueda(x) && !x.el.hidden && !x.el.closest('section').hidden);
+  const acepta = h('button', { type: 'button', class: 'btn ghost asig-acepta', onclick: () => {
+    aLaVista().forEach(x => cambios.set(x.id, { g: x.sug.g, rol: x.sug.rol }));
+    pintaTodo();
+    ok.focus();
+  } });
+  const pintaAcepta = () => { const n = aLaVista().length; acepta.hidden = !n; acepta.textContent = 'Aceptar sugerencias (' + n + ')'; };
   const filtra = () => {
     const q = sinTilde(busca);
     let alguno = false;
@@ -290,11 +355,12 @@ async function openAsignar({ cid, n, grupo, pj: deQuien, ponPc, hecho }) {
       if (!s.el.hidden) alguno = true;
     });
     nada.hidden = alguno;
+    pintaAcepta();
   };
   const barra = h('div', { class: 'seg-g asig-f', role: 'group', 'aria-label': 'Mostrar' }, [['', 'Todos']].concat(cats).map(([k, t]) => h('button', { type: 'button', class: 'seg', 'aria-pressed': String(filtro === k),
     onclick: ev => { filtro = k; barra.querySelectorAll('.seg').forEach(b => b.setAttribute('aria-pressed', String(b === ev.currentTarget))); filtra(); } }, t + ' ' + (k ? gente.filter(x => x.cat === k).length : gente.length))));
   const q = gente.length > 10 ? h('input', { type: 'search', class: 'asig-q', placeholder: 'Buscar por nombre…', 'aria-label': 'Buscar por nombre', autocomplete: 'off', oninput: ev => { busca = ev.target.value; filtra(); } }) : null;
-  const body = gente.length ? [h('div', { class: 'asig-top' }, [faltan, barra]), q, cajaCargos, ...secciones.map(s => s.el), nada].filter(Boolean)
+  const body = gente.length ? [h('div', { class: 'asig-top' }, [faltan, barra, acepta]), q, cajaCargos, ...secciones.map(s => s.el), nada].filter(Boolean)
     : [h('p', { class: 'note', text: 'No hay personajes de esta alianza. Se eligen en «Alianza», en la ficha de cada uno.' })];
   if (gente.length) { pintaFaltan(); filtra(); }
   const close = openModal('Asignar personajes · ' + n, body, [gente.length ? ok : null, h('button', { type: 'button', class: 'btn ghost', onclick: () => close.ask() }, gente.length ? 'Cancelar' : 'Cerrar')].filter(Boolean),
@@ -339,4 +405,4 @@ async function cambiaDeAlianza(id, nueva) {
   return true;
 }
 
-export { cambiaDeAlianza, catDe, claveRol, DIBUJO, enAlianza, encaja, ES_GROG, esEsp, guardaRoles, opciones, openAsignar, ROL_COMP, ROL_GROG, rolTxt };
+export { cambiaDeAlianza, catDe, claveRol, DIBUJO, enAlianza, encaja, ES_GROG, esEsp, guardaRoles, opciones, openAsignar, ROL_COMP, ROL_GROG, rolSugerido, rolTxt };
