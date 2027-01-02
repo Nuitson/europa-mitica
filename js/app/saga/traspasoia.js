@@ -103,7 +103,10 @@ function importa() {
   zona.addEventListener('drop', async ev => { ev.preventDefault(); lee(await textosDe([...ev.dataTransfer.files])); });
   const ta = h('textarea', { rows: 6, id: 'tr-pega', placeholder: '{ "formato": "europa-mitica/traspaso/1", …', spellcheck: 'false' });
   const pega = h('details', { class: 'tr-d' }, [h('summary', { text: 'Pegar el texto' }), h('label', { for: 'tr-pega', class: 'fh', text: 'La respuesta de la IA, entera: la web busca dentro el JSON.' }), ta,
-    h('button', { type: 'button', class: 'btn ghost', onclick: () => lee(ta.value.trim() ? [{ n: '', t: ta.value }] : []) }, 'Leer')]);
+    h('button', { type: 'button', class: 'btn ghost', onclick: () => {
+      if (!ta.value.trim()) { toast('Pega antes la respuesta de la IA.'); ta.focus(); return; }
+      lee([{ n: '', t: ta.value }]);
+    } }, 'Leer')]);
   return [zona, file, pega, rev];
 }
 
