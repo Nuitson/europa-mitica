@@ -809,7 +809,7 @@ function masterWeb() {
   }
   sec.appendChild(h('h3', { class: 'm-sub', text: 'Personajes y jugadores' }));
   sec.appendChild(h('p', { class: 'note', text: 'Elige de quién es cada personaje: aparecerá en «Mis creaciones» de esa cuenta, junto con sus hechizos. Lo que cada uno crea desde ahora queda a su nombre sin hacer nada.' }));
-  sec.appendChild(h('p', { class: 'note', text: '«Borrar» quita el personaje de la saga con sus estaciones y su retrato, y deja libre su laboratorio; los movimientos de vis y de tesorería se quedan. No se puede deshacer: si dudas, descarga antes una copia (abajo, en «Copia de seguridad»).' }));
+  sec.appendChild(h('p', { class: 'note', text: '«Borrar» quita el personaje de la saga con sus estaciones y su retrato. Si te equivocas, el máster lo recupera más abajo, en «Fichas borradas»; el retrato, seguro solo los primeros 16 días. Su laboratorio queda libre y su red de espías se pierde: eso no vuelve. Los movimientos de vis y de tesorería no se tocan.' }));
   sec.appendChild(asig);
   pintaMiembros(); pintaAsignar();
   Promise.all([W.api('miembros'), W.api('autores')]).then(([m, a]) => { miembros = m.miembros; autores = a.autores || {}; pintaMiembros(); pintaAsignar(); },
