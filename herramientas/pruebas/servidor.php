@@ -492,6 +492,22 @@ grupo('vista', function () {
     comprueba(($como('master', 'mios', '-')['mios'] ?? null) === [], '«-»: sin personajes');
 });
 
+/* ---------- preferencias de la cuenta */
+grupo('preferencias', function () {
+    $r = llama('ana', 'preferencias');
+    comprueba(array_key_exists('datos', $r) && $r['datos'] === null && $r['actualizado'] === 0, 'sin guardar: nada');
+    $datos = obj(['alEntrar' => 'saga', 'indice' => ['saga' => ['ocultas' => ['agenda']]], 'pliegues' => ['pjs' => '0'], 'otraCosa' => 'x']);
+    comprueba(bien(llama('ana', 'preferencias', ['datos' => $datos])), 'guardar las suyas');
+    $r = llama('ana', 'preferencias');
+    comprueba($r['datos']->alEntrar === 'saga' && $r['datos']->indice->saga->ocultas === ['agenda'] && $r['actualizado'] > 0, 'y leerlas');
+    comprueba(!isset($r['datos']->otraCosa), 'solo los apartados conocidos');
+    comprueba(llama('beto', 'preferencias')['datos'] === null, 'otra cuenta no las ve');
+    comprueba(falla(llama('ana', 'preferencias', ['datos' => 'texto']), 'peticion') && falla(llama('ana', 'preferencias', ['datos' => [1]]), 'peticion'), 'tiene que ser un objeto');
+    comprueba(falla(llama('ana', 'preferencias', ['datos' => obj(['favoritos' => str_repeat('a', MAX_PREFS)])]), 'grande'), 'con un tamaño máximo');
+    comprueba(falla(llama('master', 'preferencias', ['datos' => $datos, 'vista' => uid('ana')]), 'vista'), 'con «vista» no se escribe');
+    comprueba(falla(llama('nadie', 'preferencias'), 'sesion'), 'sin sesión, nada');
+});
+
 /* ---------- eliminar */
 grupo('eliminar', function () {
     global $SAGA;

@@ -2,7 +2,10 @@
 import { DOCS, h, load, store } from './base.js';
 import { abreTraspaso, abreReglas, abreReinoDivino, abreReinoInfernal, abreArtAcademe, abreLordsOfMen, abreCitiesGuilds, abreReinoMagico, abreLibroTexto, abreHechizos, abreBestiario, abreBonisagus, abreCronologia, abreFlambeau, abreMisterios, abreBjornaer, abreCriamon, abreMerinita, abreVerditius, abreJerbiton, abreTytalus, abreExMiscellanea, abreAgencias, abreNoHermetica, abreOrden, abreGuernicus, abreMercere, abreTremere, abreTradiciones, abreMagiaProvenza, renderTree } from './tree.js';
 import { LIBROS_TEXTO } from './librostexto.js';
-import { focusPending, ladoInvitado, page, pendingFocus, viewDoc, viewHome, viewSaga } from './views.js';
+import { focusPending, ladoInvitado, page, pendingFocus, viewAyudas, viewDoc, viewHome, viewSaga } from './views.js';
+import { disponibles, iniciaMarcas, PAGINAS, pintaSeccion, reordena, sigueAbierto } from './secciones.js';
+import { enviaPrefs, prefs, sincroniza } from './prefs.js';
+import { anota, iniciaFavoritos, repintaFavoritos } from './favoritos.js';
 import { cargada, cargaSaga } from './carga.js';
 import './search.js';
 import { iniciaBuscador } from './buscador.js';
@@ -10,11 +13,6 @@ import { iniciaEfectos } from './efectos.js';
 
 // como currentRaw de saga/rules.js, sin cargar la saga
 const currentRaw = () => { const r = location.hash.replace(/^#/, ''); try { return decodeURIComponent(r); } catch (e) { return r; } };
-// las páginas de ayudas (tree.js) y su módulo en saga/
-const PAGINAS = { reglas: 'librosreglas', bestiario: 'bestiarioasist', cronologia: 'casas', orden: 'orden', hechizos: 'hechizossaga', traspaso: 'traspasoia' };
-['bonisagus', 'guernicus', 'mercere', 'tremere', 'nohermetica', 'jerbiton', 'tytalus', 'exmiscellanea', 'agencias', 'misterios', 'bjornaer', 'criamon', 'merinita', 'verditius',
-  'reino-infernal', 'reino-divino', 'art-academe', 'lords-of-men', 'cities-guilds', 'reino-magico', 'flambeau', 'tradiciones', 'magiaprovenza'].forEach(p => { PAGINAS[p] = p; });
-Object.keys(LIBROS_TEXTO).forEach(p => { PAGINAS[p] = 'librotexto'; });
 let turno = 0, reposo = false;
 
 /* con sesión, en un momento libre tras la portada, lo de la saga */
@@ -29,24 +27,27 @@ function route(keep) {
   const raw = currentRaw();
   const y = window.scrollY;
   const n = ++turno;
-  // on a phone the index covers the page, so opening a section closes it; on a computer it stays open
-  if (!window.matchMedia('(min-width: 901px)').matches) {
-    document.body.classList.remove('nav-open');
-    document.getElementById('navbtn').setAttribute('aria-expanded', 'false');
-  }
   const parts = raw.split('--');
   const doc = DOCS[parts[0]];
-  document.querySelectorAll('#tree .t-doc').forEach(a => a.setAttribute('aria-current', doc && a.dataset.doc === doc.id ? 'page' : 'false'));
+  document.querySelectorAll('#tree .t-doc').forEach(a => a.setAttribute('aria-current', (doc ? a.dataset.doc === doc.id : a.getAttribute('href') === '#' + parts[0]) ? 'page' : 'false'));
   const guest = window.EM_WEB.guest;
   if (cargada()) cargada().home.renderSagaSide(); else if (guest) ladoInvitado();
-  // solo la portada se dibuja sin lo de la saga; lo demás lo espera
-  const conSaga = !!doc || (guest ? Object.prototype.hasOwnProperty.call(PAGINAS, parts[0]) : raw !== '' && raw !== 'inicio');
+  pintaSeccion(raw);
+  // solo la portada y la de las ayudas se dibujan sin lo de la saga; lo demás lo espera
+  const conSaga = !!doc || (guest ? Object.prototype.hasOwnProperty.call(PAGINAS, parts[0]) : raw !== '' && raw !== 'inicio' && raw !== 'ayudas');
   if (conSaga && !cargada()) {
     const aviso = setTimeout(() => { if (n === turno) page.replaceChildren(h('p', { class: 'note saga-note', role: 'status', text: 'Cargando…' })); }, 150);
     cargaSaga(!doc && PAGINAS[parts[0]] ? ['saga/' + PAGINAS[parts[0]] + '.js'] : null).then(() => { clearTimeout(aviso); if (n === turno) route(keep); }, () => clearTimeout(aviso));
     return;
   }
+  if (!doc && raw === 'ayudas') {
+    viewAyudas();
+    if (!guest) enReposo();
+    return;
+  }
   if (!doc && !guest && raw === 'saga') { viewSaga(); return; }
+  // «Tu perfil» needs an account and the server
+  if (!doc && parts[0] === 'perfil' && disponibles().some(s => s.k === 'perfil')) { cargada().perfil.viewPerfil(parts[1], keep); return; }
   if (!doc && !guest && cargada() && cargada().characters.sagaRoute(raw)) {
     if (keep) requestAnimationFrame(() => window.scrollTo(0, y));
     else if (!pendingFocus) window.scrollTo(0, 0);
@@ -91,12 +92,56 @@ function route(keep) {
   viewDoc(doc, parts[1], parts[2], keep ? y : null);
 }
 
+// on a phone the index covers the page, so opening a page closes it (not a bookmark of a section); on a computer it stays open
+function cierraEnMovil() {
+  if (sigueAbierto() || window.matchMedia('(min-width: 901px)').matches) return;
+  document.body.classList.remove('nav-open');
+  document.getElementById('navbtn').setAttribute('aria-expanded', 'false');
+}
+
+/* «Al entrar»: opened with no address (or the sign-in one), the section the user chose; not «Europa Mítica», which is #inicio */
+const SIN_DIRECCION = /^#?(entrar)?$/;
+let sinDireccion = false, navegado = false;
+function alAbrir() {
+  const k = prefs().alEntrar;
+  if (!disponibles().some(s => s.k === k)) return false;
+  history.replaceState(null, '', '#' + k);
+  return true;
+}
+// the account's preferences have arrived, and they were different from this browser's
+function llegaDeLaCuenta() {
+  renderTree();
+  reordena();
+  const raw = currentRaw();
+  if (cargada()) cargada().home.renderSagaSide();
+  pintaSeccion(raw);
+  repintaFavoritos();
+  if (sinDireccion && !navegado && raw !== prefs().alEntrar && alAbrir()) route();
+  // (the pages that show them; not under someone typing)
+  else if (/^(inicio|perfil(--\w+)?)?$/.test(raw) && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '')) route(true);
+}
+
 function init() {
   renderTree();
+  iniciaMarcas();
+  iniciaFavoritos();
   iniciaBuscador();
   sideToggle();
-  window.addEventListener('hashchange', () => route());
+  sinDireccion = SIN_DIRECCION.test(location.hash);
+  if (sinDireccion) alAbrir();
+  let anterior = currentRaw();
+  window.addEventListener('hashchange', () => {
+    navegado = true;
+    anota(anterior);   // (the page being left is still drawn)
+    anterior = currentRaw();
+    cierraEnMovil();
+    route();
+  });
+  window.addEventListener('pagehide', () => { anota(currentRaw()); enviaPrefs(); });
+  // (back to this tab: what was chosen on another device)
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) sincroniza(llegaDeLaCuenta); });
   route();
+  sincroniza(llegaDeLaCuenta);
 }
 
 /* the side panel. On a phone, the top bar's button slides it in. On a computer it is hidden too, behind its own button; the
@@ -110,7 +155,8 @@ function sideToggle() {
   const sbtn = h('button', { type: 'button', id: 'sidebtn', class: 'side-btn', 'aria-controls': 'side', 'aria-expanded': 'false',
     html: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 4h12M2 8h12M2 12h12"/></svg>Índice' });
   const pin = h('button', { type: 'button', class: 'side-pin', html: PIN_SVG });
-  side.insertBefore(pin, side.firstChild);
+  const dentro = side.querySelector('.side-in');
+  dentro.insertBefore(pin, dentro.firstChild);
   document.querySelector('.shell').insertAdjacentElement('beforebegin', sbtn);
   let hideT = null;
   const isOpen = () => body.classList.contains('nav-open');

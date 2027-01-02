@@ -25,6 +25,9 @@
 <link rel="modulepreload" href="js/app/tree.js">
 <link rel="modulepreload" href="js/app/librostexto.js">
 <link rel="modulepreload" href="js/app/views.js">
+<link rel="modulepreload" href="js/app/secciones.js">
+<link rel="modulepreload" href="js/app/prefs.js">
+<link rel="modulepreload" href="js/app/favoritos.js">
 <link rel="modulepreload" href="js/app/carga.js">
 <link rel="modulepreload" href="js/app/search.js">
 <link rel="modulepreload" href="js/app/buscador.js">
@@ -46,7 +49,8 @@
 </div>
 <div class="scrim" id="scrim"></div>
 <div class="shell">
-  <nav class="side" id="side" aria-label="Carpetas">
+  <div class="side" id="side">
+    <nav class="side-in" aria-label="Carpetas">
     <a class="brand" href="#inicio">
       <div class="brand-k">Ars Magica</div>
       <div class="brand-t">Europa Mítica</div>
@@ -56,11 +60,14 @@
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>
       <input type="search" id="sideq" placeholder="Buscar en todo…" aria-label="Buscar en todos los documentos" autocomplete="off">
     </div>
+    <div id="favside"></div>
+    <div id="perfilside"></div>
     <div id="sagaside"></div>
     <div class="tree" id="tree"></div>
     <div id="masterside"></div>
     <div class="side-foot" id="sidefoot"></div>
-  </nav>
+    </nav>
+  </div>
   <main class="main" id="main" tabindex="-1">
     <div class="page" id="page"></div>
   </main>

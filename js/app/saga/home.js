@@ -6,6 +6,8 @@ import { archivoDe, S, SEASONS } from './state.js';
 import { retratoDe, retratoPj } from './imagenes.js';
 import { monogram, pjsSorted, sagaChanged, statusNote } from './core.js';
 import { enfoca, focusPending, ladoInvitado } from '../views.js';
+import { marcaOtras, monta, pintaSeccion, ponAvisos } from '../secciones.js';
+import { avisos, misPjs, sinMios } from './perfil.js';
 import { hbActive, hbSync, hbTitle } from './homebrew.js';
 import { auraNow, auraTxt, canWrite, currentRaw, curSeason, entriesOf, esGrog, esReserva, porElegir, numv, puede, quedaArm, reservaVis, skey, sname } from './rules.js';
 import { openTesEditor, openVisEditor, tesMiniTable } from './seasons.js';
@@ -22,8 +24,9 @@ import { tarjetaProxima } from './agenda.js';
 import { avisoPartida } from './mesa.js';
 
 /* ---------- side panel, home and live figures on the Excel pages */
+// (the profile's entries take drawings of img/iconos-ui.svg too)
 const SVG = {};   // los dibujos del menú (img/iconos-ui.svg)
-'cal saga est pj master opc hb arm cro grog pnj vis trib'.split(' ').forEach(k => {
+'cal saga est pj master opc hb arm cro grog pnj vis trib lacre'.split(' ').forEach(k => {
   SVG[k] = '<svg viewBox="0 0 480 480" aria-hidden="true" focusable="false"><use href="img/iconos-ui.svg#' + k + '"/></svg>';
 });
 // the characters by kind, as the side panel groups them (an «Otro» goes with the companions)
@@ -53,21 +56,22 @@ function renderSagaSide() {
   avisaLanz();
   // a game in course: «Partida en curso · Entrar» on every page
   avisoPartida();
-  const box = document.getElementById('sagaside'), mbox = document.getElementById('masterside');
+  const box = document.getElementById('sagaside'), mbox = document.getElementById('masterside'), pbox = document.getElementById('perfilside');
   if (!box) return;
   box.innerHTML = '';
   if (mbox) mbox.innerHTML = '';
+  if (pbox) pbox.innerHTML = '';
   if (window.EM_WEB.guest) { ladoInvitado(); return; }
   const raw = currentRaw();
   const [a, e] = curSeason();
   const sd = sagaDocs();
-  box.appendChild(h('a', { class: 't-folder', href: '#saga', html: SVG.saga + '<span>Saga en curso</span>' }));
-  const u = h('ul');
-  u.appendChild(h('li', null, docLink('#estaciones', SVG.est, 'Estación actual', /^estaciones/.test(raw), sname(a, e))));
-  u.appendChild(h('li', null, docLink('#agenda', SVG.cal, 'Calendario', raw === 'agenda', '')));
+  const pares = [];   // the entries of «La saga»: [key, <li>] (secciones.js)
+  const pon = (k, li) => pares.push([k, li]);
+  pon('estaciones', h('li', null, docLink('#estaciones', SVG.est, 'Estación actual', /^estaciones/.test(raw), sname(a, e))));
+  pon('agenda', h('li', null, docLink('#agenda', SVG.cal, 'Calendario', raw === 'agenda', '')));
   // the chronicle is the saga's, not the covenant's
   const ncro = Object.keys(S.cro).length;
-  u.appendChild(h('li', null, docLink('#cronica', SVG.cro, 'Crónica', raw === 'cronica' || raw.startsWith('cronica--'), ncro ? String(ncro) : '')));
+  pon('cronica', h('li', null, docLink('#cronica', SVG.cro, 'Crónica', raw === 'cronica' || raw.startsWith('cronica--'), ncro ? String(ncro) : '')));
   // the characters, in groups that fold, like the folder itself; the grogs (occasional characters) and the master's (PNJ) go in their own sections below
   const todos = pjsSorted(false), pjs = todos.filter(p => !p.pnj && !esGrog(p)), grogs = todos.filter(esGrog), pnjs = todos.filter(p => p.pnj);
   const groups = h('ul');
@@ -96,7 +100,7 @@ function renderSagaSide() {
   const subC = h('ul', null, sueltas.map(simple));
   if (!subC.children.length) subC.appendChild(h('li', { class: 't-none', text: 'Ninguna' }));
   groups.appendChild(foldLi('pj-cria', groupLabel('', 'Criaturas' + (sueltas.length ? ' · ' + sueltas.length : '')), subC));
-  u.appendChild(foldLi('pjs', docLink('#personajes', SVG.pj, 'Personajes', raw === 'personajes' || raw === 'pj-nuevo'), groups));
+  pon('personajes', foldLi('pjs', docLink('#personajes', SVG.pj, 'Personajes', raw === 'personajes' || raw === 'pj-nuevo'), groups));
   // the grogs and the PNJ, by place or covenant and, inside, by the work they do or their standing (pnjlugar.js); each of these opens by itself when the character on the page is in it
   const dentro = p => aqui(p) || (suyas.get(p._id) || []).some(aqui);
   const porLugar = (pre, G, li, subP) => {
@@ -113,22 +117,19 @@ function renderSagaSide() {
   const nPor = S.owner === true ? Object.values(S.pj).filter(porElegir).length : canWrite() ? (S.grogs || []).length : 0;
   const subG = h('ul');
   if (nPor) subG.appendChild(h('li', null, h('a', { class: 't-doc t-pj', href: '#grogs', onclick: () => { enfoca('por-elegir'); if (raw === 'grogs') focusPending(); }, text: (S.owner === true ? 'Por elegir · ' : 'Elegir un grog · ') + nPor })));
-  u.appendChild(foldLi('grogs', docLink('#grogs', SVG.grog, 'Grogs', raw === 'grogs', grogs.length ? String(grogs.length) : ''), porLugar('grog', pnjPorLugar(grogs, true), fila, subG)));
+  pon('grogs', foldLi('grogs', docLink('#grogs', SVG.grog, 'Grogs', raw === 'grogs', grogs.length ? String(grogs.length) : ''), porLugar('grog', pnjPorLugar(grogs, true), fila, subG)));
   if (pnjs.length || S.owner === true) {
     const subP = porLugar('pnj', pnjPorLugar(pnjs), p => conSuyas(simple(p), p), h('ul'));
-    u.appendChild(foldLi('pnjs', docLink('#pnj', SVG.pnj, 'PNJ', raw === 'pnj' || raw === 'pnj-nuevo', pnjs.length ? String(pnjs.length) : ''), subP));
+    pon('pnj', foldLi('pnjs', docLink('#pnj', SVG.pnj, 'PNJ', raw === 'pnj' || raw === 'pnj-nuevo', pnjs.length ? String(pnjs.length) : ''), subP));
   }
   // the homebrew material switched on (and, for the master, the way to it); its spells must be here for the catalogue
   const hb = hbActive();
   if (hb.length || S.owner === true) {
     const li = h('li', null, docLink('#hb', SVG.hb, 'Homebrew', raw === 'hb', hb.length ? hb.length + (hb.length === 1 ? ' activo' : ' activos') : ''));
     if (hb.length) li.appendChild(h('ul', null, hb.map(g => h('li', null, h('a', { class: 't-doc t-pj', href: '#hb--' + g.k, 'aria-current': raw === 'hb--' + g.k || raw.startsWith('hb--' + g.k + '--') ? 'page' : null, text: hbTitle(g) })))));
-    u.appendChild(li);
+    pon('hb', li);
   }
-  // the saga's settings, below the saga in progress: the master's
-  if (S.owner === true) u.appendChild(h('li', null, docLink('#opciones', SVG.opc, 'Opciones', /^opciones(--|$)/.test(raw))));
   hbSync(sagaChanged);
-  box.appendChild(h('div', { class: 'tree' }, u));
   // the covenant: its sheet in the web first (saga/alianza.js), then its spreadsheets in the archive (the old sheet, marked as
   // such, and its vis), and the armoury and the library kept in the web
   const narm = Object.values(S.arm).filter(quedaArm).length, fa = fichaArchivo();
@@ -140,7 +141,9 @@ function renderSagaSide() {
   cov.appendChild(h('li', null, docLink('#armeria', SVG.arm, 'Armería', raw === 'armeria' || raw.startsWith('armeria--'), narm ? String(narm) : '')));
   const nli = Object.keys(S.li).length + Object.keys(S.tx).length;
   cov.appendChild(h('li', null, docLink('#libros', ICON.sheet, 'Biblioteca', raw === 'libros' || raw.startsWith('libros--'), nli ? String(nli) : '')));
-  box.appendChild(h('div', { class: 'tree t-sec' }, h('ul', null, foldLi('alianza', folderLabel('Alianza Principal'), cov))));
+  const liCov = foldLi('alianza', folderLabel('Alianza Principal'), cov);
+  liCov.classList.add('t-aparte');
+  pon('alianza', liCov);
   // the other covenants that matter to the saga (the master picks them on its page: saga/covenant.js viewOtras)
   const otras = otrasList();
   if (S.owner === true || otras.length) {
@@ -148,11 +151,31 @@ function renderSagaSide() {
       sd.de(c._id).length ? h('ul', null, sd.de(c._id).map(d => h('li', null, sheetLink(d, raw, 'archivo')))) : null)));
     if (!otras.length) ol.appendChild(h('li', { class: 't-none', text: 'Ninguna' }));
     const lab = h('a', { class: 't-folder', href: '#otras-alianzas', 'aria-current': raw === 'otras-alianzas' ? 'page' : null, html: ICON.folder + '<span>Otras alianzas' + (otras.length ? ' · ' + otras.length : '') + '</span>' });
-    box.appendChild(h('div', { class: 'tree t-sec' }, h('ul', null, foldLi('otras-alianzas', lab, ol))));
+    const liOtras = foldLi('otras-alianzas', lab, ol);
+    liOtras.classList.add('t-aparte');
+    pon('otras', liOtras);
+  }
+  box.appendChild(monta('saga', pares));
+  // the profile: the user's characters, and the ways to their index and to «Mi zona»
+  const W = window.EM_WEB;
+  if (pbox && !W.offline) {
+    const mios = misPjs(), ids = new Set(mios.map(p => p._id));
+    // (a tamed animal of theirs already hangs under its owner's row)
+    const bajo = new Set();
+    suyas.forEach((L, d) => { if (ids.has(d)) L.forEach(c => bajo.add(c._id)); });
+    const ml = h('ul', null, mios.filter(p => !bajo.has(p._id)).map(fila));
+    if (!ml.children.length) ml.appendChild(h('li', { class: 't-none', text: sinMios() }));
+    const perfil = [['mis', foldLi('mis-pjs', docLink('#perfil', SVG.pj, 'Mis personajes', raw === 'perfil'), ml)],
+      ['indice', h('li', null, docLink('#perfil--indice', SVG.opc, 'Personalizar el índice', raw === 'perfil--indice'))]];
+    // (seeing as a player, «Mi zona» would be the master's own)
+    if (W.zona && !W.vista) perfil.push(['zona', h('li', null, h('button', { type: 'button', class: 't-doc t-boton', html: SVG.lacre + '<span>Mi zona</span>', onclick: () => W.zona() }))]);
+    pbox.appendChild(monta('perfil', perfil));
   }
   // the master's: the screen, and the Tribunals with their covenants (the master hides the ones the saga does not use)
   if (S.owner === true && mbox) {
-    const m = h('ul', null, h('li', null, docLink('#master', SVG.master, 'Pantalla del máster', /^master(--|$)/.test(raw) && raw !== 'master--tribunales', (crepCuantos() ? '⚠ ' + crepCuantos() + (crepCuantos() === 1 ? ' Crepúsculo · ' : ' Crepúsculos · ') : '') + auraTxt(auraNow().tipo, auraNow().nivel))));
+    const pantalla = h('li', null, docLink('#master', SVG.master, 'Pantalla del máster', /^master(--|$)/.test(raw) && raw !== 'master--tribunales', (crepCuantos() ? '⚠ ' + crepCuantos() + (crepCuantos() === 1 ? ' Crepúsculo · ' : ' Crepúsculos · ') : '') + auraTxt(auraNow().tipo, auraNow().nivel)));
+    // the saga's settings
+    const opciones = h('li', null, docLink('#opciones', SVG.opc, 'Opciones', /^opciones(--|$)/.test(raw)));
     const hidden = tribHidden(), tl = h('ul');
     TRIBUNALES.filter(([k]) => !hidden.has(k)).forEach(([k, n]) => {
       const L = covenantsOf(k), vivas = L.filter(c => !c.ruinas), ruinas = L.filter(c => c.ruinas);
@@ -166,9 +189,12 @@ function renderSagaSide() {
     });
     tl.appendChild(h('li', null, h('a', { class: 't-doc t-more', href: '#master--tribunales', 'aria-current': raw === 'master--tribunales' ? 'page' : null,
       text: hidden.size ? 'Elegir tribunales (' + hidden.size + (hidden.size === 1 ? ' oculto)' : ' ocultos)') : 'Ocultar tribunales y añadir alianzas' })));
-    m.appendChild(foldLi('tribunales', groupLabel(SVG.trib, 'Tribunales'), tl, false));
-    mbox.appendChild(h('div', { class: 'tree t-sec' }, h('ul', null, foldLi('master', folderLabel('Máster', SVG.master), m))));
+    mbox.appendChild(monta('master', [['pantalla', pantalla], ['opciones', opciones], ['tribunales', foldLi('tribunales', groupLabel(SVG.trib, 'Tribunales'), tl, false)]]));
   }
+  // (which covenants are «Otras alianzas», once the saga's state is here: the section of a covenant's page depends on it)
+  if (S.seen.estado) marcaOtras((S.estado || {}).otrasAlianzas || []);
+  ponAvisos(W.offline ? {} : avisos());
+  pintaSeccion(currentRaw());
 }
 function homeSaga() {
   const s = h('section', { class: 'folder-sec home-saga', id: 'home-saga' });

@@ -29,6 +29,10 @@ js/app/               la aplicación, en módulos de JavaScript (ES modules):
   base.js               datos de la página, artes y utilidades comunes (h, esc…), registro de bloques R
   tree.js, search.js    árbol de carpetas de la barra lateral; los textos de los bloques de las guías y el resaltado
   buscador.js           el buscador general: la ventana (lupa, Ctrl+K o «/», y la casilla del índice) y la casilla de la portada
+  secciones.js          las secciones de la web (perfil, saga, ayudas, máster): de cuál es cada dirección, los marcapáginas del índice y qué entradas se ven y en qué orden
+  prefs.js              lo que cada cuenta elige para moverse por la web (índice, «Al entrar», favoritos, pliegues, lo último visitado): en el navegador y en la cuenta
+  favoritos.js          la estrella que fija una página arriba del índice, y «Seguir en…» de la página principal
+  saga/perfil.js        la página «Tu perfil» (#perfil), «Tu índice» y los números de los marcapáginas
   estandarte.js         los botones grandes con emblema y fondo (`estandarte()`) y los dibujos de los botones normales (`conIcono()`)
   blocks.js, views.js   bloques de las ayudas de juego (tablas, gráficos…) y páginas de documentos e inicio
   saga/state.js         tablas fijas y el estado compartido S de la saga en curso
@@ -283,6 +287,14 @@ img/                  las imágenes de las ayudas
 Al añadir un módulo, enlázalo también con `<link rel="modulepreload">` en `index.html`, para que se descargue mientras se muestra la entrada. Añádelo también a `FILES` en `sw.js`, como cualquier imagen o archivo de datos nuevo.
 
 Los módulos se cargan en el orden de sus `import`. Lo que se ejecuta al cargar un módulo (fuera de las funciones) solo puede usar lo que ya está cargado. Por eso las tablas fijas y el estado viven en módulos sin dependencias circulares (`base.js`, `saga/state.js`). Una variable `let` solo se puede reasignar en su propio módulo: desde fuera, usa una función (por ejemplo, `resetIndex()` en `search.js`).
+
+## Moverse por la web
+
+- **Página principal (`#inicio`, o sin dirección):** el buscador y una tarjeta por sección: «Tu perfil», «La saga», «Ayudas de juego» (`#ayudas`) y, para el máster, «Zona del máster». Un invitado, y quien está sin conexión, solo ve las ayudas. «Seguir en…» vuelve a lo último que se visitó. Un enlace o F5 abren su página de siempre.
+- **Índice:** solo enseña la sección en la que estás. En su borde derecho, como marcapáginas, están las demás; en el móvil, pulsar uno no cierra el índice. Al llegar a una página por el buscador o un enlace, el índice pasa a su sección. Un número en un marcapáginas avisa de lo que espera (cartas sin leer, estaciones sin repartir, Crepúsculos…).
+- **Favoritos:** la estrella de arriba fija la página que se está leyendo en «Favoritos», arriba del índice en todas las secciones; la misma estrella la quita.
+- **Tu índice (`#perfil--indice`):** en cada sección se oculta (ojo) o se cambia de sitio (arrastrando o con las flechas) cada entrada; las ocultas quedan tras «N ocultas». «Al entrar» elige qué se abre al entrar sin dirección. «Volver al de siempre» lo deshace todo.
+- **Dónde se guarda:** todo esto, y qué está plegado, va con la cuenta (tabla `preferencias`), así sale igual en otro aparato. El navegador guarda una copia para abrir al momento y sin conexión. Con «ver como jugador» y como invitado no se escribe en la cuenta.
 
 ## En la mesa
 
@@ -619,7 +631,7 @@ php api/usuarios.php contrasena <usuario>         pone una contraseña nueva al 
 
 ## El servidor
 
-Los datos de las sagas (personajes, estaciones, vis, tesorería, retratos, virtudes y defectos propios) y las cuentas viven en una base de datos MySQL. `api/api.php` recibe un POST con `{accion: …}` y responde con JSON; `api/imagen.php` sirve cada imagen de una saga con la firma que da `leer` (son los dos únicos archivos de `api/` que se abren desde fuera, ver `api/.htaccess`). Las acciones de cuenta son `registrar`, `entrar`, `perfil`, `actualizarPerfil`, `cambiarPassword`, `cerrarSesiones`, `recuperar`, `restablecer`, `contenido`, `crear` y `unirse` (entrar en una saga con su código de invitación). Las de una saga (llevan `token` y `saga`) son `info`, `leer`, `escribir`, `archivo`, `exportar`, `importar`, `miembros`, `anadirMiembro`, `cambiarRol`, `quitarMiembro`, `invitacion`, `nuevaInvitacion`, `asignar` y `autores`. El servidor comprueba siempre el rol de la cuenta en la saga.
+Los datos de las sagas (personajes, estaciones, vis, tesorería, retratos, virtudes y defectos propios) y las cuentas viven en una base de datos MySQL. `api/api.php` recibe un POST con `{accion: …}` y responde con JSON; `api/imagen.php` sirve cada imagen de una saga con la firma que da `leer` (son los dos únicos archivos de `api/` que se abren desde fuera, ver `api/.htaccess`). Las acciones de cuenta son `registrar`, `entrar`, `perfil`, `actualizarPerfil`, `cambiarPassword`, `cerrarSesiones`, `recuperar`, `restablecer`, `contenido`, `crear`, `unirse` (entrar en una saga con su código de invitación) y `preferencias` (lee o guarda las de la propia cuenta, hasta 60 KB). Las de una saga (llevan `token` y `saga`) son `info`, `leer`, `escribir`, `archivo`, `exportar`, `importar`, `miembros`, `anadirMiembro`, `cambiarRol`, `quitarMiembro`, `invitacion`, `nuevaInvitacion`, `asignar` y `autores`. El servidor comprueba siempre el rol de la cuenta en la saga.
 
 Necesita PHP 8.1 o superior con la extensión PDO MySQL (en Plesk: «Selector PHP»).
 

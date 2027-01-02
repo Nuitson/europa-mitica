@@ -22,6 +22,7 @@ info.js
 libroguia.js
 saga/covenant.js
 saga/habilidades.js
+saga/perfil.js
 saga/botonmarca.js
 imagenvd.js
 saga/homebrew.js

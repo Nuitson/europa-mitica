@@ -6,7 +6,7 @@
 declare(strict_types=1);
 
 const VERSION = '2026-11-27';
-const ESQUEMA = '7';
+const ESQUEMA = '8';
 /* las claves de los tribunales (las mismas que js/app/tribunales.js) */
 const TRIBUNALES = ['hibernia', 'loch-leglean', 'stonehenge', 'normandia', 'rin', 'alpes', 'provenza', 'iberia', 'roma', 'tebas', 'levante', 'transilvania', 'novgorod'];
 /* las sagas que puede llevar como máster una cuenta que no es administradora */
@@ -14,6 +14,7 @@ const MAX_SAGAS = 5;
 const DIAS_SESION = 120;
 const MAX_DOC = 2500000;        // un retrato reducido cabe de sobra
 const MAX_AVATAR = 200000;      // caracteres del avatar (la web lo reduce a 256 px)
+const MAX_PREFS = 60000;        // las preferencias de una cuenta (índice, favoritos, pliegues…), en bytes de JSON
 const RUTA_OK = '#^(personajes|avance|vis|tesoreria|retratos|virtudes|textos|libros|armeria|cronica|alianzas|laboratorios|partidas|pnotas|plantillas|lugares|secretos|concilio|votos|tiradas|mesa|sesiones|asistencia)/[A-Za-z0-9_.\-]{1,120}$|^saga/estado$#';
 const JSON_OUT = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION;
 /* permisos de los jugadores por secciones (saga/estado → permisos); lo que falta, como aquí. «fuentes», «ficha» y «alianzas»: solo todo o no */
@@ -154,6 +155,8 @@ function crearTablas(): void {
     $db->exec('CREATE TABLE IF NOT EXISTS copias (saga VARCHAR(40) NOT NULL, id BIGINT NOT NULL, creada BIGINT NOT NULL, motivo VARCHAR(30) NOT NULL, bytes BIGINT NOT NULL, docs INT NOT NULL, datos LONGTEXT NOT NULL, PRIMARY KEY (saga, id))' . $fin);
     // (ruta, 140: the longest is personajes/ and 120 more, and the key stays within what an old MySQL takes)
     $db->exec('CREATE TABLE IF NOT EXISTS historial (saga VARCHAR(40) NOT NULL, ruta VARCHAR(140)' . $bin . ' NOT NULL, id BIGINT NOT NULL, t BIGINT NOT NULL, usuario VARCHAR(20) NOT NULL, autor VARCHAR(20) NULL, datos LONGTEXT NOT NULL, PRIMARY KEY (saga, ruta, id))' . $fin);
+    // (esquema 8) lo que cada cuenta elige sobre cómo moverse por la web (js/app/prefs.js), en su tabla: así usuarios no cambia
+    $db->exec('CREATE TABLE IF NOT EXISTS preferencias (usuario VARCHAR(20) NOT NULL PRIMARY KEY, actualizado BIGINT NOT NULL, datos MEDIUMTEXT NOT NULL)' . $fin);
     // de la versión con códigos de saga a la de cuentas
     if (!tieneColumna('docs', 'autor')) $db->exec('ALTER TABLE docs ADD COLUMN autor VARCHAR(20) NULL');
     if (!tieneColumna('usuarios', 'admin')) $db->exec('ALTER TABLE usuarios ADD COLUMN admin INT NOT NULL DEFAULT 0');
@@ -340,6 +343,24 @@ function actualizarPerfil(array $u, array $p): array {
         consulta('UPDATE usuarios SET avatar = ? WHERE id = ?', [$a === '' ? null : validarAvatar($a), $u['id']]);
     }
     return ['perfil' => perfil(usuarioPorId($u['id']))];
+}
+
+/* las preferencias de la propia cuenta, y de ninguna otra: sin «datos», las lee; con «datos» (un objeto), las guarda. Solo se
+   guardan los apartados conocidos. Con «vista» no se escribe */
+function preferencias(array $u, array $p): array {
+    if (array_key_exists('datos', $p)) {
+        if (conVista($p)) throw new Fallo('vista', 'Estás viendo la saga como un jugador: no se guarda nada.');
+        if (!($p['datos'] instanceof stdClass)) throw new Fallo('peticion', 'Preferencias no válidas.');
+        $limpio = (object) array_intersect_key((array) $p['datos'], array_flip(['indice', 'alEntrar', 'favoritos', 'pliegues', 'ultimo']));
+        $json = json_encode($limpio, JSON_OUT, 8);
+        if ($json === false) throw new Fallo('peticion', 'Preferencias no válidas.');
+        if (strlen($json) > MAX_PREFS) throw new Fallo('grande', 'Las preferencias ocupan demasiado.');
+        $t = ahora();
+        consulta('REPLACE INTO preferencias (usuario, actualizado, datos) VALUES (?, ?, ?)', [$u['id'], $t, $json]);
+        return ['ok' => true, 'actualizado' => $t];
+    }
+    $f = consulta('SELECT actualizado, datos FROM preferencias WHERE usuario = ?', [$u['id']])->fetch();
+    return ['datos' => $f ? json_decode($f['datos']) : null, 'actualizado' => $f ? (int) $f['actualizado'] : 0];
 }
 
 /* cambiar la contraseña (o cerrar todas las sesiones) invalida los tokens de los demás dispositivos; este recibe uno nuevo */
@@ -1920,6 +1941,7 @@ function atender(array $p) {
             case 'restablecer': return restablecer($p);
             case 'perfil': return ['perfil' => perfil(sesion($p['token'] ?? ''))];
             case 'actualizarPerfil': return actualizarPerfil(sesion($p['token'] ?? ''), $p);
+            case 'preferencias': return preferencias(sesion($p['token'] ?? ''), $p);
             case 'cambiarPassword': return cambiarPassword(sesion($p['token'] ?? ''), $p);
             case 'cerrarSesiones': return cerrarSesiones(sesion($p['token'] ?? ''));
             case 'contenido': return contenido(sesion($p['token'] ?? ''));

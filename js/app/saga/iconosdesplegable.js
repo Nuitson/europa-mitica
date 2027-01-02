@@ -13,6 +13,7 @@ import { opcionTamano } from './tamanos.js';
 import { ABIL_CATS, CASAS, CHARS, S } from './state.js';
 import { portraitSrc, retratoPos } from './core.js';
 import { defecto, tipoPj } from './imagenes.js';
+import { disponibles } from '../secciones.js';
 
 const SV = d => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>';
 const svg = s => h('span', { class: 'dd-svg', html: s }), ico = k => svg(ICONOS[k] || OTROS[k]);
@@ -107,6 +108,8 @@ const DE = {
   // «Nombre (@usuario)»: the account's picture, if the option brings it (data-img)
   jugador: (v, t, no, ctl) => { const o = [...(ctl.options || [])].find(x => x.value === v), src = o && o.dataset.img, i = t.lastIndexOf(' (@'); return Object.assign({ ico: src ? foto(src, defecto('otros')) : ico('persona') }, i > 0 ? { n: t.slice(0, i), sub: t.slice(i + 2, -1) } : {}); },
   rol: v => ({ ico: ico(v === 'master' ? 'corona' : 'persona') }),
+  // «Al entrar» (saga/perfil.js): each section with the drawing of its bookmark; the start page, with the web's own
+  seccion: v => { const s = disponibles().find(x => x.k === v); return s ? { ico: svg(s.ico), sub: s.d } : { ico: h('img', { class: 'dd-img', src: 'img/app/icono-180.png', alt: '' }), sub: 'Buscador y secciones' }; },
   tribunal: v => ({ ico: ['iberia', 'levante', 'loch-leglean', 'novgorod', 'provenza', 'rin', 'roma', 'tebas'].includes(v) ? h('img', { class: 'dd-img', src: 'img/escudo-' + v + '.svg', alt: '' }) : ico(({ hibernia: 'arpa', stonehenge: 'columna', normandia: 'corona', alpes: 'mapa', transilvania: 'lobo' })[v] || 'bandera') }),
   idioma: v => ({ ico: svg(SV('<path d="M4 5h16v11H11l-5 4v-4H4z"/><text x="12" y="13.500" text-anchor="middle" font-size="7.500" stroke="none" fill="currentColor">' + (v === 'es' ? 'ES' : 'EN') + '</text>')) }),
   bando: v => ({ ico: ico(v === 'ene' ? 'espada' : 'escudo') }),

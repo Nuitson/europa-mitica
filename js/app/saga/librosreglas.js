@@ -4,6 +4,7 @@
    #reglas es el índice; #reglas--<libro>--<capítulo>, el capítulo entero y seguido; #reglas--<libro>--<capítulo>--<apartado> baja hasta el apartado.
    El texto es el de data/*.json, el mismo de las páginas de cada libro (que siguen teniendo sus calculadoras). Un libro nuevo se añade en LIBROS. */
 import { h, load, store } from '../base.js';
+import { pliegue, ponPliegue } from '../prefs.js';
 import { fetchLibro } from '../libroguia.js';
 import { resaltarDudosos } from '../dudosos.js';
 import { page } from '../views.js';
@@ -124,11 +125,11 @@ function indice() {
   if (!(window.EM_WEB && window.EM_WEB.guest)) page.appendChild(calculadoras());
   page.appendChild(h('h2', { class: 'm-h', text: 'Libros' }));
   LIBROS.forEach(([g, L]) => page.appendChild(h('section', { class: 'reglas-sec' }, [h('h3', { class: 'reglas-h', text: g })].concat(L.map(x => {
-    const k = 'em:pliegue:reglas/' + x.id;
-    const d = h('details', { class: 'cr-card lr-libro', open: load(k) === '1' ? true : null }, [
+    const k = 'reglas/' + x.id;
+    const d = h('details', { class: 'cr-card lr-libro', open: pliegue(k) === '1' ? true : null }, [
       h('summary', null, [h('b', { text: x.n }), seña(x) ? h('span', { class: 'fh', text: seña(x) }) : null]),
       h('ul', { class: 'reglas-l' }, x.caps.map(c => h('li', null, h('a', { class: 'reglas-b', href: '#reglas--' + x.id + '--' + c[0], text: c[1] }))))]);
-    d.addEventListener('toggle', () => store(k, d.open ? '1' : null));
+    d.addEventListener('toggle', () => { if ((pliegue(k) === '1') !== d.open) ponPliegue(k, d.open); });
     return d;
   })))));
   page.appendChild(h('p', { class: 'fh', text: 'Textos de «Ars Magica» 5.ª edición (Atlas Games; ediciones españolas de Holocubierta), con licencia CC BY-SA 4.0.' }));

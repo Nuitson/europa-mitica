@@ -3,6 +3,7 @@
    los libros, las alianzas de los Tribunales y la historia. Lo que ya está en memoria se busca al momento; lo de data/*.json se pide la primera vez
    que se abre y va entrando según llega. Cada resultado lleva a su sitio y señala el texto encontrado, o abre su ventana (hechizos, virtudes…).
    Solo sale lo que cada uno puede ver: la saga es la que manda el servidor, y las alianzas y páginas del máster, solo para él. */
+import { disponibles } from './secciones.js';
 import { DATA, h, ICON, norm } from './base.js';
 import { blockTexts, highlight, versionIndice } from './search.js';
 import { enfoca, focusPending, page } from './views.js';
@@ -51,7 +52,8 @@ function deSaga() {
 /* every page of the side panel (each one sees the ones on theirs) */
 function dePaginas() {
   const vistos = new Set(), out = [];
-  document.querySelectorAll('#sagaside a[href^="#"], #tree a[href^="#"], #masterside a[href^="#"]').forEach(a => {
+  disponibles().forEach(s => { vistos.add(s.href); out.push({ g: 'paginas', n: s.n, sub: 'Página', txt: [], href: s.href, sinFoco: true }); });
+  document.querySelectorAll(['#perfilside', '#sagaside', '#tree', '#masterside'].map(c => c + ' a[href^="#"]:not(.t-ocultas)').join(', ')).forEach(a => {
     const href = a.getAttribute('href');
     if (vistos.has(href) || /^#(pj|alianza)--(?!propia)/.test(href)) return;
     vistos.add(href);

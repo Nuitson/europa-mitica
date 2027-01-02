@@ -1,6 +1,8 @@
 /* El árbol de carpetas de la barra lateral. */
-import { DATA, DOCS, esc, h, ICON, load, store } from './base.js';
+import { DATA, DOCS, esc, h, ICON } from './base.js';
 import { LIBROS_TEXTO } from './librostexto.js';
+import { monta } from './secciones.js';
+import { pliegue, ponPliegue } from './prefs.js';
 import { abreCronologia, conCasa } from './saga/casas.js';
 
 /* ---------------------------------------------------------------- tree / paths */
@@ -12,10 +14,10 @@ const PATH = {}; // doc id -> [folder nodes]
   });
 })(DATA.tree, []);
 
-/* a folder of the side panel that folds: the arrow before its name opens or closes it, and this browser remembers it.
+/* a folder of the side panel that folds: the arrow before its name opens or closes it, and it is remembered (prefs.js).
    key: what it is remembered by; label: the name (a link or a plain heading); list: the <ul> inside; open0: open at first */
 function foldLi(key, label, list, open0) {
-  const k = 'em:pliegue:' + key, v = load(k);
+  const v = pliegue(key);
   let open = v == null ? open0 !== false : v === '1';
   const name = label.textContent.trim();
   const btn = h('button', { type: 'button', class: 't-fold' });
@@ -26,7 +28,8 @@ function foldLi(key, label, list, open0) {
     btn.setAttribute('aria-label', (open ? 'Contraer ' : 'Expandir ') + name);
     li.classList.toggle('shut', !open);
   };
-  btn.addEventListener('click', () => { open = !open; store(k, open ? '1' : '0'); set(); });
+  btn.addEventListener('click', () => { open = !open; ponPliegue(key, open); set(); });
+  li._abre = () => { open = true; set(); };   // (to show the page being read: nothing is remembered)
   set();
   return li;
 }
@@ -123,30 +126,28 @@ function noHermeticaLi() {
 
 const librosUl = () => h('ul', null, [reinoMagicoLi(), lordsOfMenLi(), citiesGuildsLi(), artAcademeLi(), reinoInfernalLi(), reinoDivinoLi()].concat(librosTextoLi()));
 
-/* the shared aids (game aids…); the saga's own folder goes in its sections (saga/home.js) */
+/* the shared aids (game aids…), the entries of their section (secciones.js); the saga's own folder goes in its section (saga/home.js) */
 function renderTree() {
   const root = document.getElementById('tree');
-  function ul(nodes, trail) {
-    const u = h('ul');
-    nodes.forEach(n => {
-      if (n.d) {
-        const d = DOCS[n.d];
-        u.appendChild(h('li', null, h('a', { class: 't-doc', href: '#' + d.id, 'data-doc': d.id, html: ICON.sheet + '<span>' + esc(d.title) + '</span>' })));
-      } else {
-        const key = trail.concat(n.f).join('/');
-        // in the game aids, the guides (the documents named «Guía…») go in a subfolder of their own, which folds too
-        const aids = !trail.length && n.f === 'Ayudas de juego', esGuia = c => c.d && /^Guía/.test(DOCS[c.d].title);
-        const dentro = ul((n.children || []).filter(c => !aids || !esGuia(c)), trail.concat(n.f));
-        // and so do the books with a page of their own, in «Libros», under the guides
-        if (aids) dentro.insertBefore(foldLi('t:' + key + '/Libros', folderLabel('Libros'), librosUl()), dentro.firstChild);
-        if (aids) dentro.insertBefore(foldLi('t:' + key + '/Guías', folderLabel('Guías'), ul(n.children.filter(esGuia), trail.concat(n.f, 'Guías'))), dentro.firstChild);
-        if (!trail.length && n.f === 'Ayudas de juego') { dentro.insertBefore(reglasLi(), dentro.firstChild); dentro.appendChild(hechizosLi()); dentro.appendChild(bestiarioLi()); dentro.appendChild(noHermeticaLi()); dentro.appendChild(ordenLi()); dentro.appendChild(traspasoLi()); }
-        u.appendChild(foldLi('t:' + key, folderLabel(n.f), dentro));
-      }
-    });
-    return u;
-  }
-  root.appendChild(ul(DATA.tree.filter(n => !n.saga), []));
+  const docLi = id => {
+    const d = DOCS[id];
+    return h('li', null, h('a', { class: 't-doc', href: '#' + d.id, 'data-doc': d.id, html: ICON.sheet + '<span>' + esc(d.title) + '</span>' }));
+  };
+  const carpeta = (name, key, dentro) => foldLi('t:' + key, folderLabel(name), dentro);
+  const ul = (nodes, trail) => h('ul', null, nodes.map(n => n.d ? docLi(n.d) : carpeta(n.f, trail.concat(n.f).join('/'), ul(n.children || [], trail.concat(n.f)))));
+  const pares = [];   // [key, <li>]
+  DATA.tree.filter(n => !n.saga).forEach(top => {
+    // «Ayudas de juego» is the section itself: its content goes straight in (another folder of the tree would be one entry)
+    if (top.f !== 'Ayudas de juego') { pares.push(['f:' + top.f, carpeta(top.f, top.f, ul(top.children || [], [top.f]))]); return; }
+    const key = top.f, hijos = top.children || [], esGuia = c => c.d && /^Guía/.test(DOCS[c.d].title);
+    // the guides (the documents named «Guía…») and the books with a page of their own go in folders of their own, which fold too
+    pares.push(['reglas', reglasLi()]);
+    pares.push(['guias', carpeta('Guías', key + '/Guías', ul(hijos.filter(esGuia), [key, 'Guías']))]);
+    pares.push(['libros', carpeta('Libros', key + '/Libros', librosUl())]);
+    hijos.filter(c => !esGuia(c)).forEach(c => pares.push(c.d ? ['doc:' + c.d, docLi(c.d)] : ['f:' + c.f, carpeta(c.f, key + '/' + c.f, ul(c.children || [], [key, c.f]))]));
+    pares.push(['hechizos', hechizosLi()], ['bestiario', bestiarioLi()], ['nohermetica', noHermeticaLi()], ['orden', ordenLi()], ['traspaso', traspasoLi()]);
+  });
+  root.replaceChildren(monta('ayudas', pares));
 }
 
 export { abreTraspaso, abreReinoDivino, abreReinoInfernal, abreArtAcademe, abreLordsOfMen, abreCitiesGuilds, abreReinoMagico, abreLibroTexto, abreBestiario, abreBonisagus, abreCronologia, abreFlambeau, abreMisterios, abreBjornaer, abreCriamon, abreMerinita, abreVerditius, abreJerbiton, abreTytalus, abreExMiscellanea, abreAgencias, abreNoHermetica, abreOrden, abreGuernicus, abreMercere, abreTremere, abreTradiciones, abreMagiaProvenza, abreReglas, foldLi, folderLabel, PATH, renderTree, abreHechizos };

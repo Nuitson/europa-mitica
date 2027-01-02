@@ -53,6 +53,8 @@ function lanzPendSec(anota) {
     h('p', { class: 'fh', text: 'Los ha lanzado un jugador sobre el personaje de otro: los acepta quien lo lleva, o tú.' }),
     h('ul', { class: 'rit-list' }, L.map(x => h('li', null, [h('span', null, [h('b', { text: S.pj[x.lan].nombre }), ' sobre ', h('a', { href: '#pj--' + x.p.obj + '--efectos', text: S.pj[x.p.obj].nombre }), ' · ' + linea(x)]), botones(x, anota)])))]);
 }
+// how many wait for this player's characters (the number on the bookmark: saga/perfil.js)
+const lanzParaMi = () => todos().filter(x => esMio(x.p.obj) && !esMio(x.lan)).length;
 // a toast, once each, when someone casts one on a character of this player
 const AVISADOS = new Set();
 function avisaLanz() {
@@ -62,4 +64,4 @@ function avisaLanz() {
   if (L.length) toast(L.length === 1 ? (S.pj[L[0].lan].nombre || 'Alguien') + ' ha lanzado «' + L[0].p.ef.n + '» sobre ' + S.pj[L[0].p.obj].nombre + ': acéptalo o recházalo en su ficha.' : 'Han lanzado ' + L.length + ' hechizos sobre tus personajes: míralos en su ficha.');
 }
 
-export { avisaLanz, deja, lanzNota, lanzPendSec };
+export { avisaLanz, deja, lanzNota, lanzParaMi, lanzPendSec };

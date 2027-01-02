@@ -28,7 +28,7 @@
   --f-head: "Quintessential", "EB Garamond", Georgia, serif;
   --f-body: "EB Garamond", Garamond, "Iowan Old Style", "Times New Roman", serif;
   --f-ui: "Oswald", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
-  --side: 286px;
+  --side: 320px;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -70,12 +70,19 @@ img { max-width: 100%; }
 
 /* ---------- shell */
 .shell { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); min-height: 100vh; }
+/* the panel: what it holds, which scrolls, and at its right edge the bookmarks of the sections, which stay */
 .side {
-  position: sticky; top: 0; height: 100vh; overflow-y: auto; overscroll-behavior: contain;
-  background: var(--paper-2); border-right: 1px solid var(--rule);
-  padding: calc(22px + env(safe-area-inset-top, 0px)) 14px 28px max(16px, env(safe-area-inset-left, 0px));
+  position: sticky; top: 0; height: 100vh; background: var(--paper-2); border-right: 1px solid var(--rule);
+  display: flex;
+}
+.side-in {
+  position: relative; flex: 1; min-width: 0; overflow-y: auto; overscroll-behavior: contain;
+  padding: calc(22px + env(safe-area-inset-top, 0px)) 12px 28px max(16px, env(safe-area-inset-left, 0px));
   display: flex; flex-direction: column; gap: 18px;
 }
+.side-in > [hidden] { display: none; }
+.side-in > * { flex-shrink: 0; }
+#favside:empty, #perfilside:empty, #sagaside:empty, #masterside:empty { display: none; }
 .brand { display: block; text-decoration: none; color: var(--ink); padding: 0 6px; }
 .brand-k { font: 500 11px/1.2 var(--f-ui); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
 .brand-t { font: 400 31px/1.05 var(--f-display); color: var(--blood-ink); margin-top: 4px; }
@@ -2789,7 +2796,7 @@ body.gate-on > .topbar, body.gate-on > .shell, body.gate-on > .scrim, body.gate-
 .vista-jugador .btn { flex: none; cursor: pointer; }
 /* (room for it: under the page and the index, and what else sits at the foot goes above it) */
 body.vista-on { padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
-body.vista-on .side { padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
+body.vista-on .side-in, body.vista-on .marcas { padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
 body.vista-on .toast, body.vista-on .gf-tab, body.vista-on .gf-panel, body.vista-on .ms-aviso { bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
 body.vista-on .form-bar { bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
 /* (on the presentation, whose buttons are at the foot, at the top) */
@@ -5759,3 +5766,82 @@ label.par-mini-mas { place-content: center; justify-items: center; gap: 4px; hei
   .par-lugar > .par-tx { flex: 1 1 60%; }
 }
 
+
+/* ---------- the bookmarks of the sections (secciones.js): tabs of a book at the edge of the panel; the open one joins the page */
+.marcas { flex: none; width: 36px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; scrollbar-width: none;
+  padding: calc(64px + env(safe-area-inset-top, 0px)) 0 16px; background: var(--paper); border-left: 1px solid var(--rule-2); }
+.marca { position: relative; flex: none; display: flex; flex-direction: column; align-items: center; gap: 8px; min-height: 92px; padding: 10px 0 12px; margin-right: 3px;
+  text-decoration: none; color: var(--ink-2); background: var(--card); border: 1px solid var(--rule-2); border-left: 0; border-radius: 0 9px 9px 0; }
+.marca svg { width: 20px; height: 20px; flex: none; color: var(--gold); }
+.marca span { writing-mode: vertical-rl; font: 500 11.5px/1 var(--f-ui); letter-spacing: .1em; text-transform: uppercase; }
+.marca:hover { color: var(--blood-ink); border-color: var(--blood); }
+.marca[aria-current] { margin-left: -1px; margin-right: 0; background: var(--paper-2); color: var(--blood-ink); font-weight: 700; box-shadow: inset -4px 0 0 var(--blood); }
+.marca[aria-current] svg { color: var(--blood-ink); }
+.marca:focus-visible { outline: 2px solid var(--focus); outline-offset: -3px; }
+.marca-n { position: absolute; top: -4px; right: 1px; min-width: 18px; height: 18px; box-sizing: border-box; padding: 0 4px; border-radius: 99px;
+  background: var(--blood); color: var(--paper); font: 600 11px/18px var(--f-ui); text-align: center; }
+@media (max-width: 900px) { .marcas { width: 47px; } .marca { min-width: 44px; } }
+
+/* ---------- the index: what its sections share */
+#perfilside .t-folder svg, #masterside .t-folder svg, #favside .t-folder svg { color: var(--blood); }
+#perfilside .t-folder svg, #perfilside .t-doc svg, #masterside .t-folder svg, #masterside .t-doc svg { width: 18px; height: 18px; }
+#favside .t-doc svg { width: 16px; height: 16px; }
+.tree li.t-aparte { margin-top: 10px; }
+.t-boton { width: 100%; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+.tree .t-ocultas { margin-top: 6px; }
+.tree .t-ocultas[hidden] { display: none; }
+
+/* ---------- the star of the favourites (favoritos.js): with the other buttons of the corner; in the top bar on a phone */
+.fav-btn[hidden] { display: none !important; }
+.fav-btn svg { width: 17px; height: 17px; fill: none; }
+.fav-btn[aria-pressed="true"] { color: var(--gold); }
+.fav-btn[aria-pressed="true"] svg { fill: currentColor; }
+.topbar .fav-btn { order: 2; padding: 7px 9px; }
+@media (min-width: 901px) {
+  .fav-btn { display: inline-flex; align-items: center; justify-content: center; position: fixed; top: 14px; right: 152px; z-index: 30; width: 38px; height: 36px; padding: 0; border: 1px solid var(--rule-2); background: var(--card); color: var(--ink); border-radius: 6px; box-shadow: var(--shadow); cursor: pointer; }
+  .fav-btn:hover { color: var(--blood-ink); border-color: var(--blood-ink); }
+}
+body.gate-on > .fav-btn, body.gate-on > .topbar .fav-btn, html.embed .fav-btn, body.pres-on > .fav-btn { display: none !important; }
+@media print { .fav-btn { display: none !important; } }
+
+/* ---------- the start page: «Seguir en…» and a big card for each section */
+.seguir { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin-top: 20px; padding: 10px 14px; text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--rule-2); border-radius: 10px; }
+.seguir:hover { border-color: var(--blood); }
+.seguir-i { display: inline-flex; color: var(--gold); }
+.seguir-i svg { width: 20px; height: 20px; }
+.seguir-k, .seguir-s { font: 500 11.5px/1.3 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.seguir b { font: 400 22px/1.2 var(--f-head); color: var(--blood-ink); }
+.seguir-s { margin-left: auto; }
+.sec-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; padding-top: 24px; }
+.sec-card { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 30px 18px 26px; text-align: center; text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--rule); border-radius: 14px; transition: border-color .15s, transform .15s; }
+.sec-card:hover { border-color: var(--blood); transform: translateY(-2px); }
+.sec-ico { display: inline-flex; color: var(--blood-ink); }
+.sec-ico svg { width: 68px; height: 68px; }
+.sec-n { font: 400 30px/1.1 var(--f-head); }
+.sec-d { font: italic 400 16px/1.35 var(--f-body); color: var(--ink-2); }
+
+/* ---------- «Tu perfil» (saga/perfil.js) */
+.perfil-cab { display: flex; align-items: center; gap: 18px; padding: 10px 0 18px; border-bottom: 1px solid var(--rule-2); }
+.perfil-cab .doc-title { margin: 0; }
+.perfil-av { width: 84px; height: 84px; flex: none; border-radius: 50%; object-fit: cover; display: flex; align-items: center; justify-content: center; background: var(--blood-soft); color: var(--blood-ink); border: 1px solid var(--rule-2); font: 400 40px/1 var(--f-head); }
+.perfil-s { font: 500 12px/1.3 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+#indice { margin-top: 22px; scroll-margin-top: 70px; }
+.idx { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.idx-entrar { display: flex; align-items: center; gap: 10px; }
+.idx-rot { font: 500 12px/1 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.idx-s { width: min(460px, 100%); }
+.idx-s h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font: 400 24px/1.2 var(--f-head); color: var(--blood-ink); }
+.idx-s h3 svg { width: 20px; height: 20px; color: var(--gold); }
+.idx-l { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.idx-l li { display: flex; align-items: center; gap: 4px; padding: 3px 4px; background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; }
+.idx-l li.llevando { border-color: var(--blood); box-shadow: var(--shadow); }
+.idx-l li.oculta .idx-n { opacity: .45; }
+.idx-asa { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 40px; color: var(--ink-3); cursor: grab; touch-action: none; }
+.idx-asa svg { width: 16px; height: 16px; }
+.idx-n { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; }
+.idx-n svg { width: 18px; height: 18px; flex: none; color: var(--he); }
+.idx-b { flex: none; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--rule-2); background: var(--card); color: var(--ink); border-radius: 6px; cursor: pointer; }
+.idx-b svg { width: 18px; height: 18px; }
+.idx-b:hover:not(:disabled) { color: var(--blood-ink); border-color: var(--blood); }
+.idx-b:disabled { opacity: .35; cursor: default; }
+body.idx-arrastrando { user-select: none; cursor: grabbing; }

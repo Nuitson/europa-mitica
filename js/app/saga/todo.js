@@ -17,5 +17,6 @@ import * as info from '../info.js';
 import * as libroguia from '../libroguia.js';
 import * as covenant from './covenant.js';
 import * as habilidades from './habilidades.js';
+import * as perfil from './perfil.js';
 
-export { blocks, characters, core, covenant, creacion, habilidades, home, info, libroguia, reglas };
+export { blocks, characters, core, covenant, creacion, habilidades, home, info, libroguia, perfil, reglas };

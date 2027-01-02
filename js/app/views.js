@@ -4,6 +4,8 @@ import { conIcono } from './estandarte.js';
 import { PATH } from './tree.js';
 import { LIBROS_TEXTO } from './librostexto.js';
 import { monta } from './buscador.js';
+import { disponibles } from './secciones.js';
+import { seguirEn } from './favoritos.js';
 import { cargada, cargaSaga } from './carga.js';
 
 /* ---------------------------------------------------------------- views */
@@ -16,7 +18,7 @@ function crumbs(docId) {
   const trail = PATH[docId] || [];
   const inSaga = trail[0] && trail[0].saga;
   const c = h('div', { class: 'crumbs' }, [h('a', { href: inSaga ? '#saga' : '#inicio', text: inSaga ? 'La saga' : DATA.root.short })]);
-  (inSaga ? trail.slice(1) : trail).forEach(f => { c.appendChild(h('span', { class: 'sep', text: '/' })); c.appendChild(h('span', { text: f.f })); });
+  (inSaga ? trail.slice(1) : trail).forEach(f => { c.appendChild(h('span', { class: 'sep', text: '/' })); c.appendChild(f.f === 'Ayudas de juego' ? h('a', { href: '#ayudas', text: f.f }) : h('span', { text: f.f })); });
   return c;
 }
 
@@ -165,10 +167,10 @@ function lordsOfMenCard() {
     h('div', { class: 'dm', text: 'Una pestaña por tema' })]));
 }
 
-/* the cards of one folder of the tree (its documents and those of its subfolders) */
-function folderSection(top) {
+/* the cards of one folder of the tree (its documents and those of its subfolders); sinTitulo: the page is already named after it */
+function folderSection(top, sinTitulo) {
   const s = h('section', { class: 'folder-sec' });
-  s.appendChild(h('div', { class: 'folder-h' }, [h('h2', { text: top.f }), top.about ? h('span', { class: 'path', text: top.about }) : null]));
+  if (!sinTitulo) s.appendChild(h('div', { class: 'folder-h' }, [h('h2', { text: top.f }), top.about ? h('span', { class: 'path', text: top.about }) : null]));
   if (top.glance && top.glance.length) {
     const hueco = s.appendChild(h('div'));
     const pon = m => hueco.replaceWith(m.home.glanceNode(top.glance));
@@ -210,7 +212,22 @@ function viewSaga() {
   window.scrollTo(0, 0);
 }
 
-/* the start page: the same for every saga (search and the shared game aids), with a way into your saga */
+/* the page of the game aids: the same for every saga and for guests */
+function viewAyudas() {
+  page.innerHTML = '';
+  page.appendChild(h('div', { class: 'crumbs' }, [h('a', { href: '#inicio', text: DATA.root.short }), h('span', { class: 'sep', text: '/' }), h('span', { text: 'Ayudas de juego' })]));
+  page.appendChild(h('header', { class: 'home-hero saga-hero' }, h('div', null, [h('h1', { text: 'Ayudas de juego' }),
+    h('p', { class: 'lead', text: 'Material de consulta compartido por todas las sagas: guías para diseñar hechizos, maleficios y ritos feéricos, el compendio de virtudes y defectos, la pantalla del jugador, las tablas de artesanía y el Bestiario del libro.' })])));
+  DATA.tree.filter(n => !n.saga).forEach(top => {
+    const aids = top.f === 'Ayudas de juego', sec = folderSection(top, aids), grid = sec.querySelector('.docs');
+    if (aids) { (grid || sec).insertBefore(reglasCard(), grid ? grid.firstChild : null); (grid || sec).appendChild(hechizosCard()); (grid || sec).appendChild(bestiarioCard()); (grid || sec).appendChild(noHermeticaCard()); (grid || sec).appendChild(ordenCard()); (grid || sec).appendChild(reinoMagicoCard()); (grid || sec).appendChild(lordsOfMenCard()); (grid || sec).appendChild(artAcademeCard()); (grid || sec).appendChild(reinoInfernalCard()); (grid || sec).appendChild(reinoDivinoCard()); (grid || sec).append(...librosTextoCards()); (grid || sec).appendChild(traspasoCard()); }
+    page.appendChild(sec);
+  });
+  document.title = 'Ayudas de juego — Europa Mítica';
+  window.scrollTo(0, 0);
+}
+
+/* the start page: the search, «Seguir en…» and a big card for each section */
 function viewHome(q) {
   page.innerHTML = '';
   const hero = h('header', { class: 'home-hero' });
@@ -230,28 +247,21 @@ function viewHome(q) {
   page.appendChild(hero);
   const results = h('div', { class: 'results', 'aria-live': 'polite' });
   page.appendChild(results);
-  const folders = h('div');
-  page.appendChild(folders);
-  const W = window.EM_WEB && window.EM_WEB.saga;
-  if (window.EM_WEB && window.EM_WEB.guest) {
-    folders.appendChild(h('div', { class: 'saga-banner' }, [
+  const secciones = h('div');
+  page.appendChild(secciones);
+  const W = window.EM_WEB.saga;
+  if (window.EM_WEB.guest) {
+    secciones.appendChild(h('div', { class: 'saga-banner' }, [
       h('div', null, [h('div', { class: 'k', text: 'Invitado' }), h('div', { class: 'sb-t', text: '¿Juegas en una saga?' }), h('div', { class: 'sb-s', text: 'Entra con tu cuenta para abrir tu saga: personajes, estaciones, vis y tesorería.' })]),
       h('button', { type: 'button', class: 'btn', onclick: () => window.EM_WEB.entrar() }, 'Entrar o crear cuenta')]));
-  } else if (W) {
-    folders.appendChild(h('a', { class: 'saga-banner', href: '#saga' }, [
-      h('div', null, [h('div', { class: 'k', text: 'Tu saga' }), h('div', { class: 'sb-t', text: W.nombre }), h('div', { class: 'sb-s', text: DATA.sagaLead || '' })]),
-      h('span', { class: 'sb-go', text: 'Abrir la saga →' })]));
   }
-  folders.appendChild(h('div', { class: 'home-intro' }, [
-    h('h2', { text: 'Ayudas de juego' }),
-    h('p', { text: 'Material de consulta compartido por todas las sagas: guías para diseñar hechizos, maleficios y ritos feéricos, el compendio de virtudes y defectos, la pantalla del jugador, las tablas de artesanía y el Bestiario del libro.' })]));
-  DATA.tree.filter(n => !n.saga).forEach(top => {
-    const sec = folderSection(top), grid = sec.querySelector('.docs');
-    if (top.f === 'Ayudas de juego') { (grid || sec).insertBefore(reglasCard(), grid ? grid.firstChild : null); (grid || sec).appendChild(hechizosCard()); (grid || sec).appendChild(bestiarioCard()); (grid || sec).appendChild(noHermeticaCard()); (grid || sec).appendChild(ordenCard()); (grid || sec).appendChild(reinoMagicoCard()); (grid || sec).appendChild(lordsOfMenCard()); (grid || sec).appendChild(artAcademeCard()); (grid || sec).appendChild(reinoInfernalCard()); (grid || sec).appendChild(reinoDivinoCard()); (grid || sec).append(...librosTextoCards()); (grid || sec).appendChild(traspasoCard()); }
-    folders.appendChild(sec);
-  });
+  // (filled again by favoritos.js when the saga arrives)
+  secciones.appendChild(h('div', { id: 'seguirhueco' }, seguirEn()));
+  secciones.appendChild(h('nav', { class: 'sec-cards', 'aria-label': 'Secciones de la web' }, disponibles().map(s =>
+    h('a', { class: 'sec-card', href: s.href }, [h('span', { class: 'sec-ico', html: s.ico }), h('span', { class: 'sec-n', text: s.n }),
+      h('span', { class: 'sec-d', text: s.k === 'saga' && W ? W.nombre : s.d })]))));
   if (q) input.value = q;
-  monta(input, results, { alCambiar: t => { folders.hidden = !!t; } });
+  monta(input, results, { alCambiar: t => { secciones.hidden = !!t; } });
   document.title = 'Europa Mítica';
   window.scrollTo(0, 0);
   return input;
@@ -268,4 +278,4 @@ function focusPending() {
   });
 }
 
-export { enfoca, focusPending, ladoInvitado, page, pendingFocus, viewDoc, viewHome, viewSaga };
+export { enfoca, focusPending, ladoInvitado, page, pendingFocus, viewAyudas, viewDoc, viewHome, viewSaga };

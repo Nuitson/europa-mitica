@@ -111,6 +111,8 @@ function applySagaChange() {
   // never clobber a form being filled in (a character's, or a creature's creation page: saga/criaturaasist.js)
   if (/^pn?j-nuevo(--|$)/.test(raw) || /--(editar|reglas--\w+)$/.test(raw)) { if (!page.querySelector('form.pj-form')) route(true); return; }
   if (/^(master|hb|hbal)(--|$)/.test(raw) || /^(estaciones|personajes|grogs$|pnj$|armeria|vis(--|$)|otras-alianzas$|libros(--|$)|cronica|alianza--|pj--|presentacion$|agenda$)/.test(raw)) { if (!typing()) route(true); return; }
+  // (not while an entry of «Tu índice» is being dragged)
+  if (/^perfil(--|$)/.test(raw)) { if (!typing() && !document.body.classList.contains('idx-arrastrando')) route(true); return; }
   // the Opciones: the tab of the main covenant, and any other opened before the saga's data came (it has no tabs yet, or says it is loading)
   if (/^opciones(--|$)/.test(raw) && (raw === 'opciones--alianza' || !page.querySelector('.tabs') || page.querySelector('.saga-note'))) { if (!typing()) route(true); return; }
   // a part of a page that is made again on its own (the characters of the page «Reglas»: librosreglas.js)
@@ -452,7 +454,7 @@ function statusNote() {
   return null;
 }
 function sagaCrumbs(items) {
-  const c = h('div', { class: 'crumbs' }, [h('a', { href: '#inicio', text: DATA.root.short }), h('span', { class: 'sep', text: '/' }), h('a', { href: '#estaciones', text: 'Saga en curso' })]);
+  const c = h('div', { class: 'crumbs' }, [h('a', { href: '#inicio', text: DATA.root.short }), h('span', { class: 'sep', text: '/' }), h('a', { href: '#saga', text: 'La saga' })]);
   items.forEach(([t, href]) => { c.appendChild(h('span', { class: 'sep', text: '/' })); c.appendChild(href ? h('a', { href: href, text: t }) : h('span', { text: t })); });
   return c;
 }
