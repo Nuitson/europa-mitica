@@ -6,8 +6,18 @@
      «Construcciones», filas «lab:id» sin dueño) para sus Totales de Laboratorio (labPrestado, rules.js), con el aura de allí. En cada
      estación se elige en cuál trabaja (invitado.js): avance.labEn = { al, alN, lab, n }, que llega al cálculo como c.labEn (labElegido).
    Un laboratorio cuenta siempre con el aura de la alianza en cuya hoja está, sea de quien sea (labConSitio).
+   Aquí está también qué ven los jugadores de las demás alianzas (VISION, veAl): el servidor (api/lib.php, velaAlianza) les manda solo lo básico y
+   las partes que el máster ha revelado (alianzas/{id}.ver = { clave: true }, los botones de «Interacciones»).
    Solo depende de state.js: lo importan las reglas sin ciclos. */
 import { S } from './state.js';
+
+/* the parts of another covenant that can be revealed, [key, name, drawing of iconos.js]; the same keys as in api/lib.php */
+const VISION = [['ficha', 'Datos generales', 'pergamino'], ['ventajas', 'Ventajas', 'estrella4'], ['trabas', 'Trabas', 'cadena'], ['tierras', 'Construcciones', 'iglesia'], ['habitantes', 'Habitantes', 'personas'],
+  ['aura', 'Aura y regio', 'halo'], ['sob', 'Vis y Aegis', 'gota'], ['tesoreria', 'Tesorería', 'monedas'], ['gobierno', 'Gobierno', 'corona'], ['biblioteca', 'Biblioteca', 'libro']];
+/* a saved «ver» with the old single part «vt» counts as both */
+const verDe = ver => { const v = Object.assign({}, ver); if (v.vt) v.ventajas = v.trabas = true; delete v.vt; return v; };
+/* whether who looks sees that part of the covenant id: the master, all; a player, what the server says it has sent (.ve) */
+const veAl = (id, k) => S.owner === true || (((S.al || {})[id] || {}).ve || []).includes(k);
 
 const nivelDe = f => parseInt((String((f && f.aegis) || '').match(/\d+/) || [])[0], 10) || 0;
 const marca = (id, pid) => ((S.al[id] && S.al[id].inter) || {})[pid] || {};
@@ -82,4 +92,4 @@ function labPrestado(pid) {
   });
   return mejor;
 }
-export { aegisAfecta, AURA_X, auraDe, auraFicha, bibVisitas, invitadoEn, labConSitio, labElegido, labPrestado, labsDe, nivelDe, realmMod, sedeDe, ultimaAura };
+export { veAl, verDe, VISION, aegisAfecta, AURA_X, auraDe, auraFicha, bibVisitas, invitadoEn, labConSitio, labElegido, labPrestado, labsDe, nivelDe, realmMod, sedeDe, ultimaAura };

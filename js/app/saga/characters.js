@@ -10,6 +10,7 @@ import { dibujoDe, nombreTipo } from './elegiractividad.js';
 import { page } from '../views.js';
 import { zoomImg } from '../blocks.js';
 import { ABIL_CATS, CHAR_DESC, CHARS, otrasTxt, S, SEASONS, TIPOS, TIPOS_PL, tkey } from './state.js';
+import { veAl } from './visitas.js';
 import { botonGaleria } from './galeria.js';
 import { autoGuardado, restaura } from './autoguardado.js';
 import { conFoto, guardaRetrato, retratoDe, tipoPj } from './imagenes.js';
@@ -1133,7 +1134,7 @@ function sheetArts(pj, c, id, soloLab, card) {
   const teoOf = () => ESP.oscuro && mfx.ctonica ? 'Magia ctónica' : teo0;
   // (the laboratory where it works and the aura of the covenant that laboratory is in)
   const labU = labUsado(c, id), labS = auraLab(c, id), labA = magiaAura(pj, c, { tipo: labS.tipo, nivel: labS.nivel }), labAura = labA.mod;
-  const labTapa = labS.al ? S.owner !== true : auraOculta(true);   // (another covenant's aura, only the master)
+  const labTapa = labS.al ? !veAl(labS.al, 'aura') : auraOculta(true);   // (another covenant's aura, if it is not revealed)
   const car = pjCar(pj); // in another shape, its Characteristics
   espDe(id);
   const int = numv(car['Inteligencia']);

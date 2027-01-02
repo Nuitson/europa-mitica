@@ -127,7 +127,7 @@ function deAlianzas(D) {
   });
   D.alianzas.forEach(b => {
     if (nombres.has(tkey(b.n)) || !(mias.has('l-' + b.id) || (master && !ocultas.has(b.trib)))) return;
-    out.push({ g: 'alianzas', n: b.n, sub: 'Alianza · ' + (tribName(b.trib) || '') + ' · ' + b.ab + ' p. ' + b.p, href: '#alianza--l-' + b.id, sinFoco: true, txt: (b.ficha || []).map(f => f.join(': ')).concat((b.magos || []).map(m => [m.n, m.casa].filter(Boolean).join(' · '))) });
+    out.push({ g: 'alianzas', n: b.n, sub: 'Alianza · ' + (tribName(b.trib) || '') + ' · ' + b.ab + ' p. ' + b.p, href: '#alianza--l-' + b.id, sinFoco: true, txt: master ? (b.ficha || []).map(f => f.join(': ')).concat((b.magos || []).map(m => [m.n, m.casa].filter(Boolean).join(' · '))) : [] });
   });
   return out;
 }

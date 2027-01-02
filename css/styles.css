@@ -3863,6 +3863,15 @@ html.embed .main { padding-top: 16px; }
 .cov-cats .cov-pj .actions { margin-top: 4px; }
 .gen-lote-l { max-height: 40vh; overflow: auto; margin: 6px 0 0; padding-left: 18px; font-size: 15px; }
 /* «Interacciones» of another covenant (interacciones.js): the table and the «Comerciante» menu */
+.vis-al { margin: 0 0 16px; }
+.vis-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 8px; margin: 8px 0; }
+.vis-b { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 10px; border: 1px dashed var(--rule-2); border-radius: 8px; background: transparent; color: var(--ink-3); font: inherit; text-align: left; cursor: pointer; }
+.vis-b b, .vis-b small { display: block; line-height: 1.25; }
+.vis-b[aria-pressed="true"] { border: 1px solid var(--blood); box-shadow: inset 0 0 0 1px var(--blood); background: color-mix(in srgb, var(--blood) 9%, transparent); color: var(--ink); }
+.vis-b:disabled { cursor: default; opacity: .6; }
+.vis-ic { width: 26px; height: 26px; flex: none; }
+.vis-ic svg { width: 100%; height: 100%; fill: currentColor; }
+.vis-b[aria-pressed="true"] .vis-ic, .vis-b[aria-pressed="true"] small { color: var(--blood); }
 .inter-t th.inter-g { text-align: center; border-bottom: 1px solid var(--rule); }
 .inter-t td.num { text-align: center; }
 /* each column's button («Marcar todos»), the cells without the visit, and where a character is already visiting */
@@ -5861,3 +5870,47 @@ html.en-mapa .fx-fijo { display: none !important; }
   .modal.mapa-al-modal { padding: 6px; }
   .modal.mapa-al-modal .modal-card { width: 100%; height: 100%; }
 }
+
+/* «La red de espías» (js/app/saga/espias.js) */
+.esp-ic { width: 26px; height: 26px; flex: none; }
+.esp-ic svg { width: 100%; height: 100%; }
+.esp-t { display: flex; flex-direction: column; gap: 4px; }
+.esp-t .vis-b { flex: 1; width: 100%; }
+div.vis-b { cursor: default; }
+.vis-b.esp-up { border: 1px solid var(--blood); background: color-mix(in srgb, var(--blood) 9%, transparent); color: var(--ink); }
+.vis-b.esp-up .esp-ic, .vis-b.esp-up small { color: var(--blood); }
+.esp-pub { font-size: 13px; }
+.esp-det { margin: 12px 0; }
+.esp-det > summary { cursor: pointer; font-weight: 600; min-height: 32px; }
+.esp-red { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 8px; margin: 8px 0; }
+.esp-ag, .esp-in { border: 1px solid var(--rule); border-radius: 8px; padding: 8px 10px; background: var(--card); min-width: 0; }
+.esp-ag p, .esp-in p { margin: 4px 0; }
+.esp-ag.fuera { opacity: .55; }
+.esp-ag-h, .esp-in-h { display: flex; align-items: center; gap: 10px; }
+.esp-ag-h small, .esp-in-h small { display: block; color: var(--ink-3); }
+.esp-in { margin: 8px 0; }
+.esp-res { margin-left: auto; color: var(--ink-3); }
+.esp-in.si .esp-res, .esp-suma { color: var(--blood); }
+.esp-fila { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; }
+.esp-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.esp-form .fld, .esp-form p { margin: 0; }
+.esp-fila { margin-bottom: 8px; }
+.esp-fila .fld { flex: 1; min-width: 0; margin: 0; }
+.esp-num > span:first-child { flex: 1; min-width: 0; }
+.esp-num > :last-child { flex: none; }
+.esp-ag .esp-num { flex-wrap: wrap; }
+.esp-ag .esp-num > span:first-child { flex: 1 0 auto; }
+.esp-num { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0; }
+.esp-chk { display: flex; align-items: center; gap: 6px; min-height: 40px; }
+/* (the level of each part: common, sensitive, secret; always with its word) */
+.niv-3 { --niv: var(--pos); } .niv-6 { --niv: var(--gold); } .niv-9 { --niv: var(--neg); }
+.esp-tab .vis-b { border-left: 5px solid var(--niv); }
+.vis-b .esp-niv, .vis-b.esp-up .esp-niv { color: var(--niv); font-weight: 600; }
+.esp-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 8px 0; }
+.esp-col { display: flex; flex-direction: column; gap: 6px; padding: 6px; border: 1px solid var(--rule); border-top: 5px solid var(--niv); border-radius: 8px; min-width: 0; }
+.esp-col h4 { margin: 0; color: var(--niv); font-size: 14px; text-align: center; }
+.esp-col.sobre { background: color-mix(in srgb, var(--niv) 14%, transparent); }
+.esp-carta { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px; border: 1px solid var(--rule-2); border-radius: 8px; background: var(--card); color: var(--ink); font: inherit; font-size: 14px; text-align: left; overflow-wrap: anywhere; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.esp-carta.lleva { position: relative; z-index: 5; box-shadow: var(--shadow); }
+.esp-voz { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 600px) { .esp-carta { flex-direction: column; text-align: center; font-size: 12px; } }

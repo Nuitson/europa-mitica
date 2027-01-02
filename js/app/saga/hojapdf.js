@@ -8,6 +8,7 @@
    here (/AP), so every viewer shows it and prints it the same way. */
 import { ARTS, fmt, h, norm } from '../base.js';
 import { ABIL_CATS, CHARS, S } from './state.js';
+import { veAl } from './visitas.js';
 import { toast } from './core.js';
 import { conConfianza, puntuacion } from './confianza.js';
 import { nivelHab, abLvl, artLvl, auraLab, calc, curSeason, entriesOf, habLevel, HER, malusOf, humano, manaArt, manaHab, numv, pjCar, quedaArm, sgn, spellTotal, domLvl, auraOculta } from './rules.js';
@@ -253,7 +254,7 @@ function valores(J, pj, id) {
     put(F.casaM, pj.casa); put(F.alianzaM, saga.alianza);
     ARTS.forEach(a => { const r = J.artes[a]; if (!r) return; put(r[0], fmt(c.arts[a])); put(r[1], artLvl(c.arts[a]) + manaArt(c, a)); });
     const int = ch('Inteligencia'), per = ch('Percepción'), vit = ch('Vitalidad'), rap = ch('Rapidez');
-    const tm = hl('Teoría Mágica'), prec = hl('Precisión'), aten = hl('Atención'), conc = hl('Concentración'), parma = hl('Parma Mágica'), labS = auraLab(c, id), aura = labS.v, tapada = labS.al ? S.owner !== true : auraOculta(true);   // (hidden: its boxes stay blank)
+    const tm = hl('Teoría Mágica'), prec = hl('Precisión'), aten = hl('Atención'), conc = hl('Concentración'), parma = hl('Parma Mágica'), labS = auraLab(c, id), aura = labS.v, tapada = labS.al ? !veAl(labS.al, 'aura') : auraOculta(true);   // (hidden: its boxes stay blank)
     [[F.labInt, int], [F.labTeo, tm], [F.labAura, tapada ? null : aura], [F.labTot, tapada ? null : int + tm + aura], [F.visLim, tm * 2],
       [F.rapRap, rap], [F.rapPrec, prec], [F.rapTot, rap + prec], [F.efPer, per], [F.efAten, aten], [F.efTot, per + aten],
       [F.apPer, per], [F.apPrec, prec], [F.apTot, per + prec], [F.coVit, vit], [F.coConc, conc], [F.coTot, vit + conc],

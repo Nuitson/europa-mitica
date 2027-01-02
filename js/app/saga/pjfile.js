@@ -130,6 +130,7 @@ async function borrarPj(id) {
   const ret = pj.retrato && pj.retrato.id;
   if (ret && !Object.keys(S.pj).some(k => k !== id && S.pj[k].retrato && S.pj[k].retrato.id === ret)) ops.push(['retratos', ret]);
   Object.keys(S.lab).forEach(k => { if (S.lab[k].dueno === id) ops.push(['lab', 'laboratorios/' + k, Object.assign({}, S.lab[k], { dueno: '' })]); });
+  if (S.owner === true && (S.esp || {})[id]) ops.push(['esp', 'espias/' + id]);
   ops.push(['pj', 'personajes/' + id]); // the sheet last: if a very long history needs several requests and one fails, «Borrar» again finishes it
   for (let i = 0; i < ops.length; i += MAX_OPS) {
     const part = ops.slice(i, i + MAX_OPS);

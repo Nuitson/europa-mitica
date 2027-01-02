@@ -74,6 +74,11 @@ const vd = clase => (v, t) => {
 };
 const DE = {
   tipo: tabla(TIPO_PJ, 'defecto'), estatus: tabla(ESTATUS, 'defecto'), casa: casa,
+  // «La red de espías» (espias.js)
+  'esp-clase': v => ({ ico: ico({ 3: 'corona', 1: 'medalla', 0: 'persona', '-1': 'capucha', '-3': 'cadena' }[v] || 'persona') }), 'esp-sub': v => ({ ico: ico(v === '0' ? 'nada' : 'personas') }),
+  'esp-agente': (v, t) => Object.assign({ ico: ico('capucha') }, parte(t)), 'esp-tiempo': (v, t) => Object.assign({ ico: ico({ 0: 'luna', 1: 'sol', 3: 'llama' }[v] || 'vela') }, parte(t)),
+  'esp-riesgo': (v, t) => Object.assign({ ico: ico({ 0: 'escudo', 1: 'mascara', 3: 'cadena', 6: 'espada' }[v] || 'escudo') }, parte(t)),
+  'esp-ef': (v, t) => Object.assign({ ico: ico('diana') }, parte(t)), 'esp-obj': (v, t) => Object.assign({ ico: ico(v === '9' ? 'pergamino' : 'ojo') }, parte(t)),
   genero: v => ({ ico: ico({ m: 'hombre', f: 'mujer', n: 'neutro' }[v] || 'nada') }),
   // «Rama: Virtud»: the drawing is that of the virtue it gives
   variante: (v, t) => { const i = t.indexOf(': '), n = i > 0 ? t.slice(i + 2) : t; return Object.assign({ ico: imgVd({ n: n.split(/[,;]| con /)[0].trim() }, 'virtud', 'linaje') }, i > 0 ? { n: t.slice(0, i), sub: n } : {}); },

@@ -7,6 +7,7 @@
      Construcción). Los libros y los textos de laboratorio salen al azar como en la alianza pregenerada (alianzaazar.js,
      recursosAlAzar; títulos y autores de librosnombres.js, solo obras ya escritas en el año de la saga). Una fila por libro y por
      texto (su clave k los une); la vis y los objetos encantados, como los da el libro.
+   - A un jugador nunca se le enseñan los Puntos de Construcción (ni el servidor se los manda): sin la pestaña y sin puntos en la biblioteca.
    - Biblioteca: summae, tractatus, libros mundanos y textos de laboratorio; el máster puede quitar uno (y su fila de puntos). */
 import { ABBR, ARTS, artOf, artVar, h, R } from '../base.js';
 import { S } from './state.js';
@@ -118,7 +119,7 @@ const tabla = (cols, filas) => h('div', { class: 'tw' }, h('table', { class: 'mi
 function botonGenerar(c, rec) {
   return esMaster() ? h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn' + (conLibros(rec) ? ' ghost' : ''), onclick: () => openGenerar(c) }, conLibros(rec) ? 'Generar otra vez…' : rec ? 'Generar la biblioteca al azar…' : 'Generar los recursos…')) : null;
 }
-const sinRec = () => h('p', { class: 'note', text: esMaster() ? 'Todavía no tiene recursos: genéralos con el botón (libros, textos de laboratorio, vis y objetos encantados, con los Puntos de Construcción del libro básico).' : 'Todavía no tiene recursos: los genera el máster.' });
+const sinRec = () => h('p', { class: 'note', text: S.owner !== true && !esMaster() ? 'Todavía no tiene recursos: los genera el máster.' : S.owner !== true ? 'Todavía no tiene recursos.' : esMaster() ? 'Todavía no tiene recursos: genéralos con el botón (libros, textos de laboratorio, vis y objetos encantados, con los Puntos de Construcción del libro básico).' : 'Todavía no tiene recursos: los genera el máster.' });
 
 /* charts in a carousel, two at a time: the arrows and the dots change the page */
 function carrusel(graf) {
@@ -140,7 +141,7 @@ function viewBiblioteca(content, c) {
   if (!rec) { content.appendChild(sinRec()); return; }
   const L = rec.libros || [], T = rec.textos || [], pc = rec.pc || [];
   if (!L.length && !T.length) { content.appendChild(h('p', { class: 'note', text: 'La biblioteca está vacía.' })); return; }
-  const ctx = { imgs: {}, rec: rec };
+  const ctx = { imgs: {}, rec: rec }, sinPts = S.owner !== true;   // (a player: no Build Points anywhere)
   const summae = L.filter(l => l.tipo !== 'Tractatus' && !l.mundano), tract = L.filter(l => l.tipo === 'Tractatus' && !l.mundano), mund = L.filter(l => l.mundano);
   // charts, in a carousel two at a time: what the library holds, its books by Art, language and quality, its spells by Technique and Form
   const cuenta = (L, f) => { const m = new Map(); L.forEach(x => { const k = f(x); if (k != null && k !== '') m.set(k, (m.get(k) || 0) + 1); }); return m; };
@@ -167,14 +168,14 @@ function viewBiblioteca(content, c) {
   const lv = [['1–10', 1, 10], ['11–20', 11, 20], ['21–30', 21, 30], ['31–40', 31, 40], ['41 o más', 41, 1e9]].map(([n, a, z]) => [n, T.filter(t => numv(t.nivel) >= a && numv(t.nivel) <= z).length]).filter(x => x[1]);
   if (lv.length) graf.push(barras(lv.map(x => x[0]), lv.map(x => x[1]), 'Textos por nivel', 'Textos'));
   const pL = L.reduce((n, l) => n + (numv((pc.find(r => r[3] === l.k) || [])[2]) || 0), 0);
-  if (pL || pts('Textos de laboratorio')) graf.push(barras(['Libros', 'Textos'], [pL, pts('Textos de laboratorio')], 'Puntos de Construcción', 'Puntos'));
+  if (!sinPts && (pL || pts('Textos de laboratorio'))) graf.push(barras(['Libros', 'Textos'], [pL, pts('Textos de laboratorio')], 'Puntos de Construcción', 'Puntos'));
   content.appendChild(carrusel(graf));
   // each kind in a gallery with its pictures, that can be searched, sorted and filtered (as in the editor); the master can take one out
   const fila = (k, que, v, sub, simb, nombre) => {
     const r = pc.find(x => x[3] === k) || ['Biblioteca', nombre, 0, k], pts = numv(r[2]) || 0;
-    return { v: Object.assign({ Nombre: nombre, Puntos: pts }, v), el: h('div', { class: 'bib-row' }, [miniFila(r, ctx, 'img-m'),
+    return { v: Object.assign({ Nombre: nombre, Puntos: sinPts ? '' : pts }, v), el: h('div', { class: 'bib-row' }, [miniFila(r, ctx, 'img-m'),
       h('div', { class: 'bib-t' }, [h('div', { class: 'bib-n' }, [simb, h('b', { text: nombre })].filter(Boolean)), sub ? h('div', { class: 'bib-s', text: sub }) : null].filter(Boolean)),
-      h('span', { class: 'bib-p', text: pts + (pts === 1 ? ' punto' : ' puntos') }),
+      sinPts ? null : h('span', { class: 'bib-p', text: pts + (pts === 1 ? ' punto' : ' puntos') }),
       esMaster() ? confirmButton('Quitar', 'Pulsa otra vez', () => quitar(c, que, k)) : null].filter(Boolean)) };
   };
   const simb = a => (artOf(a) ? h('span', { class: 'art-ic bib-ic art-' + ABBR[artOf(a)].toLowerCase(), style: 'color:' + artVar(artOf(a)), 'aria-hidden': 'true', title: artOf(a) }) : null);
@@ -183,9 +184,9 @@ function viewBiblioteca(content, c) {
   const N = { k: 'Nombre', t: 'texto' }, P = { k: 'Puntos', t: 'num' }, TEMA = { k: 'Tema', l: 'Arte o Habilidad', t: 'lista' }, NIV = { k: 'Nivel', t: 'num' }, CAL = { k: 'Calidad', t: 'num' }, AUT = { k: 'Autor', t: 'lista' };
   const caja = (t, items, cols) => {
     if (!items.length) return;
-    const fl = lista(cols); fl.pon(items, 'Ninguno.');
+    const fl = lista(sinPts ? cols.filter(x => x !== P) : cols); fl.pon(items, 'Ninguno.');
     const pts = items.reduce((n, i) => n + (numv(i.v.Puntos) || 0), 0);
-    content.appendChild(h('div', { class: 'cov-pj' }, [h('h3', null, [t, h('span', { class: 'cov-pj-n', text: String(items.length) })]), h('p', { class: 'fh', text: pts + (pts === 1 ? ' punto' : ' puntos') + ' de Construcción' }), fl.el]));
+    content.appendChild(h('div', { class: 'cov-pj' }, [h('h3', null, [t, h('span', { class: 'cov-pj-n', text: String(items.length) })]), sinPts ? null : h('p', { class: 'fh', text: pts + (pts === 1 ? ' punto' : ' puntos') + ' de Construcción' }), fl.el].filter(Boolean)));
   };
   caja('Summae', summae.map(libro), [N, TEMA, NIV, CAL, AUT, P]);
   caja('Tractatus', tract.map(libro), [N, TEMA, CAL, AUT, P]);
@@ -253,7 +254,7 @@ function viewPuntos(content, c) {
 /* the tab k of covenant c in content (covenant.js) */
 function viewRecursos(content, k, c) {
   if (k === 'biblioteca') viewBiblioteca(content, c);
-  else viewPuntos(content, c);
+  else if (S.owner === true) viewPuntos(content, c);
 }
 
 export { guardaRec, generar as generarRecursos, openGenerar as openGenerarRecursos, ponFilas, PESTANAS as PESTANAS_RECURSOS, viewRecursos };

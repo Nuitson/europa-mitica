@@ -16,7 +16,7 @@ import { S } from './state.js';
 import { dbWrite, field, localPut, sel, stamp } from './core.js';
 import { numv, skey } from './rules.js';
 import { contabilidad, LIBRAS_LIBRO } from './seasons.js';
-import { invitadoEn } from './visitas.js';
+import { invitadoEn, veAl } from './visitas.js';
 import { sagaCov } from './covenant.js';
 import { txList } from './library.js';
 import { conexionDe, libroDe, librosFin, librosHechos, objetoDe } from './actividades.js';
@@ -68,6 +68,8 @@ function librasGasto(pj, x) {
 /* el vis que le falta a la alianza que paga, en una frase, o ''. ex: la estación guardada (lo que ya se le cobró vuelve antes) */
 function faltaVisServ(serv, x, ex) {
   if (!serv || !serv.pg || !S.al[serv.pg]) return '';
+  // (a player who does not see its vis: it is not «0»)
+  if (S.owner !== true && (S.al[serv.pg].ficha || {}).visres === undefined && !veAl(serv.pg, 'sob') && Object.keys(visGasto(x)).length) return 'El máster tiene que revelaros «Vis y Aegis» de ' + serv.pgN + ' para pagar con su vis.';
   const R = (S.al[serv.pg].ficha || {}).visres || {}, ya = (((ex && ex.serv && ex.serv.hecho) || {})[serv.pg] || {}).vis || {}, g = visGasto(x);
   const a = Object.keys(g).find(k => numv(R[k]) - numv(ya[k]) < g[k]);
   return a ? serv.pgN + ' solo tiene ' + Math.max(0, numv(R[a]) - numv(ya[a])) + ' de vis de ' + a + ' en su reserva, y hacen falta ' + g[a] + '.' : '';

@@ -15,7 +15,7 @@ const DIAS_SESION = 120;
 const MAX_DOC = 2500000;        // un retrato reducido cabe de sobra
 const MAX_AVATAR = 200000;      // caracteres del avatar (la web lo reduce a 256 px)
 const MAX_PREFS = 60000;        // las preferencias de una cuenta (índice, favoritos, pliegues…), en bytes de JSON
-const RUTA_OK = '#^(personajes|avance|vis|tesoreria|retratos|virtudes|textos|libros|armeria|cronica|alianzas|laboratorios|partidas|pnotas|plantillas|lugares|secretos|concilio|votos|tiradas|mesa|sesiones|asistencia)/[A-Za-z0-9_.\-]{1,120}$|^saga/estado$#';
+const RUTA_OK = '#^(personajes|avance|vis|tesoreria|retratos|virtudes|textos|libros|armeria|cronica|alianzas|laboratorios|partidas|pnotas|espias|plantillas|lugares|secretos|concilio|votos|tiradas|mesa|sesiones|asistencia)/[A-Za-z0-9_.\-]{1,120}$|^saga/estado$#';
 const JSON_OUT = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION;
 /* permisos de los jugadores por secciones (saga/estado → permisos); lo que falta, como aquí. «fuentes», «ficha» y «alianzas»: solo todo o no */
 const PERMISOS_SERIE = ['biblioteca' => 'todo', 'armeria' => 'todo', 'vis' => 'todo', 'tesoreria' => 'todo', 'cronica' => 'todo',
@@ -785,6 +785,7 @@ function ocultosPara(string $saga, string $rol, string $uid): array {
 function deOculto(string $ruta, array $ocultos): bool {
     if (!$ocultos) return false;
     if (str_starts_with($ruta, 'personajes/')) return isset($ocultos[substr($ruta, 11)]);
+    if (str_starts_with($ruta, 'espias/')) return isset($ocultos[substr($ruta, 7)]);
     if (str_starts_with($ruta, 'avance/') && ($i = strrpos($ruta, '--')) !== false) return isset($ocultos[substr($ruta, 7, $i - 7)]);
     return false;
 }
@@ -923,6 +924,50 @@ function notasOcultas(string $saga, string $rol, string $uid): array {
     }
     return $o;
 }
+/* las redes de espías (espias/{personaje}, js/app/saga/espias.js) solo las reciben los másteres y el jugador de ese personaje. {ruta: true} */
+function espiasOcultas(string $saga, string $rol, string $uid): array {
+    if ($rol === 'master') return [];
+    $o = [];
+    foreach (consulta("SELECT ruta FROM docs WHERE saga = ? AND ruta LIKE 'espias/%'", [$saga])->fetchAll() as $f)
+        if ((personajeDe($saga, substr($f['ruta'], 7))['autor'] ?? null) !== $uid) $o[$f['ruta']] = true;
+    return $o;
+}
+/* un jugador no toca lo que pone el máster en un intento (ef, cent, tarea, res); con la respuesta o la dificultad puestas, solo si es
+   público y su nota; y no quita un intento ya respondido. $actual: lo guardado (false si es nuevo); $datos: cómo lo deja */
+function intentosPorK($lista): array {
+    $o = [];
+    foreach (is_array($lista) ? $lista : [] as $x)
+        if ($x instanceof stdClass && is_scalar($x->k ?? null) && (string) $x->k !== '' && !isset($o['k' . $x->k])) $o['k' . $x->k] = $x;
+    return $o;
+}
+function espiasIntactas($actual, stdClass $datos): stdClass {
+    $antes = intentosPorK($actual === false ? [] : (json_decode((string) $actual)->intentos ?? []));
+    $datos->agentes = array_values(array_filter(is_array($datos->agentes ?? null) ? $datos->agentes : [], fn($x) => $x instanceof stdClass));
+    $del = ['ef', 'cent', 'tarea', 'res'];
+    $o = [];
+    foreach (intentosPorK($datos->intentos ?? []) as $k => $n) {
+        $a = $antes[$k] ?? null;
+        if ($a && (isset($a->res) || isset($a->ef))) {
+            $x = clone $a;
+            foreach (['pub', 'nota'] as $c) if (property_exists($n, $c)) $x->$c = $n->$c;
+        } else {
+            $x = clone $n;
+            foreach ($del as $c) unset($x->$c);
+            if ($a) foreach ($del as $c) if (property_exists($a, $c)) $x->$c = $a->$c;
+        }
+        $o[$k] = $x;
+    }
+    foreach ($antes as $k => $a) if (isset($a->res) && !isset($o[$k])) $o[$k] = $a;
+    $datos->intentos = array_values($o);
+    return $datos;
+}
+/* las alianzas donde cambia lo que se ve por una red de espías: [id: true] */
+function espiasAbre($json): array {
+    $o = [];
+    foreach (intentosPorK(json_decode((string) $json)->intentos ?? []) as $i)
+        if (($i->res ?? '') === 'si' && is_string($i->al ?? null) && is_string($i->parte ?? null)) $o[$i->al . '|' . $i->parte . '|' . (empty($i->pub) ? 0 : 1)] = $i->al;
+    return $o;
+}
 /* a session of the calendar reaches the players without its game (par), which is the master's */
 function sinPartida(string $json): string {
     $d = json_decode($json);
@@ -931,14 +976,257 @@ function sinPartida(string $json): string {
     return json_encode($d, JSON_OUT);
 }
 
+/* ---------- the other covenants (alianzas/{id}): a player only gets the basics and what the master has revealed (.ver = { key: true }).
+   What the keys are: js/app/saga/visitas.js (VISION). Their Build Points are never sent. A player's write of one of these documents is made
+   over what they see and put back together with what they do not (juntaVelada) */
+const VISION = ['ficha', 'ventajas', 'trabas', 'tierras', 'habitantes', 'aura', 'sob', 'tesoreria', 'gobierno', 'biblioteca'];
+/* what is needed of the account, once per request: its characters, the laboratories' owners and the characters that are not PNJ */
+function ctxVela(string $saga, string $uid): array {
+    $c = ['suyos' => [], 'labs' => [], 'pj' => [], 'esp' => []];
+    $hay = $redes = [];
+    foreach (consulta("SELECT ruta, autor, datos FROM docs WHERE saga = ? AND (ruta LIKE 'personajes/%' OR ruta LIKE 'laboratorios/%' OR ruta LIKE 'espias/%')", [$saga]) as $f) {
+        $d = json_decode((string) $f['datos']);
+        if (!($d instanceof stdClass)) continue;
+        [$col, $id] = explode('/', $f['ruta'], 2);
+        if ($col === 'laboratorios') { $c['labs'][$id] = (string) ($d->dueno ?? ''); continue; }
+        if ($col === 'espias') { $redes[$id] = $d; continue; }
+        if (($d->publicado ?? null) !== false || $f['autor'] === $uid) $hay[$id] = true;
+        if (empty($d->pnj)) $c['pj'][$id] = true;
+        if ($f['autor'] === $uid) $c['suyos'][$id] = ['nombre' => trim((string) ($d->nombre ?? ''))];
+    }
+    // (what has been found out by spying: by their own characters, and what others have made public)
+    foreach ($redes as $pj => $d) {
+        if (!isset($hay[$pj])) continue;
+        foreach (intentosPorK($d->intentos ?? []) as $i)
+            if (($i->res ?? '') === 'si' && (isset($c['suyos'][$pj]) || !empty($i->pub)) && is_string($i->al ?? null) && is_string($i->parte ?? null)) $c['esp'][$i->al][$i->parte] = true;
+    }
+    return $c;
+}
+/* the keys this account sees: all of them if one of its characters is in its «Habitantes» (not by the place
+   written in the sheet: its player writes it) */
+function alianzaVe(stdClass $doc, array $suyos, array $espiado = []): array {
+    foreach ((array) ($doc->ficha->hab->personas ?? []) as $p)
+        if (isset($p->pj) && is_string($p->pj) && isset($suyos[$p->pj])) return VISION;
+    $ve = [];
+    foreach (VISION as $k) {
+        $si = !empty($doc->ver->$k) || isset($espiado[$k]) || (($k === 'ventajas' || $k === 'trabas') && !empty($doc->ver->vt));   // (vt: the old single part)
+        if ($k === 'biblioteca') foreach (array_keys($suyos) as $pj) $si = $si || !empty($doc->inter->$pj->bib);
+        if ($si) $ve[] = $k;
+    }
+    return $ve;
+}
+/* the part («ventajas» or «trabas»; the free choices go with the first) of a Boon or Hook, as tipoDe in js/app/saga/alianza.js: its own
+   kind, else the one of the book's catalogue; the Unknown Hook is a Hook. null if it cannot be told (then it is only sent with both) */
+function parteVT($p, bool $catalogo = true): ?string {
+    static $cat = null;
+    if (!($p instanceof stdClass)) return null;
+    if (!empty($p->oculta) || !empty($p->desc)) return 'trabas';
+    $t = $p->tipo ?? null;
+    if (!$t && $catalogo && is_string($p->id ?? null)) {
+        if ($cat === null) {
+            $cat = [];
+            foreach (json_decode((string) @file_get_contents(__DIR__ . '/../data/alianza.json'))->vt ?? [] as $e) $cat[$e->id] = $e->tipo;
+        }
+        $t = $cat[$p->id] ?? null;
+    }
+    return $t === 'Traba' ? 'trabas' : ($t === 'Ventaja' || $t === 'Gratuita' ? 'ventajas' : null);
+}
+function copiaCampos(stdClass $de, stdClass $a, array $campos): void {
+    foreach ($campos as $k) if (property_exists($de, $k)) $a->$k = $de->$k;
+}
+/* the copy this account gets, by white list (what is not here is not sent), with the keys seen in «ve» */
+function velaAlianza(stdClass $doc, array $ctx, string $id): stdClass {
+    $suyos = $ctx['suyos'];
+    $ve = alianzaVe($doc, $suyos, $ctx['esp'][$id] ?? []);
+    $si = array_fill_keys($ve, true);
+    $o = new stdClass();
+    copiaCampos($doc, $o, ['n', 'tribunal', 'relacion', 'estadoAl', 'ruinas', 'inter', 'comercio', 'deAl', 'actualizado', 'por', 'creado']);
+    if (isset($si['ficha'])) copiaCampos($doc, $o, ['porque', 'etiquetas', 'fundada', 'estacion', 'notas']);
+    if (isset($si['habitantes'])) copiaCampos($doc, $o, ['magi', 'nmagi']);
+    if (isset($si['biblioteca'])) copiaCampos($doc, $o, ['biblioteca']);
+    $f = ($doc->ficha ?? null) instanceof stdClass ? $doc->ficha : null;
+    $rec = ($doc->rec ?? null) instanceof stdClass ? $doc->rec : null;
+    // (what the rules need for a visitor, or for who has a laboratory there)
+    $filas = array_merge((array) ($rec->pc ?? []), (array) ($f->pc ?? []));
+    $vis = false;
+    foreach (array_keys($suyos) as $pj) $vis = $vis || !empty($doc->inter->$pj->visita) || !empty($doc->inter->$pj->lab);
+    foreach ($filas as $r) {
+        $ref = is_array($r) ? (string) ($r[3] ?? '') : '';
+        if (str_starts_with($ref, 'lab:') && isset($suyos[$ctx['labs'][substr($ref, 4)] ?? ''])) $vis = true;
+    }
+    if (isset($si['aura']) || $vis) copiaCampos($doc, $o, ['aura']);
+    if ($f) {
+        $g = new stdClass();
+        copiaCampos($f, $g, ['v']);
+        if (isset($si['ficha'])) copiaCampos($f, $g, ['lugar', 'coords', 'mapa', 'fundada', 'estacion', 'notas', 'reputaciones', 'cal']);
+        if (isset($si['ventajas']) || isset($si['trabas'])) {
+            $todo = isset($si['ventajas']) && isset($si['trabas']);
+            // (what mixes both kinds and cannot be split, only with both)
+            copiaCampos($f, $g, $todo ? ['vt', 'vtHist', 'enJuego', 'tiempo'] : ['vt', 'vtHist']);
+            if (!$todo) {
+                if (is_array($g->vt ?? null)) $g->vt = array_values(array_filter($g->vt, fn($p) => isset($si[(string) parteVT($p)])));
+                if (is_array($g->vtHist ?? null)) $g->vtHist = array_values(array_filter($g->vtHist, fn($p) => isset($si[(string) parteVT($p, false)])));
+            }
+            if (is_array($g->vt ?? null)) $g->vt = array_map(fn($p) => $p instanceof stdClass && !empty($p->desc) ? (object) ['oculta' => true] : $p, $g->vt);
+        }
+        if (isset($si['tierras'])) copiaCampos($f, $g, ['tierras']);
+        if (isset($si['habitantes'])) copiaCampos($f, $g, ['hab']);
+        elseif (is_array($f->hab->personas ?? null)) {
+            $L = [];
+            foreach ($f->hab->personas as $p) if (isset($p->pj) && is_string($p->pj) && isset($ctx['pj'][$p->pj])) {
+                $x = new stdClass(); copiaCampos($p, $x, ['g', 'n', 'pj']); $L[] = $x;
+            }
+            $g->hab = (object) ['personas' => $L];
+        }
+        if (isset($si['aura']) || $vis) copiaCampos($f, $g, ['aura']);
+        if (isset($si['sob']) || $vis) copiaCampos($f, $g, ['aegis', 'visres']);
+        if (isset($si['sob'])) copiaCampos($f, $g, ['perm']);
+        if (isset($si['gobierno'])) copiaCampos($f, $g, ['gob']);
+        if (($f->fin ?? null) instanceof stdClass) {
+            $fin = new stdClass();
+            if (isset($si['tesoreria'])) foreach ((array) $f->fin as $k => $v) if (!in_array($k, ['labs', 'visf', 'visNivel'], true)) $fin->$k = $v;
+            if (isset($si['tierras'])) copiaCampos($f->fin, $fin, ['labs']);
+            if (isset($si['sob'])) copiaCampos($f->fin, $fin, ['visf', 'visNivel']);
+            if ((array) $fin) $g->fin = $fin;
+        }
+        if (isset($si['tesoreria'])) copiaCampos($f, $g, ['tes']);
+        elseif ($vis && is_array($f->tes->hist ?? null)) {
+            // (what their own characters have spent there)
+            $L = array_values(array_filter($f->tes->hist, function ($t) use ($suyos) {
+                foreach ($suyos as $x) if ($x['nombre'] !== '' && str_contains((string) ($t->n ?? ''), '(' . $x['nombre'] . ')')) return true;
+                return false;
+            }));
+            $g->tes = (object) ['hist' => $L];
+        }
+        if (($f->imgs ?? null) instanceof stdClass) {
+            if (isset($si['tierras']) || isset($si['sob']) || isset($si['tesoreria']) || isset($si['biblioteca'])) $g->imgs = $f->imgs;
+            elseif (isset($f->imgs->alianza)) $g->imgs = (object) ['alianza' => $f->imgs->alianza];
+        }
+        $o->ficha = $g;
+    }
+    if ($rec) {
+        $r = new stdClass();
+        if (is_array($rec->pc ?? null)) {
+            $r->pc = [];
+            foreach ($rec->pc as $fila) {
+                if (!is_array($fila)) continue;
+                $cat = trim((string) ($fila[0] ?? ''));
+                $k = match ($cat) { 'Biblioteca', 'Textos de laboratorio' => 'biblioteca', 'Vis', 'Objetos encantados' => 'sob', 'Especialistas', 'Personal' => 'habitantes', default => 'tesoreria' };
+                if (!isset($si[$k]) && !preg_match('/^(sin)?lab:/', (string) ($fila[3] ?? ''))) continue;
+                if (count($fila) > 2) $fila[2] = '';
+                $r->pc[] = $fila;
+            }
+        }
+        foreach (['libros' => 'biblioteca', 'textos' => 'biblioteca', 'objetos' => 'sob'] as $c => $k) {
+            if (!is_array($rec->$c ?? null)) continue;
+            // (and what their characters did there serving it: servicio.js)
+            $r->$c = isset($si[$k]) ? $rec->$c : array_values(array_filter($rec->$c, function ($x) use ($suyos) {
+                foreach (array_keys($suyos) as $pj) if (str_starts_with((string) ($x->k ?? ''), 'serv-' . $pj . '-')) return true;
+                return false;
+            }));
+        }
+        $o->rec = $r;
+    }
+    $o->ve = $ve;
+    return $o;
+}
+/* a player's write over a covenant, three ways: $real (stored), $base (what they were sent) and $nuevo (what they make of it).
+   What they do not see stays as it is; of what they see, their changes */
+function juntaVelada($real, $base, $nuevo, string $clave = '') {
+    if (mismoDato($nuevo, $base)) return $real;
+    if ($base !== null && mismoDato($base, $real)) return $nuevo;
+    if ($real instanceof stdClass && $nuevo instanceof stdClass) {
+        $b = $base instanceof stdClass ? $base : new stdClass();
+        $o = new stdClass();
+        foreach ((array) $real as $k => $r) {
+            $k = (string) $k;
+            $hay = property_exists($nuevo, $k);
+            if (!property_exists($b, $k)) $o->$k = $hay && (($r instanceof stdClass && $nuevo->$k instanceof stdClass) || (is_array($r) && is_array($nuevo->$k))) ? juntaVelada($r, null, $nuevo->$k, $k) : $r;
+            elseif ($hay) $o->$k = juntaVelada($r, $b->$k, $nuevo->$k, $k);
+        }
+        foreach ((array) $nuevo as $k => $n) if (!property_exists($real, (string) $k)) $o->{(string) $k} = $n;
+        return $o;
+    }
+    if (is_array($real) && is_array($nuevo)) return juntaLista($real, is_array($base) ? $base : null, $nuevo, $clave);
+    return $base === null && $real !== null ? $real : $nuevo;
+}
+/* what an element of a list is known by: a row of Build Points by its link (or category and text), anything else by k, id or pj */
+function quienEs($x, string $clave): string {
+    if ($clave === 'pc' && is_array($x)) return ($x[3] ?? '') !== '' ? 'r' . $x[3] : 'f' . json_encode([$x[0] ?? '', $x[1] ?? '']);
+    if ($x instanceof stdClass) foreach (['k', 'id', 'pj'] as $k) if (isset($x->$k) && is_scalar($x->$k) && (string) $x->$k !== '') return $k . $x->$k;
+    return 'j' . json_encode(comparable($x));
+}
+function juntaLista(array $real, ?array $base, array $nuevo, string $clave): array {
+    // (a plain list of figures or words is not merged element by element)
+    if (!array_filter(array_merge($real, $nuevo, $base ?? []), fn($x) => is_array($x) || is_object($x))) return $base === null ? $real : $nuevo;
+    $B = $N = [];
+    foreach ($base ?? [] as $x) $B[quienEs($x, $clave)][] = $x;
+    foreach ($nuevo as $x) $N[quienEs($x, $clave)][] = $x;
+    $quedan = array_map('count', $B);
+    $o = [];
+    foreach ($real as $r) {
+        $id = quienEs($r, $clave);
+        if (empty($B[$id])) { $o[] = $r; continue; }   // (not sent: stays)
+        $b = array_shift($B[$id]);
+        if (empty($N[$id])) continue;                   // (seen and taken out)
+        $n = array_shift($N[$id]);
+        if ($clave === 'pc' && is_array($r) && is_array($n)) {
+            if (!mismoDato($n, $b)) { if (count($r) > 2) $n[2] = $r[2]; $r = $n; }
+        } else $r = juntaVelada($r, $b, $n);
+        $o[] = $r;
+    }
+    foreach ($nuevo as $n) {
+        $id = quienEs($n, $clave);
+        if (($quedan[$id] ?? 0) > 0) { $quedan[$id]--; continue; }
+        if ($base !== null || $clave === 'pc' || $n instanceof stdClass) $o[] = $n;
+    }
+    return $o;
+}
+/* a player's write of a covenant: $datos (the whole document, or the fields of an update) over the stored one ($actual, false if new) */
+function alianzaDeJugador($actual, string $que, stdClass $datos, array $ctx, string $id): stdClass {
+    unset($datos->ve);
+    if ($actual === false) { unset($datos->ver); return $datos; }
+    $real = json_decode((string) $actual);
+    $base = velaAlianza($real, $ctx, $id);
+    unset($base->ve);
+    if ($que === 'update') {
+        $nuevo = clone $base;
+        foreach ($datos as $k => $v) $nuevo->$k = $v;
+    } else $nuevo = $datos;
+    $o = juntaVelada($real, $base, $nuevo);
+    if ($o === $real) $o = clone $real;
+    // (the master's: what is revealed, their notes and who visits)
+    foreach (['ver', 'notasM', 'inter'] as $k) { unset($o->$k); if (property_exists($real, $k)) $o->$k = $real->$k; }
+    unset($o->ve);
+    return $o;
+}
+/* the documents a player gets, without what is not theirs */
+function datosDeJugador(string $ruta, string $json, string $saga, string $uid, ?array &$ctx): string {
+    if (str_starts_with($ruta, 'sesiones/')) return sinPartida($json);
+    if (str_starts_with($ruta, 'alianzas/')) {
+        $d = json_decode($json);
+        if (!($d instanceof stdClass)) return '{}';
+        $ctx ??= ctxVela($saga, $uid);
+        return json_encode(velaAlianza($d, $ctx, substr($ruta, 9)), JSON_OUT);
+    }
+    if ($ruta === 'saga/estado') {
+        $d = json_decode($json);
+        if (!(($d->principal ?? null) instanceof stdClass)) return $json;
+        unset($d->principal->doc->notasM, $d->principal->doc->ver, $d->principal->rec->nivel, $d->principal->rec->poder);
+        return json_encode($d, JSON_OUT);
+    }
+    return $json;
+}
+
 function leer(array $saga, array $p, string $rol = 'master', string $uid = ''): Crudo {
     $rev = $saga['rev'];
     if (!empty($p['rev']) && (string) $p['rev'] === $rev) return new Crudo(json_encode(['rev' => $rev, 'igual' => true]));
     $t = ahora();
     $desde = (int) ($p['desde'] ?? 0);
     $ocultos = ocultosPara($saga['id'], $rol, $uid);
-    $ocultas = partidasOcultas($saga['id'], $rol, $uid) + secretosOcultos($saga['id'], $rol, $uid) + votosOcultos($saga['id'], $rol, $uid) + lugaresOcultos($saga['id'], $rol) + armeriaOculta($saga['id'], $rol, $uid) + tiradasOcultas($saga['id'], $rol, $uid) + notasOcultas($saga['id'], $rol, $uid);
+    $ocultas = partidasOcultas($saga['id'], $rol, $uid) + secretosOcultos($saga['id'], $rol, $uid) + votosOcultos($saga['id'], $rol, $uid) + lugaresOcultos($saga['id'], $rol) + armeriaOculta($saga['id'], $rol, $uid) + tiradasOcultas($saga['id'], $rol, $uid) + notasOcultas($saga['id'], $rol, $uid) + espiasOcultas($saga['id'], $rol, $uid);
     $reservadas = estacionesReservadas($saga['id'], $rol, $uid);
+    $vela = null;   // (ctxVela, when the first covenant comes)
     $trozos = [];
     $rutas = null;
     // (the versions the page already has of what was saved lately: those documents are not sent again)
@@ -949,13 +1237,15 @@ function leer(array $saga, array $p, string $rol = 'master', string $uid = ''): 
         $ts = [];
         if ($solo) {
             $st = consulta('SELECT ruta, ' . SQL_DATOS . ', actualizado FROM docs WHERE saga = ? AND ruta IN (' . implode(',', array_fill(0, count($solo), '?')) . ')', array_merge([$saga['id']], $solo));
-            foreach ($st as $f) if (!deOculto($f['ruta'], $ocultos) && !isset($ocultas[$f['ruta']])) { if (isset($reservadas[$f['ruta']])) $f['datos'] = sinSecreto($f['datos']); if ($rol !== 'master' && str_starts_with($f['ruta'], 'sesiones/')) $f['datos'] = sinPartida($f['datos']); $trozos[] = trozoDoc($saga['id'], $f); $ts[$f['ruta']] = (int) $f['actualizado']; }
+            foreach ($st as $f) if (!deOculto($f['ruta'], $ocultos) && !isset($ocultas[$f['ruta']])) { if (isset($reservadas[$f['ruta']])) $f['datos'] = sinSecreto($f['datos']); if ($rol !== 'master') $f['datos'] = datosDeJugador($f['ruta'], $f['datos'], $saga['id'], $uid, $vela); $trozos[] = trozoDoc($saga['id'], $f); $ts[$f['ruta']] = (int) $f['actualizado']; }
         }
         return new Crudo('{"docs":{' . implode(',', $trozos) . '},"ts":' . ($ts ? json_encode($ts, JSON_OUT) : '{}') . '}');
     }
     if ($desde) {
         $rutas = array_values(array_filter(array_column(consulta('SELECT ruta FROM docs WHERE saga = ?', [$saga['id']])->fetchAll(), 'ruta'), fn($r) => !deOculto($r, $ocultos) && !isset($ocultas[$r])));
-        $st = consulta('SELECT ruta, ' . SQL_DATOS . ', actualizado FROM docs WHERE saga = ? AND actualizado >= ?', [$saga['id'], $desde - 120000]);
+        // (a character, a laboratory or a spy network changed can change what a player sees of the covenants, without touching them: they go again)
+        $otras = $rol !== 'master' && consulta("SELECT 1 FROM docs WHERE saga = ? AND actualizado >= ? AND (ruta LIKE 'personajes/%' OR ruta LIKE 'laboratorios/%' OR ruta LIKE 'espias/%') LIMIT 1", [$saga['id'], $desde - 120000])->fetchColumn() !== false;
+        $st = consulta('SELECT ruta, ' . SQL_DATOS . ', actualizado FROM docs WHERE saga = ? AND (actualizado >= ?' . ($otras ? " OR ruta LIKE 'alianzas/%'" : '') . ')', [$saga['id'], $desde - 120000]);
     } else {
         $st = consulta('SELECT ruta, ' . SQL_DATOS . ', actualizado FROM docs WHERE saga = ?', [$saga['id']]);
     }
@@ -963,9 +1253,10 @@ function leer(array $saga, array $p, string $rol = 'master', string $uid = ''): 
     $ts = [];
     foreach ($st as $f) {
         if (deOculto($f['ruta'], $ocultos) || isset($ocultas[$f['ruta']])) continue;
-        if (isset($ya[$f['ruta']]) && (int) $ya[$f['ruta']] === (int) $f['actualizado']) continue;
+        // (a player's copy of a covenant may not be what they wrote: it is sent even if they have that version)
+        if (isset($ya[$f['ruta']]) && (int) $ya[$f['ruta']] === (int) $f['actualizado'] && !($rol !== 'master' && (str_starts_with($f['ruta'], 'alianzas/') || str_starts_with($f['ruta'], 'espias/')))) continue;
         if (isset($reservadas[$f['ruta']])) $f['datos'] = sinSecreto($f['datos']);
-        if ($rol !== 'master' && str_starts_with($f['ruta'], 'sesiones/')) $f['datos'] = sinPartida($f['datos']);
+        if ($rol !== 'master') $f['datos'] = datosDeJugador($f['ruta'], $f['datos'], $saga['id'], $uid, $vela);
         $trozos[] = trozoDoc($saga['id'], $f); $ts[$f['ruta']] = (int) $f['actualizado'];
     }
     // (an object that has just become a secret: the page may still hold what its earlier seasons said)
@@ -1000,8 +1291,9 @@ function escribir(array $saga, array $u, $ops, string $rol = 'master'): array {
     return transaccion(function () use ($saga, $u, $ops, $t, $rol) {
         bloquear($saga['id']);
         // (looked at before changing anything: what the players may, and whether a season of one of theirs comes in this request)
-        $permisos = $estacion = null;
+        $permisos = $estacion = $vela = null;
         if ($rol !== 'master') {
+            if (array_filter($ops, fn($o) => str_starts_with((string) $o->ruta, 'alianzas/'))) $vela = ctxVela($saga['id'], $u['id']);
             $permisos = permisosDe(estadoSaga($saga['id']));
             $estacion = conEstacion($saga['id'], $u['id'], $ops);
         }
@@ -1121,13 +1413,30 @@ function escribir(array $saga, array $u, $ops, string $rol = 'master'): array {
                 continue;
             }
             if ($img) unset($datos->k);
-            if ($que === 'update') {
+            $alianza = str_starts_with($ruta, 'alianzas/');
+            if ($alianza && $rol !== 'master') {
+                // (a player writes over their veiled copy: put back together with what they do not see)
+                $actual = consulta('SELECT datos FROM docs WHERE saga = ? AND ruta = ?', [$saga['id'], $ruta])->fetchColumn();
+                if ($actual === false && $que === 'update') throw new Fallo('no_encontrado', 'No existe ' . $ruta);
+                if ($que === 'update') foreach ($datos as $k => $v) if ($k === '') throw new Fallo('peticion', 'Un campo sin nombre.');
+                $datos = alianzaDeJugador($actual, (string) $que, $datos, $vela, substr($ruta, 9));
+            } elseif ($que === 'update') {
                 foreach ($datos as $k => $v) if ($k === '') throw new Fallo('peticion', 'Un campo sin nombre.');
                 $actual = consulta('SELECT datos FROM docs WHERE saga = ? AND ruta = ?', [$saga['id'], $ruta])->fetchColumn();
                 if ($actual === false) throw new Fallo('no_encontrado', 'No existe ' . $ruta);
                 $nuevo = json_decode($actual);
                 foreach ($datos as $k => $v) $nuevo->$k = $v;
                 $datos = $nuevo;
+            }
+            if ($alianza) unset($datos->ve);   // (what is seen is worked out, never stored)
+            if (str_starts_with($ruta, 'espias/')) {
+                $actual = consulta('SELECT datos FROM docs WHERE saga = ? AND ruta = ?', [$saga['id'], $ruta])->fetchColumn();
+                if ($rol !== 'master') $datos = espiasIntactas($actual, $datos);
+                // (if what is seen of a covenant changes, its version does too: a write made over the old view is read again first)
+                $a = $actual === false ? [] : espiasAbre($actual);
+                $b = espiasAbre(json_encode($datos, JSON_OUT));
+                foreach (array_unique(array_values(array_diff_key($a, $b) + array_diff_key($b, $a))) as $al)
+                    consulta('UPDATE docs SET actualizado = ? WHERE saga = ? AND ruta = ?', [$t, $saga['id'], 'alianzas/' . $al]);
             }
             if ($ruta === 'saga/estado' && $rol !== 'master') $datos = estadoIntacto($saga['id'], votoIntacto($saga['id'], $datos));
             if ($rol !== 'master' && str_starts_with($ruta, 'personajes/')) $datos = cifrasIntactas($saga['id'], $ruta, fichaCerradaIntacta($saga['id'], $ruta, $datos));
@@ -1384,7 +1693,9 @@ function avanceAjenoIgual(?string $antes, stdClass $despues): bool {
 }
 function permisoJugador(string $saga, string $uid, string $ruta, string $que, stdClass $op): void {
     if ($ruta === 'saga/estado' && $que === 'delete') throw new Fallo('permiso', 'Solo los másteres cambian eso.');
-    if (str_starts_with($ruta, 'personajes/')) {
+    if (str_starts_with($ruta, 'espias/')) {
+        if ($que === 'delete' || (personajeDe($saga, substr($ruta, 7))['autor'] ?? null) !== $uid) throw new Fallo('permiso', 'Solo llevas la red de espías de tus personajes.');
+    } elseif (str_starts_with($ruta, 'personajes/')) {
         $f = personajeDe($saga, substr($ruta, 11));
         if (!$f) { if ($que === 'delete') throw new Fallo('no_encontrado', 'No existe ' . $ruta); return; }   // (uno nuevo: queda a nombre de quien lo crea)
         if ($f['autor'] !== $uid && !esReservaDoc($f['datos'])) {

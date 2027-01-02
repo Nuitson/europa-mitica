@@ -14,7 +14,7 @@ import { libroAliado, librosAliados } from './bibaliada.js';
 import { esSobre } from './objetivos.js';
 import { LIB_COPIAR } from './pasoasist.js';
 import { docDeCov, otrasList, sagaCov } from './covenant.js';
-import { bibVisitas, invitadoEn } from './visitas.js';
+import { veAl, bibVisitas, invitadoEn } from './visitas.js';
 import { abreLibro, libroTarjeta, selectorLibros } from './tarjetalibro.js';
 import { contabilidad, LIBRAS_LIBRO } from './seasons.js';
 
@@ -47,7 +47,7 @@ const destK = x => { const t = x && x.cop && x.cop.dest; return t ? (t.al || '')
 /* the ones that can be chosen: [{ al, n, de?, t: how it is offered }]. The other covenants, those the character belongs to, visits or reads in first; only the ones with a sheet in the saga */
 function destinos(pjId, pj) {
   const c = sagaCov() || {}, out = [{ al: '', n: c.n || '', t: 'La de ' + (c.n || 'la alianza') + ' (la alianza de la saga)' }, { al: '', n: pj.nombre, de: 'pj', t: 'La suya: a nombre de ' + pj.nombre }];
-  const pon = (al, t) => { const a = al && S.al[al]; if (!a || out.some(x => x.al === al)) return; const n = ((a.rec || {}).libros || []).length; out.push({ al: al, n: a.n || 'otra alianza', t: 'La de ' + (a.n || 'otra alianza') + ' (' + (t ? t + '; ' : '') + (n === 1 ? '1 libro' : n + ' libros') + ')' }); };
+  const pon = (al, t) => { const a = al && S.al[al]; if (!a || out.some(x => x.al === al)) return; const n = ((a.rec || {}).libros || []).length; out.push({ al: al, n: a.n || 'otra alianza', t: ['La de ' + (a.n || 'otra alianza'), [t, !veAl(al, 'biblioteca') ? '' : n === 1 ? '1 libro' : n + ' libros'].filter(Boolean).join('; ')].filter(Boolean).reduce((x, y) => x + ' (' + y + ')') }); };
   pon(Object.keys(S.al || {}).find(k => S.al[k] && ((((S.al[k].ficha || {}).hab || {}).personas) || []).some(p => p && p.pj === pjId)), 'su alianza');
   const inv = invitadoEn(pjId); if (inv) pon(inv.id, 'está invitado');
   bibVisitas(pjId).forEach(x => pon(x._id, 'tiene acceso'));

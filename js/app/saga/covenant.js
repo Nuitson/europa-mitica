@@ -14,7 +14,7 @@ import { TRIBUNALES } from '../tribunales.js';
 import { PESTANAS_RECURSOS, viewRecursos } from './alianzarecursos.js';
 import { miniatura } from './imagenes.js';
 import { mapaAlianzas } from './mapaalianzas.js';
-import { viewInteracciones } from './interacciones.js';
+import { subPestanas, viewEspiar, viewInteracciones } from './interacciones.js';
 
 const tribName = k => { const t = TRIBUNALES.find(x => x[0] === k); return t ? t[1] : k; };
 const tribTitle = k => { const n = tribName(k); return 'Tribunal ' + (/^(el|los) /.test(n) ? n.replace(/^el /, 'del ').replace(/^los /, 'de los ') : 'de ' + n); };
@@ -235,7 +235,30 @@ function viewBookCov(id, tab) {
     page.appendChild(content);
     return;
   }
-  const sheets = [['ficha', 'Ficha'], ['descripcion', 'Descripción']].concat(b.magos.length ? [['magi', 'Magi · ' + b.magos.length]] : [], PESTANAS_RECURSOS);
+  // («Interacciones»: only to spy on it; the master answers there)
+  const interacciones = () => {
+    const c = { id: 'l-' + b.id, n: b.n, trib: b.trib };
+    content.appendChild(h('h2', { class: 'sheet-h', text: 'Interacciones' }));
+    subPestanas(content, c, [['espiar', 'Espiar', box => viewEspiar(box, c)]]);
+  };
+  // (a player only knows that it is there: its sheet, its magi and its resources are the master's)
+  if (S.owner !== true) {
+    page.appendChild(h('h1', { class: 'doc-title', text: b.n }));
+    document.title = b.n + ' — Europa Mítica';
+    page.appendChild(h('div', { class: 'doc-meta' }, [h('span', { text: tribTitle(b.trib) }), b.estado ? h('span', { text: 'En ruinas' }) : null]));
+    // («Principal», that little; «Interacciones», only to spy on it)
+    const cur = tab === 'interacciones' ? tab : 'ficha';
+    if (cur !== 'ficha') document.title = b.n + ' · Interacciones — Europa Mítica';
+    const tabs = h('div', { class: 'tabs', role: 'navigation', 'aria-label': 'Pestañas de ' + b.n },
+      [['ficha', 'Principal'], ['interacciones', 'Interacciones']].map(([k, t]) => h('a', { class: 'tab', href: '#alianza--l-' + b.id + (k === 'ficha' ? '' : '--' + k), 'aria-current': k === cur ? 'page' : null, text: t })));
+    page.appendChild(h('div', { class: 'tabs-wrap' }, tabs));
+    scrollHint(tabs, tabs.querySelector('[aria-current="page"]'));
+    page.appendChild(content);
+    if (cur === 'ficha') content.appendChild(h('p', { class: 'note', text: 'De esta alianza solo sabéis esto.' }));
+    else interacciones();
+    return;
+  }
+  const sheets = [['ficha', 'Ficha'], ['descripcion', 'Descripción']].concat(b.magos.length ? [['magi', 'Magi · ' + b.magos.length]] : [], PESTANAS_RECURSOS, [['interacciones', 'Interacciones']]);
   const cur = sheets.some(s => s[0] === tab) ? tab : 'ficha';
   const curT = sheets.find(s => s[0] === cur)[1];
   page.appendChild(h('h1', { class: 'doc-title', text: b.n }));
@@ -246,6 +269,7 @@ function viewBookCov(id, tab) {
   page.appendChild(h('div', { class: 'tabs-wrap' }, tabs));
   scrollHint(tabs, tabs.querySelector('[aria-current="page"]'));
   page.appendChild(content);
+  if (cur === 'interacciones') { interacciones(); return; }
   content.appendChild(h('h2', { class: 'sheet-h', text: curT.replace(/ · \d+$/, '') }));
   // its library and Build Points, kept by the saga in a document with its name (alianzarecursos.js)
   if (PESTANAS_RECURSOS.some(x => x[0] === cur)) { viewRecursos(content, cur, { n: b.n, trib: b.trib }); return; }

@@ -24,6 +24,27 @@ const TIEMPOS = [['0', 'Unas semanas'], ['1', 'Unos días'], ['3', 'Ese mismo d�
 const RIESGOS = [['0', 'Ningún riesgo (dado simple)', 0], ['1', 'Reputación o ridículo (un dado de pifia)', 1], ['3', 'Herido o cárcel (tres dados de pifia)', 3], ['6', 'Puede acabar muerto (cinco dados de pifia)', 5]];
 const pifias = { 0: 0, 1: 1, 3: 3, 6: 5 };
 
+/* ---------- las cuentas, que usa también «La red de espías» (espias.js) */
+/* los campos de la Tabla de Resistencia (p. 196); corto: cómo se apunta entre los recursos del agente */
+const CAMPOS_RESISTENCIA = [{ k: 'c', l: 'Clase social', op: CLASES }, { k: 'dm', l: 'Defectos mayores que incomodan al superior (−3 cada uno)', v: 0, min: 0 }, { k: 'dn', l: 'Defectos menores que incomodan al superior (−1 cada uno)', v: 0, min: 0 },
+  { k: 'co', l: 'Lo coaccionas con un Defecto menor (−6)', chk: true }, { k: 'he', l: 'Habilidades extraordinarias, de 6 o más (+1)', v: 0, min: 0, corto: 'Habilidades extraordinarias' }, { k: 'hx', l: 'Habilidades excepcionales, de 8 o más (+3)', v: 0, min: 0, corto: 'Habilidades excepcionales' },
+  { k: 'vm', l: 'Virtudes menores generales o sobrenaturales (+1)', v: 0, min: 0, corto: 'Virtudes menores' }, { k: 'vM', l: 'Virtudes mayores generales o sobrenaturales (+3)', v: 0, min: 0, corto: 'Virtudes mayores' },
+  { k: 'ar', l: 'Sirve a una alianza rival (+9)', chk: true, corto: 'alianza rival' }, { k: 's', l: 'Subalternos', op: [['0', 'Ninguno'], ['1', 'Hasta media docena (+1)'], ['3', 'Muchos: hasta dos docenas (+3)']], corto: 'subalternos' }, { k: 'du', l: 'Defectos menores útiles (+1)', v: 0, min: 0, corto: 'Defectos útiles' }];
+function resistenciaDe(v) {
+  const rec = v.he + v.hx + v.vm + v.vM + (v.ar ? 1 : 0) + (Number(v.s) ? 1 : 0) + v.du, bono = rec > 6 ? 9 : rec > 3 ? 6 : 0;
+  const bruto = Number(v.c) - 3 * v.dm - v.dn - (v.co ? 6 : 0) + v.he + 3 * v.hx + v.vm + 3 * v.vM + (v.ar ? 9 : 0) + Number(v.s) + v.du + bono;
+  return { rec: rec, bono: bono, bruto: bruto, fin: Math.max(1, bruto) };
+}
+/* puntos de experiencia de agencia: bajar un nivel de Resistencia cuesta la que tiene; subir el Compromiso al nivel n cuesta n. x: lo que sobra */
+function bajaResistencia(r, x) {
+  while (r > 0 && x >= r) { x -= r; r--; }
+  return { r: r, x: x };
+}
+function subeCompromiso(c, x, tope) {
+  while (c < tope && x >= c + 1) { x -= c + 1; c++; }
+  return { c: c, x: x };
+}
+
 /* ---------- las calculadoras de cada sección */
 const CALC = {
   agentes: () => [
@@ -45,19 +66,14 @@ const CALC = {
         linea('Necesitas en el dado de estrés:', falta <= 0 ? 'nada: ya lo superas con cualquier resultado.' : falta + ' o más.')] };
     }),
     calc('Bajar la Resistencia con puntos de experiencia de agencia', [{ k: 'r', l: 'Resistencia actual del futuro agente', v: 3, min: 0 }, { k: 'x', l: 'Puntos de experiencia de agencia', v: 5, min: 0 }], v => {
-      let r = v.r, x = v.x;
-      while (r > 0 && x >= r) { x -= r; r--; }
+      const { r, x } = bajaResistencia(v.r, v.x);
       return { base: null, lineas: [linea('Resistencia resultante:', String(r) + (r === 0 ? ' (el agente se rinde; hace falta un Compromiso de +1 como mínimo para usarlo).' : '.')), linea('Puntos sobrantes:', String(x) + '.'),
         nota('Bajar un nivel de Resistencia cuesta tantos puntos como la Resistencia que tiene: de +5 a +4 harán falta cinco puntos.')] };
     })
   ],
   utilizar: () => [
-    calc('Resistencia de un futuro agente', [{ k: 'c', l: 'Clase social', op: CLASES }, { k: 'dm', l: 'Defectos mayores que incomodan al superior (−3 cada uno)', v: 0, min: 0 }, { k: 'dn', l: 'Defectos menores que incomodan al superior (−1 cada uno)', v: 0, min: 0 },
-      { k: 'co', l: 'Lo coaccionas con un Defecto menor (−6)', chk: true }, { k: 'he', l: 'Habilidades extraordinarias, de 6 o más (+1)', v: 0, min: 0 }, { k: 'hx', l: 'Habilidades excepcionales, de 8 o más (+3)', v: 0, min: 0 },
-      { k: 'vm', l: 'Virtudes menores generales o sobrenaturales (+1)', v: 0, min: 0 }, { k: 'vM', l: 'Virtudes mayores generales o sobrenaturales (+3)', v: 0, min: 0 },
-      { k: 'ar', l: 'Sirve a una alianza rival (+9)', chk: true }, { k: 's', l: 'Subalternos', op: [['0', 'Ninguno'], ['1', 'Hasta media docena (+1)'], ['3', 'Muchos: hasta dos docenas (+3)']] }, { k: 'du', l: 'Defectos menores útiles (+1)', v: 0, min: 0 }], v => {
-      const rec = v.he + v.hx + v.vm + v.vM + (v.ar ? 1 : 0) + (Number(v.s) ? 1 : 0) + v.du, bono = rec > 6 ? 9 : rec > 3 ? 6 : 0;
-      const bruto = Number(v.c) - 3 * v.dm - v.dn - (v.co ? 6 : 0) + v.he + 3 * v.hx + v.vm + 3 * v.vM + (v.ar ? 9 : 0) + Number(v.s) + v.du + bono, fin = Math.max(1, bruto);
+    calc('Resistencia de un futuro agente', CAMPOS_RESISTENCIA, v => {
+      const { rec, bono, bruto, fin } = resistenciaDe(v);
       return { base: null, lineas: [linea('Resistencia:', String(fin) + (bruto < 1 ? ' (el mínimo es 1; la suma da ' + bruto + ').' : '.')),
         linea('Recursos contados:', rec + (bono ? ' (más de ' + (rec > 6 ? 'seis' : 'tres') + ': ' + sg(bono) + ').' : '.')),
         v.co ? nota('El agente odia al superior, que gana el Defecto Subordinados Complicados solo para este agente.') : null].filter(Boolean) };
@@ -73,8 +89,7 @@ const CALC = {
   ],
   mantener: () => [
     calc('Aumentar el Compromiso con puntos de experiencia de agencia', [{ k: 'c', l: 'Compromiso actual', v: 2, min: 0 }, { k: 'x', l: 'Puntos de experiencia de agencia', v: 3, min: 0 }, { k: 'd', l: 'Los puntos son de dinero (máximo +3)', chk: true }], v => {
-      let tot = v.c * (v.c + 1) / 2 + v.x, n = 0;
-      while ((n + 1) * (n + 2) / 2 <= tot) n++;
+      const n = subeCompromiso(v.c, v.x, Infinity).c;
       const tope = v.d ? 3 : 6, fin = Math.min(n, Math.max(tope, v.c));
       return { base: null, lineas: [linea('Compromiso resultante:', sg(fin) + (n > fin ? ' (el máximo es +' + tope + (v.d ? ' con dinero' : '') + ').' : '.')),
         nota('Se usa la misma progresión que las Artes (ArM5, pág. 62): subir al nivel n cuesta n puntos, contando desde el Compromiso actual. El máximo es +6, y con dinero solo se llega a +3.')] };
@@ -123,4 +138,4 @@ function viewAgencias(k) {
   }).catch(() => { area.replaceChildren(h('p', { class: 'warn', text: 'No se pudo cargar el texto de las Agencias (data/agencias.json).' })); });
 }
 
-export { viewAgencias };
+export { viewAgencias, bajaResistencia, CAMPOS_RESISTENCIA, ENCARGOS, resistenciaDe, RIESGOS, subeCompromiso, TIEMPOS };

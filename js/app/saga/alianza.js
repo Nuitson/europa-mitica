@@ -15,6 +15,7 @@ import { fichaArchivo, sagaCov, sagaTrib, TRIBUNALES, tribName, tribTitle } from
 import { auraCtx as sagaAura, ctxId, docAjena, enCtx, esAjena, sedeCtx, usaAjena, auraTapada, regioTxt } from './alianzactx.js';
 import { basico, calcFin, calcHab, generar, graficoHabitantes, hojasDe, movimientos, nivelVida, hojasDesdeArchivo, limpiaHojas, normalizaHojas, viewHoja } from './alianzahojas.js';
 import { detalleSituacion } from '../situacion.js';
+import { veAl } from './visitas.js';
 import { FONDOS, fondoDe, pcCapacidad, pcEditor, pcFila, pcFondos, pcProblemas, pcTotal } from './pcedit.js';
 import { hbActive, hbPregen, hbPregenData } from './homebrew.js';
 import { imprimirFicha } from './hojasimp.js';
@@ -391,10 +392,10 @@ async function guarda(f, extra, msg, cid) {
 const RELACIONES = [['', '— Sin definir —'], ['aliada', 'Aliada'], ['rival', 'Rival'], ['vasalla', 'Vasalla'], ['protectora', 'Protectora'], ['enemiga', 'Enemiga'], ['neutral', 'Neutral'], ['desconocida', 'Desconocida']];
 const ESTADOS_AL = [['activa', 'Activa'], ['declive', 'En declive'], ['ruinas', 'En ruinas'], ['desaparecida', 'Desaparecida']];
 const relTxt = k => (RELACIONES.find(x => x[0] === k && k) || [])[1] || '';
-function datosAjena(d, can) {
+function datosAjena(d, can, gente) {   // gente: whether its inhabitants are seen
   const est = (ESTADOS_AL.find(x => x[0] === (d.estadoAl || 'activa')) || [])[1];
   // the magi of its sheet of inhabitants (the editor's tab «Habitantes») and the old list, without repeating
-  const deHoja = (((d.ficha || {}).hab || {}).personas || []).filter(p => p && p.g === 'consejo' && String(p.n || '').trim()).map(p => [p.n, String(p.ocu || '').replace(/^Magus( de )?/, '')]);
+  const deHoja = (gente ? ((d.ficha || {}).hab || {}).personas || [] : []).filter(p => p && p.g === 'consejo' && String(p.n || '').trim()).map(p => [p.n, String(p.ocu || '').replace(/^Magus( de )?/, '')]);
   const magi = deHoja.concat((d.magi || []).filter(m => m && m[0] && !deHoja.some(x => norm(x[0]) === norm(m[0]))));
   // its rows go in the data of the head of the sheet; the text on why it matters, under the title; the master's notes, with the notes
   return { filas: [['Relación con la saga', relTxt(d.relacion)], ['Estado', d.estadoAl && d.estadoAl !== 'activa' ? est : ''], ['Magi', d.nmagi ? 'Unos ' + d.nmagi : ''],
@@ -545,8 +546,14 @@ function viewFicha(tab, id, ext) {
   // (its power level and its points, those of the package it was made from, when its sheet has none)
   const fR = AJ ? Object.assign({}, f, { pc: (recA.pc || []).map(r => r.slice(0, 3)), poder: f.poder || recA.poder || '', presupuesto: f.presupuesto || { debil: 200, media: 800, poderosa: 2000 }[recA.nivel] || '' }) : f, niv = nivelDe(fR);
   if (tab === 'finanzas') tab = 'tesoreria';   // the old sheet of Finanzas is now part of «Tesorería»
-  const HJ = hojasDe().concat((ext && ext.tabs) || [], !AJ && hayReglas('alianza') ? [['senorio', 'Señorío']] : []);   // «Señorío»: the optional rules switched on that a covenant with lands uses
-  const cur = HJ.some(x => x[0] === tab) ? tab : 'ficha', curT = HJ.find(x => x[0] === cur)[1];
+  // what a player does not see of another covenant (visitas.js): its tab is not there, nor its data in the head; the Build Points, never
+  const vela = AJ && S.owner !== true, ve = k => !vela || veAl(id, k);
+  const HJ = hojasDe().concat((ext && ext.tabs) || [], !AJ && hayReglas('alianza') ? [['senorio', 'Señorío']] : [])   // «Señorío»: the optional rules switched on that a covenant with lands uses
+    .filter(([k]) => !vela || k === 'ficha' || k === 'interacciones' || (k === 'sob' ? ve('sob') || ve('aura') : k === 'vt' ? ve('ventajas') || ve('trabas') : k !== 'recursos' && ve(k)));
+  // («Ventajas» and «Trabas» are revealed apart: with only one, its sheet is only of that kind)
+  const solo = !vela ? '' : ve('ventajas') && !ve('trabas') ? 'Ventaja' : ve('trabas') && !ve('ventajas') ? 'Traba' : '';
+  const tituloVT = solo ? solo + 's' : 'Ventajas y Trabas';
+  const cur = HJ.some(x => x[0] === tab) ? tab : 'ficha', curT = cur === 'vt' ? tituloVT : HJ.find(x => x[0] === cur)[1];
   const tiempoDe = () => (AJ ? f.tiempo : tiempoAlianza());
   page.appendChild(sagaCrumbs((AJ ? [['Otras alianzas', '#otras-alianzas'], [c.n, cur === 'ficha' ? null : base]] : [['Alianza Principal', null], ['Ficha', cur === 'ficha' ? null : base]]).concat(cur === 'ficha' ? [] : [[curT, null]])));
   // the editor's button, the main one of the page: at the right of the title, in every sheet
@@ -554,9 +561,9 @@ function viewFicha(tab, id, ext) {
     can ? h('button', { type: 'button', class: 'btn doc-editar', title: 'Abre el editor de la alianza', onclick: () => import('./creadoralianza.js').then(m => m.abrirCreador({ id: AJ ? id : 'propia' })) }, 'Editar la alianza') : null].filter(Boolean)));
   document.title = (cur === 'ficha' ? (AJ ? 'Ficha de ' + c.n : 'Ficha') : curT + ' de ' + c.n) + ' — Europa Mítica';
   page.appendChild(h('div', { class: 'doc-meta' }, [h('span', { text: tribTitle(trib) }), f.fundada ? h('span', { text: 'Fundada en ' + f.fundada }) : null,
-    f.estacion ? h('span', { text: 'Estación de ' + f.estacion.toLowerCase() }) : null, fR.pc.length || f.poder ? h('span', { text: 'Poder ' + niv.n[0].toLowerCase() }) : null]));
+    f.estacion ? h('span', { text: 'Estación de ' + f.estacion.toLowerCase() }) : null, !vela && (fR.pc.length || f.poder) ? h('span', { text: 'Poder ' + niv.n[0].toLowerCase() }) : null]));
   const tabs = h('div', { class: 'tabs tabs-filas', role: 'navigation', 'aria-label': 'Hojas de la ficha de ' + c.n },
-    HJ.map(([k, t]) => h('a', { class: 'tab', href: base + (k === 'ficha' ? '' : '--' + k), 'aria-current': k === cur ? 'page' : null, text: t })));
+    HJ.map(([k, t]) => h('a', { class: 'tab', href: base + (k === 'ficha' ? '' : '--' + k), 'aria-current': k === cur ? 'page' : null, text: k === 'vt' ? tituloVT : t })));
   page.appendChild(h('div', { class: 'tabs-wrap' }, tabs));
   // (the sheets go in rows, not in a line that scrolls sideways)
   // what the editor shows of the covenant, here as well: the warnings of each part, its characters, laboratories, sources, spells and charts, and its library
@@ -564,11 +571,11 @@ function viewFicha(tab, id, ext) {
     abre: pestana => import('./creadoralianza.js').then(m => m.abrirCreador({ id: AJ ? id : 'propia', _paso: pestana })) };
   const secVT = content => {
   // Ventajas y Trabas
-  content.appendChild(h('h2', { class: 'sheet-h hoja-h', text: 'Ventajas y Trabas' }));
+  content.appendChild(h('h2', { class: 'sheet-h hoja-h', text: tituloVT }));
   if (!D) content.appendChild(h('p', { class: 'note', text: 'Cargando las Ventajas y Trabas de «Alianzas»…' }));
-  else if (!f.vt.length) content.appendChild(h('p', { class: 'note', text: can ? 'Sin Ventajas ni Trabas todavía: elígelas con «Ventajas y Trabas».' : 'El máster aún no ha elegido las Ventajas y Trabas de la alianza.' }));
+  else if (!f.vt.length) content.appendChild(h('p', { class: 'note', text: solo ? 'Sin ' + tituloVT + '.' : can ? 'Sin Ventajas ni Trabas todavía: elígelas con «Ventajas y Trabas».' : 'El máster aún no ha elegido las Ventajas y Trabas de la alianza.' }));
   else {
-    vtVista(f).forEach(e => content.appendChild(e));
+    vtVista(f, { solo: solo }).forEach(e => content.appendChild(e));
     content.appendChild(h('p', { class: 'fh', text: 'Pulsa una para leer su resumen y, debajo, el texto completo del libro.' }));
     if (f.enJuego) content.appendChild(h('p', { class: 'fh', text: 'Desde ' + f.enJuego + ' la alianza gana y pierde Ventajas y Trabas con el juego: solo tenían que estar compensadas al crearla.' }));
     const lic = licencia(); if (lic) content.appendChild(lic);
@@ -578,7 +585,7 @@ function viewFicha(tab, id, ext) {
   if (f.vtHist.length) {
     content.appendChild(h('h3', { text: 'Cambios en juego' }));
     const H = f.vtHist.slice().sort((x, y) => (numv(x.a) - numv(y.a)) || (numv(x.e) - numv(y.e)));
-    content.appendChild(R.grid({ head: ['Cuándo', 'Qué pasa', 'Ventaja o Traba', 'Nota'], body: H.map(x => [sname(numv(x.a), numv(x.e) || 1), x.q === 'pierde' ? 'La pierde' : 'La gana', x.n + ' (' + x.tipo + ' ' + x.valor + ')', x.nota || '']) }));
+    content.appendChild(R.grid({ head: ['Cuándo', 'Qué pasa', solo || 'Ventaja o Traba', 'Nota'], body: H.map(x => [sname(numv(x.a), numv(x.e) || 1), x.q === 'pierde' ? 'La pierde' : 'La gana', x.n + ' (' + x.tipo + ' ' + x.valor + ')', x.nota || '']) }));
   }
   };
   const secPC = content => {
@@ -626,9 +633,9 @@ function viewFicha(tab, id, ext) {
         content.appendChild(R.h3({ x: c }));
         content.appendChild(galeriaFiltrada(rows.map(r => {
           const x = AJ ? { texto: String(r[1] || ''), pts: numv(r[2]) } : pcFila(r), txt = x.falta ? String(r[1] || c) + ' (ya no existe)' : x.texto || String(r[1] || c), b = x.libro || null;
-          return { v: { Nombre: txt, Puntos: x.coste != null ? x.coste : x.pts || 0, Tema: b ? b.tema : '', Nivel: b ? b.nivel : x.nivel || '', Calidad: b ? b.calidad : '' },
-            card: tarjetaImg(miniFila(r, ctx, 'img-l'), txt, x.coste != null ? 'no cuesta puntos' : (x.pts || 0) + (x.pts === 1 ? ' punto' : ' puntos'), null, AJ || x.falta ? '' : c === 'Vis' ? (/^f/.test(String(r[4] || '')) ? '#vis--fuentes' : '#vis') : x.href) };
-        }), [{ k: 'Nombre', t: 'texto' }, { k: 'Tema', l: 'Arte o habilidad', t: 'lista' }, { k: 'Nivel', t: 'num' }, { k: 'Calidad', t: 'num' }, { k: 'Puntos', t: 'num' }]));
+          return { v: { Nombre: txt, Puntos: vela ? '' : x.coste != null ? x.coste : x.pts || 0, Tema: b ? b.tema : '', Nivel: b ? b.nivel : x.nivel || '', Calidad: b ? b.calidad : '' },
+            card: tarjetaImg(miniFila(r, ctx, 'img-l'), txt, vela ? '' : x.coste != null ? 'no cuesta puntos' : (x.pts || 0) + (x.pts === 1 ? ' punto' : ' puntos'), null, AJ || x.falta ? '' : c === 'Vis' ? (/^f/.test(String(r[4] || '')) ? '#vis--fuentes' : '#vis') : x.href) };
+        }), [{ k: 'Nombre', t: 'texto' }, { k: 'Tema', l: 'Arte o habilidad', t: 'lista' }, { k: 'Nivel', t: 'num' }, { k: 'Calidad', t: 'num' }].concat(vela ? [] : [{ k: 'Puntos', t: 'num' }])));
       });
     }
   }
@@ -649,21 +656,20 @@ function viewFicha(tab, id, ext) {
     // (the saga's own covenant has its vis in its own page: vispagina.js)
     let masVis = h('p', { class: 'fh' }, h('a', { href: '#vis', text: 'Abrir el vis de la alianza' }));
     if (AJ) { const hoja = h('div'); viewHoja('vis', hoja, f, can, vtS, GH, c.n); masVis = h('details', { class: 'sob-mas' }, [h('summary', { text: 'Hoja de vis completa: reserva por Arte y fuentes' }), hoja]); }
-    const secciones = [
-      sec('Aura y regio', [caAura], 'aura'),
+    const secciones = (ve('aura') ? [sec('Aura y regio', [caAura], 'aura')] : []).concat(ve('sob') ? [
       sec('Vis', [grafVis || h('p', { class: 'note', text: 'Sin vis todavía.' }), masVis], 'vis'),
-      sec('Fuentes de vis y hechizos permanentes', [tarjetasVis(fR, ctxF)], 'fuentes')];
-    const rb = h('div'); secRecur(rb, k => /^(Vis|Objetos encantados)$/.test(k));
+      sec('Fuentes de vis y hechizos permanentes', [tarjetasVis(fR, ctxF)], 'fuentes')] : []);
+    const rb = h('div'); if (ve('sob')) secRecur(rb, k => /^(Vis|Objetos encantados)$/.test(k));
     const hr = rb.querySelector('h2'); if (hr) hr.remove();
     if (rb.children.length) { const b = sec('Vis en bruto y objetos encantados', [rb], 'objetos'); secciones.push(b); }
     // the way to each part
     caja.appendChild(h('nav', { class: 'sob-nav', 'aria-label': 'Partes de lo sobrenatural' }, secciones.map(b => h('button', { type: 'button', class: 'sob-chip', onclick: () => b.scrollIntoView({ behavior: 'smooth', block: 'start' }), text: b.querySelector('h2').textContent })).concat(ir('Sobrenatural') || [])));
     secciones.forEach(b => caja.appendChild(b));
     if (parte) {
-      const b = secciones.find(x => x.dataset.sob === parte), det = parte === 'vis' ? b.querySelector('details.sob-mas') : null;
+      const b = secciones.find(x => x.dataset.sob === parte), det = b && parte === 'vis' ? b.querySelector('details.sob-mas') : null;
       if (det) det.open = true;
       // (once on arriving, not each time the page is drawn again)
-      if (S.status === 'ready' && IDO !== location.hash) { IDO = location.hash; setTimeout(() => { if (b.isConnected) b.scrollIntoView({ block: 'start' }); }, 60); }
+      if (b && S.status === 'ready' && IDO !== location.hash) { IDO = location.hash; setTimeout(() => { if (b.isConnected) b.scrollIntoView({ block: 'start' }); }, 60); }
     }
   };
   const secIngresos = caja => { nodos(() => fuentesIngresos(fR, ctxF))(caja); secRecur(caja, k => /^Dinero$/.test(k)); };
@@ -713,7 +719,7 @@ function viewFicha(tab, id, ext) {
   // where it is: the place, its coordinates (they set the sky of the master's screen, master.js) and the Google Maps link
   const co = coordsDe(f.coords) || coordsDe(f.mapa), url = mapaUrl(f.mapa) || (co ? mapaUrl(co.lat + ',' + co.lon) : '');
   const mapa = url ? h('a', { href: url, target: '_blank', rel: 'noopener noreferrer', class: 'cov-mapa', text: 'Ver en Google Maps' }) : null;
-  const aj = AJ ? datosAjena(dA, can) : { filas: [], porque: '', notasM: '' };
+  const aj = AJ ? datosAjena(dA, can, ve('habitantes')) : { filas: [], porque: '', notasM: '' };
   const dl = [['Año actual', sname(a, e)], ['Fundada', f.fundada ? String(f.fundada) : ''], ['Estación de la fundación', f.estacion || ''], ['Lugar', f.lugar || mapa ? [f.lugar || '', f.lugar && mapa ? ' · ' : '', mapa] : ''],
     ['Asentada en', sedeCtx().lugar], ['Coordenadas', co ? coordsTxt(co) : ''], ['Tribunal', tribName(trib).replace(/^(el|los) /, '')],
     ['Condiciones de vida', 'Magi ' + sg(vida.magi.mod) + ' · Compañeros ' + sg(vida.comp.mod) + ' · Grogs ' + sg(vida.grogs.mod)],
@@ -722,7 +728,9 @@ function viewFicha(tab, id, ext) {
     ['Recursos de partida', AJ && PAQUETES[(recA || {}).nivel] ? PAQUETES[recA.nivel].n : ''],
     ['Nivel de poder', fR.pc.length || f.poder ? niv.n[0] + (f.poder ? '' : ' (según los puntos repartidos)') : ''],
     ['Puntos de Construcción', fR.pc.length || numv(fR.presupuesto) ? niv.tot + (numv(fR.presupuesto) ? ' de ' + numv(fR.presupuesto) : '') : ''],
-    ['Etiquetas', AJ ? (dA.etiquetas || []).join(', ') : '']].concat(aj.filas).filter(x => Array.isArray(x[1]) || String(x[1]).trim());
+    ['Etiquetas', AJ ? (dA.etiquetas || []).join(', ') : '']].concat(aj.filas).filter(x => Array.isArray(x[1]) || String(x[1]).trim())
+    .filter(([k]) => !vela || !(/^(Recursos de partida|Nivel de poder|Puntos de Construcción)$/.test(k) || (k === 'Condiciones de vida' && !(ve('habitantes') && ve('tesoreria'))) || (k === 'Lealtad predominante' && !ve('habitantes')) || (k === 'Asentada en' && !ve('aura'))));
+  if (vela && !(dA.ve || []).length) content.appendChild(h('p', { class: 'note', text: 'De esta alianza solo sabéis esto.' }));
   if (acts.length) content.appendChild(h('div', { class: 'hoja-strip' }, h('div', { class: 'actions' }, acts)));
   if (aj.porque) content.appendChild(h('p', { class: 'doc-blurb', text: aj.porque }));
   content.appendChild(h('div', { class: 'hoja-head con-img aura-glow', style: '--aura:' + (auraTapada() ? 0 : 1) * Math.max(0, Math.min(10, sagaAura())) }, [
@@ -735,12 +743,12 @@ function viewFicha(tab, id, ext) {
         return guarda(g, null, img ? 'Foto cambiada' : 'Foto quitada', cid);
       });
     })()),
-    h('div', { class: 'hoja-mods' }, [big('Aura', auraTapada() ? '?' : AURA_TIPOS.find(x => x[0] === sedeCtx().tipo)[1] + ' ' + sagaAura()), big('Regio', regioTxt(f.aura.regio) || '—'), big('Aegis', f.aegis || '—')]),
+    h('div', { class: 'hoja-mods' }, [big('Aura', auraTapada() ? '?' : AURA_TIPOS.find(x => x[0] === sedeCtx().tipo)[1] + ' ' + sagaAura()), big('Regio', ve('aura') ? regioTxt(f.aura.regio) || '—' : '?'), big('Aegis', f.aegis || (ve('sob') ? '—' : '?'))]),
     h('div', { class: 'hoja-datos' }, [h('dl', { class: 'hoja-dl' }, [].concat(...dl.map(([x, v]) => [h('dt', { class: 'lab', text: x }), Array.isArray(v) ? h('dd', null, v.filter(Boolean)) : h('dd', { text: v })]))),
       h('div', { class: 'hoja-aura' }, (() => { if (auraTapada()) return h('div', { class: 'av', html: DESCONOCIDA }); const g = auraVis(); g.update({ nivel: sagaAura(), tipo: f.aura.tipo || 'magica', enRegio: !!f.aura.enRegio, regiones: f.aura.regiones || [] }); return g.el; })())])]));
   // the warnings, all in one style (the ones of the editor, with the button that mends them); to those, what the rules of the Boons and Hooks and of the
   // Build Points say that they do not (the balance and the points left are already there)
-  { const r = revisa(fR), dup = /^(Las (Trabas|Ventajas) pasan de|Quedan .* sin repartir|Se reparten .* solo tiene)/;
+  if (!vela) { const r = revisa(fR), dup = /^(Las (Trabas|Ventajas) pasan de|Quedan .* sin repartir|Se reparten .* solo tiene)/;
     const extra = r.errores.filter(t => !dup.test(t)).map(t => ({ n: 'error', tit: 'Contra las reglas', txt: t, sec: null }))
       .concat(r.avisos.filter(t => !dup.test(t)).map(t => ({ n: 'aviso', tit: 'Por hacer', txt: t, sec: null })));
     const av = avisosNodos(fR, ctxF, extra); if (av) content.appendChild(av); }
@@ -1225,8 +1233,10 @@ async function aplicaPregen(o) {
    book's text); also the covenant editor's tab «Recursos» */
 /* opts.anade(tipo): the editor's version: the three columns always, each with its own button at the end to choose more of that kind */
 function vtVista(f, opts) {
-  const out = [balanceEl(f.vt)];
-  const av = avisos(f.vt);
+  // (a player who only sees one kind of another covenant: nothing that hints at the other, opts.solo)
+  const solo = opts && opts.solo;
+  const out = solo ? [] : [balanceEl(f.vt)];
+  const av = solo ? [] : avisos(f.vt);
   if (av.length) out.push(h('ul', { class: 'cov-av' }, av.map(t => h('li', { text: t }))));
   const cols = h('div', { class: 'cov-cols' });
   const anade = opts && opts.anade;

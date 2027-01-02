@@ -1,5 +1,10 @@
-/* «Interacciones» de las demás alianzas (covenant.js → la ficha de alianza.js, como pestaña extra):
-   - La tabla de los personajes de los jugadores (magi y compañeros, sin PNJ) con lo que el máster marca de cada uno en esa alianza:
+/* «Interacciones» de las demás alianzas (covenant.js → la ficha de alianza.js, como pestaña extra), en subpestañas (se recuerda la elegida en cada alianza):
+   «Visión», «Visitas y comercio» y «Espiar». El jugador que no tiene nada revelado de la alianza solo ve «Espiar»; en las alianzas de los
+   libros de Tribunal, el jugador también.
+   - «Espiar»: «La red de espías» (espias.js).
+   - «Visión» (del máster): un botón por cada parte de la alianza (visitas.js, VISION) para revelarla a los jugadores o volver a ocultarla; se
+     guarda al momento en alianzas/{id}.ver = { clave: true }. Lo filtra el servidor; los Puntos de Construcción no los ven nunca.
+   - «Visitas y comercio»: la tabla de los personajes de los jugadores (magi y compañeros, sin PNJ) con lo que el máster marca de cada uno en esa alianza:
      si está de visita y si tiene acceso a su Aegis, su biblioteca y su laboratorio. Se guarda en alianzas/{id}.inter =
      { idDelPersonaje: { visita, aegis, bib, lab } } (solo lo marcado). Los jugadores la ven sin poder cambiarla.
    Reglas: un personaje no puede estar de visita en dos alianzas a la vez; Aegis, biblioteca y laboratorio piden la visita (solo el
@@ -15,6 +20,9 @@ import { canWrite, curSeason, esMagico, numv } from './rules.js';
 import { contabilidad } from './seasons.js';
 import { libroDoc, libroLabel, precioLibro } from './libros.js';
 import { retratoDe } from './imagenes.js';
+import { verDe, VISION } from './visitas.js';
+import { ICONOS } from './iconos.js';
+import { viewEspiar } from './espias.js';
 
 const COLS = [['visita', '¿Está de visita?'], ['aegis', 'Aegis'], ['bib', 'Biblioteca'], ['lab', 'Laboratorio']];
 const esMaster = () => S.owner === true && canWrite();
@@ -60,6 +68,30 @@ async function aplica(c, cambios) {
   }
   if (await dbWrite(() => S.db.doc('alianzas/' + c.id).update(stamp({ inter: inter })), msg)) localPut('al', c.id, Object.assign({}, d, { inter: inter }));
   else sagaChanged();
+}
+
+/* ---------- «Visión»: what the players see of this covenant */
+function visionSec(c, d) {
+  const ver = verDe(d.ver), todo = VISION.every(([k]) => ver[k]);
+  const guardaVer = async (v, msg) => {
+    const x = S.al[c.id];
+    if (!x) { toast('Esta alianza ya no está en la saga.'); return; }
+    if (await dbWrite(() => S.db.doc('alianzas/' + c.id).update(stamp({ ver: v })), msg)) localPut('al', c.id, Object.assign({}, x, { ver: v }));
+    else sagaChanged();
+  };
+  const pon = (k, t) => {
+    const v = verDe((S.al[c.id] || {}).ver);
+    if (v[k]) delete v[k]; else v[k] = true;
+    guardaVer(v, 'Los jugadores ' + (v[k] ? 'ven ahora: ' : 'ya no ven: ') + t + ' de ' + c.n);
+  };
+  const boton = ([k, t, ic]) => h('button', { type: 'button', class: 'vis-b', 'aria-pressed': String(!!ver[k]), disabled: canWrite() ? null : true, onclick: () => pon(k, t) },
+    [h('span', { class: 'vis-ic', 'aria-hidden': 'true', html: ICONOS[ic] || '' }), h('span', null, [h('b', { text: t }), h('small', { text: ver[k] ? 'Visible' : 'Oculto' })])]);
+  const sec = h('section', { class: 'sh-sec vis-al', 'aria-label': 'Visión' }, [h('h3', { class: 'sh-h', text: 'Qué ven los jugadores' }),
+    h('div', { class: 'vis-g' }, VISION.map(boton)),
+    h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn ghost', disabled: canWrite() ? null : true, text: todo ? 'Ocultar todo' : 'Mostrar todo',
+      onclick: () => guardaVer(todo ? {} : Object.fromEntries(VISION.map(x => [x[0], true])), 'Los jugadores ' + (todo ? 'ya no ven nada más de ' : 'ven ahora todo de ') + c.n) })),
+    h('p', { class: 'fh', text: 'Los Puntos de Construcción no los ven nunca.' })]);
+  return sec;
 }
 
 /* ---------- «Comerciante»: what is paid, in pounds or in vis */
@@ -245,8 +277,34 @@ function comerciante(c, f, guarda, propia) {
   return menu;
 }
 
+/* the sub-tabs: L = [[key, title, fill(box)]]; the first one unless another was chosen in this covenant (kept while the page is redrawn) */
+const subDe = {};
+function subPestanas(content, c, L) {
+  const grupo = h('div', { class: 'cg-tools', role: 'group', 'aria-label': 'Interacciones con ' + c.n, style: 'margin-bottom:14px' },
+    L.map(([k, t]) => h('button', { type: 'button', class: 'seg', 'data-k': k, onclick: () => show(k) }, t)));
+  const panel = h('div');
+  const show = k => {
+    const [id, , pinta] = L.find(x => x[0] === k) || L[0];
+    subDe[c.id] = id;
+    grupo.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === id)));
+    panel.replaceChildren();
+    pinta(panel);
+  };
+  content.append(grupo, panel);
+  show(subDe[c.id]);
+}
+
 /* the tab: c = { id, n, trib }; f and guarda, its sheet and how it is saved (alianza.js); propia, the name of the saga's covenant */
 function viewInteracciones(content, c, f, guarda, propia) {
+  const d = S.al[c.id] || {}, master = S.owner === true;
+  const espiar = ['espiar', 'Espiar', box => viewEspiar(box, c)];
+  // (a player with nothing revealed of it can only spy on it)
+  if (!master && !(d.ve || []).length) { subPestanas(content, c, [espiar]); return; }
+  const visitas = ['visitas', 'Visitas y comercio', box => viewVisitas(box, c, f, guarda, propia)];
+  subPestanas(content, c, (master ? [['vision', 'Visión', box => box.appendChild(visionSec(c, S.al[c.id] || {}))]] : []).concat([visitas, espiar]));
+}
+
+function viewVisitas(content, c, f, guarda, propia) {
   const d = S.al[c.id] || {}, inter = d.inter || {}, master = esMaster();
   if (master && guarda) content.appendChild(h('div', { class: 'actions' }, comerciante(c, f, guarda, propia || 'vuestra alianza')));
   const J = jugadores();
@@ -302,4 +360,4 @@ function viewInteracciones(content, c, f, guarda, propia) {
   }
 }
 
-export { viewInteracciones };
+export { subPestanas, viewEspiar, viewInteracciones };

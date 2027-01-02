@@ -17,6 +17,7 @@ import { canWrite, curSeason, esMagico, numv, reservaVis, sagaSede } from './rul
 import { auraCtx, enCtx } from './alianzactx.js';
 import { cargar, fichaDe, limpia } from './alianza.js';
 import { imgAlianzaDe, otrasIds, otrasOcultas, sagaCov, sagaTrib, tribTitle } from './covenant.js';
+import { VISION } from './visitas.js';
 import { pcFila } from './pcedit.js';
 import { writeEstado } from './seasons.js';
 
@@ -90,7 +91,8 @@ function plan(idX, lleva) {
   } else { histLlevado = fP.tes.hist.map(x => sin(x, ['pc'])); fP.tes = Object.assign({}, fP.tes, { hist: [] }); }
   aparta('con', Object.keys(S.con));   // (its council's meetings)
   const docP = Object.assign({ relacion: '', porque: '', estadoAl: 'activa', etiquetas: [], nmagi: '', magi: [], notasM: '' }, prin.doc || {},
-    { n: nP, tribunal: sagaTrib(), aura: sagaSede().nivel, fundada: fP.fundada || '', estacion: fP.estacion || '', notas: fP.notas || '', ficha: fP, rec: recP, foto: foto });
+    { n: nP, tribunal: sagaTrib(), aura: sagaSede().nivel, fundada: fP.fundada || '', estacion: fP.estacion || '', notas: fP.notas || '', ficha: fP, rec: recP, foto: foto,
+      ver: Object.fromEntries(VISION.map(x => [x[0], true])) });   // (the players lived in it: they see it whole, visitas.js)
   if (!lleva.bib && E.biblioteca) docP.biblioteca = E.biblioteca;
   ops.push(['alianzas/' + idP, docP], ['alianzas/' + idX, null]);
 

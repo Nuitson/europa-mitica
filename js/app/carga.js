@@ -236,6 +236,7 @@ saga/partidapjs.js
 saga/tiradas.js
 saga/librosnombres.js
 saga/alianzaazar.js
+saga/espias.js
 saga/hechizossaga.js
 objetosalianzas.js
 saga/labiconos.js
@@ -243,6 +244,7 @@ saga/labplanodibujos.js
 saga/sanctumlibro.js
 saga/labdibujoscas.js
 saga/labmuebles.js
+saga/agencias.js
 /* precarga:fin */
 `;
 
