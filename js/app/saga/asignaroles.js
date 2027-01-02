@@ -99,10 +99,54 @@ function aplicaRoles(g, roles, cargos, fns) {
 const FALTAN = [['turba', 'Guerreros', 'grogReq', 'Uno por cada magus'], ['sirvientes', 'Sirvientes', 'sirvReq', 'Según los puntos de habitantes'],
   ['transportistas', 'Transportistas', 'transReq', 'Según los puntos de habitantes']];
 
+// the role of a line as one value («companeros:turba») and as its name
+const claveRol = (g, rol) => (rol ? g + ':' + rol : g);
+const rolTxt = p => (p.g === 'companeros' ? (ROL_COMP.find(r => r[0] && r[0] === p.rol) || ['', 'Compañero'])[1] : p.g === 'consejo' ? 'Magus' : p.g === 'aprendices' ? 'Aprendiz' : p.g === 'animales' ? 'Ser mágico'
+  : (ROL_GROG.find(r => r[0] === (p.g === 'artesanos' ? 'especialistas' : p.g)) || GRUPOS.find(g => g[0] === p.g) || ['', p.g])[1]);
+/* what the sheet of the covenant «a» (alianzas()) says of a character: { fila: its line, or none; rol, cargos: [names], fn } */
+function enAlianza(a, id, pj) {
+  const fila = filaDe(personas(a), id, pj) || null, esp = ((a.ficha || {}).hab || {}).esp || {};
+  // (an office of another covenant keeps the name, not the link)
+  const cargos = ESP.filter(([k]) => { const r = esp[k] || {}; return r.pj ? r.pj === id : !!a.id && sinTilde(r.n) !== '' && sinTilde(r.n) === sinTilde(pj.nombre); }).map(e => e[1]);
+  return { fila: fila, rol: fila ? rolTxt(fila) : '', cargos: cargos, fn: fila && ROLES_VT[fila.vtRol] ? ROLES_VT[fila.vtRol][0] : '' };
+}
+
+/* writes in the sheet of the covenant cid what is chosen (aplicaRoles), with the Build Points of the specialists: the save of the window and
+   of the field «Rol en la alianza» of the editor. ponPc: as in openAsignar. → { magos: a new magus came in }, or null if not saved */
+async function guardaRoles({ cid, roles, cargos, fns, ponPc }) {
+  cid = cid || null;
+  roles = roles || []; cargos = cargos || []; fns = fns || [];
+  let pcDe = null;
+  try { await cargar(); pcDe = (await import('./generapj.js')).pcEspecialista; } catch (e) { toast('No se ha podido guardar. Inténtalo de nuevo.'); return null; }
+  // a fresh copy of the sheet: it may have changed meanwhile
+  const g = fichaDe(cid), rec = cid ? (S.al[cid] || {}).rec : null;
+  const pc = cid ? (rec ? (rec.pc || []).slice() : null) : g.pc;
+  const costes = [], nombres = [];
+  let magos = false, tocado = false;
+  aplicaRoles(g, roles, cargos, fns).forEach(({ id, pj, p, nuevo, rol, era, antes }) => {
+    if (nuevo && p.g === 'consejo') magos = true;
+    nombres.push(pj.nombre);
+    // (the Build Points only change with the role: a function or an office on a line it had leaves them as they are)
+    const es = esEsp(p), pts = rol && es ? numv((pcDe(pj) || {}).pts) : 0;
+    if (ponPc) { if (pts > 0 || (rol && era && !es) || (antes && es)) costes.push([p, es ? pts || '' : '', antes]); return; }
+    if (!pc) return;
+    const k = 'pj:' + id;
+    if (antes) pc.forEach((r, i) => { if (r[3] === 'hab:' + antes) { pc[i] = r.slice(); pc[i][3] = k; tocado = true; } });
+    const j = pc.findIndex(r => r[3] === k);
+    if (!es) { if (rol && era && j >= 0) { pc.splice(j, 1); tocado = true; } }
+    else if (j < 0 && pts > 0) { pc.push(['Especialistas', p.n, String(pts), k].concat(cid ? [] : [''])); tocado = true; }
+  });
+  const msg = cargos.length || fns.length ? 'Cambios guardados' : nombres.length === 1 ? nombres[0] + ': rol guardado' : nombres.length + ' roles guardados';
+  if (!(await guarda(g, cid && tocado ? { rec: Object.assign({}, rec, { pc: pc }) } : null, msg, cid))) return null;
+  costes.forEach(([p, pts, antes]) => ponPc(p, pts, antes));
+  return { magos: magos };
+}
+
 /* cid: the covenant (null: the saga's own); n: its name; grupo: the group to open on (consejo, companeros, turba, animales);
+   pj: a character to open on (its group, its card in sight and with the focus);
    ponPc(persona, pts | '', oldName): the creator's Build Points of a specialist (without it, they are written with the sheet);
    hecho({ magos }): after saving (magos: a new magus came in) */
-async function openAsignar({ cid, n, grupo, ponPc, hecho }) {
+async function openAsignar({ cid, n, grupo, pj: deQuien, ponPc, hecho }) {
   cid = cid || null;
   try { await cargar(); } catch (e) { toast('No se han podido cargar los datos de «Alianzas»: prueba otra vez.'); return; }
   const als = alianzas(), al = als.find(a => a.id === cid);
@@ -231,7 +275,8 @@ async function openAsignar({ cid, n, grupo, ponPc, hecho }) {
   pintaCargos();
 
   const cats = CATS.filter(([k]) => gente.some(x => x.cat === k));
-  let filtro = cats.some(c => c[0] === grupo) ? grupo : '', busca = '';
+  const suyo = deQuien ? gente.find(x => x.id === deQuien) : null;
+  let filtro = suyo ? suyo.cat : cats.some(c => c[0] === grupo) ? grupo : '', busca = '';
   const secciones = cats.map(([k, t]) => ({ k: k, el: h('section', null, [h('h3', { text: t }), h('div', { class: 'asig-l' }, gente.filter(x => x.cat === k).map(tarjeta))]) }));
   const nada = h('p', { class: 'note', text: 'Ningún nombre coincide.', hidden: true });
   const filtra = () => {
@@ -256,37 +301,20 @@ async function openAsignar({ cid, n, grupo, ponPc, hecho }) {
     () => (pendientes() ? 'Hay cambios sin guardar.' : ''));
   const caja = [...document.querySelectorAll('.modal')].pop();
   if (caja) { caja.classList.add('asig'); desplegables(caja.querySelector('.modal-b')); }
+  // (after openModal has put the focus on the first field)
+  if (caja && suyo) setTimeout(() => {
+    const b = caja.querySelector('.modal-b');
+    (suyo.el.querySelector('.seg[aria-pressed="true"]') || suyo.el.querySelector('.seg')).focus({ preventScroll: true });
+    b.scrollTop += suyo.el.getBoundingClientRect().top - b.getBoundingClientRect().top - (b.clientHeight - suyo.el.offsetHeight) / 2;
+  }, 80);
 
   ok.addEventListener('click', async () => {
     ok.disabled = true;
-    const lista = [...cambios], deCargo = [...cargos], deFuncion = [...fns];
-    let pcDe = null;
-    try { pcDe = (await import('./generapj.js')).pcEspecialista; } catch (e) { toast('No se ha podido guardar. Inténtalo de nuevo.'); pintaOk(); return; }
-    // a fresh copy of the sheet: it may have changed while the window was open
-    const g = fichaDe(cid), rec = cid ? (S.al[cid] || {}).rec : null;
-    const pc = cid ? (rec ? (rec.pc || []).slice() : null) : g.pc;
-    const costes = [], nombres = [];
-    let magos = false, tocado = false;
-    aplicaRoles(g, lista, deCargo, deFuncion).forEach(({ id, pj, p, nuevo, rol, era, antes }) => {
-      if (nuevo && p.g === 'consejo') magos = true;
-      nombres.push(pj.nombre);
-      // (the Build Points only change with the role: a function or an office on a line it had leaves them as they are)
-      const es = esEsp(p), pts = rol && es ? numv((pcDe(pj) || {}).pts) : 0;
-      if (ponPc) { if (pts > 0 || (rol && era && !es) || (antes && es)) costes.push([p, es ? pts || '' : '', antes]); return; }
-      if (!pc) return;
-      const k = 'pj:' + id;
-      if (antes) pc.forEach((r, i) => { if (r[3] === 'hab:' + antes) { pc[i] = r.slice(); pc[i][3] = k; tocado = true; } });
-      const j = pc.findIndex(r => r[3] === k);
-      if (!es) { if (rol && era && j >= 0) { pc.splice(j, 1); tocado = true; } }
-      else if (j < 0 && pts > 0) { pc.push(['Especialistas', p.n, String(pts), k].concat(cid ? [] : [''])); tocado = true; }
-    });
-    const msg = deCargo.length || deFuncion.length ? 'Cambios guardados' : nombres.length === 1 ? nombres[0] + ': rol guardado' : nombres.length + ' roles guardados';
-    const bien = await guarda(g, cid && tocado ? { rec: Object.assign({}, rec, { pc: pc }) } : null, msg, cid);
-    if (!bien) { pintaOk(); return; }
-    costes.forEach(([p, pts, antes]) => ponPc(p, pts, antes));
+    const r = await guardaRoles({ cid: cid, roles: [...cambios], cargos: [...cargos], fns: [...fns], ponPc: ponPc });
+    if (!r) { pintaOk(); return; }
     cambios.clear(); cargos.clear(); fns.clear();
     close();
-    if (hecho) await hecho({ magos: magos });
+    if (hecho) await hecho(r);
   });
 }
 
@@ -311,4 +339,4 @@ async function cambiaDeAlianza(id, nueva) {
   return true;
 }
 
-export { cambiaDeAlianza, encaja, ES_GROG, esEsp, openAsignar, ROL_COMP, ROL_GROG };
+export { cambiaDeAlianza, catDe, claveRol, DIBUJO, enAlianza, encaja, ES_GROG, esEsp, guardaRoles, opciones, openAsignar, ROL_COMP, ROL_GROG, rolTxt };

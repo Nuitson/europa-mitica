@@ -97,6 +97,8 @@ const DE = {
   estacion: v => ({ ico: deVd(ESTACION[Number(v) - 1] || 'sol') }),
   'estado-partida': v => ({ ico: ico({ preparacion: 'lapiz', curso: 'jugar', terminada: 'hecho' }[v] || 'lapiz') }),
   pj: persona,
+  // the role in the covenant (editor.js): the drawing each option brings
+  'rol-al': (v, t, no, ctl) => { const o = [...ctl.options].find(x => x.value === v); return { ico: figura((o && o.dataset.dib) || 'otros') }; },
   // the function of an inhabitant that a Boon or Hook asks for (reglasalianza.js, ROLES_VT)
   funcion: v => ({ ico: deVd(({ 'ballesteros-v1': 'arco', 'guerreros-veteranos-v1': 'espada', 'jinetes-v1': 'herradura', 'caballeria-pesada-v3': 'herradura', 'criminales-v1': 'capucha', 'soldados-magicos-v3': 'varita',
     'campesinos-g0': 'hoz', 'cazadores-o-marineros-g0': 'arco', 'habitante-de-renombre-v1': 'estrella4', 'informadores-v1': 'ojo', 'refugiado-t1': 'corona', 'residentes-no-humanos-v1': 'huella', 'tradicion-chamanica-v3': 'hierbas', 'espias-t1': 'mascara', 'aliado-local-v1': 'escudo' })[v] || 'persona') }),
@@ -155,7 +157,7 @@ function dibujoDe(ctl, v, t, g, apagada) {
   // a location's aura that is its place's (saga/partidas.js): the place's realm, and which aura that is
   if (v === '' && k === 'aura-ubi') { const d = ([...ctl.options].find(x => x.value === '') || {}).dataset || {}; return { n: base.n, sub: d.sub, ico: d.tipo ? iconoReino(d.tipo) : ico('nada') }; }
   if (v === '' && k === 'maniobra') return { n: base.n.replace(/^—\s*(.+?)\s*—$/, '$1'), ico: ico('espada') };
-  if (v === '') return { n: base.n.replace(/^—\s*(.+?)\s*—$/, '$1'), ico: ico(k === 'estatus' ? 'auto' : k === 'requisito' ? 'mas' : k === 'orden' || ROTULO[norm(ctl.getAttribute('aria-label') || '')] === 'orden' ? 'orden' : 'nada') };
+  if (v === '') return { n: base.n.replace(/^—\s*(.+?)\s*—$/, '$1'), sub: motivo, ico: ico(k === 'estatus' ? 'auto' : k === 'requisito' ? 'mas' : k === 'orden' || ROTULO[norm(ctl.getAttribute('aria-label') || '')] === 'orden' ? 'orden' : 'nada') };
   const a = artOf(v), r = DE[k] || DE[ROTULO[norm(ctl.getAttribute('aria-label') || '')]];
   let o;
   if (r) o = r(v, base.n, apagada, ctl);

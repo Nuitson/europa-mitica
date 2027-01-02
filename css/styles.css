@@ -1715,6 +1715,7 @@ table.lib-t td.num { text-align: right; font-variant-numeric: tabular-nums linin
 .pj-sub { font: italic 400 20px/1.3 var(--f-body); letter-spacing: 0; text-transform: none; color: var(--blood-ink); margin: -4px 0 8px; }
 .doc-meta.pj-meta { font: 400 17px/1.45 var(--f-body); letter-spacing: 0; text-transform: none; color: var(--ink-2); gap: 2px 22px; }
 .doc-meta.pj-meta a { display: inline; font: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.doc-meta.pj-meta .pj-al .lnk { vertical-align: baseline; }
 .doc-meta.pj-meta .badge-cur { font: 500 12px/1 var(--f-ui); letter-spacing: .05em; text-transform: uppercase; align-self: center; }
 .pj-hi .doc-blurb { margin-top: 12px; }
 @media (max-width: 600px) {

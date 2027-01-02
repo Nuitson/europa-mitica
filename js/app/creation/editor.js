@@ -11,7 +11,7 @@ import { retratoPj } from '../saga/imagenes.js';
 import { allSeen, cell, confirmButton, datalist, dbWrite, falta, field, inp, localPut, monogram, pasos, sagaCrumbs, sel, shrinkImage, stamp, statusNote, toast } from '../saga/core.js';
 import { borrarPj } from '../saga/pjfile.js';
 import { ESPECIALES } from '../saga/magiaregla.js';
-import { abCost, abLvl, maeIni, acelerada, costeHab, nivelHab, afHab, afXp, artCost, artLvl, calc, canWrite, catHab, clone, curSeason, entriesOf, esMio, fichaCerrada, guessCat, seccionPj, isRitual, manaHab, multNum, multPx, multTxt, newId, numv, sgn, TXT_RESERVA } from '../saga/rules.js';
+import { abCost, abLvl, maeIni, acelerada, costeHab, nivelHab, afHab, afXp, artCost, artLvl, calc, canWrite, catHab, clone, curSeason, entriesOf, esMio, fichaCerrada, guessCat, seccionPj, isRitual, manaHab, multNum, multPx, multTxt, newId, numv, puede, sgn, TXT_RESERVA } from '../saga/rules.js';
 import { tieneDon, esHermetica, rasgosDeDefectos, LISTAS_DETALLE, detalleOptsHtml, spellCap, pideNota, sobGranted, vdBloqueo, abilityCap, accessOf, ageOf, catOf, CLASE, CLASE_TXT, casaVariantes, creationCheck, DRAFT_KEY, ensureGift, ensureHouse, FX_OBJ, G_HOW, G_RESTR, G_TXT, GENERO, grpOf, isMagic, objOptionsHtml, PRESETS, SLOT_TXT, vdEvolve, vdGen, valorOf, vdEffects, vdEffTxt, REINO_POW, vdReinoFijo, vdSobHab, vdEntry, vdFind, vdFx, vdGrantOf, vdGrantSync, vdIndex, vdLabel, vdNest, vdNormalize, vdNota, vdOptionsHtml, vdRef, vdSlots, vdTarget } from './rules.js';
 import { hechCat, spellCat, spellDiseno } from '../info.js';
 import { openVdTab } from './vdtab.js';
@@ -27,7 +27,8 @@ import { dejaEn, montaPestanas } from './pestanas.js';
 import { desplegables } from '../saga/desplegable.js';
 import { eligeTamano } from '../saga/tamanos.js';
 import { iconoCat, iconoHab } from '../saga/iconos.js';
-import { alEmbebida, alianzas, ESTATUS, nombrePrincipal, nombresLugares, selAlianza, sitioDe } from '../saga/pnjlugar.js';
+import { alEmbebida, alianzaDe, alianzas, ESTATUS, nombrePrincipal, nombresLugares, selAlianza, sitioDe } from '../saga/pnjlugar.js';
+import { catDe, claveRol, DIBUJO, enAlianza, ES_GROG, guardaRoles, opciones, rolTxt } from '../saga/asignaroles.js';
 import { feDe } from '../saga/fe.js';
 
 /* ---------- editor */
@@ -135,6 +136,7 @@ function viewEditor(id, override, opts) {
       if (d.lugar !== undefined) return;
       d.lugar = nombrePrincipal();
       const li = f.querySelector('#pj-lugar'); if (li) li.value = d.lugar;
+      alAntes = d.lugar; pintaRol();
       return;
     }
     // the sheet of a PNJ the game already had by its name: that name goes in (also over a template's empty one)
@@ -197,28 +199,71 @@ function viewEditor(id, override, opts) {
   resFld.hidden = d.tipo !== 'Grog';
   // «Alianza»: which covenant a PJ belongs to, or the place or covenant of a PNJ. Of one that exists nothing is written until it is
   // changed; changing it takes it out of the «Habitantes» of the one it leaves (asignaroles.js)
-  let alAntes = esPnj || !orig ? d.lugar || '' : (sitioDe(id, d).al || {}).n || '';
+  let alAntes = esPnj || !orig ? d.lugar || '' : (alianzaDe(id, d) || {}).n || '';
   const dejaAlianza = async v => !orig || (await import('../saga/asignaroles.js')).cambiaDeAlianza(id, v);
   let campoAl = null;
   if (!esPnj) {
     const s = selAlianza(alAntes, async v => {
       if (await dejaAlianza(v)) d.lugar = alAntes = v; else s.value = alAntes;
+      pintaRol();
     }, Object.assign({ id: 'pj-alianza' }, alMarco != null ? { disabled: true } : {}));
     campoAl = field('Alianza', s);
   } else {
     const inpAl = inp(d.lugar || '', v => { const t = String(v).trim(); if (t) d.lugar = t; else delete d.lugar; }, { id: 'pj-lugar', 'data-dd': 'lugar', list: datalist('dl-lugares', nombresLugares()), autocomplete: 'off', placeholder: sitioAuto.n || 'Arazas, Zaragoza…', readonly: alMarco != null ? true : null });
     inpAl.addEventListener('change', async () => {
       const t = inpAl.value.trim(), otra = alianzas().some(a => tkey(a.n) === tkey(t)) && tkey(t) !== tkey(alAntes);
-      if (!otra || await dejaAlianza(t)) { alAntes = t; return; }
+      if (!otra || await dejaAlianza(t)) { alAntes = t; pintaRol(); return; }
       inpAl.value = alAntes;
       if (alAntes) d.lugar = alAntes; else delete d.lugar;
     });
     campoAl = field('Lugar o alianza', inpAl, sitioAuto.n ? 'Vacío, sale en ' + sitioAuto.n + ', que lo tiene en su hoja de Habitantes.' : 'El índice y la página de PNJ los agrupan por lugar o alianza.');
   }
+  // a PNJ belongs to a place or covenant, with a standing there: the side panel and the PNJ page group them by both (pnjlugar.js)
+  const estSel = esPnj ? sel([['', 'Automático (' + ESTATUS.find(x => x[0] === sitioAuto.est)[1] + ')']].concat(ESTATUS), d.estatus || '', v => { if (v) d.estatus = v; else delete d.estatus; }, { 'data-dd': 'estatus' }) : null;
+  const pintaEstatus = () => { if (estSel) estSel.options[0].textContent = 'Automático (' + ESTATUS.find(x => x[0] === sitioDe(id, { tipo: d.tipo, lugar: d.lugar, pnj: true }).est)[1] + ')'; };
+  /* «Rol en la alianza»: the character's line in the «Habitantes» of the covenant of the field above, for who may change that covenant. Of one
+     that exists it is written as it is chosen; of a new one, once it is created (it is never part of its sheet nor of the draft) */
+  let rolNuevo = '', cola = Promise.resolve();
+  const rolSel = h('select', { id: 'pj-rol', 'data-dd': 'rol-al' });
+  const rolAyuda = h('span', { class: 'fh', text: 'Su nombre se verá en Habitantes.' });
+  const rolFld = field('Rol en la alianza', rolSel);
+  rolFld.appendChild(rolAyuda);
+  const alDelRol = () => {
+    if (alEmbebida() != null) return null;   // (the window outside the frame adds it)
+    // (a PNJ with the field empty is where the covenant that has it in «Habitantes» is)
+    const a = alAntes ? alianzas().find(x => tkey(x.n) === tkey(alAntes)) : orig && esPnj ? alianzaDe(id, { pnj: true }) : null;
+    return a && puede(a.id ? 'alianzas' : 'ficha') ? a : null;
+  };
+  // (an unpublished PNJ: the players read the sheet of inhabitants)
+  const pintaAyuda = () => { rolAyuda.hidden = !(esPnj && rolSel.value && (!orig || (S.pj[id] || orig).publicado === false)); };
+  function pintaRol() {
+    const a = alDelRol();
+    rolFld.hidden = !a;
+    if (!a) return;
+    const fila = orig ? enAlianza(a, id, S.pj[id] || orig).fila : null, cat = catDe(null, { tipo: d.tipo });
+    const ops = opciones(cat, { tipo: d.tipo }).map(([g, rol, t, dib]) => ({ v: claveRol(g, rol), t: t, dib: dib }));
+    const g = fila && (fila.g === 'artesanos' ? 'especialistas' : fila.g), actual = fila ? claveRol(g, g === 'companeros' ? fila.rol : '') : '';
+    // the one it has, if its type does not offer it (another group of the sheet)
+    if (actual && !ops.some(o => o.v === actual)) ops.push({ v: actual, t: rolTxt(fila) + (ES_GROG.has(g) && cat !== 'turba' ? ' (grog)' : ''), dib: DIBUJO[g] });
+    if (!ops.some(o => o.v === rolNuevo)) rolNuevo = '';
+    rolSel.replaceChildren(h('option', { value: '', disabled: fila ? true : null }, fila ? 'Sin asignar — se quita en Habitantes' : 'Sin asignar'),
+      ...ops.map(o => h('option', { value: o.v, 'data-dib': o.dib }, o.t)));
+    rolSel.value = orig ? actual : rolNuevo;
+    pintaAyuda();
+  }
+  const ponRol = (a, pid, v) => { const [g, rol] = v.split(':'); return guardaRoles({ cid: a.id, roles: [[pid, { g: g, rol: rol || '' }]] }); };
+  rolSel.addEventListener('change', () => {
+    const v = rolSel.value, a = alDelRol();
+    if (!orig) { rolNuevo = v; pintaAyuda(); return; }
+    if (!a || !v) return;
+    // (one after another; drawn again from the sheet: if it was not saved, the field goes back)
+    cola = cola.then(() => ponRol(a, id, v)).catch(e => console.error(e)).then(() => { if (f.isConnected) { pintaRol(); pintaEstatus(); } });
+  });
+  pintaRol();
   f.appendChild(sec('Datos', [h('p', { class: 'fh' }, ['Los campos con ', h('span', { class: 'req-m', text: '*' }), ' son obligatorios.']), h('div', { class: 'fgrid' }, [
     field('Nombre', inp(d.nombre, v => { d.nombre = v; }, { required: true, placeholder: 'Nombre ex Casa', id: 'pj-nombre', autocomplete: 'off' }), null, 'w2 req'),
     field('Epíteto o apodo', inp(d.sub, v => { d.sub = v; }, { placeholder: 'fili de…' })),
-    field('Tipo', sel(TIPOS, d.tipo, v => { d.tipo = v; resFld.hidden = v !== 'Grog'; if (impFld) impFld.hidden = !conImpronta(); syncCasa(); ensureGift(d); syncAnio(); drawLin(); drawVd(); drawHab(); if (artSec) artSec.hidden = !showArts(); if (eaField) eaField.hidden = !isMagic(CLASE[d.tipo]); }, { id: 'pj-tipo', 'data-dd': 'tipo' })),
+    field('Tipo', sel(TIPOS, d.tipo, v => { d.tipo = v; resFld.hidden = v !== 'Grog'; if (impFld) impFld.hidden = !conImpronta(); syncCasa(); ensureGift(d); syncAnio(); drawLin(); drawVd(); drawHab(); pintaRol(); if (artSec) artSec.hidden = !showArts(); if (eaField) eaField.hidden = !isMagic(CLASE[d.tipo]); }, { id: 'pj-tipo', 'data-dd': 'tipo' })),
     // the gender of the names of the virtues and flaws on the sheet: «Compasivo», «Compasiva», «Compasive»
     // (hombre or mujer is asked for every character: the inhabitants of a covenant are counted by it; the names of the virtues and flaws follow it)
     field('Género', sel([['', 'Elige…'], ['m', 'Hombre'], ['f', 'Mujer'], ['n', 'Neutro']], d.genero || '', v => { d.genero = v; drawVd(); const e = document.getElementById('pj-genero'); if (e) e.removeAttribute('aria-invalid'); }, { id: 'pj-genero', 'data-dd': 'genero' }), 'Hombre o mujer. También pone en masculino o femenino los nombres de las virtudes y los defectos (el neutro, en -e).', 'req'),
@@ -226,12 +271,13 @@ function viewEditor(id, override, opts) {
     linFld,
     field('Jugador', inp(d.jugador, v => { d.jugador = v; })),
     esPnj ? null : campoAl,
+    esPnj ? null : rolFld,
     resFld,
     h('label', { class: 'fld req' }, [h('span', { class: 'fl' }, ['Año de nacimiento', h('abbr', { class: 'req-m', title: 'Obligatorio' }, ' *')]), inp(d.nacimiento, v => { d.nacimiento = parseInt(v, 10) || ''; drawAge(); drawHab(); }, { type: 'number', inputmode: 'numeric', id: 'pj-nac', 'aria-required': 'true' }), ageNote]),
     field('En juego', h('span', { class: 'chk' }, [h('input', { type: 'checkbox', checked: d.activo !== false ? true : null, onchange: ev => { d.activo = ev.target.checked; } }), h('span', { text: 'Activo en la saga' })])),
-    // a PNJ belongs to a place or covenant, with a standing there: the side panel and the PNJ page group them by both (pnjlugar.js)
     esPnj ? campoAl : null,
-    esPnj ? field('Estatus', sel([['', 'Automático (' + ESTATUS.find(x => x[0] === sitioAuto.est)[1] + ')']].concat(ESTATUS), d.estatus || '', v => { if (v) d.estatus = v; else delete d.estatus; }, { 'data-dd': 'estatus' }), 'Su grupo dentro de ese lugar. En automático, el de la hoja de Habitantes de su alianza o, si no está en ella, el de su tipo.') : null,
+    esPnj ? rolFld : null,
+    esPnj ? field('Estatus', estSel, 'Su grupo dentro de ese lugar. En automático, el de la hoja de Habitantes de su alianza o, si no está en ella, el de su tipo.') : null,
     field('Concepto', h('textarea', { rows: 2, oninput: ev => { d.concepto = ev.target.value; } }, d.concepto || ''), null, 'w3')])], 'datos'));
   // creation rules
   const panel = h('div', { class: 'cc-panel', id: 'cc-panel' });
@@ -1346,6 +1392,13 @@ function viewEditor(id, override, opts) {
     if (ok) {
       if (!orig && !esPnj) store(DRAFT_KEY, null);
       localPut('pj', pid, out);
+      // the role chosen for a new one, now that it exists
+      const a = !orig && rolNuevo ? alDelRol() : null;
+      if (a) {
+        creando = true; save.disabled = true;
+        if (!(await ponRol(a, pid, rolNuevo))) toast('El personaje se ha creado, pero no se ha podido asignar su rol: prueba en «Asignar personajes».');
+        creando = false; save.disabled = false;
+      }
       if (!orig && avisaEmbed(pid, out)) return;   // (created in the covenant editor's frame: it goes into the covenant)
       // a PNJ asked for from a game goes into it, and the master goes back to the game (saga/partidas.js)
       if (!orig && esPnj) {

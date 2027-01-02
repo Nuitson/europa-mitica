@@ -85,6 +85,7 @@ saga/pjfile.js
 saga/hojapdf.js
 saga/equipo.js
 saga/rituales.js
+saga/asignaroles.js
 saga/iconos.js
 saga/rutinas.js
 saga/library.js
@@ -198,6 +199,7 @@ saga/criaturaelige.js
 saga/traspaso.js
 saga/menucontexto.js
 saga/equipolom.js
+saga/reglasalianza.js
 saga/laboratoriolibro.js
 saga/generadores.js
 objetos.js
@@ -239,7 +241,6 @@ saga/labplanodibujos.js
 saga/sanctumlibro.js
 saga/labdibujoscas.js
 saga/labmuebles.js
-saga/reglasalianza.js
 /* precarga:fin */
 `;
 

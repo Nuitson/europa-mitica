@@ -35,6 +35,12 @@ function sitioDe(id, p, als) {
   return { k: k, n: al ? al.n : suyo ? String(p.lugar || '').trim() : '', al: al, est: est };
 }
 
+/* the covenant of a character (one of alianzas()), or none: its place or, if that is no covenant, the one that has it in «Habitantes»; a PJ without any, the saga's own (as in perteneceA) */
+function alianzaDe(id, p, als) {
+  const L = als || alianzas();
+  return sitioDe(id, p, L).al || L.find(a => personas(a).some(q => q && q.pj === id)) || (p.tipo !== 'Criatura' && L[0] && perteneceA(null, id, p, L) ? L[0] : null);
+}
+
 /* is the character of the covenant cid (null: the saga's own)? By its line in «Habitantes» (unless its place is another covenant), by its
    place, or, for the saga's own, a PJ with no place at all (the ones from before the field «Alianza»; '' is «Sin alianza», chosen) */
 function perteneceA(cid, id, pj, als) {
@@ -92,4 +98,4 @@ function porLabor(lista) {
 }
 const nombresLugares = () => alianzas().map(a => a.n).concat(Object.values(S.pj).filter(p => p.pnj && p.lugar).map(p => p.lugar));
 
-export { alEmbebida, alianzaDeNueva, alianzas, ESTATUS, nombrePrincipal, nombresLugares, oficioDe, personas, perteneceA, pnjPorLugar, porLabor, selAlianza, sitioDe };
+export { alEmbebida, alianzaDe, alianzaDeNueva, alianzas, ESTATUS, nombrePrincipal, nombresLugares, oficioDe, personas, perteneceA, pnjPorLugar, porLabor, selAlianza, sitioDe };
